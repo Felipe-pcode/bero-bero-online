@@ -128,7 +128,6 @@ const DOCK: [Exclude<Panel, null> | 'sentar', string, string][] = [
   ['aventuras', '🏰', 'Masmorra, Torre e Mítica+'],
   ['mapa', '🗺️', 'Mapa'],
   ['comunidade', '👥', 'Comunidade: amigos e conversa privada'],
-  ['sentar', '💤', 'Sentar'],
   ['opcoes', '⚙️', 'Opções'],
 ];
 
@@ -279,6 +278,7 @@ export class Hud {
         </form>
       </div>
       <div class="panel barra barra-atalhos">
+      <button class="sit at-sit" data-dica="Sentar" aria-label="Sentar"><span class="dk-ic" data-ui="btn_sentar">💤</span></button>
       <div class="auto-grupo${ctx.mapas.find((m) => m.id === ctx.mapaAtual)?.cidade ? ' hidden' : ''}">
         <button class="auto-at" data-dica="Auto-ataque (liga/desliga)" aria-label="Ligar ou desligar o auto-ataque"><span>${uic('ic_auto', '⚔️')}</span><b>AUTO</b></button>
         <button class="auto-cfg" data-dica="Quais monstros atacar neste mapa" aria-label="Escolher quais monstros atacar">▾</button>

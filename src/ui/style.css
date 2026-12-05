@@ -1637,3 +1637,20 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 /* Chat minimizado: os dois botões continuam à mão */
 .chat.mini .enviar { display: flex; justify-content: flex-end; }
 .chat.mini .enviar > :not(.chat-ic) { display: none; }
+
+/* Sentar: na moldura dos atalhos, antes do AUTO, da mesma altura */
+.at-sit {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 2px 0 rgba(59, 47, 92, 0.2);
+}
+.at-sit .dk-ic img { max-width: 30px; max-height: 30px; }
+.at-sit.on { background: linear-gradient(#e6dcff, #c9b8f0); border-color: #8a6cc8; transform: translateY(1px); box-shadow: none; }
+@media (max-width: 640px) { .at-sit { width: 38px; height: 38px; } }
