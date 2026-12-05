@@ -33,7 +33,7 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - **F_0 e M_0** (piloto): andam e ficam parados **de costas**, e atacam com **poses desenhadas** com espada grande, machado e arco.
 - **Emotes do Berossauro:** 16 expressões (botão 😊).
 - **Tela de abertura:** Continuar, Criar personagem e Opções. Quem abre o jogo vê essa tela antes do mapa.
-- **Menu** (embaixo, à direita): os 6 botões juntos numa faixa pequena. Passe o mouse em cima para ver o nome de cada um.
+- **Menu** (embaixo, à direita): os 6 botões pequenos, cada um com a sua moldura, juntos numa faixa. Passe o mouse em cima para ver o nome de cada um.
 - **Chat** (embaixo, à esquerda): abas Exp, Geral, Grupo, Guild e Mercado. Grupo, Guild e Mercado ainda são só a aba; funcionam quando o jogo for online.
 - **Regiões e Mini Boss:** 5 mapas na Região 1. No 5º mapa (Colinas de Algodão) aparece, de vez em quando, o Mini Boss **Berossauro**.
 - **Mapa do mundo:** trilha de mapa a mapa, uma região por vez. Clique num mapa para ver a pintura, o nível recomendado, os monstros e o que eles dropam. Botão **Viajar**.

@@ -1163,23 +1163,12 @@ button:disabled { opacity: 0.45; }
 .at-linhas [data-dica]:hover::after { transform: none; }
 /* Menu da direita: pequeno e unido (os botões encostados, numa faixa só) */
 .panel.barra-menu { padding: 3px 5px; }
-.barra .dock { position: static; display: flex; gap: 0; }
-.barra-menu .dock button,
-.skin-botao .barra-menu .dock button:not(.x) {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  font-size: 18px;
-  background: none;
-  border: 0;
-  border-image: none;
-  border-radius: 8px;
-  box-shadow: none;
-}
-.barra-menu .dock button + button { border-left: 1px solid rgba(176, 130, 80, 0.35); border-radius: 0; }
-.barra-menu .dock button:hover { background: rgba(255, 214, 150, 0.35); }
-.barra-menu .dock button.on { background: #ffe6f0; transform: none; }
-.barra-menu .dk-ic img { max-width: 27px; max-height: 27px; }
+.barra .dock { position: static; display: flex; gap: 3px; }
+/* Cada botão com a sua moldura, só que pequeno */
+.barra-menu .dock button { width: 36px; height: 36px; padding: 0; font-size: 18px; border-radius: 9px; box-shadow: 0 2px 0 rgba(59, 47, 92, 0.2); }
+.skin-botao .barra-menu .dock button:not(.x) { border-width: 4px; border-image-width: 10px; }
+.barra-menu .dock button.on { transform: translateY(1px); }
+.barra-menu .dk-ic img { max-width: 24px; max-height: 24px; }
 .barra-menu .badge { top: -6px; right: -4px; min-width: 16px; padding: 0 4px; font-size: 10px; }
 .atalhos { display: flex; gap: 3px; }
 .atalho {

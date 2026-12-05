@@ -316,13 +316,16 @@ export class Hud {
       const rm = menu.getBoundingClientRect();
       this.root.style.setProperty('--menu-h', Math.round(H - rm.top + 4) + 'px');
       if (W <= 640) {
+        this.el.chat.style.maxWidth = '';
         // Celular: as barras ocupam a largura toda (CSS); o chat fica em cima delas
         atalhos.style.left = '';
         atalhos.style.bottom = '';
       } else {
         const bw = atalhos.offsetWidth;
-        const chatDir = this.el.chat.getBoundingClientRect().right + 10;
         const menuEsq = rm.left - 10;
+        // Tela média: o chat fica um pouco mais estreito para a barra caber embaixo
+        this.el.chat.style.maxWidth = Math.max(240, Math.round(menuEsq - bw - 20)) + 'px';
+        const chatDir = this.el.chat.getBoundingClientRect().right + 10;
         const x = Math.min(Math.max(W / 2 - bw / 2, chatDir), menuEsq - bw);
         if (x >= chatDir) {
           atalhos.style.left = `${Math.round(x)}px`;
