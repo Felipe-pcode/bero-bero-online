@@ -10,7 +10,11 @@
     "sim:xp": "node scripts/sim-xp.ts",
     "ajustar:xp": "node scripts/ajustar-xp.ts",
     "sim:loot": "node scripts/sim-loot.ts",
-    "sim:chefe": "node scripts/sim-chefe.ts"
+    "sim:chefe": "node scripts/sim-chefe.ts",
+    "sim:classes": "node scripts/sim-classes.ts",
+    "sim:refino": "node scripts/sim-refino.ts",
+    "ajustar:classes": "node scripts/ajustar-classes.ts",
+    "sim:aventuras": "node scripts/sim-aventuras.ts"
   },
   "dependencies": {
     "pixi-filters": "^6.1.5",

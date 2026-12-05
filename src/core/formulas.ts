@@ -9,6 +9,7 @@ import balance from '../data/balance.json' with { type: 'json' };
 import itemsData from '../data/items.json' with { type: 'json' };
 import { ATRIBUTOS, type Atributos, type Bonus, type ItemDef, type MonstroDef, type MonstroStatus, type Personagem, type Status } from './types.ts';
 import type { Rng } from './rng.ts';
+import { bonusTalentos, multDanoClasse, tipoDeDano } from './talentos.ts';
 
 export const B = balance;
 
@@ -44,7 +45,7 @@ const DEFS: Record<string, ItemDef> = Object.fromEntries((itemsData.lista as Ite
 /**
  * Soma os bônus de tudo que está equipado.
  * Item não identificado ou quebrado não conta.
- * [Etapa 3] refino e despertar vão multiplicar estes bônus.
+ * Refino (+6% por nível) e despertar (+4% por nível) multiplicam os bônus do item.
  */
 export function bonusEquipado(p: Personagem): Required<Bonus> {
   const t: Required<Bonus> = {
@@ -53,11 +54,28 @@ export function bonusEquipado(p: Personagem): Required<Bonus> {
   };
   for (const it of Object.values(p.equipado ?? {})) {
     if (!it || !it.identificado || it.quebrado) continue;
-    const b = DEFS[it.id]?.bonus;
-    if (!b) continue;
+    const b = bonusDoItem(it);
     for (const k of Object.keys(b) as (keyof Bonus)[]) t[k] += b[k] ?? 0;
   }
   return t;
+}
+
+/** Todos os bônus de um item (base + sub-status), já com refino e despertar. */
+export function bonusDoItem(it: { id: string; refino?: number; despertar?: number; subs?: { k: keyof Bonus; v: number }[] }): Bonus {
+  const m = multItem(it);
+  const t: Bonus = {};
+  const b = DEFS[it.id]?.bonus ?? {};
+  // Status inteiros (Ataque, FOR...) continuam inteiros depois do refino; os de % ficam com 3 casas
+  const arred = (v: number, x: number) => (Number.isInteger(v) ? Math.round(x) : Math.round(x * 1000) / 1000);
+  for (const k of Object.keys(b) as (keyof Bonus)[]) t[k] = (t[k] ?? 0) + arred(b[k] ?? 0, (b[k] ?? 0) * m);
+  for (const s of it.subs ?? []) t[s.k] = (t[s.k] ?? 0) + arred(s.v, s.v * m);
+  for (const k of Object.keys(t) as (keyof Bonus)[]) t[k] = Math.round((t[k] ?? 0) * 1000) / 1000;
+  return t;
+}
+
+/** Quanto o refino e o despertar aumentam os status de um item. */
+export function multItem(it: { refino?: number; despertar?: number }): number {
+  return (1 + B.refino.bonusPorNivel * (it.refino ?? 0)) * (1 + B.despertar.bonusPorNivel * (it.despertar ?? 0));
 }
 
 /**
@@ -70,37 +88,45 @@ export function bonusEquipado(p: Personagem): Required<Bonus> {
 export function statusDoJogador(p: Personagem): Status {
   const j = B.jogador;
   const e = bonusEquipado(p);
-  // Atributos dos itens somam nos do personagem (podem passar do máximo de pontos)
+  const t = bonusTalentos(p);
+  // Atributos dos itens e dos talentos somam nos do personagem (podem passar do máximo de pontos)
   const a = { ...p.atributos } as Atributos;
-  for (const k of ATRIBUTOS) a[k] += e[k];
+  for (const k of ATRIBUTOS) a[k] += e[k] + t[k];
   const n = p.nivel;
+  const hpMax = Math.round((j.hpBase + j.hpPorNivel * n + j.hpPorVit * a.VIT + e.hp) * (1 + t.hpPct));
+  const armaId = p.equipado?.arma?.quebrado ? undefined : p.equipado?.arma?.id;
+  const arma = armaId ? DEFS[armaId]?.arma : undefined;
   return {
-    hpMax: Math.round(j.hpBase + j.hpPorNivel * n + j.hpPorVit * a.VIT + e.hp),
-    ataqueFisico: Math.round(j.ataqueBase + j.ataquePorFor * a.FOR + j.ataquePorNivel * n + e.ataque),
-    ataqueMagico: Math.round(j.ataqueBase + j.ataquePorInt * a.INT + j.ataquePorNivel * n + e.ataqueMagico),
-    defesa: Math.round(j.defesaPorVit * a.VIT + j.defesaPorNivel * n + e.defesa),
-    defesaMagica: Math.round(0.6 * a.INT + 0.4 * n + e.defesaMagica),
-    precisao: Math.round(j.precisaoPorDes * a.DES + j.precisaoPorNivel * n + e.precisao),
-    esquiva: Math.round(j.esquivaPorAgi * a.AGI + j.esquivaPorNivel * n + e.esquiva),
-    velAtaque: Math.min(B.tetos.velAtaque, j.velAtaqueBase * (1 + j.velAtaquePorAgi * a.AGI + j.velAtaquePorDes * a.DES)),
-    chanceCritico: Math.min(B.tetos.chanceCritico, j.chanceCriticoBase + j.chanceCriticoPorSor * a.SOR + e.chanceCritico),
-    danoCritico: Math.min(B.tetos.danoCritico, j.danoCriticoBase + j.danoCriticoPorSor * a.SOR + e.danoCritico),
-    reducaoRecarga: 0,
+    hpMax,
+    ataqueFisico: Math.round((j.ataqueBase + j.ataquePorFor * a.FOR + j.ataquePorNivel * n + e.ataque) * (1 + t.ataquePct) + t.danoPorVida * hpMax),
+    ataqueMagico: Math.round((j.ataqueBase + j.ataquePorInt * a.INT + j.ataquePorNivel * n + e.ataqueMagico) * (1 + t.magicoPct)),
+    defesa: Math.round((j.defesaPorVit * a.VIT + j.defesaPorNivel * n + e.defesa) * (1 + t.defesaPct)),
+    defesaMagica: Math.round((0.6 * a.INT + 0.4 * n + e.defesaMagica) * (1 + t.defesaMagicaPct)),
+    precisao: Math.round(j.precisaoPorDes * a.DES + j.precisaoPorNivel * n + e.precisao + t.precisao),
+    esquiva: Math.round(j.esquivaPorAgi * a.AGI + j.esquivaPorNivel * n + e.esquiva + t.esquiva),
+    velAtaque: Math.min(B.tetos.velAtaque, j.velAtaqueBase * (1 + j.velAtaquePorAgi * a.AGI + j.velAtaquePorDes * a.DES) * (1 + t.velAtaquePct)),
+    chanceCritico: Math.min(B.tetos.chanceCritico, j.chanceCriticoBase + j.chanceCriticoPorSor * a.SOR + e.chanceCritico + t.chanceCritico),
+    danoCritico: Math.min(B.tetos.danoCritico, j.danoCriticoBase + j.danoCriticoPorSor * a.SOR + e.danoCritico + t.danoCritico),
+    reducaoRecarga: Math.min(B.tetos.reducaoRecarga, t.reducaoRecarga),
+    rouboVida: Math.min(B.tetos.rouboVida, t.rouboVida),
+    multDano: multDanoClasse(p, arma),
+    resistencia: 0,
+    tipoDano: tipoDeDano(p),
   };
 }
 
 /**
  * PONTOS DE PODER: um número que resume a força do personagem.
  * Soma cada status multiplicado por um peso (balance.json → "poder").
- * Usa o MAIOR ataque (físico ou mágico), igual ao ataque básico.
- * [Etapa 4] talentos entram aqui também.
+ * Usa o ataque da classe (com o multiplicador de dano), igual ao ataque básico.
+ * Talentos, refino e despertar entram pelos status.
  */
 export function pontosDePoder(p: Personagem): number {
   const s = statusDoJogador(p);
   const w = B.poder;
   return Math.round(
     w.hp * s.hpMax +
-      w.ataque * Math.max(s.ataqueFisico, s.ataqueMagico) +
+      w.ataque * ataqueBasico(s) +
       w.defesa * s.defesa +
       w.defesaMagica * s.defesaMagica +
       w.precisao * s.precisao +
@@ -113,12 +139,12 @@ export function pontosDePoder(p: Personagem): number {
 }
 
 /**
- * Ataque básico enquanto o personagem não tem classe: usa o MAIOR entre
- * ataque físico e mágico, para que quem investe em INT não fique para trás.
- * [PROVISÓRIO] Com a árvore de talentos (Etapa 4), cada classe terá seu tipo de ataque.
+ * Ataque básico: o tipo de ataque da classe (físico ou mágico) vezes o
+ * multiplicador de dano da classe. Sem classe (ou dual misto): o MAIOR dos dois.
  */
 export function ataqueBasico(s: Status): number {
-  return Math.max(s.ataqueFisico, s.ataqueMagico);
+  const base = s.tipoDano === 'fisico' ? s.ataqueFisico : s.tipoDano === 'magico' ? s.ataqueMagico : Math.max(s.ataqueFisico, s.ataqueMagico);
+  return base * s.multDano;
 }
 
 // ------------------------------------------------------------------ Monstros

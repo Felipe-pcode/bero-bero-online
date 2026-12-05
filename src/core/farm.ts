@@ -14,7 +14,8 @@ import { B, ataqueBasico, golpe, statusDoJogador, statusDoMonstro } from './form
 import { ganharXp, type EventoNivel } from './character.ts';
 import { rolarDrops, type EventoDrop } from './loot.ts';
 import { melhorPocao, tirarEstoque } from './items.ts';
-import type { MapaFarm, MonstroDef, MonstroStatus, Personagem } from './types.ts';
+import type { MapaFarm, MonstroDef, MonstroStatus, Personagem, Status } from './types.ts';
+import { habilidadesDe } from './talentos.ts';
 import type { Rng } from './rng.ts';
 import monstersData from '../data/monsters.json' with { type: 'json' };
 
@@ -47,11 +48,21 @@ export interface EstadoFarm {
    * de verdade). Devolve o id do monstro, ou null se não há nenhum livre agora.
    */
   escolher?: () => string | null;
+  /** Pausado (o jogador está numa masmorra ou na torre): o farm espera. */
+  pausado?: boolean;
+  /** Segundos até cada habilidade ficar pronta. */
+  recargas?: Record<string, number>;
+  /** Buff de defesa (Muralha): quanto e por quanto tempo. */
+  buff?: { defesaPct: number; t: number };
+  /** Monstro atordoado (segundos sem atacar). */
+  atordoado?: number;
 }
 
 export type EventoFarm =
   | { tipo: 'surgiu'; monstro: MonstroVivo }
-  | { tipo: 'golpe'; de: 'jogador' | 'monstro'; acertou: boolean; critico: boolean; dano: number }
+  | { tipo: 'golpe'; de: 'jogador' | 'monstro'; acertou: boolean; critico: boolean; dano: number; habilidade?: string }
+  /** Habilidade sem dano (buff, cura): só o nome aparece na tela. */
+  | { tipo: 'habilidade'; nome: string }
   | { tipo: 'derrotou'; monstro: MonstroVivo; xp: number; zeny: number }
   | { tipo: 'caiu' }
   /** O jogador caiu lutando com um chefe: ele vai embora (volta a aparecer depois). */
@@ -105,7 +116,61 @@ export function avancarFarm(e: EstadoFarm, p: Personagem, dt: number, rng: Rng):
   return eventos;
 }
 
+/** O monstro caiu: XP, zeny, drops e chama o próximo. */
+function derrotar(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
+  const m = e.monstro!;
+  p.zeny += m.status.zeny;
+  out.push({ tipo: 'derrotou', monstro: m, xp: m.status.xp, zeny: m.status.zeny });
+  out.push(...ganharXp(p, m.status.xp));
+  out.push(...rolarDrops(p, m.def, rng));
+  e.monstro = null;
+  e.atordoado = 0;
+  e.proximo = B.combate.tempoProximoMonstro;
+}
+
+/**
+ * Habilidades ativas da classe: cada uma é usada sozinha quando a recarga
+ * acaba (uma por passo). Devolve true se o monstro caiu.
+ */
+function usarHabilidades(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out: EventoFarm[]): boolean {
+  const r = (e.recargas ??= {});
+  for (const h of habilidadesDe(p)) {
+    r[h.id] = (r[h.id] ?? h.recarga * 0.4) - TICK;
+    if (r[h.id] > 0) continue;
+    r[h.id] = h.recarga * (1 - s.reducaoRecarga);
+    if (h.cura) {
+      const cura = Math.round(s.hpMax * h.cura);
+      e.hp = Math.min(s.hpMax, e.hp + cura);
+      out.push({ tipo: 'habilidade', nome: h.nome });
+      out.push({ tipo: 'pocao', id: h.id, cura });
+      return false;
+    }
+    if (h.buff) {
+      e.buff = { defesaPct: h.buff.defesaPct ?? 0, t: h.buff.dur };
+      out.push({ tipo: 'habilidade', nome: h.nome });
+      return false;
+    }
+    const m = e.monstro!;
+    const base = h.tipo === 'magico' ? s.ataqueMagico : s.ataqueFisico;
+    const atk = base * s.multDano * h.mult;
+    for (let k = 0; k < (h.golpes ?? 1); k++) {
+      const g = golpe(rng, atk, s.precisao + (h.id === 'tiro_certeiro' ? 999 : 0), h.critico ? 1 : s.chanceCritico, s.danoCritico, m.status.defesa, m.status.esquiva);
+      m.hp -= g.dano;
+      if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida);
+      out.push({ tipo: 'golpe', de: 'jogador', ...g, habilidade: h.nome });
+      if (m.hp <= 0) {
+        derrotar(e, p, rng, out);
+        return true;
+      }
+    }
+    if (h.atordoa) e.atordoado = h.atordoa;
+    return false;
+  }
+  return false;
+}
+
 function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
+  if (e.pausado) return;
   const s = statusDoJogador(p);
   const j = B.jogador;
 
@@ -168,29 +233,36 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
     }
   }
 
+  if (e.buff) {
+    e.buff.t -= TICK;
+    if (e.buff.t <= 0) e.buff = undefined;
+  }
+  if (usarHabilidades(e, p, s, rng, out)) return;
+
   // 4a. Jogador ataca
   e.timerJogador -= TICK;
   if (e.timerJogador <= 0) {
     e.timerJogador += 1 / s.velAtaque;
     const g = golpe(rng, ataqueBasico(s), s.precisao, s.chanceCritico, s.danoCritico, m.status.defesa, m.status.esquiva);
     m.hp -= g.dano;
+    if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida);
     out.push({ tipo: 'golpe', de: 'jogador', ...g });
     if (m.hp <= 0) {
-      p.zeny += m.status.zeny;
-      out.push({ tipo: 'derrotou', monstro: m, xp: m.status.xp, zeny: m.status.zeny });
-      out.push(...ganharXp(p, m.status.xp));
-      out.push(...rolarDrops(p, m.def, rng));
-      e.monstro = null;
-      e.proximo = B.combate.tempoProximoMonstro;
+      derrotar(e, p, rng, out);
       return;
     }
+  }
+  // Atordoado (Golpe de Escudo): o monstro não ataca
+  if (e.atordoado && e.atordoado > 0) {
+    e.atordoado -= TICK;
+    return;
   }
 
   // 4b. Monstro ataca (monstros não dão crítico por enquanto)
   e.timerMonstro -= TICK;
   if (e.timerMonstro <= 0) {
     e.timerMonstro += 1 / m.status.velAtaque;
-    const g = golpe(rng, m.status.ataque, m.status.precisao, 0, 1, s.defesa, s.esquiva);
+    const g = golpe(rng, m.status.ataque, m.status.precisao, 0, 1, s.defesa * (1 + (e.buff?.defesaPct ?? 0)), s.esquiva);
     e.hp -= g.dano;
     out.push({ tipo: 'golpe', de: 'monstro', ...g });
     if (e.hp <= 0) {

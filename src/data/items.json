@@ -1885,7 +1885,7 @@
       "raridade": "comum",
       "icone": "💧",
       "venda": 2,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "gosma_rosa",
@@ -1894,7 +1894,7 @@
       "raridade": "comum",
       "icone": "🌸",
       "venda": 3,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "mel_cristalizado",
@@ -1903,7 +1903,7 @@
       "raridade": "comum",
       "icone": "🍯",
       "venda": 5,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "esporo_brilhante",
@@ -1912,7 +1912,7 @@
       "raridade": "comum",
       "icone": "🍄",
       "venda": 8,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "pelo_de_musgo",
@@ -1921,7 +1921,7 @@
       "raridade": "comum",
       "icone": "🌿",
       "venda": 10,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "gel_de_musgo",
@@ -1930,7 +1930,7 @@
       "raridade": "comum",
       "icone": "🟢",
       "venda": 12,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "garra_de_caranguejo",
@@ -1939,7 +1939,7 @@
       "raridade": "comum",
       "icone": "🦀",
       "venda": 16,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "gel_de_agua_viva",
@@ -1948,7 +1948,7 @@
       "raridade": "comum",
       "icone": "🔵",
       "venda": 19,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "coral_vivo",
@@ -1957,7 +1957,7 @@
       "raridade": "comum",
       "icone": "🐚",
       "venda": 23,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "folha_de_ninfeia",
@@ -1966,7 +1966,7 @@
       "raridade": "comum",
       "icone": "🍃",
       "venda": 27,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "asa_de_vitral",
@@ -1975,7 +1975,7 @@
       "raridade": "comum",
       "icone": "🪽",
       "venda": 31,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "lodo_brilhante",
@@ -1984,7 +1984,7 @@
       "raridade": "comum",
       "icone": "🟤",
       "venda": 35,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "la_de_algodao",
@@ -1993,7 +1993,7 @@
       "raridade": "comum",
       "icone": "☁️",
       "venda": 40,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "favo_de_pelucia",
@@ -2002,7 +2002,7 @@
       "raridade": "comum",
       "icone": "🍯",
       "venda": 44,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "gota_de_nuvem",
@@ -2011,7 +2011,7 @@
       "raridade": "comum",
       "icone": "💧",
       "venda": 48,
-      "descricao": "Material de refino (Etapa 3)."
+      "descricao": "Material de refino (Forja do Armeiro)."
     },
     {
       "id": "retalho_de_pelucia",
@@ -2021,6 +2021,46 @@
       "icone": "🧵",
       "venda": 200,
       "descricao": "Um pedaço de pano verde com bolinhas vermelhas. Lembrança do Berossauro."
+    },
+    {
+      "id": "trevo_da_sorte",
+      "nome": "Trevo da Sorte",
+      "tipo": "consumivel",
+      "raridade": "incomum",
+      "icone": "🍀",
+      "compra": 300,
+      "venda": 60,
+      "descricao": "No refino: +5% de chance nesta tentativa."
+    },
+    {
+      "id": "selo_de_protecao",
+      "nome": "Selo de Proteção",
+      "tipo": "consumivel",
+      "raridade": "raro",
+      "icone": "🔰",
+      "compra": 2500,
+      "venda": 500,
+      "descricao": "No despertar: se falhar, as cópias não se perdem."
+    },
+    {
+      "id": "kit_de_reparo",
+      "nome": "Kit de Reparo",
+      "tipo": "consumivel",
+      "raridade": "raro",
+      "icone": "🧰",
+      "compra": 1500,
+      "venda": 300,
+      "descricao": "Conserta um item quebrado no refino (mantém refino e despertar)."
+    },
+    {
+      "id": "pena_do_recomeco",
+      "nome": "Pena do Recomeço",
+      "tipo": "consumivel",
+      "raridade": "incomum",
+      "icone": "🪶",
+      "compra": 800,
+      "venda": 150,
+      "descricao": "Devolve 1 ponto de talento (tira um nó da ponta)."
     }
   ]
 }

@@ -4,8 +4,14 @@
  * Só lê o estado e chama funções do core; não tem regra de jogo aqui.
  */
 import { ATRIBUTOS, ENCAIXES, RARIDADES, type Atributo, type Bonus, type Encaixe, type ItemInst, type Personagem, type Raridade } from '../core/types';
-import { alocarAutomatico, colocarPonto } from '../core/character';
-import { B, pontosDePoder, statusDoJogador, xpParaProximo, xpTalentoParaProximo } from '../core/formulas';
+import { alocarAutomatico, colocarPonto, custoResetAtributos, pontosGastos, resetarAtributos } from '../core/character';
+import { B, bonusDoItem, multItem, pontosDePoder, statusDoJogador, xpParaProximo, xpTalentoParaProximo } from '../core/formulas';
+import {
+  ID_REPARO, ID_SELO, ID_TREVO, acharItem, chanceDescer, chanceDespertar, chanceQuebra, chanceRefino, copiasDisponiveis, custoDespertar,
+  custoRefino, despertar, materiaisDisponiveis, motivoNaoDesperta, motivoNaoRefina, refinar, reparar,
+} from '../core/refino';
+import { renderTalentos } from './talentos';
+import { renderAventuras, type AventurasCtx } from './aventuras';
 import {
   ID_FRAGMENTO,
   ID_VELA,
@@ -17,6 +23,9 @@ import {
   equipar,
   autoEquipar,
   identificar,
+  identificarTodos,
+  melhorSub,
+  QUALIDADE_SUB,
   itensDaLoja,
   juntarFragmentos,
   motivoNaoEquipa,
@@ -92,6 +101,8 @@ export interface HudCtx {
   onPocao?: (id: string, cura: number) => void;
   /** Clique no minimapa (frações 0..1 do mapa): o personagem vai até lá. */
   onMinimapa?: (fx: number, fy: number) => void;
+  /** Masmorra, Torre sem Fim e Mítica+ (a tela de luta em grupo). */
+  aventuras?: AventurasCtx;
 }
 
 type Ponto = { x: number; y: number };
@@ -105,16 +116,28 @@ export interface DadosMinimapa {
   npcs: Ponto[];
 }
 
-type Panel = 'atributos' | 'mochila' | 'loja' | 'mapa' | 'emotes' | 'opcoes' | null;
+type Panel = 'atributos' | 'mochila' | 'loja' | 'mapa' | 'emotes' | 'opcoes' | 'forja' | 'talentos' | 'aventuras' | null;
 
 /** Botões da barra de baixo: painel, ícone provisório (emoji) e dica. */
 const DOCK: [Exclude<Panel, null> | 'sentar', string, string][] = [
   ['atributos', '💪', 'Atributos'],
   ['mochila', '🎒', 'Mochila'],
+  ['talentos', '🌀', 'Talentos e classe'],
+  ['aventuras', '🏰', 'Masmorra, Torre e Mítica+'],
   ['mapa', '🗺️', 'Mapa'],
   ['emotes', '😊', 'Emotes'],
   ['sentar', '💤', 'Sentar'],
   ['opcoes', '⚙️', 'Opções'],
+];
+
+type FiltroMochila = 'todos' | 'armas' | 'armaduras' | 'acessorios' | 'consumiveis' | 'materiais';
+const FILTROS_MOCHILA: [FiltroMochila, string][] = [
+  ['todos', 'Tudo'],
+  ['armas', 'Armas'],
+  ['armaduras', 'Armaduras'],
+  ['acessorios', 'Acessórios'],
+  ['consumiveis', 'Consumíveis'],
+  ['materiais', 'Materiais'],
 ];
 
 export type Canal = 'geral' | 'exp' | 'grupo' | 'guild' | 'mercado';
@@ -520,6 +543,12 @@ export class Hud {
     const acoes: [string, () => void][] = [];
     const fechar = () => this.el.modal.classList.add('hidden');
     if (def.papel === 'loja' || def.papel === 'armas') acoes.push([def.papel === 'loja' ? `${uic('ic_loja', '🧪')} Ver a loja` : `${uic('ic_armas', '⚔️')} Ver armas e escudos`, () => { fechar(); if (this.open !== 'loja') this.toggle('loja'); }]);
+    if (def.papel === 'armas') acoes.push([`${uic('ic_forja', '🔨')} Refinar, despertar e consertar`, () => { fechar(); this.abrir('forja'); }]);
+    if (def.papel === 'mestre') {
+      acoes.push([`🌀 Ver a roda de talentos`, () => { fechar(); this.abrir('talentos'); }]);
+      acoes.push([`💪 Devolver os pontos de atributo (${fmt(custoResetAtributos(ctx.personagem))} z)`, () => { fechar(); this.abrir('atributos'); }]);
+    }
+    if (def.papel === 'caca') acoes.push([`🏰 Masmorra, Torre sem Fim e Mítica+`, () => { fechar(); this.abrir('aventuras'); }]);
     if (def.papel === 'inn')
       acoes.push([`${uic('ic_descansar', '🛏️')} Descansar (grátis)`, () => { ctx.onDescansar?.(); this.log('Você descansou na Pousada do Sol: vida cheia!', 'info'); fechar(); }]);
     if (def.papel === 'viagem')
@@ -797,6 +826,41 @@ export class Hud {
     if (this.open === 'mochila') this.renderMochila();
     if (this.open === 'loja') this.renderLoja();
     if (this.open === 'mapa') this.renderMapa();
+    if (this.open === 'forja') this.renderForja();
+    if (this.open === 'talentos') this.renderTalentos();
+    if (this.open === 'aventuras') this.renderAventuras();
+    this.el.sheet.classList.toggle('larga', this.open === 'talentos' || this.open === 'aventuras');
+  }
+
+  /** Abre um painel (se já não estiver aberto). */
+  abrir(panel: Exclude<Panel, null>): void {
+    if (this.open !== panel) this.toggle(panel);
+  }
+
+  private renderTalentos(): void {
+    renderTalentos({
+      p: this.ctx.personagem,
+      sheet: this.el.sheet,
+      header: (t) => this.sheetHeader(t),
+      bindClose: () => this.bindClose(),
+      log: (m, c) => this.log(m, c),
+      onChange: () => this.ctx.onChange(),
+      rerender: () => this.renderTalentos(),
+    });
+  }
+
+  private renderAventuras(): void {
+    renderAventuras({
+      p: this.ctx.personagem,
+      sheet: this.el.sheet,
+      header: (t) => this.sheetHeader(t),
+      bindClose: () => this.bindClose(),
+      log: (m, c) => this.log(m, c),
+      onChange: () => this.ctx.onChange(),
+      rerender: () => this.renderAventuras(),
+      fechar: () => this.toggle(this.open),
+      aventuras: this.ctx.aventuras,
+    });
   }
 
   private sheetHeader(title: string): string {
@@ -827,6 +891,8 @@ export class Hud {
       <div class="linha-chave" title="Ligado: ao subir de nível os pontos vão sozinhos (FOR 2 · VIT 1 · AGI 1 · DES 1; com cajado, INT no lugar de FOR). Desligado: você coloca no +.">
         <span>Alocar automático</span>${chave(p.autoAtributos, 'auto')}
       </div>
+      <button class="wide reset-attr" ${pontosGastos(p) ? '' : 'disabled'}>Devolver todos os pontos (${fmt(custoResetAtributos(p))} zeny)</button>
+      <p class="help">O preço sobe com os pontos que você já gastou (${pontosGastos(p)} agora).</p>
       <h3>Status</h3>
       <div class="derived"></div>
     `;
@@ -837,6 +903,13 @@ export class Hud {
         if (colocarPonto(p, row.dataset.a as Atributo)) this.ctx.onChange();
         this.refreshAttrNumbers();
       });
+    });
+    sheet.querySelector('.reset-attr')?.addEventListener('click', () => {
+      if (!confirm(`Devolver ${pontosGastos(p)} pontos de atributo por ${fmt(custoResetAtributos(p))} zeny?`)) return;
+      const err = resetarAtributos(p);
+      this.log(err ?? 'Pontos de atributo devolvidos. Distribua de novo!', err ? 'bad' : 'info');
+      this.ctx.onChange();
+      this.renderAtributos();
     });
     ligarChave(sheet.querySelector<HTMLButtonElement>('.chave.auto')!, (on) => {
       p.autoAtributos = on;
@@ -1061,6 +1134,11 @@ export class Hud {
     }
     this.log(`${ic} Caiu: ${nomeItem(ev.item)}${ev.pity ? ' (garantido pela sorte acumulada)' : ''}`, `r-${r}`);
     if (rank(r) >= rank('raro')) this.flash(`${NOME_RARIDADE[r]}! ${ic} Abra a Mochila e use uma Vela da Verdade`, r);
+    else if (ev.item.identificado && melhorSub(ev.item) >= 3) {
+      const lend = melhorSub(ev.item) === 4;
+      this.flash(`${lend ? '🌟 Roll LENDÁRIO' : '💜 Roll excelente'}! ${ic} ${nomeItem(ev.item)}`, lend ? 'mitico' : 'epico');
+      this.log(`${lend ? '🌟' : '💜'} ${nomeItem(ev.item)} veio com sub-status ${lend ? 'lendário' : 'excelente'}!`, lend ? 'r-mitico' : 'r-epico');
+    }
     if (this.open === 'mochila') this.renderMochila();
   }
 
@@ -1144,17 +1222,25 @@ export class Hud {
     }
     const slot: Encaixe | undefined = d.encaixe === 'acessorio' ? 'acessorio1' : (d.encaixe as Encaixe);
     const atual = !vestido && slot ? p.equipado[slot] : undefined;
+    const subs = (it.subs ?? []).map((s) => {
+      const info = BONUS_INFO.find(([k]) => k === s.k);
+      return `<div class="sub q${s.q}"><span>${info ? info[1] : s.k}</span><b>${info ? info[2](s.v) : s.v}</b><small>${QUALIDADE_SUB[s.q]}</small></div>`;
+    }).join('');
     const motivo = vestido ? null : motivoNaoEquipa(p, it);
     const tipo = d.arma ? ARMA_NOME[d.arma] : d.encaixe === 'acessorio' ? 'Acessório' : NOME_ENCAIXE[d.encaixe as Encaixe];
     return `<div class="detalhe r-${d.raridade}">
       <h3>${it.identificado ? icone(it.id) : uic('ic_desconhecido', '❓')} ${nomeItem(it)}</h3>
       <div class="sub"><span class="r-${d.raridade}">${NOME_RARIDADE[d.raridade]}</span> · ${tipo} · Nível ${d.nivelMin ?? 1}</div>
       ${d.descricao ? `<p class="help">${d.descricao}</p>` : ''}
-      <div class="derived">${this.linhasBonus(d.bonus, atual ? ITENS[atual.id].bonus : vestido ? undefined : {})}</div>
+      <div class="derived">${this.linhasBonus(bonusDoItem(it), atual ? bonusDoItem(atual) : vestido ? undefined : {})}</div>
+      ${subs ? `<div class="subs"><small>Sub-status (já somados acima)</small>${subs}</div>` : ''}
+      ${it.refino || it.despertar ? `<p class="help">Refino +${it.refino} e despertar ✦${it.despertar}: status do item ×${multItem(it).toFixed(2)}.</p>` : ''}
+      ${it.quebrado ? `<p class="aviso">Quebrado no refino: não conta até ser consertado na Forja (Kit de Reparo).</p>` : ''}
       ${atual ? `<p class="help">Comparando com o que está vestido: ${nomeItem(atual)}.</p>` : ''}
       ${motivo ? `<p class="aviso">${motivo}</p>` : ''}
       <div class="acoes">
         ${vestido ? `<button class="acao tirar">Tirar</button>` : `<button class="acao equipar" ${motivo ? 'disabled' : ''}>Equipar</button>${this.botaoVender(it)}`}
+        <button class="acao forjar">${uic('ic_forja', '🔨')} Forja</button>
         <button class="acao travar">${it.travado ? `${uic('cadeado_aberto', '🔓')} Destravar` : `${uic('cadeado_fechado', '🔒')} Travar`}</button>
       </div></div>`;
   }
@@ -1174,6 +1260,163 @@ export class Hud {
     return it.travado ? `<button class="acao vender" disabled>${uic('cadeado_fechado', '🔒')} Travado</button>` : `<button class="acao vender">Vender (${precoVenda(it)} z)</button>`;
   }
 
+  private filtroMochila: FiltroMochila = 'todos';
+  private filtroLoja = 'cons';
+
+  /**
+   * SUSPENSE da vela: a chama treme um pouco e revela os itens. Se veio
+   * sub-status roxo (excelente) ou dourado (lendário), demora mais, a tela
+   * brilha na cor e o cartão pula.
+   */
+  revelar(itens: ItemInst[]): void {
+    if (!itens.length) return;
+    const melhor = Math.max(...itens.map((i) => melhorSub(i)));
+    const raro = melhor >= 3;
+    const m = this.el.modal;
+    m.innerHTML = `<div class="modal-card revelar ${raro ? `suspense q${melhor}` : ''}"><div class="vela-chama">🕯️</div><p>${raro ? 'Algo forte está se revelando…' : 'A vela está queimando…'}</p></div>`;
+    m.classList.remove('hidden');
+    const linhas = itens
+      .map((it) => {
+        const d = ITENS[it.id];
+        const subs = (it.subs ?? []).map((s) => {
+          const info = BONUS_INFO.find(([k]) => k === s.k);
+          return `<span class="sub q${s.q}">${info ? info[1] : s.k} ${info ? info[2](s.v) : s.v}</span>`;
+        }).join('');
+        return `<div class="rev-item r-${d.raridade}"><span class="ic">${icone(it.id)}</span><div><b>${nomeItem(it)}</b><div class="rev-subs">${subs || '<small>sem sub-status</small>'}</div></div></div>`;
+      })
+      .join('');
+    window.setTimeout(() => {
+      m.innerHTML = `<div class="modal-card revelar aberto ${raro ? `brilho q${melhor}` : ''}">
+        ${raro ? `<h2 class="q${melhor}">${melhor === 4 ? '🌟 ROLL LENDÁRIO!' : '💜 ROLL EXCELENTE!'}</h2>` : '<h2>Revelado!</h2>'}
+        <div class="rev-lista">${linhas}</div>
+        <button class="wide fechar-rev">Guardar</button></div>`;
+      m.querySelector('.fechar-rev')!.addEventListener('click', () => m.classList.add('hidden'));
+    }, raro ? (melhor === 4 ? 2600 : 1900) : 700);
+  }
+
+  // ------------------------------------------------------------ Forja (refino, despertar, reparo)
+
+  /** Item escolhido na forja e a aba. */
+  private forjaSel: number | null = null;
+  private forjaAba: 'refino' | 'despertar' = 'refino';
+  private forjaTrevo = false;
+  private forjaSelo = false;
+  private forjaMsg = '';
+
+  private renderForja(): void {
+    const p = this.ctx.personagem;
+    const todos = [...ENCAIXES.map((k) => p.equipado[k]).filter((i): i is ItemInst => !!i), ...p.mochila.filter((i) => i.identificado)];
+    if (this.forjaSel !== null && !acharItem(p, this.forjaSel)) this.forjaSel = null;
+    this.forjaSel ??= todos[0]?.uid ?? null;
+    const achado = this.forjaSel !== null ? acharItem(p, this.forjaSel) : null;
+    const it = achado?.it;
+    const pct = (v: number) => `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`;
+    let corpo = '<p class="help">Nenhum item identificado para forjar.</p>';
+    if (it) {
+      const d = ITENS[it.id];
+      const tem = (id: string) => p.estoque[id] ?? 0;
+      if (it.quebrado) {
+        corpo = `<p class="aviso">Este item quebrou no refino. Ele não conta até ser consertado (mantém o +${it.refino} e o ✦${it.despertar}).</p>
+          <button class="wide consertar" ${tem(ID_REPARO) ? '' : 'disabled'}>🧰 Consertar com Kit de Reparo (você tem ${tem(ID_REPARO)})</button>`;
+      } else if (this.forjaAba === 'refino') {
+        const c = custoRefino(it);
+        const ch = chanceRefino(it, this.forjaTrevo && tem(ID_TREVO) > 0);
+        const motivo = motivoNaoRefina(p, it, this.forjaTrevo);
+        corpo = it.refino >= B.refino.maximo ? '<p class="help">Refino no máximo!</p>' : `
+          <div class="forja-chance"><b>+${it.refino} → +${it.refino + 1}</b><span class="grande">${pct(ch)}</span><small>de chance${it.falhas ? ` (inclui +${pct(Math.min(B.refino.bonusFalhaMax, it.falhas * B.refino.bonusPorFalha))} por ${it.falhas} falha${it.falhas > 1 ? 's' : ''} seguida${it.falhas > 1 ? 's' : ''})` : ''}</small></div>
+          <div class="derived">
+            <div><span>Se falhar: quebra</span><b>${pct(chanceQuebra(it))}</b></div>
+            <div><span>Se falhar: baixa 1 nível</span><b>${pct(chanceDescer(it))}</b></div>
+            <div><span>Custo</span><b>${fmt(c.zeny)} z · ${c.materiais} materiais</b></div>
+            <div><span>Materiais que servem (faixa do item ou acima)</span><b>${materiaisDisponiveis(p, it)}</b></div>
+            <div><span>Depois: status do item</span><b>×${multItem({ refino: it.refino + 1, despertar: it.despertar }).toFixed(2)}</b></div>
+          </div>
+          <label class="linha"><input type="checkbox" class="usar-trevo" ${this.forjaTrevo ? 'checked' : ''} ${tem(ID_TREVO) ? '' : 'disabled'}> 🍀 Usar Trevo da Sorte (+${pct(B.refino.sorte)}) — você tem ${tem(ID_TREVO)}</label>
+          ${motivo ? `<p class="aviso">${motivo}</p>` : ''}
+          <button class="wide tentar-refino" ${motivo ? 'disabled' : ''}>${uic('ic_refino', '🔨')} Refinar</button>`;
+      } else {
+        const c = custoDespertar(it);
+        const motivo = motivoNaoDesperta(p, it, this.forjaSelo);
+        corpo = it.despertar >= B.despertar.maximo ? '<p class="help">Despertar no máximo!</p>' : `
+          <div class="forja-chance"><b>✦${it.despertar} → ✦${it.despertar + 1}</b><span class="grande">${pct(chanceDespertar(it))}</span><small>de chance</small></div>
+          <div class="derived">
+            <div><span>Cópias de ${d.nome} gastas</span><b>${c.copias} (na mochila: ${copiasDisponiveis(p, it).length})</b></div>
+            <div><span>Custo</span><b>${fmt(c.zeny)} z</b></div>
+            <div><span>Se falhar</span><b>${this.forjaSelo ? 'as cópias ficam (Selo)' : 'perde as cópias'}</b></div>
+            <div><span>Depois: status do item</span><b>×${multItem({ refino: it.refino, despertar: it.despertar + 1 }).toFixed(2)}</b></div>
+          </div>
+          <label class="linha"><input type="checkbox" class="usar-selo" ${this.forjaSelo ? 'checked' : ''} ${tem(ID_SELO) ? '' : 'disabled'}> 🔰 Usar Selo de Proteção — você tem ${tem(ID_SELO)}</label>
+          <p class="help">As cópias são o MESMO item, identificado e sem cadeado, na mochila (os mais fracos são gastos primeiro).</p>
+          ${motivo ? `<p class="aviso">${motivo}</p>` : ''}
+          <button class="wide tentar-despertar" ${motivo ? 'disabled' : ''}>${uic('ic_despertar', '✦')} Despertar</button>`;
+      }
+      corpo = `<div class="forja-item r-${d.raridade}"><span class="ic">${icone(it.id)}</span><div><b>${nomeItem(it)}</b><small>${achado!.vestido ? 'Vestido' : 'Na mochila'} · ${fmt(p.zeny)} zeny</small></div></div>
+        <div class="seg abas-forja"><button data-a="refino" class="${this.forjaAba === 'refino' ? 'on' : ''}">Refino (até +${B.refino.maximo})</button><button data-a="despertar" class="${this.forjaAba === 'despertar' ? 'on' : ''}">Despertar (até ✦${B.despertar.maximo})</button></div>
+        ${this.forjaMsg ? `<div class="forja-msg">${this.forjaMsg}</div>` : ''}
+        ${corpo}`;
+    }
+    this.el.sheet.innerHTML = `
+      ${this.sheetHeader('Forja do Armeiro Bruno')}
+      ${corpo}
+      <h3>Escolha o item</h3>
+      <div class="grade forja-grade">${todos.map((i) => this.iconeItem(i, i.uid === this.forjaSel ? 'sel' : '')).join('')}</div>
+      <p class="help">Trevo, Selo e Kit de Reparo estão na loja da Tia Marta. Materiais caem dos monstros.</p>`;
+    this.bindClose();
+    const sh = this.el.sheet;
+    const salvar = (msg: string, cls: string) => {
+      this.forjaMsg = `<span class="${cls}">${msg}</span>`;
+      this.log(msg, cls);
+      this.ctx.onChange();
+      this.renderForja();
+    };
+    sh.querySelectorAll<HTMLButtonElement>('.forja-grade .slot[data-uid]').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.forjaSel = Number(b.dataset.uid);
+        this.forjaMsg = '';
+        this.renderForja();
+      }),
+    );
+    sh.querySelectorAll<HTMLButtonElement>('.abas-forja button').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.forjaAba = b.dataset.a as 'refino' | 'despertar';
+        this.forjaMsg = '';
+        this.renderForja();
+      }),
+    );
+    sh.querySelector<HTMLInputElement>('.usar-trevo')?.addEventListener('change', (e) => {
+      this.forjaTrevo = (e.target as HTMLInputElement).checked;
+      this.renderForja();
+    });
+    sh.querySelector<HTMLInputElement>('.usar-selo')?.addEventListener('change', (e) => {
+      this.forjaSelo = (e.target as HTMLInputElement).checked;
+      this.renderForja();
+    });
+    sh.querySelector('.consertar')?.addEventListener('click', () => {
+      const err = reparar(p, it!.uid);
+      salvar(err ?? `🧰 ${nomeItem(it!)} foi consertado!`, err ? 'bad' : 'info');
+    });
+    sh.querySelector('.tentar-refino')?.addEventListener('click', () => {
+      const r = refinar(p, it!.uid, this.forjaTrevo, this.ctx.rng);
+      if (!r.ok) return salvar(r.erro, 'bad');
+      if (r.resultado === 'sucesso') {
+        if (r.nivel >= 7) this.flash(`+${r.nivel}! 🔨 ${ITENS[it!.id].nome}`, r.nivel >= 10 ? 'mitico' : 'epico');
+        salvar(`🔨 Sucesso! ${nomeItem(it!)}`, 'up');
+      } else if (r.resultado === 'quebrou') salvar(`💥 O item QUEBROU! Conserte com um Kit de Reparo.`, 'bad');
+      else if (r.resultado === 'desceu') salvar(`Falhou e baixou para +${r.nivel}.`, 'bad');
+      else salvar(`Falhou (nada mudou). A próxima tentativa fica um pouco mais fácil.`, 'bad');
+      if (this.forjaTrevo && !(p.estoque[ID_TREVO] > 0)) this.forjaTrevo = false;
+    });
+    sh.querySelector('.tentar-despertar')?.addEventListener('click', () => {
+      const r = despertar(p, it!.uid, this.forjaSelo, this.ctx.rng);
+      if (!r.ok) return salvar(r.erro, 'bad');
+      if (r.sucesso) {
+        this.flash(`✦${r.nivel} DESPERTOU! ${ITENS[it!.id].nome}`, r.nivel >= 5 ? 'mitico' : 'epico');
+        salvar(`✦ Despertou! ${nomeItem(it!)}`, 'up');
+      } else salvar(r.protegido ? 'Falhou, mas o Selo salvou as cópias.' : 'Falhou: as cópias se foram.', 'bad');
+      if (this.forjaSelo && !(p.estoque[ID_SELO] > 0)) this.forjaSelo = false;
+    });
+  }
+
   private renderMochila(): void {
     const p = this.ctx.personagem;
     const sel = this.selecionado;
@@ -1181,8 +1424,19 @@ export class Hud {
     const vestidoSlot = ENCAIXES.find((k) => p.equipado[k]?.uid === sel) ?? null;
     const vestido = vestidoSlot ? p.equipado[vestidoSlot] : undefined;
     const frag = p.estoque[ID_FRAGMENTO] ?? 0;
-    const estoque = Object.entries(p.estoque).sort(([a], [b]) => ITENS[a].tipo.localeCompare(ITENS[b].tipo));
-    const ordem = [...p.mochila].sort((a, b) => rank(ITENS[b.id].raridade) - rank(ITENS[a.id].raridade) || (ITENS[b.id].nivelMin ?? 1) - (ITENS[a.id].nivelMin ?? 1));
+    const filtro = this.filtroMochila;
+    const grupoEquip = (id: string) => {
+      const e = ITENS[id].encaixe;
+      return e === 'arma' ? 'armas' : e === 'acessorio' ? 'acessorios' : 'armaduras';
+    };
+    const verEquip = filtro === 'todos' || filtro === 'armas' || filtro === 'armaduras' || filtro === 'acessorios';
+    const verEstoque = filtro === 'todos' || filtro === 'consumiveis' || filtro === 'materiais';
+    const estoque = Object.entries(p.estoque)
+      .filter(([id]) => filtro === 'todos' || (filtro === 'consumiveis' ? ITENS[id].tipo === 'consumivel' : ITENS[id].tipo === 'material'))
+      .sort(([a], [b]) => ITENS[a].tipo.localeCompare(ITENS[b].tipo));
+    const naoId = p.mochila.filter((i) => !i.identificado).length;
+    const velas = p.estoque[ID_VELA] ?? 0;
+    const ordem = [...p.mochila].filter((it) => filtro === 'todos' || !verEquip || grupoEquip(it.id) === filtro).sort((a, b) => rank(ITENS[b.id].raridade) - rank(ITENS[a.id].raridade) || (ITENS[b.id].nivelMin ?? 1) - (ITENS[a.id].nivelMin ?? 1));
     this.el.sheet.innerHTML = `
       ${this.sheetHeader(`Mochila <small>${p.mochila.length}/${B.mochila.espacos}</small>`)}
       <div class="equipados">
@@ -1190,9 +1444,11 @@ export class Hud {
       </div>
       <div class="poder-linha">${uic('ic_poder', '⚡')} ${fmt(pontosDePoder(p))} de Poder</div>
       ${naMochila || vestido ? this.detalhe((naMochila ?? vestido)!, vestidoSlot) : '<p class="help">Toque num item para ver, equipar ou vender.</p>'}
-      <h3>Equipamentos</h3>
-      <div class="grade">${ordem.map((it) => this.iconeItem(it)).join('') || '<p class="help">Vazia. Os itens caem dos monstros.</p>'}</div>
-      <h3>Consumíveis e materiais</h3>
+      <div class="seg filtros">${FILTROS_MOCHILA.map(([k, n]) => `<button data-f="${k}" class="${k === filtro ? 'on' : ''}">${n}</button>`).join('')}</div>
+      ${naoId ? `<button class="wide ident-todos" ${velas ? '' : 'disabled'}>🕯️ Identificar todos (${Math.min(naoId, velas)} de ${naoId}, você tem ${velas} vela${velas === 1 ? '' : 's'})</button>` : ''}
+      ${verEquip ? `<h3>Equipamentos</h3>
+      <div class="grade">${ordem.map((it) => this.iconeItem(it)).join('') || '<p class="help">Nada aqui. Os itens caem dos monstros.</p>'}</div>` : ''}
+      ${verEstoque ? `<h3>${filtro === 'consumiveis' ? 'Consumíveis' : filtro === 'materiais' ? 'Materiais' : 'Consumíveis e materiais'}</h3>
       <div class="estoque">${
         estoque
           .map(([id, q]) => {
@@ -1200,7 +1456,7 @@ export class Hud {
             return `<div class="est r-${d.raridade}" title="${d.descricao ?? ''}"><span>${icone(id)}</span><b>${d.nome}</b><small>×${q}</small>${d.tipo === 'material' && d.venda > 0 ? `<button class="vend-est" data-id="${id}">Vender (${d.venda * q} z)</button>` : ''}</div>`;
           })
           .join('') || '<p class="help">Nada ainda.</p>'
-      }</div>
+      }</div>` : ''}
       ${frag ? `<button class="wide juntar" ${frag >= B.loot.fragmentosParaMitico ? '' : 'disabled'}>${uic('ic_fragmento', '✨')} Juntar ${B.loot.fragmentosParaMitico} fragmentos num item mítico (${frag}/${B.loot.fragmentosParaMitico})</button>` : ''}
       <h3>Automático</h3>
       <div class="linha-chave" title="Ligado: sempre veste os itens que dão MAIS Poder (quando cai item novo ou você sobe de nível). Desligado: você escolhe o que vestir.">
@@ -1211,13 +1467,14 @@ export class Hud {
           <option value="">Nada (guarda tudo)</option>
           <option value="comum">Comuns</option>
           <option value="incomum">Comuns e incomuns</option>
+          <option value="raro">Comuns, incomuns e raros</option>
         </select></label>
       <p class="help">Se a mochila encher, o que cair é vendido sozinho de qualquer jeito. Itens com ${uic('cadeado_fechado', '🔒')} nunca são vendidos.</p>
       <label class="linha">Usar poção quando a vida ficar abaixo de:
         <select class="pocao-auto">
           ${[0, 0.25, 0.35, 0.5, 0.7].map((v) => `<option value="${v}">${v ? `${v * 100}%` : 'Nunca'}</option>`).join('')}
         </select></label>
-      <div class="seg vender-tudo"><button data-r="comum">Vender todos os comuns</button><button data-r="incomum">Vender comuns e incomuns</button></div>
+      <div class="seg vender-tudo"><button data-r="comum">Vender comuns</button><button data-r="incomum">Até incomuns</button><button data-r="raro">Até raros</button></div>
     `;
     this.bindClose();
     const sheet = this.el.sheet;
@@ -1254,7 +1511,25 @@ export class Hud {
     });
     sheet.querySelector('.identificar')?.addEventListener('click', () => {
       const err = identificar(p, it!.uid);
-      salvar(err ?? `🕯️ A vela revelou: ${nomeItem(it!)}!`, err ? 'bad' : `r-${ITENS[it!.id].raridade}`);
+      if (err) return salvar(err, 'bad');
+      salvar(`🕯️ A vela revelou: ${nomeItem(it!)}!`, `r-${ITENS[it!.id].raridade}`);
+      this.revelar([it!]);
+    });
+    sheet.querySelector('.ident-todos')?.addEventListener('click', () => {
+      const feitos = identificarTodos(p);
+      if (!feitos.length) return salvar('Nenhum item foi identificado.', 'bad');
+      salvar(`🕯️ ${feitos.length} item(ns) identificados.`);
+      this.revelar(feitos);
+    });
+    sheet.querySelectorAll<HTMLButtonElement>('.filtros button').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.filtroMochila = b.dataset.f as FiltroMochila;
+        this.renderMochila();
+      }),
+    );
+    sheet.querySelector('.forjar')?.addEventListener('click', () => {
+      this.forjaSel = it!.uid;
+      this.abrir('forja');
     });
     sheet.querySelector('.equipar')?.addEventListener('click', () => {
       const err = equipar(p, it!.uid);
@@ -1332,14 +1607,21 @@ export class Hud {
     const cons = itens.filter((d) => d.tipo !== 'equip');
     const equips = itens.filter((d) => d.tipo === 'equip');
     const faixas = [...new Set(equips.map((d) => d.nivelMin ?? 1))];
+    const f = this.filtroLoja;
     this.el.sheet.innerHTML = `
       ${this.sheetHeader('Loja da Tia Marta')}
       <p class="help">Você tem <b>${fmt(p.zeny)} zeny</b>. Para vender, abra a Mochila e toque no item.</p>
-      <h3>Consumíveis</h3>
-      ${cons.map((d) => linha(d.id)).join('')}
-      ${faixas.map((nv) => `<h3>Equipamentos de nível ${nv}</h3>${equips.filter((d) => (d.nivelMin ?? 1) === nv).map((d) => linha(d.id)).join('')}`).join('')}
+      <div class="seg filtros"><button data-f="cons" class="${f === 'cons' ? 'on' : ''}">Consumíveis</button>${faixas.map((nv) => `<button data-f="${nv}" class="${f === String(nv) ? 'on' : ''}">Nv. ${nv}</button>`).join('')}<button data-f="todos" class="${f === 'todos' ? 'on' : ''}">Tudo</button></div>
+      ${f === 'cons' || f === 'todos' ? `<h3>Consumíveis</h3>${cons.map((d) => linha(d.id)).join('')}` : ''}
+      ${faixas.filter((nv) => f === 'todos' || f === String(nv)).map((nv) => `<h3>Equipamentos de nível ${nv}</h3>${equips.filter((d) => (d.nivelMin ?? 1) === nv).map((d) => linha(d.id)).join('')}`).join('')}
     `;
     this.bindClose();
+    this.el.sheet.querySelectorAll<HTMLButtonElement>('.filtros button').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.filtroLoja = b.dataset.f!;
+        this.renderLoja();
+      }),
+    );
     this.el.sheet.querySelectorAll<HTMLButtonElement>('.compras button').forEach((b) =>
       b.addEventListener('click', () => {
         const id = b.dataset.id!;

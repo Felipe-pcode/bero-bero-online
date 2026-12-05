@@ -295,6 +295,10 @@ export class BattleView {
           // O efeito do acerto acontece quando o golpe chega (não na hora do clique do motor)
           const acerto = () => {
             const p = s.screenPos;
+            if (ev.habilidade) {
+              this.fx.damage(hp.x, hp.y - 46, ev.habilidade, 'critico');
+              this.fx.burst(p.x, p.y - 8, 0xc9a8ff, 18, 1.5);
+            }
             if (ev.acertou) {
               s.hit(hero.i, hero.j);
               if (!hero.aDistancia) this.fx.slash(p.x, p.y - 8, p.x >= hp.x ? 1 : -1, ev.critico);
@@ -398,6 +402,12 @@ export class BattleView {
         const d = ITENS[ev.id];
         const u = this.ultimaMorte;
         this.fx.damage(u.x, u.y - 26 - this.pilhaItens++ * 9, `${d.icone} ${d.nome}`, `item_${d.raridade}`);
+        break;
+      }
+      case 'habilidade': {
+        const p = hero.screenPos;
+        this.fx.damage(p.x, p.y - 46, ev.nome, 'critico');
+        this.fx.burst(p.x, p.y - 20, 0xc9a8ff, 14, 1.3);
         break;
       }
       case 'pocao': {

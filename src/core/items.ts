@@ -11,7 +11,7 @@
 import itemsData from '../data/items.json' with { type: 'json' };
 import { B, pontosDePoder } from './formulas.ts';
 import type { Rng } from './rng.ts';
-import { ENCAIXES, RARIDADES, type Encaixe, type ItemDef, type ItemInst, type Personagem, type Raridade } from './types.ts';
+import { ENCAIXES, RARIDADES, type Bonus, type Encaixe, type ItemDef, type ItemInst, type Personagem, type Raridade, type SubStatus } from './types.ts';
 
 export const ITENS: Record<string, ItemDef> = Object.fromEntries((itemsData.lista as ItemDef[]).map((i) => [i.id, i]));
 
@@ -66,6 +66,13 @@ export function garantirCampos(p: Personagem): void {
   p.opcoes.mostrarBarras ??= true;
   p.opcoes.autoAtaque ??= true;
   p.opcoes.naoAtacar ??= {};
+  // Etapas 4, 6 e 7
+  p.talentos ??= [];
+  p.ascensao ??= [];
+  p.roupas ??= [];
+  p.roupa ??= null;
+  p.aventuras ??= { vencidas: {}, miticaMax: 0, torreMax: 0 };
+  p.pontosTalento ??= 0;
   // Barra de atalhos: começa com as poções e o Sentar, numa linha só
   p.linhasAtalho ??= 1;
   if (!p.atalhos) {
@@ -94,8 +101,41 @@ export function garantirCampos(p: Personagem): void {
   }
 }
 
-/** Cria um item de verdade a partir do modelo. Raro ou melhor vem sem identificar. */
-export function criarItem(p: Personagem, id: string, identificado?: boolean): ItemInst {
+/** Nome e cor de cada qualidade de sub-status. */
+export const QUALIDADE_SUB = ['Fraco', 'Bom', 'Ótimo', 'Excelente', 'Lendário'];
+
+/** Sorteia os sub-status de um equipamento (balance.json → "subs"). */
+export function sortearSubs(id: string, rnd: () => number): SubStatus[] {
+  const d = ITENS[id];
+  if (d?.tipo !== 'equip') return [];
+  const S = B.subs;
+  const [min, max] = S.quantidade[d.raridade];
+  const qtd = min + Math.floor(rnd() * (max - min + 1));
+  const nv = d.nivelMin ?? 1;
+  const livres = Object.keys(S.base) as (keyof Bonus)[];
+  const subs: SubStatus[] = [];
+  for (let k = 0; k < qtd && livres.length; k++) {
+    const chave = livres.splice(Math.floor(rnd() * livres.length), 1)[0];
+    const u = rnd();
+    const q = S.qualidade.filter((lim) => u >= lim).length;
+    const [a, b] = (S.base as Record<string, number[]>)[chave];
+    let v = (a + b * nv) * (S.minimo + (1 - S.minimo) * u) * (q === 4 ? S.bonusLendario : 1) * ((S.porRaridade as Record<string, number>)[d.raridade] ?? 1);
+    v = a < 0.5 ? Math.round(v * 1000) / 1000 : Math.max(1, Math.round(v));
+    subs.push({ k: chave, v, q });
+  }
+  return subs;
+}
+
+/** A melhor qualidade de sub-status do item (−1 se não tem). */
+export function melhorSub(it: ItemInst): number {
+  return Math.max(-1, ...(it.subs ?? []).map((s) => s.q));
+}
+
+/**
+ * Cria um item de verdade a partir do modelo. Raro ou melhor vem sem identificar.
+ * rnd: sorteio dos sub-status (sem rnd = item de loja, sem sub-status).
+ */
+export function criarItem(p: Personagem, id: string, identificado?: boolean, rnd?: () => number): ItemInst {
   const def = ITENS[id];
   return {
     uid: p.proximoUid++,
@@ -104,6 +144,7 @@ export function criarItem(p: Personagem, id: string, identificado?: boolean): It
     refino: 0,
     despertar: 0,
     quebrado: false,
+    subs: rnd ? sortearSubs(id, rnd) : [],
   };
 }
 
@@ -111,7 +152,7 @@ export function criarItem(p: Personagem, id: string, identificado?: boolean): It
 export function nomeItem(it: ItemInst): string {
   const d = ITENS[it.id];
   if (!it.identificado) return `${NOME_RARIDADE[d.raridade]} não identificado`;
-  return it.refino > 0 ? `+${it.refino} ${d.nome}` : d.nome;
+  return `${it.refino > 0 ? `+${it.refino} ` : ''}${d.nome}${it.despertar > 0 ? ` ✦${it.despertar}` : ''}${it.quebrado ? ' (quebrado)' : ''}`;
 }
 
 /** Preço de venda ao NPC. Não identificado vale um pouco menos. */
@@ -233,6 +274,18 @@ export function desequipar(p: Personagem, slot: Encaixe): string | null {
 
 // ------------------------------------------------------------------ vela, venda, loja
 
+/** Identifica TODOS os não identificados da mochila (uma vela para cada, até acabarem). */
+export function identificarTodos(p: Personagem): ItemInst[] {
+  const feitos: ItemInst[] = [];
+  for (const it of p.mochila) {
+    if (it.identificado) continue;
+    if (!tirarEstoque(p, ID_VELA)) break;
+    it.identificado = true;
+    feitos.push(it);
+  }
+  return feitos;
+}
+
 /** Acende uma Vela da Verdade num item não identificado. */
 export function identificar(p: Personagem, uid: number): string | null {
   const it = p.mochila.find((i) => i.uid === uid);
@@ -314,7 +367,7 @@ export function juntarFragmentos(p: Personagem, rng: Rng): ItemInst | string {
   if (mochilaCheia(p)) return 'Mochila cheia.';
   const miticos = Object.values(ITENS).filter((d) => d.tipo === 'equip' && d.raridade === 'mitico');
   tirarEstoque(p, ID_FRAGMENTO, n);
-  const it = criarItem(p, rng.pick(miticos).id, true);
+  const it = criarItem(p, rng.pick(miticos).id, true, () => rng.next());
   p.mochila.push(it);
   return it;
 }

@@ -52,6 +52,23 @@ export interface Personagem {
   teclasAtalho?: string[];
   /** Linhas visíveis da barra de atalhos (1 ou 2, com 6 espaços cada). */
   linhasAtalho?: number;
+  // ---- Etapa 4: talentos e classes
+  /** Nós da roda de talentos aprendidos (o centro não conta). */
+  talentos?: string[];
+  /** Nós da árvore de ascensão aprendidos (valem só para a classe atual). */
+  ascensao?: string[];
+  /** Roupas liberadas (uma por classe reconhecida) e a escolhida. */
+  roupas?: string[];
+  roupa?: string | null;
+  // ---- Etapas 6 e 7: aventuras
+  aventuras?: {
+    /** Dificuldades vencidas por masmorra (id → ['facil', 'normal'...]). */
+    vencidas: Record<string, string[]>;
+    /** Maior nível de Mítica+ vencido no tempo. */
+    miticaMax: number;
+    /** Andar mais alto vencido na Torre sem Fim. */
+    torreMax: number;
+  };
   opcoes: {
     /** Vende sozinho o que cair com esta raridade ou menor (null = não vende nada). */
     vendaAuto: Raridade | null;
@@ -78,6 +95,9 @@ export const ENCAIXES = ['arma', 'secundaria', 'cabeca', 'corpo', 'capa', 'botas
 export type Encaixe = (typeof ENCAIXES)[number];
 
 export type TipoArma = 'espada2m' | 'machado' | 'cajado' | 'maca' | 'espada1m' | 'arco' | 'adaga';
+
+/** Tipo de dano físico de cada arma (para as fraquezas dos chefes). */
+export type DanoFisico = 'corte' | 'perfuracao' | 'impacto';
 
 /** Bônus que um item soma no personagem. */
 export interface Bonus {
@@ -120,14 +140,31 @@ export interface ItemDef {
   visual?: 'chapeu' | 'capuz';
 }
 
+/**
+ * Sub-status: um bônus extra sorteado. q = qualidade do sorteio
+ * (0 fraco, 1 bom, 2 ótimo, 3 excelente/roxo, 4 lendário/dourado).
+ */
+export interface SubStatus {
+  k: keyof Bonus;
+  v: number;
+  q: number;
+}
+
 /** Um item de verdade, na mochila ou vestido. */
 export interface ItemInst {
   uid: number;
   id: string;
   identificado: boolean;
-  refino: number; // Etapa 3
-  despertar: number; // Etapa 3
-  quebrado: boolean; // Etapa 3
+  /** Refino (+0 a +20). */
+  refino: number;
+  /** Despertar (+0 a +10). */
+  despertar: number;
+  /** Quebrou no refino: não conta até ser reparado. */
+  quebrado: boolean;
+  /** Falhas seguidas no refino (cada uma aumenta a chance da próxima). */
+  falhas?: number;
+  /** Sub-status sorteados quando o item nasce (aparecem ao identificar). */
+  subs?: SubStatus[];
   /** Travado com o cadeado: não pode ser vendido (nem pelo vender tudo). */
   travado?: boolean;
 }
@@ -145,6 +182,14 @@ export interface Status {
   chanceCritico: number; // 0..1
   danoCritico: number; // multiplicador (1.5 = +50%)
   reducaoRecarga: number; // 0..1
+  /** Parte do dano causado que volta como vida (0..1). */
+  rouboVida: number;
+  /** Multiplicador de dano final (classe, arma da linha, talentos). */
+  multDano: number;
+  /** Resistência a dano elemental (0..teto). */
+  resistencia: number;
+  /** Que ataque a classe usa (sem classe: o maior). */
+  tipoDano: 'fisico' | 'magico' | 'maior';
 }
 
 export type Elemento = 'neutro' | 'fogo' | 'agua' | 'terra' | 'vento' | 'sagrado' | 'sombrio';

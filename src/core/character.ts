@@ -119,3 +119,29 @@ export function alocarAutomatico(p: Personagem): number {
   }
   return gastos;
 }
+
+/** Pontos de atributo já gastos (o que o reset devolveria). */
+export function pontosGastos(p: Personagem): number {
+  return ATRIBUTOS.reduce((s, a) => s + Math.max(0, p.atributos[a] - B.atributoInicial), 0);
+}
+
+/**
+ * Preço do reset de atributos: cresce com os pontos gastos
+ * (balance.json → resetAtributos: base × pontos^expoente).
+ */
+export function custoResetAtributos(p: Personagem): number {
+  const r = B.resetAtributos;
+  return Math.round(r.base * Math.pow(pontosGastos(p), r.expoente));
+}
+
+/** Devolve todos os pontos de atributo (custa zeny). */
+export function resetarAtributos(p: Personagem): string | null {
+  const n = pontosGastos(p);
+  if (!n) return 'Nenhum ponto para devolver.';
+  const c = custoResetAtributos(p);
+  if (p.zeny < c) return `Faltam zeny (${c} z).`;
+  p.zeny -= c;
+  for (const a of ATRIBUTOS) p.atributos[a] = B.atributoInicial;
+  p.pontosLivres += n;
+  return null;
+}

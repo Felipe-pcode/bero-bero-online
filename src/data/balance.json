@@ -47,7 +47,8 @@
     "danoCritico": 3,
     "velAtaque": 3,
     "reducaoRecarga": 0.4,
-    "resistenciaElemental": 0.6
+    "resistenciaElemental": 0.6,
+    "rouboVida": 0.15
   },
   "acerto": {
     "base": 0.85,
@@ -162,5 +163,201 @@
     "danoCritico": 50,
     "nivel": 5,
     "_nota": "ataque = o maior entre físico e mágico"
+  },
+  "_refino": "REFINO (+0 a +20). chance[n] = chance de passar de +n para +n+1. Cada falha seguida soma 'bonusPorFalha' (até 'bonusFalhaMax'). Ao falhar: a partir de 'quebraAPartirDe' há 'quebraChance' de quebrar; senão, 'descer[n]' é a chance de baixar 1 nível (o resto: nada acontece). Cada +1 dá 'bonusPorNivel' (6%) a mais em todos os status do item. Custo: zeny = zenyBase × (faixa) × zenyCresce^n; materiais = materiaisBase + n × materiaisPorNivel (materiais de monstros da faixa do item ou acima).",
+  "refino": {
+    "maximo": 20,
+    "chance": [
+      0.95,
+      0.92,
+      0.88,
+      0.83,
+      0.77,
+      0.7,
+      0.63,
+      0.56,
+      0.5,
+      0.44,
+      0.39,
+      0.34,
+      0.3,
+      0.26,
+      0.23,
+      0.2,
+      0.17,
+      0.15,
+      0.13,
+      0.11
+    ],
+    "bonusPorFalha": 0.025,
+    "bonusFalhaMax": 0.25,
+    "quebraAPartirDe": 4,
+    "quebraChance": 0.03,
+    "descer": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1,
+      0.12,
+      0.15,
+      0.18,
+      0.2,
+      0.22,
+      0.24,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "bonusPorNivel": 0.06,
+    "zenyBase": 40,
+    "zenyCresce": 1.28,
+    "materiaisBase": 2,
+    "materiaisPorNivel": 1.2,
+    "sorte": 0.05
+  },
+  "_despertar": "DESPERTAR (+0 a +10). copias[n] = cópias do MESMO item gastas para ir de +n a +n+1; chance[n] a chance. Falha: perde as cópias (o item fica no nível), a não ser com Selo de Proteção. Cada +1 dá 'bonusPorNivel' (4%) a mais em todos os status do item.",
+  "despertar": {
+    "maximo": 10,
+    "copias": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      5
+    ],
+    "chance": [
+      1,
+      0.9,
+      0.8,
+      0.7,
+      0.6,
+      0.5,
+      0.4,
+      0.32,
+      0.25,
+      0.2
+    ],
+    "bonusPorNivel": 0.04,
+    "zenyBase": 150,
+    "zenyCresce": 1.45
+  },
+  "_subs": "SUB-STATUS sorteados em cada equipamento que cai (os da loja vêm sem). quantidade[raridade] = [mínimo, máximo]. Cada um sorteia um número u de 0 a 1: a qualidade sobe nos limites 'qualidade' (fraco → bom → ótimo → excelente/roxo → lendário/dourado) e o valor = base(nível do item) × (minimo + (1 − minimo) × u), lendário × bonusLendario. base = a + b × nível do item.",
+  "subs": {
+    "quantidade": {
+      "comum": [
+        0,
+        1
+      ],
+      "incomum": [
+        1,
+        2
+      ],
+      "raro": [
+        2,
+        2
+      ],
+      "epico": [
+        2,
+        3
+      ],
+      "mitico": [
+        3,
+        4
+      ]
+    },
+    "qualidade": [
+      0.5,
+      0.78,
+      0.93,
+      0.985
+    ],
+    "minimo": 0.35,
+    "bonusLendario": 1.25,
+    "base": {
+      "ataque": [
+        2,
+        0.35
+      ],
+      "ataqueMagico": [
+        2,
+        0.35
+      ],
+      "defesa": [
+        1,
+        0.25
+      ],
+      "defesaMagica": [
+        1,
+        0.25
+      ],
+      "hp": [
+        10,
+        4
+      ],
+      "precisao": [
+        2,
+        0.2
+      ],
+      "esquiva": [
+        2,
+        0.2
+      ],
+      "chanceCritico": [
+        0.01,
+        0.0004
+      ],
+      "danoCritico": [
+        0.03,
+        0.001
+      ],
+      "FOR": [
+        1,
+        0.08
+      ],
+      "VIT": [
+        1,
+        0.08
+      ],
+      "AGI": [
+        1,
+        0.08
+      ],
+      "DES": [
+        1,
+        0.08
+      ],
+      "INT": [
+        1,
+        0.08
+      ],
+      "SOR": [
+        1,
+        0.08
+      ]
+    },
+    "porRaridade": {
+      "comum": 1,
+      "incomum": 1.1,
+      "raro": 1.25,
+      "epico": 1.45,
+      "mitico": 1.7
+    }
+  },
+  "_resetAtributos": "Preço para devolver todos os pontos de atributo: base × (pontos gastos)^expoente. Ex.: 135 pontos ≈ 17.600 zeny.",
+  "resetAtributos": {
+    "base": 30,
+    "expoente": 1.3
   }
 }

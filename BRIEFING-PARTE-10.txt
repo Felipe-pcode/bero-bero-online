@@ -1,0 +1,232 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 10
+("CLASSES AND ADVENTURES": the forge, the talent wheel and the 12 classes, skills, the dungeon / tower / Mythic+,
+ and a redesign of the 5 new screens)
+=================================================================================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+THE GAME IS CALLED:  Bero Bero Online
+
+REFERENCE IMAGES. The person sends, with this file:
+  estilo/painel.png, estilo/botao.png, estilo/ic_xp.png, estilo/btn_mochila.png, estilo/chave_on.png
+      = APPROVED interface pieces. Every new icon and screen must look like it belongs to this set.
+  personagem/F_0.png  = the APPROVED adventurer (for the class outfit concepts, LOTE D)
+  fotos/10_talentos.jpg, 11_item_com_substatus.jpg, 12_forja.jpg, 13_aventuras.jpg, 14_arena_chefe.jpg,
+  fotos/15_revelacao_lendaria.jpg
+      = the 6 NEW screens as they look TODAY. They work, but they are a quick provisional design (plain boxes,
+        emoji icons). LOTE C redesigns them.
+If you need another image (another approved icon, a monster, a map), ASK in Portuguese for the exact file name.
+Everything must look like it was made by the SAME ARTIST as the approved images.
+
+WHO YOU ARE TALKING TO
+- The person is the creator of an original browser game. Not an artist, not a programmer. The messages may also be
+  typed for them by their assistant. ALWAYS answer in Brazilian Portuguese (pt-BR), short and simple sentences.
+- Generate the items of section 9, ONE IMAGE PER MESSAGE, in the order given.
+
+HOW THE SESSION WORKS
+1. When the person says "comece", write in Portuguese a SHORT summary (5–8 lines) of what this part adds to the game
+   (use section 3), then ask "Posso começar?".
+2. Under each image write, in Portuguese, exactly:
+   "Imagem N de 66 — salve como: <FILE NAME>  (pasta: <FOLDER>)"
+   then: "Gostou? Responda 'próxima' para seguir ou diga o que mudar."
+3. Change requests: regenerate THE SAME item with the changes, same file name.
+4. "próxima": go to the next item. A file name (e.g. "hab_bola_de_fogo"): jump to it.
+5. The list has 4 batches (LOTE A … D). At the end of each batch say in Portuguese:
+   "Fim do lote X. Se quiser, diga 'zip' para baixar as imagens deste lote."
+6. "zip" or "lote": deliver all approved images of the batch in ONE ZIP that keeps the folder paths
+   (public/assets/ui/..., public/assets/icones/..., referencias-ui/..., public/assets/roupas/...), every file with
+   EXACTLY the name of the list.
+7. TESTS — stop and ask the person to test in the game before going on
+   (in Portuguese: "Teste no jogo e me diga se posso continuar."):
+   - after item #15 (classe_duelista: the class emblems),
+   - after item #48 (the last item icon).
+
+--------------------------------------------------------------------
+1. THE GAME
+--------------------------------------------------------------------
+Bero Bero Online is an original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute monsters
+automatically on big painted maps. Warm, sunny, cheerful, adventurous. ORIGINAL game: do not copy any character,
+design, logo, class emblem or interface from any existing game or anime.
+
+--------------------------------------------------------------------
+2. STYLE (same as all approved parts)
+--------------------------------------------------------------------
+- Illustrated HD pixel art: small crisp pixels, soft painterly shading, thin dark outlines tinted by color
+  (never pure black). Pastel but saturated palette. Warm light from the top-left.
+- Interface: cream parchment, honey wood, a thin gold line, tiny leaf/flower ornaments (like estilo/painel.png).
+- Small icons: a chunky readable silhouette first, details second. They are seen at 16–24 px.
+
+--------------------------------------------------------------------
+3. WHAT IS NEW IN THE GAME (why Part 10)
+--------------------------------------------------------------------
+The creator asked to build game stages 3 to 7 at once with a provisional design, and then replace ALL the design
+in ONE briefing. This is that briefing. What the game has now:
+a) THE FORGE (Forja do Armeiro): REFINE an item up to +20 (it can fail, drop a level or even BREAK and need a repair
+   kit) and AWAKEN it up to ✦10 by sacrificing copies of the same item. Lucky Clover, Protection Seal, Repair Kit.
+b) SUB-STATS: every dropped item rolls 0–4 random extra stats with a QUALITY: Fraco (gray), Bom (green),
+   Ótimo (blue), Excelente (PURPLE) and Lendário (GOLD). Purple and gold rolls get a suspense reveal (a candle burns,
+   then a glow). Screen 15_revelacao_lendaria.jpg.
+c) THE TALENT WHEEL: one round tree. Center + 6 lines of 10 points, one per main class, in this order around the
+   circle: Guerreiro (warrior, red, top) → Mago (mage, blue) → Clérigo (cleric, yellow) → Guardião (guardian, green,
+   bottom) → Caçador (hunter, teal) → Ladino (rogue, purple) → back to Guerreiro. Between neighbor lines there is a
+   3-point BRIDGE. 8 points in one line = that class; 8 + 6 in two neighbor lines = a DUAL class:
+   Cavaleiro Arcano (Guerreiro+Mago), Druida (Mago+Clérigo), Paladino (Clérigo+Guardião),
+   Mestre das Feras (Guardião+Caçador), Patrulheiro (Caçador+Ladino), Duelista (Ladino+Guerreiro).
+   Points 3 and 6 of each line are ACTIVE SKILLS (diamond nodes), point 10 is a big NOTABLE.
+   Each recognized class unlocks an ASCENSION mini-tree and an OUTFIT.
+d) ADVENTURES: a DUNGEON (Toca do Berossauro: the player + 2 bot adventurers, 3 waves and the boss "Berossauro
+   Ancião", Easy / Normal / Hard), the ENDLESS TOWER (50 floors, solo) and MYTHIC+ (the dungeon harder each level,
+   5-minute timer). The boss has a BREAK BAR emptied by hitting its 2 weaknesses (one physical: Corte = slash,
+   Perfuração = pierce, Impacto = blunt; one element: Fogo, Água, Terra, Vento, Sagrado, Sombrio). Broken = stunned
+   and takes more damage. When it charges a STRONG HIT the player taps "DEFENDER!" (a shield button). An INSPIRATION
+   ORB appears now and then: tap it for +25% damage.
+
+--------------------------------------------------------------------
+4. TECHNICAL RULES
+--------------------------------------------------------------------
+a) Background PLAIN PURE WHITE (#FFFFFF), perfectly flat. No ground shadow. No text inside icons.
+b) Do not use pure white on the outer edge of a subject; use cream or light gray.
+c) Icons: square, at least 512 x 512, ONE object, about 80% of the square, readable at 16–24 px.
+   The game removes the white background and shrinks the image by itself.
+d) Menu buttons (btn_*): same frame, size and look as estilo/btn_mochila.png, with the new symbol inside.
+e) Screen redesigns (LOTE C): 1600 x 1000, landscape, the WHOLE panel seen flat from the front, with readable
+   Portuguese labels exactly as in section 6. These are MOCKUPS for the programmer to rebuild in code: clarity beats
+   detail. Keep the game's panel look (estilo/painel.png).
+f) Outfit concepts (LOTE D): same canvas (1184 x 1328), scale and ground line as personagem/F_0.png; the same girl,
+   lime-green hair as approved (the game recolors it), empty fists, NO weapon, NO hat. Only the CLOTHES change.
+
+--------------------------------------------------------------------
+5. COLORS THAT HAVE A MEANING (use them everywhere)
+--------------------------------------------------------------------
+Classes:  Guerreiro #e0674f (red) · Mago #6f8cff (blue) · Clérigo #f2d36b (gold-yellow) · Guardião #7fbf6a (green)
+          · Caçador #5fb8a0 (teal) · Ladino #b07ad6 (purple). A dual class mixes the colors of its two lines.
+Sub-stat quality: Fraco gray · Bom green · Ótimo blue · Excelente PURPLE · Lendário GOLD (with a small sparkle).
+Item rarity (already in the game): comum gray · incomum green · raro blue · épico purple · mítico orange-gold.
+
+--------------------------------------------------------------------
+6. LOTE C — THE 6 SCREENS TO REDESIGN (labels in Portuguese, exactly these)
+--------------------------------------------------------------------
+C1 Forja: title "Forja do Armeiro Bruno"; the chosen item on top (icon, "+7 Espada Aurora ✦2"); two tabs
+   "Refino (até +20)" and "Despertar (até ✦10)"; a big "+7 → +8" and "56% de chance"; small lines "Se falhar: quebra
+   3%", "Se falhar: baixa 1 nível 10%", "Custo 225 z · 10 materiais", "Depois: status do item ×1,60"; a switch
+   "Usar Trevo da Sorte (+5%)"; a big button "Refinar" (hammer); below, a grid "Escolha o item". Make it feel like a
+   blacksmith's corner: anvil, sparks, warm glow — but still the cozy parchment panel.
+C2 Talentos: title "Talentos e classe"; top: class emblem + "Guerreiro — Classe principal" + "6 pontos livres";
+   six small bars (one per line, in the class colors); THE WHEEL (center + 6 lines of 10 dots, bridges, diamonds for
+   skills, big dots for notables, learned dots lit in the class color); a detail card of the chosen dot with a button
+   "Aprender"; "Habilidades ativas" (skill icons with name and cooldown); "Ascensão 0/1"; "Roupas"; a button
+   "Devolver todos os pontos (2.850 zeny)". The wheel is the heart: make it beautiful, like a magic star map.
+C3 Item com sub-status: the item detail card: name with refine and awaken ("+7 Espada Aurora ✦2"), rarity,
+   stats with green ▲ / red ▼ comparison, a box "Sub-status" where each line has its quality color and word
+   (Lendário gold with sparkle, Excelente purple, Bom green), and buttons "Equipar", "Vender", "Forja", "Travar".
+C4 Revelação: a small dialog after lighting the candle: a candle flame on top, the title "ROLL LENDÁRIO!" with a gold
+   glow, the item card with its sub-stats in color, button "Guardar". (A purple version says "ROLL EXCELENTE!".)
+C5 Aventuras: title "Aventuras"; three cards: "Toca do Berossauro" (boss portrait, "Fraquezas do chefe:" with the 2
+   weakness chips, three rows Fácil / Normal / Difícil each with "Monstros Nv. 12 · pede Nv. 10 e 500 de Poder" and a
+   button "Entrar", a ✔ when beaten, a lock with the reason when not allowed), "Torre sem Fim" ("Andar 1", "Subir")
+   and "Mítica+" (level selector "+1", "Entrar").
+C6 Arena (fight): a wide overlay: top bar "Toca do Berossauro · Fácil", "Onda 4/4", timer, "Desistir"; the boss
+   bar "Berossauro Ancião" with the BREAK BAR (orange, label "Quebra 63") and "Fraquezas: Perfuração, Fogo";
+   left: the party (3 cards: portrait, name, class, HP bar); right: the enemies; middle: the big round button
+   "DEFENDER!" (shield) and the floating ORB; floating damage numbers; a small log at the bottom. It must feel like
+   a battle, more than the current plain cards (see 14_arena_chefe.jpg).
+
+--------------------------------------------------------------------
+7. THE CLASS EMBLEMS AND SKILLS (LOTE A)
+--------------------------------------------------------------------
+Class emblem = a round badge (gold rim) with the class symbol on a disc of the class color. All 13 the SAME badge
+shape, so they read as a set. Skill icon = a rounded-square tile (like a game skill button) in the color of its
+class, showing the action. Same frame for all 12 skills.
+
+--------------------------------------------------------------------
+8. WHAT THE GAME DOES WITH EACH FILE
+--------------------------------------------------------------------
+- public/assets/ui/<name>.png: the game finds it by name and replaces the emoji that is there today. Nothing else
+  to do.
+- public/assets/icones/<item id>.png: the item icon (the game removes the white and crops).
+- referencias-ui/*.png: mockups. The programmer rebuilds the screens in code from them.
+- public/assets/roupas/*.png: outfit concepts; after approval each outfit is drawn for all 12 characters in a later
+  part.
+
+--------------------------------------------------------------------
+9. THE LIST  (in this order — 66 images)
+--------------------------------------------------------------------
+LOTE A — menu buttons, class emblems, skills, forge and adventure icons          folder: public/assets/ui/
+  1  btn_talentos.png        menu button: a small glowing round wheel / star map with 6 colored spokes
+  2  btn_aventuras.png       menu button: a little stone dungeon gate with a banner
+  3  classe_aprendiz.png     emblem (no class yet): a small green sprout, cream disc
+  4  classe_guerreiro.png    emblem: two crossed big swords, red disc
+  5  classe_mago.png         emblem: a crystal ball with a tiny star, blue disc
+  6  classe_clerigo.png      emblem: a holy sun with soft rays, gold-yellow disc
+  7  classe_guardiao.png     emblem: a round shield with a leaf, green disc
+  8  classe_cacador.png      emblem: a bow with an arrow, teal disc
+  9  classe_ladino.png       emblem: a curved dagger and a little moon, purple disc
+ 10  classe_cavaleiro_arcano.png  emblem: a sword wrapped by a blue magic spiral, red+blue disc
+ 11  classe_druida.png       emblem: a leaf with a small sun, blue+gold disc
+ 12  classe_paladino.png     emblem: a shield with a radiant sun, gold+green disc
+ 13  classe_mestre_das_feras.png  emblem: a paw print with an arrow feather, green+teal disc
+ 14  classe_patrulheiro.png  emblem: a feather arrow crossing a dagger, teal+purple disc
+ 15  classe_duelista.png     emblem: two thin crossed rapiers, purple+red disc
+     >>> TEST: stop here and ask the person to test (the emblems show in the Talents screen).
+ 16  hab_corte_giratorio.png   (Guerreiro) a sword spinning in a red circle of wind
+ 17  hab_investida_brutal.png  (Guerreiro) a heavy sword smashing down with impact lines
+ 18  hab_bola_de_fogo.png      (Mago) a fireball
+ 19  hab_lanca_de_gelo.png     (Mago) an ice spear
+ 20  hab_luz_restauradora.png  (Clérigo) a soft golden healing light with a small heart
+ 21  hab_julgamento.png        (Clérigo) a golden light beam falling from the sky
+ 22  hab_golpe_de_escudo.png   (Guardião) a shield bash with little stars (stun)
+ 23  hab_muralha.png           (Guardião) a glowing green stone wall / barrier
+ 24  hab_tiro_certeiro.png     (Caçador) an arrow hitting the center of a target
+ 25  hab_chuva_de_flechas.png  (Caçador) many arrows falling from above
+ 26  hab_golpe_sombrio.png     (Ladino) a dagger strike with a purple shadow trail
+ 27  hab_laminas_rapidas.png   (Ladino) two daggers with fast slash marks
+ 28  ic_forja.png            anvil with a small hammer and sparks
+ 29  ic_refino.png           hammer striking with a bright spark (the "Refinar" button)
+ 30  ic_despertar.png        a 4-point awakening star, gold with a purple core
+ 31  ic_masmorra.png         a cozy burrow / cave entrance with a little lantern
+ 32  ic_torre.png            a tall round fantasy tower going into the clouds
+ 33  ic_mitica.png           a glowing mythic crystal with a "+" sparkle
+ 34  ic_defender.png         a big round shield with an exclamation spark (the DEFENDER! button)
+ 35  ic_orbe.png             a floating golden inspiration orb with sparkles
+ 36  fq_corte.png            weakness SLASH: a blade with one slash line
+ 37  fq_perfuracao.png       weakness PIERCE: an arrow tip / spear point
+ 38  fq_impacto.png          weakness BLUNT: a mace head with impact lines
+ 39  el_fogo.png             element FIRE: a flame
+ 40  el_agua.png             element WATER: a water drop
+ 41  el_terra.png            element EARTH: a rock with a sprout
+ 42  el_vento.png            element WIND: a swirl of wind
+ 43  el_sagrado.png          element HOLY: a small radiant star
+ 44  el_sombrio.png          element DARK: a dark purple crescent with a wisp
+     Fim do lote A.
+
+LOTE B — new shop items                                                         folder: public/assets/icones/
+ 45  trevo_da_sorte.png      a lucky four-leaf clover with a tiny sparkle (raises the refine chance)
+ 46  selo_de_protecao.png    a wax seal with a shield mark, gold ribbon (protects copies when awakening)
+ 47  kit_de_reparo.png       a small leather tool kit with a hammer and a wrench (repairs a broken item)
+ 48  pena_do_recomeco.png    a soft white-and-gold feather with a little spiral (returns 1 talent point)
+     >>> TEST: stop here and ask the person to test.
+     Fim do lote B.
+
+LOTE C — screen redesigns (section 6)                                           folder: referencias-ui/
+ 49  proposta_forja.png
+ 50  proposta_talentos.png
+ 51  proposta_item_substatus.png
+ 52  proposta_revelacao.png
+ 53  proposta_aventuras.png
+ 54  proposta_arena.png
+     Fim do lote C.
+
+LOTE D — class outfit concepts on F_0 (front, standing; section 4f)             folder: public/assets/roupas/
+ 55  F_0_roupa_guerreiro.png        light red-and-steel armor, pauldron, belt, sturdy boots
+ 56  F_0_roupa_mago.png             blue robe with stars, short cape, soft boots
+ 57  F_0_roupa_clerigo.png          white-and-gold vestment, sun pendant, light hood down on the back
+ 58  F_0_roupa_guardiao.png         green-and-bronze plate with a leaf motif, thick gloves
+ 59  F_0_roupa_cacador.png          teal leather vest, quiver strap, short green cape, gloves
+ 60  F_0_roupa_ladino.png           purple fitted outfit, scarf over the neck, many little belts
+ 61  F_0_roupa_cavaleiro_arcano.png red armor with blue glowing runes
+ 62  F_0_roupa_druida.png           blue-and-gold robe with leaves and small flowers
+ 63  F_0_roupa_paladino.png         white-gold armor with a green cape and a sun crest
+ 64  F_0_roupa_mestre_das_feras.png fur-trimmed green-teal tunic, claw necklace
+ 65  F_0_roupa_patrulheiro.png      teal-purple scout outfit, hood down, leg wraps
+ 66  F_0_roupa_duelista.png         elegant purple-red duelist coat with a frilled collar
+     Fim do lote D.  (Say in Portuguese that Part 10 is complete.)

@@ -18,6 +18,7 @@
  * então servem para painéis de qualquer tamanho.
  */
 import { carregarImagem, tirarFundoERecortar } from '../render/heroPack';
+import { TALENTOS } from '../core/talentos';
 
 const PASTA = 'assets/ui/';
 
@@ -116,6 +117,27 @@ export const ICONES_UI: Record<string, string> = {
   silh_capa: 'espaço vazio: capa',
   silh_botas: 'espaço vazio: botas',
   silh_acessorio: 'espaço vazio: acessório (anel)',
+  // Etapas 3 a 7 (arte no BRIEFING-PARTE-10)
+  classe_aprendiz: 'sem classe (Aprendiz)',
+  ...Object.fromEntries([...TALENTOS.linhas, ...TALENTOS.duais].map((c) => [`classe_${c.id}`, `classe ${c.nome}`])),
+  ...Object.fromEntries(TALENTOS.habilidades.map((h) => [`hab_${h.id}`, `habilidade ${h.nome}`])),
+  ic_forja: 'Forja do Armeiro (bigorna e martelo)',
+  ic_refino: 'refino (martelo com faísca)',
+  ic_despertar: 'despertar (estrela de 4 pontas)',
+  ic_masmorra: 'masmorra (entrada de toca)',
+  ic_torre: 'Torre sem Fim',
+  ic_mitica: 'Mítica+ (cristal)',
+  ic_defender: 'botão Defender (escudo)',
+  ic_orbe: 'orbe de inspiração',
+  fq_corte: 'fraqueza Corte',
+  fq_perfuracao: 'fraqueza Perfuração',
+  fq_impacto: 'fraqueza Impacto',
+  el_fogo: 'elemento Fogo',
+  el_agua: 'elemento Água',
+  el_terra: 'elemento Terra',
+  el_vento: 'elemento Vento',
+  el_sagrado: 'elemento Sagrado',
+  el_sombrio: 'elemento Sombrio',
 };
 
 /** Ícone pequeno: <i> com o emoji de reserva, trocado pela imagem quando ela existir. */

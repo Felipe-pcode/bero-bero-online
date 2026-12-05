@@ -186,6 +186,9 @@ async function start() {
 
   // --- Câmera e zoom (zoom inteiro deixa os pixels nítidos)
   let zoom = 3;
+  /** Zoom que cabe na tela (o mínimo) e quanto o jogador aproximou por cima dele (1 a 2,5). */
+  let zoomBase = 3;
+  let zoomExtra = 1;
   let camX = toScreen(map.largura / 2, map.altura / 2).x;
   let camY = toScreen(map.largura / 2, map.altura / 2).y;
   const onResize = () => {
@@ -195,13 +198,26 @@ async function start() {
       // Mapa pintado: o personagem ocupa ~11% da altura da tela e a imagem
       // sempre cobre a tela inteira
       const cobrir = Math.max(w / limites.w, h / limites.h);
-      zoom = Math.max(cobrir, (h * 0.11) / 62);
-    } else zoom = Math.max(2, Math.min(5, Math.floor(Math.min(w, h * 1.3) / 300)));
+      zoomBase = Math.max(cobrir, (h * 0.11) / 62);
+    } else zoomBase = Math.max(2, Math.min(5, Math.floor(Math.min(w, h * 1.3) / 300)));
+    zoom = zoomBase * zoomExtra;
     world.scale.set(zoom);
     atmo.resize(w, h);
   };
   window.addEventListener('resize', onResize);
   onResize();
+  // ZOOM: rodinha do mouse sobre o mapa ou os botões + e − (aproxima até 2,5×)
+  let zoomAlvo = 1;
+  const mudarZoom = (f: number) => (zoomAlvo = Math.max(1, Math.min(2.5, zoomAlvo * f)));
+  app.canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    mudarZoom(e.deltaY < 0 ? 1.12 : 1 / 1.12);
+  }, { passive: false });
+  const ctlZoom = document.createElement('div');
+  ctlZoom.className = 'zoom-ctl';
+  ctlZoom.innerHTML = '<button data-z="1" aria-label="Aproximar" data-dica="Aproximar (ou rodinha do mouse)">+</button><button data-z="-1" aria-label="Afastar" data-dica="Afastar">−</button>';
+  ctlZoom.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => mudarZoom(b.dataset.z === '1' ? 1.25 : 0.8)));
+  document.body.appendChild(ctlZoom);
 
   // Enquanto a tela de criação está aberta, o mapa fica animando atrás
   let hero: Hero | null = null;
@@ -219,6 +235,11 @@ async function start() {
       camY += (t.y - 16 - camY) * follow;
     } else {
       camX += Math.sin(time * 0.2) * 0.1;
+    }
+    if (Math.abs(zoomAlvo - zoomExtra) > 0.001) {
+      zoomExtra += (zoomAlvo - zoomExtra) * Math.min(1, dt * 10);
+      zoom = zoomBase * zoomExtra;
+      world.scale.set(zoom);
     }
     let wx = app.screen.width / 2 - camX * zoom;
     let wy = app.screen.height * 0.55 - camY * zoom;
@@ -396,6 +417,23 @@ async function start() {
     onChange: () => {
       S.opcoes.efeitos = { ...atmo.toggles };
       persist();
+    },
+    aventuras: {
+      rng: farmRng,
+      pausar: (sim) => {
+        farm.pausado = sim;
+        if (sim) {
+          if (battle.target) battle.target.frozen = false;
+          battle.target = null;
+          farm.monstro = null;
+          farm.proximo = 1;
+        }
+      },
+      depois: () => {
+        persist();
+        hud.atualizarRetrato();
+      },
+      log: (msg, cls) => hud.log(msg, cls),
     },
     mapas: TODOS,
     minimapa: dadosMini,

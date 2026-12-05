@@ -104,22 +104,23 @@ Nomes como *zeny*, *runa* e *Vela da Verdade* são **provisórios** e ficam nos 
 - **Boss de verdade (futuro):** alguns mapas mais à frente terão Boss de verdade, para **farmar em grupo** e tentar o drop dele. Entra quando houver grupo/bots.
 - Equipamentos comuns novos: faixa 25 (Mitrilo) e faixa 35 (Rúnico), e especiais de cada mapa.
 
-## 3. Árvore de talentos e classes
+## 3. Árvore de talentos e classes (Etapa 4)
 
-- Árvore única em forma de roda. Ordem: Guerreiro → Mago → Clérigo → Guardião → Caçador → Ladino → (volta).
-- Duais: Cavaleiro Arcano, Druida, Paladino, Mestre das Feras, Patrulheiro, Duelista.
-- [PROPOSTA] **Reconhecimento de classe:** principal com **12 pontos** numa região; dual com **8 + 8** em duas regiões vizinhas.
-- **Quem espalha os pontos fica sem classe e sem ascensão, e isso tem que ficar visível.** A tela da árvore mostra a todo momento "Rumo a: Guerreiro (9/12)" ou "Sem classe: pontos espalhados, a ascensão não será liberada".
-- Qualquer personagem pode usar **qualquer arma**. A arma da linha da classe só ganha bônus.
-- Todas as classes são DPS. Duais nunca mais fortes que as principais.
-- Item que devolve 1 ponto; reset completo custa zeny.
-- Classe reconhecida → pequena árvore de ascensão + libera uma roupa.
+- **Roda única** (`src/data/talentos.json`): centro + 6 linhas de 10 pontos (Guerreiro, Mago, Clérigo, Guardião, Caçador, Ladino) + 6 pontes de 3 pontos entre linhas vizinhas. Nos pontos 3 e 6 de cada linha há uma **habilidade ativa** (losango); o 10 é um **notável** (bônus grande).
+- **1 ponto por Nível de Talento.** Só se aprende um ponto ligado a outro já aprendido (começa no centro).
+- **Reconhecimento de classe:** principal com **8 pontos** numa linha; dual com **8 numa linha e 6 na linha vizinha** (a ponte entre elas é o caminho mais curto). Duais: Cavaleiro Arcano (Guerreiro+Mago), Druida (Mago+Clérigo), Paladino (Clérigo+Guardião), Mestre das Feras (Guardião+Caçador), Patrulheiro (Caçador+Ladino), Duelista (Ladino+Guerreiro). A tela mostra sempre a classe atual ou "Sem classe: junte 8 pontos numa linha".
+- Qualquer classe usa qualquer arma; a arma da linha dá **+15%** de dano. Cada linha tem um tipo de dano (físico ou mágico) que decide qual ataque conta.
+- **Habilidades:** até 4 ativas, usadas sozinhas na luta (cura, golpe em área, buff, atordoar, crítico garantido etc.), com recarga.
+- **Ascensão:** classe reconhecida libera uma mini-árvore de 4 pontos própria da classe; 1 ponto a cada 12 Níveis de Talento.
+- **Roupas:** cada classe reconhecida libera a roupa dela (fica liberada para sempre; escolhe-se no painel).
+- **Pena do Recomeço** (loja, 800 z) devolve 1 ponto (só pontos da ponta, para não deixar buracos). **Reset completo:** 150 z × Nível de Talento.
+- **Equilíbrio (Etapa 5):** `npm run sim:classes` mede o dano por segundo das 12 classes nos níveis 20, 50 e 90 com o mesmo equipamento; meta ±10% da média. `npm run ajustar:classes` corrige o `multDano` de cada classe e o `ajusteInicio` (correção que some até o nível 50, para as principais ficarem parecidas no começo). Resultado: nível 20 entre −5% e +6%; nível 50 e 90 entre −10% e +9%.
 
 ## 4. Equipamento
 
 - Espaços: **arma, mão secundária/escudo, cabeça, corpo, capa, botas, acessório 1, acessório 2.** Arma de duas mãos tira o escudo (e vice-versa).
 - Raridades: **comum, incomum, raro, épico, mítico.**
-- **Itens fixos (estilo Ragnarok):** cada item tem sempre os mesmos status. Não há status aleatório. Os dados estão em `src/data/items.json`.
+- **Base fixa + sub-status sorteados:** cada item tem sempre os mesmos status base (`src/data/items.json`) e, ao cair, sorteia **sub-status** (comum 0–1, incomum 1–2, raro 2, épico 2–3, mítico 3–4). Cada sub-status tem uma **qualidade**: Fraco (50%), Bom (28%), Ótimo (15%), Excelente (5,5%) e **Lendário** (1,5%, valor ×1,25). O valor cresce com o nível do item e com a raridade (épico ×1,45, mítico ×1,7). Itens da loja não têm sub-status. Sub-status roxo (Excelente) ou Lendário ao identificar mostram uma **revelação com suspense** (vela queimando mais tempo, brilho).
 - Itens **raro ou melhor** caem **não identificados**: não dá para equipar até acender uma **Vela da Verdade** (loja: 120 z). A vela só revela *qual* item é. Não identificado vende por 60% do preço.
 - Faixas de equipamento: nível **1, 8 e 15** (uma por mapa). Monstros dropam itens da sua faixa.
 - **Mochila:** 60 espaços, só para equipamentos. Poções, velas, fragmentos e materiais ficam no **estoque** (sem limite).
@@ -143,24 +144,21 @@ Nomes como *zeny*, *runa* e *Vela da Verdade* são **provisórios** e ficam nos 
 ### Progresso offline
 - Ao abrir, o jogo roda **o mesmo motor de luta** pelo tempo fora (mínimo 1 min, máximo **12 h**, eficiência 100%) e mostra um resumo. Tudo vale: XP, drops, pity, poções, venda automática e quedas.
 
-## 5. Refino (até +20)
+## 5. Refino (até +20) (Etapa 3)
 
-- Chance de sucesso cai exponencialmente a cada nível.
-- Cada falha aumenta a chance da próxima tentativa.
-- **Ao falhar (sem quebrar), há dois resultados possíveis:**
-  - uma % em que **nada acontece** (mantém o nível);
-  - uma % em que o item **baixa 1 nível**.
-  - [A DEFINIR] as porcentagens por nível (vão para a tabela de refino, Etapa 3).
-- A partir do +4: chance fixa e baixa de **quebrar**. Item quebrado fica vermelho, é desequipado, e não pode ser equipado, refinado, despertado, vendido ou negociado até ser reparado com um item caro do NPC. Mantém refino e despertar.
-- Item de sorte: + alguns % de chance.
-- Custa zeny e materiais.
+- Feito na **Forja do Armeiro** (NPC na Vila, ou botão 🔨 Forja no detalhe do item). Custa zeny (40 × 1,28^nível) e materiais da faixa do item ou maiores (2 + 1,2 por nível).
+- Cada nível dá **+6%** em todos os status do item (base e sub-status).
+- Chance: 95, 92, 88, 83, 77, 70, 63, 56, 50, 44, 39, 34, 30, 26, 23, 20, 17, 15, 13, 11% (do +1 ao +20). Cada falha seguida dá +2,5% (até +25%). **Trevo da Sorte** (loja, 300 z): +5%.
+- **Ao falhar:** a partir do +8 há chance de **baixar 1 nível** (10% no +8, subindo até 25% no +15 em diante); senão nada acontece.
+- A partir do +4, **3% de chance de quebrar** numa falha: o item fica "(quebrado)", sai do corpo e não pode ser usado, refinado, despertado nem vendido até um **Kit de Reparo** (loja, 1.500 z). Mantém refino e despertar.
+- Simulação (`npm run sim:refino`): até +10 ~15 tentativas e ~8 mil zeny; até +15 ~40 tentativas e ~67 mil; até +20 ~130 tentativas, ~680 mil zeny e ~2,6 quebras.
 
-## 6. Despertar (até +10)
+## 6. Despertar (até ✦10) (Etapa 3)
 
-- Consome cópias do mesmo item; quantidade e dificuldade sobem a cada nível.
-- **Falha sem proteção:** perde as cópias e o item **mantém o nível**.
-- Item de proteção salva as cópias em caso de falha.
-- [PROPOSTA] Cada nível de despertar dá **+X% em todos os status do item**. Valor de X na Etapa 3.
+- Na mesma Forja. Gasta **cópias do mesmo item** (identificadas, sem cadeado, as mais fracas primeiro): 1, 1, 1, 2, 2, 2, 3, 3, 4, 5.
+- Chance: 100, 90, 80, 70, 60, 50, 40, 32, 25, 20%. Custo 150 × 1,45^nível zeny.
+- **Falha:** perde as cópias e mantém o nível. **Selo de Proteção** (loja, 2.500 z) salva as cópias.
+- Cada nível dá **+4%** em todos os status do item (soma com o refino).
 
 ## 7. Runas (no lugar de cartas)
 
@@ -168,14 +166,21 @@ Nomes como *zeny*, *runa* e *Vela da Verdade* são **provisórios** e ficam nos 
 - A runa é **engatada num item** e dá um status ou uma habilidade a ele.
 - [A DEFINIR] quantos encaixes de runa cada item tem, se dá para remover a runa e em qual etapa entra no protótipo.
 
-## 8. Combate, dungeons, loot, economia
+## 8. Aventuras: masmorra, Torre e Mítica+ (Etapas 6 e 7)
 
-Conforme o documento original do projeto (detalhes entram aqui conforme as etapas avançam):
+Botão 🏰 do menu (ou o Guarda Tomé, do Quadro de Caça, na Vila). Enquanto a aventura acontece, o farm do mapa espera. Números em `src/data/aventuras.json`; simulação em `npm run sim:aventuras`.
 
-- Combate automático; bosses com mecânicas simples de toque e **barra de quebra** (2 fraquezas: 1 física e 1 elemental).
-- Dungeon de 3 vagas (jogador + 2 bots), Fácil/Normal/Difícil, com pré-requisitos.
-- Loot: farm comum aleatório; dungeons puxam para a classe atual; pity + fragmentos míticos.
-- Moeda provisória: **zeny**. Sem desgaste de itens.
+- **Masmorra Toca do Berossauro:** grupo de 3 (você + 2 bots de outras classes; um deles sempre acerta a fraqueza física do chefe), 3 ondas de monstros e o chefe **Berossauro Ancião**.
+  - Fácil: monstros Nv. 12, pede Nv. 10 e 500 de Poder. Normal: Nv. 25, pede Nv. 22, 1.200 de Poder e Fácil vencida. Difícil: Nv. 38, pede Nv. 32, 2.200 de Poder e Normal vencida.
+  - Simulação (jogador com equipamento comum +4): no nível mínimo vence ~50–90%; uns níveis acima, ~90–100%.
+- **Chefe:**
+  - **Barra de quebra (100)**: acertar a fraqueza física (Corte / Perfuração / Impacto, pela arma) tira 4 por golpe e 10 por habilidade; a fraqueza elemental (habilidade do elemento) tira mais. Barra vazia = **quebrado por 8 s**: não ataca e leva +50% de dano; se morrer quebrado, **dá um item a mais**.
+  - **Golpe forte**: a cada ~14 s ele carrega 2,5 s; toque em **🛡️ DEFENDER!** a tempo e ele fica tonto. Se não, acerta o grupo todo (32% da vida).
+  - **Orbe de inspiração**: aparece a cada ~18 s por 3,5 s; tocar dá +25% de dano ao grupo por 8 s.
+- **Recompensa:** XP, zeny, materiais da faixa e baú com item puxado para a sua classe. A primeira vitória em cada dificuldade dá mais.
+- **Torre sem Fim:** sozinho, 50 andares (monstros Nv. 3 + 1,2 por andar). A cada 5 andares, um chefe com fraquezas sorteadas. A cada 10 andares, um presente. O recorde fica salvo.
+- **Mítica+:** a mesma masmorra em níveis +1, +2, … (monstros Nv. 40; cada nível ×1,09 de vida e ataque), com **5 minutos**. Vencer no tempo libera o próximo nível. O bônus do chefe quebrado diminui a cada nível. Pede Poder (2.600 + 250 por nível) e a Difícil vencida. Simulação: +1 ~83%, +5 ~54%, +10 ~13%.
+- Loot geral: farm comum aleatório; masmorras puxam para a classe; pity + fragmentos míticos. Moeda provisória: **zeny**.
 
 ## 9. Direção de arte
 
@@ -211,6 +216,8 @@ Conforme o documento original do projeto (detalhes entram aqui conforme as etapa
 
 ## Histórico de decisões
 
+- **2026-12-05 (Etapas 3 a 7 de uma vez, com desenho provisório):** entraram refino até +20 e despertar até ✦10 (Forja do Armeiro), a roda de talentos com as 12 classes, habilidades, ascensão, roupas e reset, o balanceamento das classes por simulação, a masmorra com grupo de 3 e chefe com barra de quebra, a Torre sem Fim e a Mítica+. **Os itens deixaram de ser fixos:** agora têm sub-status sorteados com qualidade (pedido do jogador, como no Ragnarok que ele joga), com revelação com suspense para roxo e lendário. Também: identificar todos de uma vez, zoom da tela (+/− e roda do mouse), reset de atributos por zeny (30 × pontos^1,3), filtros na mochila (armas, armaduras, acessórios, consumíveis, materiais), vender até raros, e filtro por nível na loja. Toda a interface nova é provisória: a arte vem num briefing único (BRIEFING-PARTE-10.txt). Tiradas do mapa as gaivotas e os tufos de mato (destoavam).
+
 - **2026-12-05 (cidade de verdade e piloto aprovado):** a caminhada de costas da F_0 foi aprovada. A **Vila do Amanhecer virou um lugar de verdade**: só se anda na praça, nas ruas e na ponte; prédios, fonte, postes, floreiras, portão e **NPCs são sólidos** (ninguém passa por cima). O clique acha um **caminho que desvia** de tudo, e WASD escorrega ao longo das paredes. O personagem **passa atrás** da fonte, dos postes, das floreiras e do arco do portão. O **portão leva ao Prado das Flores**. Tudo isso fica marcado no JSON da cidade (`cenario`), em frações da pintura. Chegou a **Parte 8 completa** (itens 1–70): F_0 e M_0 têm caminhada e pose parada de costas e as **poses de ataque com o punho vazio** — golpe de duas mãos (preparo, golpe, fim) e arco (puxada, soltura). O jogo põe a arma equipada na pega de cada pose (pegas medidas à mão em `PEGAS`, heroPack.ts), por trás dos punhos; espada grande e machado usam as poses de golpe, o arco usa as de arco. Os outros 10 personagens e as outras armas continuam com o braço móvel até a arte chegar.
 - **2026-12-05 (mapas grandes, cidade e Parte 8 instalada):** os mapas viraram **mapas grandes** (3 a 4 telas de largura): a câmera segue o personagem e o **minimapa** (canto de cima à direita) mostra você, os monstros, os outros aventureiros e o covil do Mini Boss, com contagem para ele nascer. Cada tipo de monstro tem a sua **zona de caça**; o personagem caça o monstro livre mais perto de verdade. O Mini Boss nasce **um só, no covil, de tempos em tempos** (4 min nas Colinas). Entraram **4 aventureiros (bots)** por mapa que disputam monstros e o Mini Boss com você. Isso prepara o MMORPG: no online, os bots viram jogadores de verdade. Chegou a **Vila do Amanhecer**: na cidade o autoplay para, o jogador anda **clicando no chão ou com WASD/setas** e conversa com os 8 NPCs (a Loja saiu do menu e abre pela Tia Marta e pelo Armeiro; a Estalajadeira cura; o Cocheiro leva aos mapas). Arte da Parte 8 (itens 1–53) instalada: os 5 mapas refeitos e a cidade (convertidos para JPG, ~1,4 MB cada), 8 NPCs e 4 retratos, 16 emotes do Berossauro, peças de interface e a **caminhada de costas da F_0** (teste). Enquanto o "kit por região" não chega, o mapa grande é montado a partir da pintura: cantos e bordas da pintura nas bordas do mapa (esfumados, sem emenda) e o chão aberto misturado em pedaços sorteados, sem grade. **Monstros revidam logo** (0,35 s depois do começo da luta, antes era um ataque inteiro). Novo tipo de monstro **agressivo**: ataca quem entra no alcance dele (6 quadros). **Todo Boss é agressivo**; Mini Boss pode ser reativo ou agressivo (o Berossauro é reativo). Monstros agressivos entram nos próximos mapas.
 
@@ -226,7 +233,7 @@ Conforme o documento original do projeto (detalhes entram aqui conforme as etapa
 
 - **2026-12-04 (Etapa 3,5):** nome do jogo **Bero Bero Online**. Só arma, arma secundária e cabeça aparecem no personagem; a roupa muda só por visual (cash ou classe). Cada tipo de arma tem golpe próprio; arco e cajado atacam de longe. Chat com abas, barra de ícones, mapa do mundo em trilha, tela de abertura, câmera mais afastada. A interface desenhada (molduras, ícones, logo) e a caminhada vêm da IA de imagem (Parte 4). Chegaram as artes da Parte 3 (mapas do Bosque e da Costa, 6 monstros, ícones, M_4/M_5 sentados).
 
-- **2026-12-04 (Etapa 2):** itens fixos estilo Ragnarok (sem status aleatório); mochila de 60 com venda automática; estoque separado para consumíveis e materiais; Vela da Verdade; pity e Fragmentos Míticos; poção automática; loja; 3 mapas; progresso offline de até 12 h; Poder. **Aviso para a Etapa 5:** com equipamento, o personagem sobe de nível mais rápido do que a curva previa (ex.: 2 h offline levaram do Nv. 4 ao 13). A curva será reajustada no balanceamento.
+- **2026-12-04 (Etapa 2):** itens fixos estilo Ragnarok (sem status aleatório; mudou na Etapa 3, ver acima); mochila de 60 com venda automática; estoque separado para consumíveis e materiais; Vela da Verdade; pity e Fragmentos Míticos; poção automática; loja; 3 mapas; progresso offline de até 12 h; Poder. **Aviso para a Etapa 5:** com equipamento, o personagem sobe de nível mais rápido do que a curva previa (ex.: 2 h offline levaram do Nv. 4 ao 13). A curva será reajustada no balanceamento.
 
 - **2026-12-04 (artes da IA, 2ª leva):** chegaram os 12 personagens (6 femininos e 6 masculinos), 10 poses sentadas e os 3 slimes. Todos no jogo. Slimes com ~metade da altura do personagem. Faltam só M_4_sentado e M_5_sentado (usam versão provisória).
 

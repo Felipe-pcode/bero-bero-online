@@ -20,6 +20,20 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - `npm run ajustar:xp` calcula a curva de XP que bate com as metas de tempo (as metas ficam no topo de `scripts/ajustar-xp.ts`).
 - `npm run sim:loot` farma 24 h em cada mapa e mostra quantos itens de cada raridade caíram.
 - `npm run sim:chefe` coloca personagens de vários níveis para lutar contra o Mini Boss e mostra quantas vezes venceram.
+- `npm run sim:classes` mede o dano por segundo das 12 classes nos níveis 20, 50 e 90 (meta: todas a ±10% da média).
+- `npm run ajustar:classes` corrige sozinho a força de cada classe em `src/data/talentos.json` para chegar na meta.
+- `npm run sim:refino` mostra quantas tentativas, zeny e materiais custam o +10, +15, +20 e o despertar.
+- `npm run sim:aventuras` faz grupos lutarem na masmorra (3 dificuldades), na Torre e na Mítica+ e mostra quantas vezes venceram.
+
+## Novidades das Etapas 3 a 7 (desenho provisório)
+
+- **Forja do Armeiro** (Armeiro Bruno, na Vila, ou o botão 🔨 Forja no detalhe de um item): **Refino até +20** (pode falhar, baixar 1 nível ou até quebrar a partir do +4; Trevo da Sorte ajuda, Kit de Reparo conserta) e **Despertar até ✦10** (gasta cópias do mesmo item; Selo de Proteção salva as cópias). Trevo, Selo, Kit e Pena estão na loja da Tia Marta.
+- **Sub-status nos itens:** cada item que cai sorteia de 0 a 4 status extras, com qualidade Fraco, Bom, Ótimo, **Excelente** (roxo) ou **Lendário** (dourado). Roxo e lendário ganham revelação com suspense ao identificar.
+- **Identificar todos** de uma vez (se tiver velas), **filtros na mochila** (Armas, Armaduras, Acessórios, Consumíveis, Materiais) e **vender até raros**. Na loja, **filtro por nível**.
+- **Zoom:** botões **+ / −** na esquerda da tela ou a roda do mouse em cima do mapa.
+- **Reset de atributos** por zeny (Atributos → "Devolver todos os pontos"; o preço sobe com os pontos gastos). Também com a Mestra Odete, na Vila.
+- **Talentos e classes** (botão 🌀): a roda com 6 linhas e 6 pontes. 8 pontos numa linha = classe (Guerreiro, Mago, Clérigo, Guardião, Caçador, Ladino); 8 + 6 em duas vizinhas = classe dual. Toque num ponto para ver o que dá e toque de novo para aprender. Losangos dão **habilidades** que o personagem usa sozinho na luta. Classe reconhecida libera **ascensão** e uma **roupa**.
+- **Aventuras** (botão 🏰): **Masmorra Toca do Berossauro** (você + 2 bots, Fácil / Normal / Difícil), **Torre sem Fim** (50 andares, sozinho) e **Mítica+** (níveis cada vez mais fortes, 5 minutos). No chefe: acerte as **fraquezas** para quebrar a barra, toque em **🛡️ DEFENDER!** quando ele carregar o golpe forte e pegue o **✨ orbe** para +25% de dano.
 
 ## O que tem no jogo (Etapa 3,5)
 

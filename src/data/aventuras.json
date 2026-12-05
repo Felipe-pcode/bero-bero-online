@@ -1,0 +1,120 @@
+{
+  "_leia": "AVENTURAS (Etapas 6 e 7). Masmorra: você + 2 bots, ondas de monstros e um chefe no fim. nivel = nível dos monstros; nivelMin/poderMin/requer = pré-requisitos. Chefe: barra de quebra (acertar as 2 fraquezas esvazia), golpe forte (toque em Defender a tempo) e orbe de inspiração. grupo: multiplicadores dos inimigos por serem 3 heróis. Torre: andares solo, cada um mais forte; a cada 'chefeACada' andares, um chefe. Mítica+: a masmorra no nível da chave; cada nível × 'mult' na vida e no ataque, com tempo limite; o bônus de drop do chefe quebrado diminui a cada nível.",
+  "grupo": {
+    "hpInimigo": 2.4,
+    "ataqueInimigo": 2.3,
+    "chefeHp": 26,
+    "chefeAtaque": 2.4,
+    "botNivelMax": 50,
+    "botRefino": 4,
+    "intervaloOnda": 1.5
+  },
+  "chefe": {
+    "quebraMax": 100,
+    "quebraGolpe": 4,
+    "quebraHabilidade": 10,
+    "quebraElemento": 8,
+    "tempoQuebrado": 8,
+    "danoQuebrado": 1.5,
+    "cargaACada": 14,
+    "tempoCarga": 2.5,
+    "golpeForte": 0.32,
+    "atordoaDefesa": 2.5,
+    "orbeACada": 18,
+    "orbeDura": 3.5,
+    "inspiracao": 0.25,
+    "inspiracaoDura": 8
+  },
+  "masmorras": [
+    {
+      "id": "toca_do_berossauro",
+      "nome": "Toca do Berossauro",
+      "descricao": "Um buraco fofinho embaixo das Colinas, onde o Berossauro Ancião guarda o que acha bonito.",
+      "ondas": [
+        [
+          "slime_mel",
+          "cogumelo_saltitante",
+          "slime_rosa"
+        ],
+        [
+          "raposa_do_musgo",
+          "slime_musgo",
+          "cogumelo_saltitante"
+        ],
+        [
+          "abelha_pelucia",
+          "carneiro_algodao",
+          "slime_nuvem"
+        ]
+      ],
+      "chefe": {
+        "id": "berossauro",
+        "nome": "Berossauro Ancião",
+        "fraquezas": {
+          "fisico": "perfuracao",
+          "elemento": "fogo"
+        }
+      },
+      "dificuldades": {
+        "facil": {
+          "nome": "Fácil",
+          "nivel": 12,
+          "nivelMin": 10,
+          "poderMin": 500,
+          "recompensa": 1
+        },
+        "normal": {
+          "nome": "Normal",
+          "nivel": 25,
+          "nivelMin": 22,
+          "poderMin": 1200,
+          "requer": "facil",
+          "recompensa": 1.8
+        },
+        "dificil": {
+          "nome": "Difícil",
+          "nivel": 38,
+          "nivelMin": 32,
+          "poderMin": 2200,
+          "requer": "normal",
+          "recompensa": 3
+        }
+      }
+    }
+  ],
+  "torre": {
+    "andares": 50,
+    "nivelBase": 3,
+    "nivelPorAndar": 1.2,
+    "chefeACada": 5,
+    "hpMult": 1.7,
+    "chefeHp": 8
+  },
+  "mitica": {
+    "masmorra": "toca_do_berossauro",
+    "nivelBase": 40,
+    "nivelPorChave": 1,
+    "mult": 1.09,
+    "tempo": 300,
+    "perdaBonusQuebra": 0.15,
+    "poderMinBase": 2600,
+    "poderPorNivel": 250,
+    "requer": "dificil"
+  },
+  "recompensa": {
+    "zenyPorNivel": 55,
+    "xpMult": 1.5,
+    "materiais": [
+      3,
+      6
+    ],
+    "raridade": {
+      "comum": 0.5,
+      "incomum": 0.33,
+      "raro": 0.13,
+      "epico": 0.04
+    },
+    "chanceDaClasse": 0.6,
+    "bonusQuebrado": 1
+  }
+}

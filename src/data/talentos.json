@@ -1,0 +1,1906 @@
+{
+  "_leia": "RODA DE TALENTOS. Todos começam no centro. Cada nó custa 1 ponto (1 por Nível de Talento) e só pode ser aprendido ao lado de um nó já aprendido. \"regras\" decide quando a classe é reconhecida. Bônus em % (ataquePct 0.04 = +4%). danoPorVida: soma ao ataque uma parte da vida máxima. multDano: dano final de cada classe (classes com cura/defesa batem um pouco menos; duais nunca mais que as principais).",
+  "regras": {
+    "principalMinimo": 8,
+    "dualMinimo": 6,
+    "bonusArmaDaLinha": 0.15,
+    "resetZenyPorNivelTalento": 150,
+    "ascensaoACadaNiveis": 12,
+    "ascensaoMaximo": 4,
+    "maxHabilidadesAtivas": 4
+  },
+  "linhas": [
+    {
+      "id": "guerreiro",
+      "nome": "Guerreiro",
+      "atributo": "FOR",
+      "armas": [
+        "espada2m",
+        "machado"
+      ],
+      "dano": "fisico",
+      "cor": "#e0674f",
+      "icone": "⚔️",
+      "multDano": 1.164,
+      "roupa": "Roupa de Guerreiro",
+      "ajusteInicio": -0.159
+    },
+    {
+      "id": "mago",
+      "nome": "Mago",
+      "atributo": "INT",
+      "armas": [
+        "cajado"
+      ],
+      "dano": "magico",
+      "cor": "#6f8cff",
+      "icone": "🔮",
+      "multDano": 1.096,
+      "roupa": "Roupa de Mago",
+      "ajusteInicio": -0.207
+    },
+    {
+      "id": "clerigo",
+      "nome": "Clérigo",
+      "atributo": "INT",
+      "armas": [
+        "maca"
+      ],
+      "dano": "magico",
+      "cor": "#f2d36b",
+      "icone": "✨",
+      "multDano": 1.474,
+      "roupa": "Roupa de Clérigo",
+      "ajusteInicio": -0.094
+    },
+    {
+      "id": "guardiao",
+      "nome": "Guardião",
+      "atributo": "VIT",
+      "armas": [
+        "espada1m"
+      ],
+      "dano": "fisico",
+      "cor": "#7fbf6a",
+      "icone": "🛡️",
+      "multDano": 1.479,
+      "roupa": "Roupa de Guardião",
+      "ajusteInicio": 0.218
+    },
+    {
+      "id": "cacador",
+      "nome": "Caçador",
+      "atributo": "DES",
+      "armas": [
+        "arco"
+      ],
+      "dano": "fisico",
+      "cor": "#5fb8a0",
+      "icone": "🏹",
+      "multDano": 0.946,
+      "roupa": "Roupa de Caçador",
+      "ajusteInicio": 0.254
+    },
+    {
+      "id": "ladino",
+      "nome": "Ladino",
+      "atributo": "AGI",
+      "armas": [
+        "adaga"
+      ],
+      "dano": "fisico",
+      "cor": "#b07ad6",
+      "icone": "🗡️",
+      "multDano": 0.842,
+      "roupa": "Roupa de Ladino",
+      "ajusteInicio": 0.284
+    }
+  ],
+  "duais": [
+    {
+      "id": "cavaleiro_arcano",
+      "nome": "Cavaleiro Arcano",
+      "de": [
+        "guerreiro",
+        "mago"
+      ],
+      "multDano": 0.863,
+      "icone": "⚡",
+      "roupa": "Roupa de Cavaleiro Arcano",
+      "ajusteInicio": 0
+    },
+    {
+      "id": "druida",
+      "nome": "Druida",
+      "de": [
+        "mago",
+        "clerigo"
+      ],
+      "multDano": 0.736,
+      "icone": "🌿",
+      "roupa": "Roupa de Druida",
+      "ajusteInicio": 0
+    },
+    {
+      "id": "paladino",
+      "nome": "Paladino",
+      "de": [
+        "clerigo",
+        "guardiao"
+      ],
+      "multDano": 1.434,
+      "icone": "🔆",
+      "roupa": "Roupa de Paladino",
+      "ajusteInicio": 0
+    },
+    {
+      "id": "mestre_das_feras",
+      "nome": "Mestre das Feras",
+      "de": [
+        "guardiao",
+        "cacador"
+      ],
+      "multDano": 0.731,
+      "icone": "🐾",
+      "roupa": "Roupa de Mestre das Feras",
+      "ajusteInicio": 0
+    },
+    {
+      "id": "patrulheiro",
+      "nome": "Patrulheiro",
+      "de": [
+        "cacador",
+        "ladino"
+      ],
+      "multDano": 0.484,
+      "icone": "🍃",
+      "roupa": "Roupa de Patrulheiro",
+      "ajusteInicio": 0
+    },
+    {
+      "id": "duelista",
+      "nome": "Duelista",
+      "de": [
+        "ladino",
+        "guerreiro"
+      ],
+      "multDano": 0.526,
+      "icone": "🤺",
+      "roupa": "Roupa de Duelista",
+      "ajusteInicio": 0
+    }
+  ],
+  "nos": [
+    {
+      "id": "centro",
+      "nome": "Origem",
+      "x": 0,
+      "y": 0,
+      "liga": [
+        "guerreiro_1",
+        "mago_1",
+        "clerigo_1",
+        "guardiao_1",
+        "cacador_1",
+        "ladino_1"
+      ],
+      "bonus": {},
+      "desc": "Todos começam aqui."
+    },
+    {
+      "id": "guerreiro_1",
+      "linha": "guerreiro",
+      "anel": 1,
+      "x": 0,
+      "y": -9,
+      "liga": [
+        "centro",
+        "guerreiro_2"
+      ],
+      "nome": "+3 FOR",
+      "bonus": {
+        "FOR": 3
+      }
+    },
+    {
+      "id": "guerreiro_2",
+      "linha": "guerreiro",
+      "anel": 2,
+      "x": 0,
+      "y": -18,
+      "liga": [
+        "guerreiro_1",
+        "guerreiro_3"
+      ],
+      "nome": "Ataque",
+      "bonus": {
+        "ataquePct": 0.04
+      }
+    },
+    {
+      "id": "guerreiro_3",
+      "linha": "guerreiro",
+      "anel": 3,
+      "x": 0,
+      "y": -27,
+      "liga": [
+        "guerreiro_2",
+        "guerreiro_4"
+      ],
+      "nome": "Corte Giratório",
+      "bonus": {},
+      "habilidade": "corte_giratorio"
+    },
+    {
+      "id": "guerreiro_4",
+      "linha": "guerreiro",
+      "anel": 4,
+      "x": 0,
+      "y": -36,
+      "liga": [
+        "guerreiro_3",
+        "guerreiro_5",
+        "ponte_cavaleiro_arcano_1",
+        "ponte_duelista_3"
+      ],
+      "nome": "+3 FOR",
+      "bonus": {
+        "FOR": 3
+      }
+    },
+    {
+      "id": "guerreiro_5",
+      "linha": "guerreiro",
+      "anel": 5,
+      "x": 0,
+      "y": -45,
+      "liga": [
+        "guerreiro_4",
+        "guerreiro_6"
+      ],
+      "nome": "Dano crítico",
+      "bonus": {
+        "danoCritico": 0.06
+      }
+    },
+    {
+      "id": "guerreiro_6",
+      "linha": "guerreiro",
+      "anel": 6,
+      "x": 0,
+      "y": -54,
+      "liga": [
+        "guerreiro_5",
+        "guerreiro_7"
+      ],
+      "nome": "Investida Brutal",
+      "bonus": {},
+      "habilidade": "investida_brutal"
+    },
+    {
+      "id": "guerreiro_7",
+      "linha": "guerreiro",
+      "anel": 7,
+      "x": 0,
+      "y": -63,
+      "liga": [
+        "guerreiro_6",
+        "guerreiro_8"
+      ],
+      "nome": "Ataque",
+      "bonus": {
+        "ataquePct": 0.04
+      }
+    },
+    {
+      "id": "guerreiro_8",
+      "linha": "guerreiro",
+      "anel": 8,
+      "x": 0,
+      "y": -72,
+      "liga": [
+        "guerreiro_7",
+        "guerreiro_9"
+      ],
+      "nome": "Vida e FOR",
+      "bonus": {
+        "FOR": 3,
+        "hpPct": 0.03
+      }
+    },
+    {
+      "id": "guerreiro_9",
+      "linha": "guerreiro",
+      "anel": 9,
+      "x": 0,
+      "y": -81,
+      "liga": [
+        "guerreiro_8",
+        "guerreiro_10"
+      ],
+      "nome": "Dano crítico",
+      "bonus": {
+        "danoCritico": 0.09
+      }
+    },
+    {
+      "id": "guerreiro_10",
+      "linha": "guerreiro",
+      "anel": 10,
+      "x": 0,
+      "y": -90,
+      "liga": [
+        "guerreiro_9"
+      ],
+      "nome": "Fúria do Guerreiro",
+      "bonus": {
+        "ataquePct": 0.12,
+        "danoCritico": 0.15
+      },
+      "notavel": true
+    },
+    {
+      "id": "mago_1",
+      "linha": "mago",
+      "anel": 1,
+      "x": 7.8,
+      "y": -4.5,
+      "liga": [
+        "centro",
+        "mago_2"
+      ],
+      "nome": "+3 INT",
+      "bonus": {
+        "INT": 3
+      }
+    },
+    {
+      "id": "mago_2",
+      "linha": "mago",
+      "anel": 2,
+      "x": 15.6,
+      "y": -9,
+      "liga": [
+        "mago_1",
+        "mago_3"
+      ],
+      "nome": "Ataque mágico",
+      "bonus": {
+        "magicoPct": 0.04
+      }
+    },
+    {
+      "id": "mago_3",
+      "linha": "mago",
+      "anel": 3,
+      "x": 23.4,
+      "y": -13.5,
+      "liga": [
+        "mago_2",
+        "mago_4"
+      ],
+      "nome": "Bola de Fogo",
+      "bonus": {},
+      "habilidade": "bola_de_fogo"
+    },
+    {
+      "id": "mago_4",
+      "linha": "mago",
+      "anel": 4,
+      "x": 31.2,
+      "y": -18,
+      "liga": [
+        "mago_3",
+        "mago_5",
+        "ponte_cavaleiro_arcano_3",
+        "ponte_druida_1"
+      ],
+      "nome": "+3 INT",
+      "bonus": {
+        "INT": 3
+      }
+    },
+    {
+      "id": "mago_5",
+      "linha": "mago",
+      "anel": 5,
+      "x": 39,
+      "y": -22.5,
+      "liga": [
+        "mago_4",
+        "mago_6"
+      ],
+      "nome": "Recarga",
+      "bonus": {
+        "reducaoRecarga": 0.04
+      }
+    },
+    {
+      "id": "mago_6",
+      "linha": "mago",
+      "anel": 6,
+      "x": 46.8,
+      "y": -27,
+      "liga": [
+        "mago_5",
+        "mago_7"
+      ],
+      "nome": "Lança de Gelo",
+      "bonus": {},
+      "habilidade": "lanca_de_gelo"
+    },
+    {
+      "id": "mago_7",
+      "linha": "mago",
+      "anel": 7,
+      "x": 54.6,
+      "y": -31.5,
+      "liga": [
+        "mago_6",
+        "mago_8"
+      ],
+      "nome": "Ataque mágico",
+      "bonus": {
+        "magicoPct": 0.04
+      }
+    },
+    {
+      "id": "mago_8",
+      "linha": "mago",
+      "anel": 8,
+      "x": 62.4,
+      "y": -36,
+      "liga": [
+        "mago_7",
+        "mago_9"
+      ],
+      "nome": "Defesa mágica e INT",
+      "bonus": {
+        "INT": 3,
+        "defesaMagicaPct": 0.05
+      }
+    },
+    {
+      "id": "mago_9",
+      "linha": "mago",
+      "anel": 9,
+      "x": 70.1,
+      "y": -40.5,
+      "liga": [
+        "mago_8",
+        "mago_10"
+      ],
+      "nome": "Recarga",
+      "bonus": {
+        "reducaoRecarga": 0.06
+      }
+    },
+    {
+      "id": "mago_10",
+      "linha": "mago",
+      "anel": 10,
+      "x": 77.9,
+      "y": -45,
+      "liga": [
+        "mago_9"
+      ],
+      "nome": "Mente Arcana",
+      "bonus": {
+        "magicoPct": 0.12,
+        "reducaoRecarga": 0.08
+      },
+      "notavel": true
+    },
+    {
+      "id": "clerigo_1",
+      "linha": "clerigo",
+      "anel": 1,
+      "x": 7.8,
+      "y": 4.5,
+      "liga": [
+        "centro",
+        "clerigo_2"
+      ],
+      "nome": "+3 INT",
+      "bonus": {
+        "INT": 3
+      }
+    },
+    {
+      "id": "clerigo_2",
+      "linha": "clerigo",
+      "anel": 2,
+      "x": 15.6,
+      "y": 9,
+      "liga": [
+        "clerigo_1",
+        "clerigo_3"
+      ],
+      "nome": "Ataque mágico",
+      "bonus": {
+        "magicoPct": 0.03
+      }
+    },
+    {
+      "id": "clerigo_3",
+      "linha": "clerigo",
+      "anel": 3,
+      "x": 23.4,
+      "y": 13.5,
+      "liga": [
+        "clerigo_2",
+        "clerigo_4"
+      ],
+      "nome": "Luz Restauradora",
+      "bonus": {},
+      "habilidade": "luz_restauradora"
+    },
+    {
+      "id": "clerigo_4",
+      "linha": "clerigo",
+      "anel": 4,
+      "x": 31.2,
+      "y": 18,
+      "liga": [
+        "clerigo_3",
+        "clerigo_5",
+        "ponte_druida_3",
+        "ponte_paladino_1"
+      ],
+      "nome": "+3 INT",
+      "bonus": {
+        "INT": 3
+      }
+    },
+    {
+      "id": "clerigo_5",
+      "linha": "clerigo",
+      "anel": 5,
+      "x": 39,
+      "y": 22.5,
+      "liga": [
+        "clerigo_4",
+        "clerigo_6"
+      ],
+      "nome": "Roubo de vida",
+      "bonus": {
+        "rouboVida": 0.02
+      }
+    },
+    {
+      "id": "clerigo_6",
+      "linha": "clerigo",
+      "anel": 6,
+      "x": 46.8,
+      "y": 27,
+      "liga": [
+        "clerigo_5",
+        "clerigo_7"
+      ],
+      "nome": "Julgamento",
+      "bonus": {},
+      "habilidade": "julgamento"
+    },
+    {
+      "id": "clerigo_7",
+      "linha": "clerigo",
+      "anel": 7,
+      "x": 54.6,
+      "y": 31.5,
+      "liga": [
+        "clerigo_6",
+        "clerigo_8"
+      ],
+      "nome": "Ataque mágico",
+      "bonus": {
+        "magicoPct": 0.03
+      }
+    },
+    {
+      "id": "clerigo_8",
+      "linha": "clerigo",
+      "anel": 8,
+      "x": 62.4,
+      "y": 36,
+      "liga": [
+        "clerigo_7",
+        "clerigo_9"
+      ],
+      "nome": "Vida e INT",
+      "bonus": {
+        "INT": 3,
+        "hpPct": 0.04
+      }
+    },
+    {
+      "id": "clerigo_9",
+      "linha": "clerigo",
+      "anel": 9,
+      "x": 70.1,
+      "y": 40.5,
+      "liga": [
+        "clerigo_8",
+        "clerigo_10"
+      ],
+      "nome": "Roubo de vida",
+      "bonus": {
+        "rouboVida": 0.03
+      }
+    },
+    {
+      "id": "clerigo_10",
+      "linha": "clerigo",
+      "anel": 10,
+      "x": 77.9,
+      "y": 45,
+      "liga": [
+        "clerigo_9"
+      ],
+      "nome": "Graça Divina",
+      "bonus": {
+        "rouboVida": 0.05,
+        "magicoPct": 0.08,
+        "hpPct": 0.06
+      },
+      "notavel": true
+    },
+    {
+      "id": "guardiao_1",
+      "linha": "guardiao",
+      "anel": 1,
+      "x": 0,
+      "y": 9,
+      "liga": [
+        "centro",
+        "guardiao_2"
+      ],
+      "nome": "+3 VIT",
+      "bonus": {
+        "VIT": 3
+      }
+    },
+    {
+      "id": "guardiao_2",
+      "linha": "guardiao",
+      "anel": 2,
+      "x": 0,
+      "y": 18,
+      "liga": [
+        "guardiao_1",
+        "guardiao_3"
+      ],
+      "nome": "Vida",
+      "bonus": {
+        "hpPct": 0.05
+      }
+    },
+    {
+      "id": "guardiao_3",
+      "linha": "guardiao",
+      "anel": 3,
+      "x": 0,
+      "y": 27,
+      "liga": [
+        "guardiao_2",
+        "guardiao_4"
+      ],
+      "nome": "Golpe de Escudo",
+      "bonus": {},
+      "habilidade": "golpe_de_escudo"
+    },
+    {
+      "id": "guardiao_4",
+      "linha": "guardiao",
+      "anel": 4,
+      "x": 0,
+      "y": 36,
+      "liga": [
+        "guardiao_3",
+        "guardiao_5",
+        "ponte_paladino_3",
+        "ponte_mestre_das_feras_1"
+      ],
+      "nome": "+3 VIT",
+      "bonus": {
+        "VIT": 3
+      }
+    },
+    {
+      "id": "guardiao_5",
+      "linha": "guardiao",
+      "anel": 5,
+      "x": 0,
+      "y": 45,
+      "liga": [
+        "guardiao_4",
+        "guardiao_6"
+      ],
+      "nome": "Defesa",
+      "bonus": {
+        "defesaPct": 0.06
+      }
+    },
+    {
+      "id": "guardiao_6",
+      "linha": "guardiao",
+      "anel": 6,
+      "x": 0,
+      "y": 54,
+      "liga": [
+        "guardiao_5",
+        "guardiao_7"
+      ],
+      "nome": "Muralha",
+      "bonus": {},
+      "habilidade": "muralha"
+    },
+    {
+      "id": "guardiao_7",
+      "linha": "guardiao",
+      "anel": 7,
+      "x": 0,
+      "y": 63,
+      "liga": [
+        "guardiao_6",
+        "guardiao_8"
+      ],
+      "nome": "Vida",
+      "bonus": {
+        "hpPct": 0.05
+      }
+    },
+    {
+      "id": "guardiao_8",
+      "linha": "guardiao",
+      "anel": 8,
+      "x": 0,
+      "y": 72,
+      "liga": [
+        "guardiao_7",
+        "guardiao_9"
+      ],
+      "nome": "Ataque e VIT",
+      "bonus": {
+        "VIT": 3,
+        "ataquePct": 0.02
+      }
+    },
+    {
+      "id": "guardiao_9",
+      "linha": "guardiao",
+      "anel": 9,
+      "x": 0,
+      "y": 81,
+      "liga": [
+        "guardiao_8",
+        "guardiao_10"
+      ],
+      "nome": "Defesa",
+      "bonus": {
+        "defesaPct": 0.09
+      }
+    },
+    {
+      "id": "guardiao_10",
+      "linha": "guardiao",
+      "anel": 10,
+      "x": 0,
+      "y": 90,
+      "liga": [
+        "guardiao_9"
+      ],
+      "nome": "Baluarte",
+      "bonus": {
+        "danoPorVida": 0.012,
+        "defesaPct": 0.1
+      },
+      "notavel": true
+    },
+    {
+      "id": "cacador_1",
+      "linha": "cacador",
+      "anel": 1,
+      "x": -7.8,
+      "y": 4.5,
+      "liga": [
+        "centro",
+        "cacador_2"
+      ],
+      "nome": "+3 DES",
+      "bonus": {
+        "DES": 3
+      }
+    },
+    {
+      "id": "cacador_2",
+      "linha": "cacador",
+      "anel": 2,
+      "x": -15.6,
+      "y": 9,
+      "liga": [
+        "cacador_1",
+        "cacador_3"
+      ],
+      "nome": "Ataque",
+      "bonus": {
+        "ataquePct": 0.03
+      }
+    },
+    {
+      "id": "cacador_3",
+      "linha": "cacador",
+      "anel": 3,
+      "x": -23.4,
+      "y": 13.5,
+      "liga": [
+        "cacador_2",
+        "cacador_4"
+      ],
+      "nome": "Tiro Certeiro",
+      "bonus": {},
+      "habilidade": "tiro_certeiro"
+    },
+    {
+      "id": "cacador_4",
+      "linha": "cacador",
+      "anel": 4,
+      "x": -31.2,
+      "y": 18,
+      "liga": [
+        "cacador_3",
+        "cacador_5",
+        "ponte_mestre_das_feras_3",
+        "ponte_patrulheiro_1"
+      ],
+      "nome": "+3 DES",
+      "bonus": {
+        "DES": 3
+      }
+    },
+    {
+      "id": "cacador_5",
+      "linha": "cacador",
+      "anel": 5,
+      "x": -39,
+      "y": 22.5,
+      "liga": [
+        "cacador_4",
+        "cacador_6"
+      ],
+      "nome": "Chance de crítico",
+      "bonus": {
+        "chanceCritico": 0.02
+      }
+    },
+    {
+      "id": "cacador_6",
+      "linha": "cacador",
+      "anel": 6,
+      "x": -46.8,
+      "y": 27,
+      "liga": [
+        "cacador_5",
+        "cacador_7"
+      ],
+      "nome": "Chuva de Flechas",
+      "bonus": {},
+      "habilidade": "chuva_de_flechas"
+    },
+    {
+      "id": "cacador_7",
+      "linha": "cacador",
+      "anel": 7,
+      "x": -54.6,
+      "y": 31.5,
+      "liga": [
+        "cacador_6",
+        "cacador_8"
+      ],
+      "nome": "Ataque",
+      "bonus": {
+        "ataquePct": 0.03
+      }
+    },
+    {
+      "id": "cacador_8",
+      "linha": "cacador",
+      "anel": 8,
+      "x": -62.4,
+      "y": 36,
+      "liga": [
+        "cacador_7",
+        "cacador_9"
+      ],
+      "nome": "Precisão e DES",
+      "bonus": {
+        "DES": 3,
+        "precisao": 6
+      }
+    },
+    {
+      "id": "cacador_9",
+      "linha": "cacador",
+      "anel": 9,
+      "x": -70.1,
+      "y": 40.5,
+      "liga": [
+        "cacador_8",
+        "cacador_10"
+      ],
+      "nome": "Chance de crítico",
+      "bonus": {
+        "chanceCritico": 0.03
+      }
+    },
+    {
+      "id": "cacador_10",
+      "linha": "cacador",
+      "anel": 10,
+      "x": -77.9,
+      "y": 45,
+      "liga": [
+        "cacador_9"
+      ],
+      "nome": "Olho de Águia",
+      "bonus": {
+        "ataquePct": 0.1,
+        "chanceCritico": 0.05
+      },
+      "notavel": true
+    },
+    {
+      "id": "ladino_1",
+      "linha": "ladino",
+      "anel": 1,
+      "x": -7.8,
+      "y": -4.5,
+      "liga": [
+        "centro",
+        "ladino_2"
+      ],
+      "nome": "+3 AGI",
+      "bonus": {
+        "AGI": 3
+      }
+    },
+    {
+      "id": "ladino_2",
+      "linha": "ladino",
+      "anel": 2,
+      "x": -15.6,
+      "y": -9,
+      "liga": [
+        "ladino_1",
+        "ladino_3"
+      ],
+      "nome": "Velocidade de ataque",
+      "bonus": {
+        "velAtaquePct": 0.04
+      }
+    },
+    {
+      "id": "ladino_3",
+      "linha": "ladino",
+      "anel": 3,
+      "x": -23.4,
+      "y": -13.5,
+      "liga": [
+        "ladino_2",
+        "ladino_4"
+      ],
+      "nome": "Golpe Sombrio",
+      "bonus": {},
+      "habilidade": "golpe_sombrio"
+    },
+    {
+      "id": "ladino_4",
+      "linha": "ladino",
+      "anel": 4,
+      "x": -31.2,
+      "y": -18,
+      "liga": [
+        "ladino_3",
+        "ladino_5",
+        "ponte_patrulheiro_3",
+        "ponte_duelista_1"
+      ],
+      "nome": "+3 AGI",
+      "bonus": {
+        "AGI": 3
+      }
+    },
+    {
+      "id": "ladino_5",
+      "linha": "ladino",
+      "anel": 5,
+      "x": -39,
+      "y": -22.5,
+      "liga": [
+        "ladino_4",
+        "ladino_6"
+      ],
+      "nome": "Chance de crítico",
+      "bonus": {
+        "chanceCritico": 0.025
+      }
+    },
+    {
+      "id": "ladino_6",
+      "linha": "ladino",
+      "anel": 6,
+      "x": -46.8,
+      "y": -27,
+      "liga": [
+        "ladino_5",
+        "ladino_7"
+      ],
+      "nome": "Lâminas Rápidas",
+      "bonus": {},
+      "habilidade": "laminas_rapidas"
+    },
+    {
+      "id": "ladino_7",
+      "linha": "ladino",
+      "anel": 7,
+      "x": -54.6,
+      "y": -31.5,
+      "liga": [
+        "ladino_6",
+        "ladino_8"
+      ],
+      "nome": "Velocidade de ataque",
+      "bonus": {
+        "velAtaquePct": 0.04
+      }
+    },
+    {
+      "id": "ladino_8",
+      "linha": "ladino",
+      "anel": 8,
+      "x": -62.4,
+      "y": -36,
+      "liga": [
+        "ladino_7",
+        "ladino_9"
+      ],
+      "nome": "Esquiva e AGI",
+      "bonus": {
+        "AGI": 3,
+        "esquiva": 6
+      }
+    },
+    {
+      "id": "ladino_9",
+      "linha": "ladino",
+      "anel": 9,
+      "x": -70.1,
+      "y": -40.5,
+      "liga": [
+        "ladino_8",
+        "ladino_10"
+      ],
+      "nome": "Chance de crítico",
+      "bonus": {
+        "chanceCritico": 0.037500000000000006
+      }
+    },
+    {
+      "id": "ladino_10",
+      "linha": "ladino",
+      "anel": 10,
+      "x": -77.9,
+      "y": -45,
+      "liga": [
+        "ladino_9"
+      ],
+      "nome": "Sombra Veloz",
+      "bonus": {
+        "velAtaquePct": 0.1,
+        "danoCritico": 0.2
+      },
+      "notavel": true
+    },
+    {
+      "id": "ponte_cavaleiro_arcano_1",
+      "ponte": "cavaleiro_arcano",
+      "lado": "guerreiro",
+      "x": 11,
+      "y": -38.5,
+      "liga": [
+        "guerreiro_4",
+        "ponte_cavaleiro_arcano_2"
+      ],
+      "nome": "Trilha: Cavaleiro Arcano",
+      "bonus": {
+        "FOR": 2,
+        "INT": 2
+      }
+    },
+    {
+      "id": "ponte_cavaleiro_arcano_2",
+      "ponte": "cavaleiro_arcano",
+      "x": 23,
+      "y": -39.8,
+      "liga": [
+        "ponte_cavaleiro_arcano_1",
+        "ponte_cavaleiro_arcano_3"
+      ],
+      "nome": "Coração do Cavaleiro Arcano",
+      "bonus": {
+        "ataquePct": 0.04,
+        "magicoPct": 0.04
+      },
+      "notavel": true
+    },
+    {
+      "id": "ponte_cavaleiro_arcano_3",
+      "ponte": "cavaleiro_arcano",
+      "lado": "mago",
+      "x": 27.8,
+      "y": -28.8,
+      "liga": [
+        "ponte_cavaleiro_arcano_2",
+        "mago_4"
+      ],
+      "nome": "Trilha: Cavaleiro Arcano",
+      "bonus": {
+        "FOR": 2,
+        "INT": 2
+      }
+    },
+    {
+      "id": "ponte_druida_1",
+      "ponte": "druida",
+      "lado": "mago",
+      "x": 38.8,
+      "y": -9.7,
+      "liga": [
+        "mago_4",
+        "ponte_druida_2"
+      ],
+      "nome": "Trilha: Druida",
+      "bonus": {
+        "INT": 2
+      }
+    },
+    {
+      "id": "ponte_druida_2",
+      "ponte": "druida",
+      "x": 46,
+      "y": 0,
+      "liga": [
+        "ponte_druida_1",
+        "ponte_druida_3"
+      ],
+      "nome": "Coração do Druida",
+      "bonus": {
+        "magicoPct": 0.04,
+        "rouboVida": 0.02
+      },
+      "notavel": true
+    },
+    {
+      "id": "ponte_druida_3",
+      "ponte": "druida",
+      "lado": "clerigo",
+      "x": 38.8,
+      "y": 9.7,
+      "liga": [
+        "ponte_druida_2",
+        "clerigo_4"
+      ],
+      "nome": "Trilha: Druida",
+      "bonus": {
+        "INT": 2
+      }
+    },
+    {
+      "id": "ponte_paladino_1",
+      "ponte": "paladino",
+      "lado": "clerigo",
+      "x": 27.8,
+      "y": 28.8,
+      "liga": [
+        "clerigo_4",
+        "ponte_paladino_2"
+      ],
+      "nome": "Trilha: Paladino",
+      "bonus": {
+        "INT": 2,
+        "VIT": 2
+      }
+    },
+    {
+      "id": "ponte_paladino_2",
+      "ponte": "paladino",
+      "x": 23,
+      "y": 39.8,
+      "liga": [
+        "ponte_paladino_1",
+        "ponte_paladino_3"
+      ],
+      "nome": "Coração do Paladino",
+      "bonus": {
+        "hpPct": 0.05,
+        "rouboVida": 0.02
+      },
+      "notavel": true
+    },
+    {
+      "id": "ponte_paladino_3",
+      "ponte": "paladino",
+      "lado": "guardiao",
+      "x": 11,
+      "y": 38.5,
+      "liga": [
+        "ponte_paladino_2",
+        "guardiao_4"
+      ],
+      "nome": "Trilha: Paladino",
+      "bonus": {
+        "INT": 2,
+        "VIT": 2
+      }
+    },
+    {
+      "id": "ponte_mestre_das_feras_1",
+      "ponte": "mestre_das_feras",
+      "lado": "guardiao",
+      "x": -11,
+      "y": 38.5,
+      "liga": [
+        "guardiao_4",
+        "ponte_mestre_das_feras_2"
+      ],
+      "nome": "Trilha: Mestre das Feras",
+      "bonus": {
+        "VIT": 2,
+        "DES": 2
+      }
+    },
+    {
+      "id": "ponte_mestre_das_feras_2",
+      "ponte": "mestre_das_feras",
+      "x": -23,
+      "y": 39.8,
+      "liga": [
+        "ponte_mestre_das_feras_1",
+        "ponte_mestre_das_feras_3"
+      ],
+      "nome": "Coração do Mestre das Feras",
+      "bonus": {
+        "hpPct": 0.04,
+        "ataquePct": 0.03
+      },
+      "notavel": true
+    },
+    {
+      "id": "ponte_mestre_das_feras_3",
+      "ponte": "mestre_das_feras",
+      "lado": "cacador",
+      "x": -27.8,
+      "y": 28.8,
+      "liga": [
+        "ponte_mestre_das_feras_2",
+        "cacador_4"
+      ],
+      "nome": "Trilha: Mestre das Feras",
+      "bonus": {
+        "VIT": 2,
+        "DES": 2
+      }
+    },
+    {
+      "id": "ponte_patrulheiro_1",
+      "ponte": "patrulheiro",
+      "lado": "cacador",
+      "x": -38.8,
+      "y": 9.7,
+      "liga": [
+        "cacador_4",
+        "ponte_patrulheiro_2"
+      ],
+      "nome": "Trilha: Patrulheiro",
+      "bonus": {
+        "DES": 2,
+        "AGI": 2
+      }
+    },
+    {
+      "id": "ponte_patrulheiro_2",
+      "ponte": "patrulheiro",
+      "x": -46,
+      "y": 0,
+      "liga": [
+        "ponte_patrulheiro_1",
+        "ponte_patrulheiro_3"
+      ],
+      "nome": "Coração do Patrulheiro",
+      "bonus": {
+        "chanceCritico": 0.02,
+        "velAtaquePct": 0.03
+      },
+      "notavel": true
+    },
+    {
+      "id": "ponte_patrulheiro_3",
+      "ponte": "patrulheiro",
+      "lado": "ladino",
+      "x": -38.8,
+      "y": -9.7,
+      "liga": [
+        "ponte_patrulheiro_2",
+        "ladino_4"
+      ],
+      "nome": "Trilha: Patrulheiro",
+      "bonus": {
+        "DES": 2,
+        "AGI": 2
+      }
+    },
+    {
+      "id": "ponte_duelista_1",
+      "ponte": "duelista",
+      "lado": "ladino",
+      "x": -27.8,
+      "y": -28.8,
+      "liga": [
+        "ladino_4",
+        "ponte_duelista_2"
+      ],
+      "nome": "Trilha: Duelista",
+      "bonus": {
+        "AGI": 2,
+        "FOR": 2
+      }
+    },
+    {
+      "id": "ponte_duelista_2",
+      "ponte": "duelista",
+      "x": -23,
+      "y": -39.8,
+      "liga": [
+        "ponte_duelista_1",
+        "ponte_duelista_3"
+      ],
+      "nome": "Coração do Duelista",
+      "bonus": {
+        "danoCritico": 0.08,
+        "velAtaquePct": 0.03
+      },
+      "notavel": true
+    },
+    {
+      "id": "ponte_duelista_3",
+      "ponte": "duelista",
+      "lado": "guerreiro",
+      "x": -11,
+      "y": -38.5,
+      "liga": [
+        "ponte_duelista_2",
+        "guerreiro_4"
+      ],
+      "nome": "Trilha: Duelista",
+      "bonus": {
+        "AGI": 2,
+        "FOR": 2
+      }
+    }
+  ],
+  "habilidades": [
+    {
+      "id": "corte_giratorio",
+      "nome": "Corte Giratório",
+      "tipo": "fisico",
+      "mult": 2.2,
+      "recarga": 8,
+      "area": true,
+      "elemento": "neutro",
+      "desc": "Gira a arma e acerta todos os inimigos.",
+      "linha": "guerreiro"
+    },
+    {
+      "id": "investida_brutal",
+      "nome": "Investida Brutal",
+      "tipo": "fisico",
+      "mult": 3.6,
+      "recarga": 14,
+      "elemento": "neutro",
+      "desc": "Um golpe pesado num inimigo.",
+      "linha": "guerreiro"
+    },
+    {
+      "id": "bola_de_fogo",
+      "nome": "Bola de Fogo",
+      "tipo": "magico",
+      "mult": 2.4,
+      "recarga": 7,
+      "area": true,
+      "elemento": "fogo",
+      "desc": "Explode em área com fogo.",
+      "linha": "mago"
+    },
+    {
+      "id": "lanca_de_gelo",
+      "nome": "Lança de Gelo",
+      "tipo": "magico",
+      "mult": 3.3,
+      "recarga": 12,
+      "elemento": "agua",
+      "desc": "Uma lança de gelo num inimigo.",
+      "linha": "mago"
+    },
+    {
+      "id": "luz_restauradora",
+      "nome": "Luz Restauradora",
+      "tipo": "magico",
+      "mult": 0,
+      "cura": 0.2,
+      "recarga": 12,
+      "elemento": "sagrado",
+      "desc": "Cura 20% da vida de todo o grupo.",
+      "linha": "clerigo"
+    },
+    {
+      "id": "julgamento",
+      "nome": "Julgamento",
+      "tipo": "magico",
+      "mult": 2.7,
+      "recarga": 10,
+      "elemento": "sagrado",
+      "desc": "Luz sagrada que queima um inimigo.",
+      "linha": "clerigo"
+    },
+    {
+      "id": "golpe_de_escudo",
+      "nome": "Golpe de Escudo",
+      "tipo": "fisico",
+      "mult": 2,
+      "recarga": 8,
+      "elemento": "neutro",
+      "atordoa": 1.5,
+      "desc": "Bate com o escudo e atordoa por 1,5 s.",
+      "linha": "guardiao"
+    },
+    {
+      "id": "muralha",
+      "nome": "Muralha",
+      "tipo": "fisico",
+      "mult": 0,
+      "recarga": 18,
+      "buff": {
+        "defesaPct": 0.5,
+        "dur": 6
+      },
+      "elemento": "neutro",
+      "desc": "+50% de defesa por 6 s.",
+      "linha": "guardiao"
+    },
+    {
+      "id": "tiro_certeiro",
+      "nome": "Tiro Certeiro",
+      "tipo": "fisico",
+      "mult": 2.7,
+      "recarga": 8,
+      "elemento": "neutro",
+      "desc": "Uma flecha que nunca erra.",
+      "linha": "cacador"
+    },
+    {
+      "id": "chuva_de_flechas",
+      "nome": "Chuva de Flechas",
+      "tipo": "fisico",
+      "mult": 1.7,
+      "recarga": 12,
+      "area": true,
+      "elemento": "vento",
+      "desc": "Flechas caem em todos os inimigos.",
+      "linha": "cacador"
+    },
+    {
+      "id": "golpe_sombrio",
+      "nome": "Golpe Sombrio",
+      "tipo": "fisico",
+      "mult": 2.3,
+      "recarga": 9,
+      "critico": true,
+      "elemento": "sombrio",
+      "desc": "Sempre crítico.",
+      "linha": "ladino"
+    },
+    {
+      "id": "laminas_rapidas",
+      "nome": "Lâminas Rápidas",
+      "tipo": "fisico",
+      "mult": 0.95,
+      "golpes": 3,
+      "recarga": 11,
+      "elemento": "neutro",
+      "desc": "Três golpes rápidos.",
+      "linha": "ladino"
+    }
+  ],
+  "ascensao": {
+    "guerreiro": [
+      {
+        "id": "asc_guerreiro_1",
+        "nome": "Sede de Batalha",
+        "bonus": {
+          "ataquePct": 0.06
+        }
+      },
+      {
+        "id": "asc_guerreiro_2",
+        "nome": "Golpe Final",
+        "bonus": {
+          "danoCritico": 0.2
+        }
+      },
+      {
+        "id": "asc_guerreiro_3",
+        "nome": "Pele Grossa",
+        "bonus": {
+          "hpPct": 0.08
+        }
+      },
+      {
+        "id": "asc_guerreiro_4",
+        "nome": "Lenda da Guerra",
+        "bonus": {
+          "ataquePct": 0.1,
+          "chanceCritico": 0.03
+        }
+      }
+    ],
+    "mago": [
+      {
+        "id": "asc_mago_1",
+        "nome": "Foco",
+        "bonus": {
+          "magicoPct": 0.06
+        }
+      },
+      {
+        "id": "asc_mago_2",
+        "nome": "Fluxo Arcano",
+        "bonus": {
+          "reducaoRecarga": 0.08
+        }
+      },
+      {
+        "id": "asc_mago_3",
+        "nome": "Escudo de Mana",
+        "bonus": {
+          "defesaMagicaPct": 0.15,
+          "hpPct": 0.04
+        }
+      },
+      {
+        "id": "asc_mago_4",
+        "nome": "Arquimago",
+        "bonus": {
+          "magicoPct": 0.1,
+          "chanceCritico": 0.03
+        }
+      }
+    ],
+    "clerigo": [
+      {
+        "id": "asc_clerigo_1",
+        "nome": "Bênção",
+        "bonus": {
+          "hpPct": 0.06
+        }
+      },
+      {
+        "id": "asc_clerigo_2",
+        "nome": "Luz Interior",
+        "bonus": {
+          "rouboVida": 0.03
+        }
+      },
+      {
+        "id": "asc_clerigo_3",
+        "nome": "Fé Inabalável",
+        "bonus": {
+          "defesaPct": 0.08,
+          "defesaMagicaPct": 0.08
+        }
+      },
+      {
+        "id": "asc_clerigo_4",
+        "nome": "Santo",
+        "bonus": {
+          "magicoPct": 0.1,
+          "rouboVida": 0.03
+        }
+      }
+    ],
+    "guardiao": [
+      {
+        "id": "asc_guardiao_1",
+        "nome": "Muro Vivo",
+        "bonus": {
+          "hpPct": 0.08
+        }
+      },
+      {
+        "id": "asc_guardiao_2",
+        "nome": "Contra-ataque",
+        "bonus": {
+          "danoPorVida": 0.006
+        }
+      },
+      {
+        "id": "asc_guardiao_3",
+        "nome": "Couraça",
+        "bonus": {
+          "defesaPct": 0.12
+        }
+      },
+      {
+        "id": "asc_guardiao_4",
+        "nome": "Inquebrável",
+        "bonus": {
+          "hpPct": 0.1,
+          "danoPorVida": 0.006
+        }
+      }
+    ],
+    "cacador": [
+      {
+        "id": "asc_cacador_1",
+        "nome": "Mira",
+        "bonus": {
+          "precisao": 15
+        }
+      },
+      {
+        "id": "asc_cacador_2",
+        "nome": "Ponta Afiada",
+        "bonus": {
+          "danoCritico": 0.15
+        }
+      },
+      {
+        "id": "asc_cacador_3",
+        "nome": "Pés Leves",
+        "bonus": {
+          "esquiva": 12
+        }
+      },
+      {
+        "id": "asc_cacador_4",
+        "nome": "Mestre Arqueiro",
+        "bonus": {
+          "ataquePct": 0.1,
+          "chanceCritico": 0.04
+        }
+      }
+    ],
+    "ladino": [
+      {
+        "id": "asc_ladino_1",
+        "nome": "Passo Sombrio",
+        "bonus": {
+          "esquiva": 12
+        }
+      },
+      {
+        "id": "asc_ladino_2",
+        "nome": "Veneno",
+        "bonus": {
+          "ataquePct": 0.06
+        }
+      },
+      {
+        "id": "asc_ladino_3",
+        "nome": "Frenesi",
+        "bonus": {
+          "velAtaquePct": 0.08
+        }
+      },
+      {
+        "id": "asc_ladino_4",
+        "nome": "Mestre das Sombras",
+        "bonus": {
+          "danoCritico": 0.25,
+          "chanceCritico": 0.03
+        }
+      }
+    ],
+    "cavaleiro_arcano": [
+      {
+        "id": "asc_cavaleiro_arcano_1",
+        "nome": "Sede de Batalha e Foco",
+        "bonus": {
+          "ataquePct": 0.048,
+          "magicoPct": 0.048
+        }
+      },
+      {
+        "id": "asc_cavaleiro_arcano_2",
+        "nome": "Golpe Final",
+        "bonus": {
+          "danoCritico": 0.16
+        }
+      },
+      {
+        "id": "asc_cavaleiro_arcano_3",
+        "nome": "Escudo de Mana",
+        "bonus": {
+          "defesaMagicaPct": 0.12,
+          "hpPct": 0.032
+        }
+      },
+      {
+        "id": "asc_cavaleiro_arcano_4",
+        "nome": "Alma de Cavaleiro Arcano",
+        "bonus": {
+          "ataquePct": 0.032,
+          "magicoPct": 0.032
+        }
+      }
+    ],
+    "druida": [
+      {
+        "id": "asc_druida_1",
+        "nome": "Foco e Bênção",
+        "bonus": {
+          "magicoPct": 0.048,
+          "hpPct": 0.048
+        }
+      },
+      {
+        "id": "asc_druida_2",
+        "nome": "Fluxo Arcano",
+        "bonus": {
+          "reducaoRecarga": 0.064
+        }
+      },
+      {
+        "id": "asc_druida_3",
+        "nome": "Fé Inabalável",
+        "bonus": {
+          "defesaPct": 0.064,
+          "defesaMagicaPct": 0.064
+        }
+      },
+      {
+        "id": "asc_druida_4",
+        "nome": "Alma de Druida",
+        "bonus": {
+          "magicoPct": 0.032,
+          "rouboVida": 0.016
+        }
+      }
+    ],
+    "paladino": [
+      {
+        "id": "asc_paladino_1",
+        "nome": "Bênção e Muro Vivo",
+        "bonus": {
+          "hpPct": 0.064
+        }
+      },
+      {
+        "id": "asc_paladino_2",
+        "nome": "Luz Interior",
+        "bonus": {
+          "rouboVida": 0.024
+        }
+      },
+      {
+        "id": "asc_paladino_3",
+        "nome": "Couraça",
+        "bonus": {
+          "defesaPct": 0.096
+        }
+      },
+      {
+        "id": "asc_paladino_4",
+        "nome": "Alma de Paladino",
+        "bonus": {
+          "hpPct": 0.04,
+          "rouboVida": 0.016
+        }
+      }
+    ],
+    "mestre_das_feras": [
+      {
+        "id": "asc_mestre_das_feras_1",
+        "nome": "Muro Vivo e Mira",
+        "bonus": {
+          "hpPct": 0.064,
+          "precisao": 12
+        }
+      },
+      {
+        "id": "asc_mestre_das_feras_2",
+        "nome": "Contra-ataque",
+        "bonus": {
+          "danoPorVida": 0.005
+        }
+      },
+      {
+        "id": "asc_mestre_das_feras_3",
+        "nome": "Pés Leves",
+        "bonus": {
+          "esquiva": 9.6
+        }
+      },
+      {
+        "id": "asc_mestre_das_feras_4",
+        "nome": "Alma de Mestre das Feras",
+        "bonus": {
+          "hpPct": 0.032,
+          "ataquePct": 0.024
+        }
+      }
+    ],
+    "patrulheiro": [
+      {
+        "id": "asc_patrulheiro_1",
+        "nome": "Mira e Passo Sombrio",
+        "bonus": {
+          "precisao": 12,
+          "esquiva": 9.6
+        }
+      },
+      {
+        "id": "asc_patrulheiro_2",
+        "nome": "Ponta Afiada",
+        "bonus": {
+          "danoCritico": 0.12
+        }
+      },
+      {
+        "id": "asc_patrulheiro_3",
+        "nome": "Frenesi",
+        "bonus": {
+          "velAtaquePct": 0.064
+        }
+      },
+      {
+        "id": "asc_patrulheiro_4",
+        "nome": "Alma de Patrulheiro",
+        "bonus": {
+          "chanceCritico": 0.016,
+          "velAtaquePct": 0.024
+        }
+      }
+    ],
+    "duelista": [
+      {
+        "id": "asc_duelista_1",
+        "nome": "Passo Sombrio e Sede de Batalha",
+        "bonus": {
+          "esquiva": 9.6,
+          "ataquePct": 0.048
+        }
+      },
+      {
+        "id": "asc_duelista_2",
+        "nome": "Veneno",
+        "bonus": {
+          "ataquePct": 0.048
+        }
+      },
+      {
+        "id": "asc_duelista_3",
+        "nome": "Pele Grossa",
+        "bonus": {
+          "hpPct": 0.064
+        }
+      },
+      {
+        "id": "asc_duelista_4",
+        "nome": "Alma de Duelista",
+        "bonus": {
+          "danoCritico": 0.064,
+          "velAtaquePct": 0.024
+        }
+      }
+    ]
+  }
+}

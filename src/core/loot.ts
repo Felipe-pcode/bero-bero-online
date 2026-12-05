@@ -48,7 +48,7 @@ export function rolarDrops(p: Personagem, m: MonstroDef, rng: Rng): EventoDrop[]
   p.pity++;
 
   const darEquip = (id: string, pity = false) => {
-    const it = criarItem(p, id);
+    const it = criarItem(p, id, undefined, () => rng.next());
     if (rank(ITENS[id].raridade) >= rank('raro')) veioRaro = true;
     out.push({ tipo: 'drop', ...receberEquipamento(p, it), pity });
   };
