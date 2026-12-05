@@ -1,0 +1,16 @@
+PEDIDOS GUARDADOS PARA O PRÓXIMO BRIEFING (Parte 12)
+Quando o briefing da Parte 12 for escrito, estes itens entram nele. Depois disso, este arquivo é apagado.
+
+1. MOLDURA DO CHAT (pedido do criador do jogo, 2026-12-05)
+   O chat é a única peça da tela sem a moldura desenhada. Pedir à IA de arte:
+   - chat_moldura.png: moldura de 9 partes (nine-slice), no mesmo estilo de painel_moldura (madeira
+     creme, cantos com flores), mas com o MEIO TRANSPARENTE ou roxo bem escuro translúcido, porque as
+     mensagens ficam por cima do mapa e precisam ser lidas em cima do cenário. Cantos de ~64 px numa
+     imagem de 512 × 512, fundo transparente.
+   - chat_abas.png: abas Geral / Exp / Grupo / Guild / Mercado / Privado no mesmo estilo (normal e
+     selecionada), para combinar com a moldura.
+   - chat_campo.png: campo de digitar + botão "Enviar" no estilo da moldura, com um espaço logo à
+     direita do Enviar para o botão de Emotes (btn_emotes), que agora fica DENTRO do chat.
+   - Mostrar numa prévia (proposta_chat.png) o chat inteiro montado: abas em cima, mensagens no meio,
+     campo + Enviar + Emotes embaixo, tudo dentro de uma moldura só e harmonioso.
+   Já feito no jogo: Emotes ao lado do Enviar, dentro do chat; Comunidade (👥) no menu da direita.

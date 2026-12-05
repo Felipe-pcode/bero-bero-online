@@ -127,6 +127,7 @@ const DOCK: [Exclude<Panel, null> | 'sentar', string, string][] = [
   ['talentos', '🌀', 'Talentos e classe'],
   ['aventuras', '🏰', 'Masmorra, Torre e Mítica+'],
   ['mapa', '🗺️', 'Mapa'],
+  ['comunidade', '👥', 'Comunidade: amigos e conversa privada'],
   ['sentar', '💤', 'Sentar'],
   ['opcoes', '⚙️', 'Opções'],
 ];
@@ -271,12 +272,12 @@ export class Hud {
         </div>
         <i class="chat-puxar" aria-label="Arraste para mudar o tamanho do chat" data-dica="Arraste para mudar o tamanho (dois cliques: volta ao normal)"></i>
         <div class="msgs"></div>
-        <form class="enviar"><input maxlength="80" placeholder="Escreva no chat…" aria-label="Mensagem"><button>Enviar</button></form>
+        <form class="enviar"><input maxlength="80" placeholder="Escreva no chat…" aria-label="Mensagem"><button>Enviar</button>
+          <div class="dock chat-ic">
+            <button type="button" data-p="emotes" data-dica="Emotes" aria-label="Emotes"><span class="dk-ic" data-ui="btn_emotes">😊</span></button>
+          </div>
+        </form>
       </div>
-      <div class="panel barra interacoes"><div class="dock dock-v">
-        <button data-p="comunidade" data-dica="Comunidade: amigos e conversa privada" aria-label="Comunidade"><span class="dk-ic" data-ui="btn_comunidade">👥</span></button>
-        <button data-p="emotes" data-dica="Emotes" aria-label="Emotes"><span class="dk-ic" data-ui="btn_emotes">😊</span></button>
-      </div></div>
       <div class="panel barra barra-atalhos">
       <div class="auto-grupo${ctx.mapas.find((m) => m.id === ctx.mapaAtual)?.cidade ? ' hidden' : ''}">
         <button class="auto-at" data-dica="Auto-ataque (liga/desliga)" aria-label="Ligar ou desligar o auto-ataque"><span>${uic('ic_auto', '⚔️')}</span><b>AUTO</b></button>
@@ -369,12 +370,7 @@ export class Hud {
         // Tela média: o chat fica um pouco mais estreito para a barra caber embaixo
         this.el.chat.style.maxWidth = Math.max(240, Math.round(menuEsq - bw - 80)) + 'px';
         const rc = this.el.chat.getBoundingClientRect();
-        const inter = this.root.querySelector<HTMLElement>('.interacoes')!;
-        // Botões de interação colados ao chat, com a mesma altura dele
-        inter.style.left = `${Math.round(rc.right + 4)}px`;
-        inter.style.bottom = `${Math.round(H - rc.bottom)}px`;
-        inter.style.height = `${Math.round(rc.height)}px`;
-        const chatDir = rc.right + 4 + inter.offsetWidth + 10;
+        const chatDir = rc.right + 10;
         const x = Math.min(Math.max(W / 2 - bw / 2, chatDir), menuEsq - bw);
         if (x >= chatDir) {
           atalhos.style.left = `${Math.round(x)}px`;
