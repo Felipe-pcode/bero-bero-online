@@ -306,21 +306,41 @@ export class Hud {
       imagemUi: (n) => imagensUi.get(n),
     });
     this.root.querySelector('.atalhos-lugar')!.replaceWith(this.barra.el);
-    // A barra de atalhos fica ao lado da barra do menu (ou em cima dela): mede o menu
+    // Barra de atalhos: no meio, embaixo da tela. Se o chat ou o menu estiverem
+    // no caminho, chega para o lado; se não couber entre os dois, sobe e fica em cima do menu.
     const menu = this.root.querySelector<HTMLElement>('.barra-menu')!;
-    const medirMenu = () => {
-      const r = menu.getBoundingClientRect();
-      this.root.style.setProperty('--menu-w', Math.round(window.innerWidth - r.left + 10) + 'px');
-      this.root.style.setProperty('--menu-h', Math.round(window.innerHeight - r.top + 10) + 'px');
-      // Altura das duas barras juntas (no celular, o chat e os painéis ficam em cima delas)
-      const topo = Math.min(r.top, atalhos.getBoundingClientRect().top);
-      this.root.style.setProperty('--barras-h', Math.round(window.innerHeight - topo + 6) + 'px');
-    };
     const atalhos = this.root.querySelector<HTMLElement>('.barra-atalhos')!;
-    const obs = new ResizeObserver(medirMenu);
+    const posicionar = () => {
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      const rm = menu.getBoundingClientRect();
+      this.root.style.setProperty('--menu-h', Math.round(H - rm.top + 4) + 'px');
+      if (W <= 640) {
+        // Celular: as barras ocupam a largura toda (CSS); o chat fica em cima delas
+        atalhos.style.left = '';
+        atalhos.style.bottom = '';
+      } else {
+        const bw = atalhos.offsetWidth;
+        const chatDir = this.el.chat.getBoundingClientRect().right + 10;
+        const menuEsq = rm.left - 10;
+        const x = Math.min(Math.max(W / 2 - bw / 2, chatDir), menuEsq - bw);
+        if (x >= chatDir) {
+          atalhos.style.left = `${Math.round(x)}px`;
+          atalhos.style.bottom = '10px';
+        } else {
+          atalhos.style.left = `${Math.round(W - 10 - bw)}px`;
+          atalhos.style.bottom = `${Math.round(H - rm.top + 6)}px`;
+        }
+      }
+      const topo = Math.min(rm.top, atalhos.getBoundingClientRect().top);
+      this.root.style.setProperty('--barras-h', Math.round(H - topo + 6) + 'px');
+    };
+    const obs = new ResizeObserver(posicionar);
     obs.observe(menu);
     obs.observe(atalhos);
-    window.addEventListener('resize', medirMenu);
+    obs.observe(this.el.chat);
+    window.addEventListener('resize', posicionar);
+    posicionar();
     this.root.querySelector('.auto-at')!.addEventListener('click', () => this.alternarAuto());
     this.root.querySelector('.auto-cfg')!.addEventListener('click', () => this.configurarAuto());
     this.desenharAuto();
@@ -591,9 +611,10 @@ export class Hud {
         return;
       }
       // Não passa por baixo da barra de atalhos (no celular, a barra fica embaixo do chat)
-      // Barra mais larga que fica na mesma linha do chat (a de atalhos sobe quando a tela é estreita)
-      const barra = Math.max(...[...this.root.querySelectorAll<HTMLElement>('.barra')].filter((b) => b.offsetTop + b.offsetHeight > window.innerHeight - 80).map((b) => b.getBoundingClientRect().left).map((x) => window.innerWidth - x), 0);
-      const livre = window.innerWidth > 640 ? window.innerWidth - barra - 34 : window.innerWidth - 16;
+      // Deixa lugar para a barra de atalhos entre o chat e o menu
+      const menuR = this.root.querySelector<HTMLElement>('.barra-menu')?.getBoundingClientRect();
+      const atW = this.root.querySelector<HTMLElement>('.barra-atalhos')?.offsetWidth ?? 0;
+      const livre = window.innerWidth > 640 && menuR ? menuR.left - atW - 40 : window.innerWidth - 16;
       const maxW = Math.max(240, Math.min(760, livre));
       const maxH = Math.max(60, Math.min(520, window.innerHeight * 0.6));
       this.root.style.setProperty('--chat-w', `${Math.round(Math.min(maxW, Math.max(240, w)))}px`);

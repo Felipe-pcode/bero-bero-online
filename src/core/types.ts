@@ -50,6 +50,8 @@ export interface Personagem {
   atalhos?: (Atalho | null)[];
   /** Tecla de cada espaço da barra (o jogador pode trocar). */
   teclasAtalho?: string[];
+  /** Linhas visíveis da barra de atalhos (1 ou 2, com 6 espaços cada). */
+  linhasAtalho?: number;
   opcoes: {
     /** Vende sozinho o que cair com esta raridade ou menor (null = não vende nada). */
     vendaAuto: Raridade | null;

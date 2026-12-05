@@ -1141,9 +1141,46 @@ button:disabled { opacity: 0.45; }
 .panel.barra { left: auto; bottom: 10px; padding: 6px 8px; display: flex; align-items: center; gap: 6px; }
 .panel.barra-menu { right: 10px; }
 /* Atalhos: ao lado do menu (tela larga) ou em cima dele (tela mais estreita) */
-.panel.barra-atalhos { right: var(--menu-w, 330px); }
-.barra .dock { position: static; display: flex; gap: 4px; }
-.barra .dock button { width: 44px; height: 44px; font-size: 22px; box-shadow: 0 3px 0 rgba(59, 47, 92, 0.2); }
+/* Atalhos: o jogo calcula a posição (no meio, embaixo) */
+.panel.barra-atalhos { left: 50%; }
+.atalhos-caixa { display: flex; align-items: center; gap: 4px; }
+.atalhos-caixa .atalhos { display: grid; grid-template-columns: repeat(6, 42px); gap: 3px; }
+.at-linhas { display: flex; flex-direction: column; gap: 4px; }
+.at-linhas button {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font: 900 14px/1 "Trebuchet MS", Verdana, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--edge);
+  border-radius: 5px;
+}
+.at-linhas button:disabled { opacity: 0.3; cursor: default; }
+.at-linhas [data-dica]::after { left: auto; right: 0; transform: translateY(4px); }
+.at-linhas [data-dica]:hover::after { transform: none; }
+/* Menu da direita: pequeno e unido (os botões encostados, numa faixa só) */
+.panel.barra-menu { padding: 3px 5px; }
+.barra .dock { position: static; display: flex; gap: 0; }
+.barra-menu .dock button,
+.skin-botao .barra-menu .dock button:not(.x) {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 18px;
+  background: none;
+  border: 0;
+  border-image: none;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.barra-menu .dock button + button { border-left: 1px solid rgba(176, 130, 80, 0.35); border-radius: 0; }
+.barra-menu .dock button:hover { background: rgba(255, 214, 150, 0.35); }
+.barra-menu .dock button.on { background: #ffe6f0; transform: none; }
+.barra-menu .dk-ic img { max-width: 27px; max-height: 27px; }
+.barra-menu .badge { top: -6px; right: -4px; min-width: 16px; padding: 0 4px; font-size: 10px; }
 .atalhos { display: flex; gap: 3px; }
 .atalho {
   position: relative;
@@ -1245,19 +1282,15 @@ button:disabled { opacity: 0.45; }
 .auto-mon img { width: 34px; height: 34px; object-fit: contain; }
 .auto-mon small { opacity: 0.7; }
 
-/* Telas mais estreitas: a barra de atalhos sobe e fica em cima da barra do menu */
-@media (max-width: 1360px) {
-  .panel.barra-atalhos { right: 10px; bottom: var(--menu-h, 74px); }
-}
 @media (max-width: 640px) {
-  .panel.barra { left: 8px; right: 8px; padding: 4px; gap: 4px; justify-content: space-between; }
-  .panel.barra-menu { bottom: 8px; }
-  .panel.barra-atalhos { bottom: var(--menu-h, 62px); }
-  .barra .dock { flex: 1; justify-content: space-between; }
-  .atalho { flex: 1 1 0; min-width: 0; width: auto; height: 34px; font-size: 15px; }
-  .atalho .at-ic img { width: 22px; height: 22px; }
-  .barra .atalhos { flex: 1; justify-content: space-between; gap: 2px; }
-  .barra .dock button { width: 40px; height: 40px; }
+  .panel.barra { left: 8px; right: 8px; padding: 4px; gap: 4px; }
+  .panel.barra-menu { bottom: 8px; justify-content: center; }
+  .panel.barra-atalhos { bottom: var(--menu-h, 54px); justify-content: center; }
+  .atalhos-caixa { flex: 1; }
+  .atalhos-caixa .atalhos { flex: 1; grid-template-columns: repeat(6, 1fr); }
+  .atalho { width: auto; height: 38px; font-size: 16px; }
+  .atalho .at-ic img { width: 26px; height: 26px; }
+  .barra .dock { flex: 1; justify-content: space-around; }
   .auto-at { height: 38px; min-width: 44px; }
   .auto-cfg { height: 38px; width: 16px; }
   .chat { bottom: var(--barras-h, 150px); }

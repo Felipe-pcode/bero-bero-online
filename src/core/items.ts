@@ -50,8 +50,10 @@ export function tipoDoItem(d: ItemDef): string | null {
 
 
 /** Preenche campos novos em personagens de saves antigos. */
-/** Teclas da barra de atalhos (padrão): 1 a 9, 0 e -. */
-export const TECLAS_ATALHO = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-'];
+/** Teclas da barra de atalhos (padrão): 1 a 6 na primeira linha; 7, 8, 9, 0, - e = na segunda. */
+export const TECLAS_ATALHO = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='];
+/** Espaços em cada linha da barra de atalhos. */
+export const POR_LINHA = 6;
 
 export function garantirCampos(p: Personagem): void {
   p.mochila ??= [];
@@ -64,15 +66,25 @@ export function garantirCampos(p: Personagem): void {
   p.opcoes.mostrarBarras ??= true;
   p.opcoes.autoAtaque ??= true;
   p.opcoes.naoAtacar ??= {};
-  // Barra de atalhos: começa com as poções e o Sentar
-  p.teclasAtalho ??= [...TECLAS_ATALHO];
+  // Barra de atalhos: começa com as poções e o Sentar, numa linha só
+  p.linhasAtalho ??= 1;
   if (!p.atalhos) {
     p.atalhos = TECLAS_ATALHO.map(() => null);
     p.atalhos[0] = { tipo: 'item', id: 'pocao_pequena' };
     p.atalhos[1] = { tipo: 'item', id: 'pocao_media' };
     p.atalhos[2] = { tipo: 'item', id: 'pocao_grande' };
-    p.atalhos[TECLAS_ATALHO.length - 1] = { tipo: 'acao', id: 'sentar' };
+    p.atalhos[POR_LINHA - 1] = { tipo: 'acao', id: 'sentar' };
   }
+  // Barra antiga (11 espaços, Sentar no "-"): o Sentar vem para a primeira linha
+  if (p.teclasAtalho && p.teclasAtalho.length < TECLAS_ATALHO.length) {
+    const a = p.atalhos;
+    if (a[10]?.tipo === 'acao' && a[10].id === 'sentar' && !a[POR_LINHA - 1]) {
+      a[POR_LINHA - 1] = a[10];
+      a[10] = null;
+    }
+    for (const t of TECLAS_ATALHO) if (p.teclasAtalho.length < TECLAS_ATALHO.length && !p.teclasAtalho.includes(t)) p.teclasAtalho.push(t);
+  }
+  p.teclasAtalho ??= [...TECLAS_ATALHO];
   while (p.atalhos.length < TECLAS_ATALHO.length) p.atalhos.push(null);
   // O preset de atributos saiu do jogo; o automático começa desligado.
   const velho = p as Personagem & { preset?: unknown };

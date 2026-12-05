@@ -1,5 +1,6 @@
 /**
- * BARRA DE ATALHOS (teclas 1 a 9, 0 e -).
+ * BARRA DE ATALHOS: 6 espaços (teclas 1 a 6) e, se o jogador quiser (botão +),
+ * uma segunda linha com mais 6 (7, 8, 9, 0, - e =).
  *
  * Cada espaço guarda uma coisa:
  *  - poção (ou outro consumível): usa na hora
@@ -10,7 +11,7 @@
  * Para mudar: clique com o botão direito num espaço (ou clique num espaço
  * vazio), ou vá em Opções → Barra de atalhos (lá também dá para trocar a tecla).
  */
-import { ITENS, nomeItem, TECLAS_ATALHO } from '../core/items';
+import { ITENS, nomeItem, POR_LINHA, TECLAS_ATALHO } from '../core/items';
 import type { Atalho, ItemInst, Personagem } from '../core/types';
 import { EMOTES, imagemDoEmote } from '../render/emotes';
 import { icone } from './icones';
@@ -47,11 +48,26 @@ const nomeTecla = (k: string) => (k.length === 1 ? k.toUpperCase() : k.replace('
 
 export class BarraAtalhos {
   readonly el: HTMLElement;
+  private grade: HTMLElement;
   private assinatura = '';
+
+  /** Quantos espaços aparecem (uma ou duas linhas). */
+  private get visiveis(): number {
+    return POR_LINHA * (this.ctx.p.linhasAtalho === 2 ? 2 : 1);
+  }
 
   constructor(private ctx: AtalhosCtx) {
     this.el = document.createElement('div');
-    this.el.className = 'atalhos';
+    this.el.className = 'atalhos-caixa';
+    this.el.innerHTML = `<div class="atalhos"></div><div class="at-linhas"><button class="at-mais" data-dica="Mais uma linha de atalhos" aria-label="Mostrar a segunda linha de atalhos">+</button><button class="at-menos" data-dica="Esconder a segunda linha" aria-label="Esconder a segunda linha de atalhos">−</button></div>`;
+    this.grade = this.el.querySelector('.atalhos')!;
+    const linhas = (n: number) => {
+      this.ctx.p.linhasAtalho = n;
+      this.ctx.mudou();
+      this.atualizar();
+    };
+    this.el.querySelector('.at-mais')!.addEventListener('click', () => linhas(2));
+    this.el.querySelector('.at-menos')!.addEventListener('click', () => linhas(1));
     this.el.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-k]');
       if (!b) return;
@@ -71,7 +87,7 @@ export class BarraAtalhos {
       if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return;
       if (this.esperandoTecla !== null) return;
       const k = (this.ctx.p.teclasAtalho ?? TECLAS_ATALHO).indexOf(e.key.toLowerCase());
-      if (k < 0) return;
+      if (k < 0 || k >= this.visiveis) return;
       e.preventDefault();
       this.usar(k);
       const b = this.el.querySelector<HTMLElement>(`[data-k="${k}"]`);
@@ -127,11 +143,15 @@ export class BarraAtalhos {
   atualizar(): void {
     const p = this.ctx.p;
     const teclas = p.teclasAtalho ?? TECLAS_ATALHO;
-    const vis = (p.atalhos ?? []).map((a) => this.visual(a));
+    const vis = (p.atalhos ?? []).slice(0, this.visiveis).map((a) => this.visual(a));
     const ass = JSON.stringify([teclas, vis]);
     if (ass === this.assinatura) return;
     this.assinatura = ass;
-    this.el.innerHTML = vis
+    const duas = this.visiveis > POR_LINHA;
+    this.el.classList.toggle('duas', duas);
+    this.el.querySelector<HTMLButtonElement>('.at-mais')!.disabled = duas;
+    this.el.querySelector<HTMLButtonElement>('.at-menos')!.disabled = !duas;
+    this.grade.innerHTML = vis
       .map(
         (v, k) =>
           `<button class="atalho${v.apagado ? ' apagado' : ''}${v.vestido ? ' vestido' : ''}${p.atalhos![k] ? '' : ' vazio'}" data-k="${k}" data-dica="${v.nome.replace(/"/g, '')}" aria-label="Atalho ${nomeTecla(teclas[k])}: ${v.nome.replace(/"/g, '')}">
@@ -201,7 +221,7 @@ export class BarraAtalhos {
         return `<div class="op-at"><button class="tecla" data-tecla="${k}" title="Trocar a tecla">${nomeTecla(teclas[k])}</button><span class="at-ic">${v.ic}</span><span class="op-nome">${a ? v.nome : '—'}</span><button class="trocar" data-trocar="${k}">Trocar</button></div>`;
       })
       .join('')}</div>
-      <div class="linha-botoes"><button class="wide teclas-padrao">Teclas padrão (1 a -)</button></div>`;
+      <div class="linha-botoes"><button class="wide teclas-padrao">Teclas padrão</button></div>`;
   }
 
   /** Liga os botões da seção de Opções (redesenha chamando "redesenhar"). */
