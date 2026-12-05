@@ -10,6 +10,7 @@ import * as art from './art';
 import type { PixelCanvas } from './pixel';
 import { upscale } from './heroArt';
 import { carregarImagem, carregarPacoteHeroi, carregarVestido, medirCabeca, quadrosDoHeroi, reduzir, tirarFundoERecortar } from './heroPack';
+import { comCache } from './cacheArte';
 import { FEET_Y } from './heroArt';
 import type { Look } from '../core/types';
 import { MONSTROS } from '../core/farm';
@@ -56,14 +57,18 @@ function texturaHD(c: HTMLCanvasElement): Texture {
 async function carregarPorNome(): Promise<void> {
   await Promise.all(
     Object.entries(POR_NOME).map(async ([key, o]) => {
-      const achadas: Texture[] = [];
-      for (let n = 1; n <= o.max; n++) {
-        const img = await carregarImagem(`assets/${o.arquivo}_${n}.png`);
-        if (!img) break;
-        const c = reduzir(tirarFundoERecortar(img), Math.round(o.altura / HERO_PIXEL));
-        achadas.push(texturaHD(c));
-        if (key === 'mob.slime') SLIME_CANVAS.push(c);
-      }
+      // Imagens já reduzidas (guardadas no navegador depois da 1ª vez: mesmos pixels)
+      const prontas = await comCache(`nome:${key}`, async () => {
+        const lista: HTMLCanvasElement[] = [];
+        for (let n = 1; n <= o.max; n++) {
+          const img = await carregarImagem(`assets/${o.arquivo}_${n}.png`);
+          if (!img) break;
+          lista.push(reduzir(tirarFundoERecortar(img), Math.round(o.altura / HERO_PIXEL)));
+        }
+        return lista;
+      });
+      const achadas = prontas.map(texturaHD);
+      if (key === 'mob.slime') SLIME_CANVAS.push(...prontas);
       if (achadas.length) cache.set(key, achadas);
     }),
   );
@@ -115,14 +120,27 @@ const MONSTRO_ANIM = new Map<string, Texture[]>();
 async function carregarMonstros(): Promise<void> {
   await Promise.all(
     Object.values(MONSTROS).map(async (m) => {
+      // Imagens já reduzidas (guardadas no navegador depois da 1ª vez: mesmos pixels)
+      const pronto = await comCache(`monstro:${m.id}`, () => prepararMonstro(m));
+      if (!pronto) return;
+      if (pronto.arte) MONSTRO_ARTE.set(m.id, texturaHD(pronto.arte));
+      if (pronto.painel) MONSTRO_CANVAS.set(m.id, pronto.painel);
+      if (pronto.anim) MONSTRO_ANIM.set(m.id, pronto.anim.map(texturaHD));
+    }),
+  );
+}
+
+/** Recorta e reduz a arte de um monstro (parado, painel e as 4 poses). null se faltar a imagem. */
+async function prepararMonstro(m: (typeof MONSTROS)[string]): Promise<{ arte?: HTMLCanvasElement; painel?: HTMLCanvasElement; anim?: HTMLCanvasElement[] } | null> {
+        const r: { arte?: HTMLCanvasElement; painel?: HTMLCanvasElement; anim?: HTMLCanvasElement[] } = {};
         // Slimes do começo (sem "alturaArte") usam os slime_N.png: só as poses são deles
         if (m.alturaArte) {
           const img = await carregarImagem(`assets/monstros/${m.id}.png`);
-          if (!img) return;
+          if (!img) return null;
           // Para o painel, uma versão um pouco maior (fica nítida no HTML)
           const recorte = tirarFundoERecortar(img, true);
-          MONSTRO_ARTE.set(m.id, texturaHD(reduzir(recorte, Math.round(m.alturaArte / HERO_PIXEL))));
-          MONSTRO_CANVAS.set(m.id, reduzir(recorte, 96));
+          r.arte = reduzir(recorte, Math.round(m.alturaArte / HERO_PIXEL));
+          r.painel = reduzir(recorte, 96);
         }
         const tira = await carregarImagem(`assets/monstros/${m.id}_anim.png`);
         if (tira) {
@@ -136,13 +154,9 @@ async function carregarMonstros(): Promise<void> {
           });
           // Mesma escala em todas: o primeiro quadro tem a altura do monstro
           const alt = (m.alturaArte ?? POR_NOME['mob.slime'].altura) / HERO_PIXEL;
-          MONSTRO_ANIM.set(
-            m.id,
-            partes.map((p) => texturaHD(reduzir(p, Math.max(2, Math.round((alt * p.height) / partes[0].height))))),
-          );
+          r.anim = partes.map((p) => reduzir(p, Math.max(2, Math.round((alt * p.height) / partes[0].height))));
         }
-      }),
-  );
+        return r;
 }
 
 /** Poses desenhadas do monstro (parado, agachado, no ar, machucado), se existirem. */

@@ -21,6 +21,7 @@
  */
 import { ART_H, FEET_Y, drawHeroPixel, POSES } from './heroArt';
 import type { Look } from '../core/types';
+import { comCache } from './cacheArte';
 
 const PASTA = 'assets/personagem/';
 /** Altura do personagem depois de reduzido (em pixels da imagem). */
@@ -251,7 +252,7 @@ export async function carregarPacoteHeroi(): Promise<void> {
     for (let estilo = 0; estilo < 6; estilo++) {
       const nome = `${sexo}_${estilo}`;
       tarefas.push(
-        montarEntrada(nome, (pose) => `${PASTA}${nome}${pose ? '_' + pose : ''}.png`).then((e) => {
+        comCache(`heroi:${nome}`, () => montarEntrada(nome, (pose) => `${PASTA}${nome}${pose ? '_' + pose : ''}.png`)).then((e) => {
           if (e) pack.set(nome, e);
         }),
       );
@@ -739,8 +740,10 @@ const ROUPA_PRONTA = new Map<string, Entrada | null>();
 export function carregarRoupa(classe: string): Promise<boolean> {
   let p = ROUPAS.get(classe);
   if (!p) {
-    p = montarEntrada(`roupa_${classe}`, (pose) =>
-      pose === '' ? `assets/classes/${classe}_frente.png` : POSES_ROUPA.includes(pose) ? `assets/classes/${classe}_${pose}.png` : '',
+    p = comCache(`roupa:${classe}`, () =>
+      montarEntrada(`roupa_${classe}`, (pose) =>
+        pose === '' ? `assets/classes/${classe}_frente.png` : POSES_ROUPA.includes(pose) ? `assets/classes/${classe}_${pose}.png` : '',
+      ),
     ).catch(() => null);
     p.then((e) => ROUPA_PRONTA.set(classe, e));
     ROUPAS.set(classe, p);

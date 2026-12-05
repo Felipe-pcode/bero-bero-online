@@ -10,6 +10,7 @@
  *   public/assets/ui/logo.png       logotipo com o nome do jogo
  */
 import { carregarImagem, tirarFundoERecortar } from '../render/heroPack';
+import { comCache } from '../render/cacheArte';
 import type { FxToggles } from '../render/atmosphere';
 
 export const NOME_DO_JOGO = 'Bero Bero Online';
@@ -42,9 +43,12 @@ export function abrirTitulo(aviso = 'Carregando o mundo…'): Titulo {
   void carregarImagem('assets/ui/abertura.png').then((img) => {
     if (img) root.style.backgroundImage = `url("${img.src}")`;
   });
-  void carregarImagem('assets/ui/logo.png').then((img) => {
-    // Tira o fundo branco do logo (a IA entrega com fundo branco)
-    if (img) root.querySelector(".logo")!.innerHTML = `<img src="${tirarFundoERecortar(img, true).toDataURL()}" alt="${NOME_DO_JOGO}">`;
+  // Tira o fundo branco do logo (a IA entrega com fundo branco). Pronto, fica guardado no navegador (mesmos bytes).
+  void comCache('titulo:logo', async () => {
+    const img = await carregarImagem('assets/ui/logo.png');
+    return img ? await new Promise<Blob | null>((r) => tirarFundoERecortar(img, true).toBlob(r)) : null;
+  }).then((b) => {
+    if (b) root.querySelector(".logo")!.innerHTML = `<img src="${URL.createObjectURL(b)}" alt="${NOME_DO_JOGO}">`;
   });
 
   const menu = root.querySelector<HTMLElement>('.titulo-menu')!;

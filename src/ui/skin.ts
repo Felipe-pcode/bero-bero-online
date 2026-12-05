@@ -19,6 +19,7 @@
  */
 import { carregarImagem, tirarFundoERecortar } from '../render/heroPack';
 import { TALENTOS } from '../core/talentos';
+import { comCache } from '../render/cacheArte';
 
 const PASTA = 'assets/ui/';
 
@@ -46,17 +47,31 @@ function reduzirPara(c: HTMLCanvasElement, lado: number): HTMLCanvasElement {
   return o;
 }
 
+/**
+ * Imagem da interface já recortada e reduzida, como arquivo pronto. Depois da
+ * 1ª vez vem do navegador (src/render/cacheArte.ts), byte a byte igual, sem
+ * baixar nem recortar a imagem grande de novo.
+ */
+function pronta(nome: string, lado: number, recortar = true, tipo = 'image/png', qualidade?: number): Promise<{ url: string; largura: number } | null> {
+  return comCache(`ui:${nome}:${lado}:${recortar ? 1 : 0}:${tipo}:${qualidade ?? ''}`, async () => {
+    const c = await preparar(nome, recortar);
+    if (!c) return null;
+    const r = reduzirPara(c, lado);
+    const arquivo = await new Promise<Blob | null>((res) => r.toBlob(res, tipo, qualidade));
+    return arquivo ? { arquivo, largura: r.width } : null;
+  }).then((p) => (p ? { url: URL.createObjectURL(p.arquivo), largura: p.largura } : null));
+}
+
 const raiz = document.documentElement.style;
 const corpo = document.body.classList;
 
 /** Procura as imagens de interface e liga as que existirem. */
 export async function carregarSkin(): Promise<void> {
   const moldura = async (nome: string, varCss: string, classe: string, lado: number) => {
-    const c = await preparar(nome);
-    if (!c) return;
-    const r = reduzirPara(c, lado);
-    raiz.setProperty(varCss, `url("${r.toDataURL()}")`);
-    raiz.setProperty(`${varCss}-corte`, String(Math.round(r.width * 0.22)));
+    const p = await pronta(nome, lado);
+    if (!p) return;
+    raiz.setProperty(varCss, `url("${p.url}")`);
+    raiz.setProperty(`${varCss}-corte`, String(Math.round(p.largura * 0.22)));
     corpo.add(classe);
   };
   await Promise.all([
@@ -64,15 +79,15 @@ export async function carregarSkin(): Promise<void> {
     moldura('painel', '--skin-painel', 'skin-painel', 360),
     moldura('botao', '--skin-botao', 'skin-botao', 200),
     (async () => {
-      const c = await preparar('moldura_perfil');
-      if (!c) return;
-      raiz.setProperty('--skin-perfil', `url("${reduzirPara(c, 160).toDataURL()}")`);
+      const p = await pronta('moldura_perfil', 160);
+      if (!p) return;
+      raiz.setProperty('--skin-perfil', `url("${p.url}")`);
       corpo.add('skin-perfil');
     })(),
     (async () => {
-      const c = await preparar('mapa_mundo', false);
-      if (!c) return;
-      raiz.setProperty('--skin-mapa', `url("${reduzirPara(c, 1400).toDataURL('image/jpeg', 0.9)}")`);
+      const p = await pronta('mapa_mundo', 1400, false, 'image/jpeg', 0.9);
+      if (!p) return;
+      raiz.setProperty('--skin-mapa', `url("${p.url}")`);
       corpo.add('skin-mapa');
     })(),
   ]);
@@ -147,28 +162,22 @@ export function uic(nome: string, reserva: string, titulo = ''): string {
   return `<i class="uic" data-uic="${nome}"${titulo ? ` title="${titulo}"` : ''}>${reserva}</i>`;
 }
 
-async function urlDe(c: HTMLCanvasElement): Promise<string> {
-  const b = await new Promise<Blob | null>((r) => c.toBlob(r));
-  return b ? URL.createObjectURL(b) : c.toDataURL();
-}
-
 /** Procura os ícones pequenos e as chaves ON/OFF e liga os que existirem (por CSS). */
 async function ligarIconesUi(): Promise<void> {
   const regras: string[] = [];
   await Promise.all(
     Object.keys(ICONES_UI).map(async (nome) => {
-      const c = await preparar(nome);
-      if (!c) return;
-      const r = reduzirPara(c, 96);
-      const url = await urlDe(r);
+      const p = await pronta(nome, 96);
+      if (!p) return;
+      const url = p.url;
       imagensUi.set(nome, url);
       regras.push(`[data-uic="${nome}"]{background:url("${url}") center/contain no-repeat;color:transparent!important;text-indent:200%;}`);
       if (nome === 'ic_zeny') regras.push(`.status .zeny::before{background:url("${url}") center/contain no-repeat;border:0;border-radius:0;width:14px;height:14px;vertical-align:-2px;}`);
     }),
   );
-  const [on, off] = await Promise.all([preparar('chave_on'), preparar('chave_off')]);
+  const [on, off] = await Promise.all([pronta('chave_on', 160), pronta('chave_off', 160)]);
   if (on && off) {
-    const [uOn, uOff] = await Promise.all([urlDe(reduzirPara(on, 160)), urlDe(reduzirPara(off, 160))]);
+    const [uOn, uOff] = [on.url, off.url];
     regras.push(
       `.chave{background:url("${uOff}") center/100% 100% no-repeat!important;border:0!important;width:60px;height:30px;}`,
       `.chave.on{background-image:url("${uOn}")!important;}`,
@@ -196,9 +205,9 @@ export async function iconesDaBarra(raizHud: HTMLElement): Promise<void> {
       const nome = el.dataset.ui!;
       let src = imagensUi.get(nome);
       if (!src) {
-        const c = await preparar(nome);
-        if (!c) return;
-        src = reduzirPara(c, 96).toDataURL();
+        const p = await pronta(nome, 96);
+        if (!p) return;
+        src = p.url;
         imagensUi.set(nome, src);
       }
       el.innerHTML = `<img src="${src}" alt="">`;
