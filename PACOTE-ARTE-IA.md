@@ -217,7 +217,7 @@ Abra uma conversa nova, envie tudo junto e escreva **comece**. Primeiro ela escr
 
 ## Parte 9: um mundo que parece vivo
 
-> **Entregue e instalada (5/12/2026).** As 134 artes estão em `public/assets`. As mãos usam `public/assets/personagem/ancoras-das-maos.json`: o jogo apaga os pontinhos devolvendo a cor original da luva e prende a arma e o escudo no ponto exato. Os mapas em PNG (10 MB cada) não foram usados; o jogo continua com os JPG. As propostas de tela (`proposta_*.png`) estão em `referencias-ui/` para quando os painéis forem refeitos.
+> **Entregue e instalada (5/12/2026).** As 134 artes estão em `public/assets`. As mãos usam `public/assets/personagem/ancoras-das-maos.json`: o jogo apaga os pontinhos devolvendo a cor original da luva e prende a arma e o escudo no ponto exato. Os mapas em PNG (10 MB cada) não foram usados; o jogo continua com os JPG. As propostas de tela (`proposta_*.png`) estão em `referencias-ui/` para quando os painéis forem refeitos. O lote E (mato e bichos voadores) foi **retirado do jogo** depois: destoava dos mapas e as gaivotas piscavam rápido demais.
 
 Use o pacote **`ARTE-PARTE-9.zip`**. Ele tem o **`BRIEFING-PARTE-9.txt`** e duas pastas:
 

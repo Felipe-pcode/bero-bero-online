@@ -20,7 +20,6 @@ import { carregarPintura, loadAssets } from './render/assets';
 import { buildGround, buildPaintedGround, isOnPath, type MapDef } from './render/ground';
 import { toScreen } from './render/iso';
 import { Slime, scatterDecor, updateSway } from './render/entities';
-import { VidaDoMapa } from './render/vida';
 import { Hero } from './render/hero';
 import { Atmosphere } from './render/atmosphere';
 import { Effects } from './render/fx';
@@ -327,14 +326,6 @@ async function start() {
   if (map.cidade) await Cidade.carregarArte(map);
   const cidade = map.cidade ? new Cidade(map, ground, shadows, entities, numbers, world, !!pintura && !recolorir, cenario) : null;
   if (cenario && teste?.get('grade')) ground.addChild(cenario.desenhoDaGrade()); // só para testes: mostra onde se anda
-  // Grama que dobra, bichinhos que voam (se o mapa tiver a arte)
-  const vida = await VidaDoMapa.criar(map.id, cenario, entities, map.semente ?? 1);
-  const corposVivos = (): { x: number; y: number }[] => [
-    h.screenPos,
-    ...slimes.filter((s) => s.alive).map((s) => s.screenPos),
-    ...(bots?.corpos ?? []).map((b) => b.screenPos),
-    ...(cidade?.npcs ?? []).map((n) => n.hero.screenPos),
-  ];
   const bots = map.area && !map.cidade ? new Aventureiros(map, 4, shadows, entities, numbers, world, battle, slimes, fx) : null;
 
   // Minimapa: um retrato pequeno do chão + pontos (você, monstros, Mini Boss, aventureiros, moradores)
@@ -623,7 +614,6 @@ async function start() {
       h.update(dt);
       colidir(antes, comTeclas);
       pisar(h, h.screenPos, h.moving);
-      vida.update(dt, corposVivos(), { x: camX, y: camY });
       cenario?.atualizarFrentes([h.screenPos, ...cidade.npcs.map((n) => n.hero.screenPos)], dt);
       const saida = cenario?.saidaEm(h.i, h.j);
       if (saida && !saindo) {
@@ -679,7 +669,6 @@ async function start() {
     bots?.update(gdt);
     pisar(h, h.screenPos, h.moving);
     for (const b of bots?.corpos ?? []) pisar(b, b.screenPos, b.moving);
-    vida.update(dt, corposVivos(), { x: camX, y: camY });
     const s = statusDoJogador(p);
     const m = farm.monstro;
     battle.mostrarBarras = p.opcoes.mostrarBarras;
