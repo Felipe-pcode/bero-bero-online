@@ -33,7 +33,7 @@ import { MONSTROS } from '../core/farm';
 import { carregarIcones, icone } from './icones';
 import { retratoDoMonstro } from '../render/assets';
 import { retratoDoHeroi } from '../render/heroPack';
-import { iconesDaBarra, imagensUi } from './skin';
+import { iconesDaBarra, imagensUi, uic } from './skin';
 import { BarraAtalhos } from './atalhos';
 import { gravar, ler } from '../game/armazem';
 import type { ResumoOffline } from '../core/offline';
@@ -45,6 +45,8 @@ import type { EstadoFarm } from '../core/farm';
 import type { Atmosphere, FxToggles } from '../render/atmosphere';
 import { EMOTES, imagemDoEmote, type EmoteId } from '../render/emotes';
 
+/** Emoji de reserva de cada atributo (troca por assets/ui/attr_<atributo>.png quando existir). */
+const ATTR_EMOJI: Record<Atributo, string> = { FOR: '✊', VIT: '❤️', AGI: '🪶', DES: '🎯', INT: '📘', SOR: '🍀' };
 const ATTR_INFO: Record<Atributo, [string, string]> = {
   FOR: ['Força', 'Ataque físico'],
   VIT: ['Vitalidade', 'Vida e defesa'],
@@ -166,6 +168,9 @@ const pct = (n: number) => `${(n * 100).toFixed(n < 0.1 ? 1 : 0)}%`;
 
 /** Coroa: PRATA = Mini Boss, OURO = Boss (no futuro). */
 export function coroa(tipo: 'prata' | 'ouro', titulo = tipo === 'prata' ? 'Mini Boss' : 'Boss'): string {
+  return uic(`coroa_${tipo}`, coroaSvg(tipo, titulo), titulo);
+}
+function coroaSvg(tipo: 'prata' | 'ouro', titulo: string): string {
   const [a, b, c] = tipo === 'prata' ? ['#ffffff', '#c9d2e0', '#7d879a'] : ['#fff6b0', '#ffd84a', '#b07a12'];
   const g = `cg-${tipo}`;
   return `<svg class="coroa-svg ${tipo}" viewBox="0 0 24 18" role="img" aria-label="${titulo}"><title>${titulo}</title><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><path d="M2 6 L7 10 L12 2 L17 10 L22 6 L20 15 H4 Z" fill="url(#${g})" stroke="#3b2f5c" stroke-width="1.3" stroke-linejoin="round"/><rect x="4" y="14" width="16" height="3" rx="1" fill="url(#${g})" stroke="#3b2f5c" stroke-width="1.2"/><circle cx="12" cy="10" r="1.6" fill="${tipo === 'prata' ? '#8fd0ff' : '#ff6f8f'}"/></svg>`;
@@ -240,7 +245,7 @@ export class Hud {
       </div>
       <div class="panel barra barra-atalhos">
       <div class="auto-grupo${ctx.mapas.find((m) => m.id === ctx.mapaAtual)?.cidade ? ' hidden' : ''}">
-        <button class="auto-at" data-dica="Auto-ataque (liga/desliga)" aria-label="Ligar ou desligar o auto-ataque"><span>⚔️</span><b>AUTO</b></button>
+        <button class="auto-at" data-dica="Auto-ataque (liga/desliga)" aria-label="Ligar ou desligar o auto-ataque"><span>${uic('ic_auto', '⚔️')}</span><b>AUTO</b></button>
         <button class="auto-cfg" data-dica="Quais monstros atacar neste mapa" aria-label="Escolher quais monstros atacar">▾</button>
       </div>
       <div class="atalhos-lugar"></div>
@@ -382,7 +387,7 @@ export class Hud {
     this.el.mini.innerHTML = `
       <div class="mm-mapa" style="aspect-ratio:${prop}">
         <canvas class="mm-canvas"></canvas>
-        <button class="mm-abrir" data-dica="Mapa do mundo" aria-label="Abrir o mapa do mundo">🗺️</button>
+        <button class="mm-abrir" data-dica="Mapa do mundo" aria-label="Abrir o mapa do mundo">${uic('ic_mundo', '🗺️')}</button>
         <span class="mm-aviso hidden"></span>
       </div>
       <div class="mm-topo">
@@ -393,9 +398,9 @@ export class Hud {
         <button class="mm-seta" data-ir="${prox?.id ?? ''}" ${prox ? '' : 'disabled'} data-dica="${prox ? `Ir para: ${prox.nome}` : 'Em breve'}" aria-label="Próximo mapa">▶</button>
       </div>
       <div class="mm-icones">
-        <button class="mm-ic mm-xp" data-dica="Analisador de XP (toque para ver)" aria-label="Analisador de XP"><span>📈</span><b class="xph">0/h</b></button>
-        <span class="mm-ic" data-dica="Ping (tempo de resposta do servidor)"><span>📶</span><b class="ping">… ms</b></span>
-        <span class="mm-ic" data-dica="Hora do servidor (Brasília): os eventos seguem este relógio"><span>🕒</span><b class="hora"></b></span>
+        <button class="mm-ic mm-xp" data-dica="Analisador de XP (toque para ver)" aria-label="Analisador de XP"><span>${uic('ic_xp', '📈')}</span><b class="xph">0/h</b></button>
+        <span class="mm-ic" data-dica="Ping (tempo de resposta do servidor)"><span>${uic('ic_ping', '📶')}</span><b class="ping">… ms</b></span>
+        <span class="mm-ic" data-dica="Hora do servidor (Brasília): os eventos seguem este relógio"><span>${uic('ic_relogio', '🕒')}</span><b class="hora"></b></span>
       </div>
       <div class="mm-xp-card hidden">
         <div><span>XP neste mapa</span><b class="xp-total">0</b></div>
@@ -514,12 +519,12 @@ export class Hud {
     const ctx = this.ctx;
     const acoes: [string, () => void][] = [];
     const fechar = () => this.el.modal.classList.add('hidden');
-    if (def.papel === 'loja' || def.papel === 'armas') acoes.push([def.papel === 'loja' ? '🧪 Ver a loja' : '⚔️ Ver armas e escudos', () => { fechar(); if (this.open !== 'loja') this.toggle('loja'); }]);
+    if (def.papel === 'loja' || def.papel === 'armas') acoes.push([def.papel === 'loja' ? `${uic('ic_loja', '🧪')} Ver a loja` : `${uic('ic_armas', '⚔️')} Ver armas e escudos`, () => { fechar(); if (this.open !== 'loja') this.toggle('loja'); }]);
     if (def.papel === 'inn')
-      acoes.push(['🛏️ Descansar (grátis)', () => { ctx.onDescansar?.(); this.log('Você descansou na Pousada do Sol: vida cheia!', 'info'); fechar(); }]);
+      acoes.push([`${uic('ic_descansar', '🛏️')} Descansar (grátis)`, () => { ctx.onDescansar?.(); this.log('Você descansou na Pousada do Sol: vida cheia!', 'info'); fechar(); }]);
     if (def.papel === 'viagem')
-      ctx.mapas.filter((m) => !m.cidade).forEach((m) => acoes.push([`🐴 ${m.nome} (Nv. ${m.nivelRecomendado})`, () => ctx.onViajar(m.id)]));
-    if (def.papel === 'caca') acoes.push(['📜 Ver o quadro de caça', () => { this.log('Quadro de caça: os primeiros pedidos chegam em breve!', 'info'); fechar(); }]);
+      ctx.mapas.filter((m) => !m.cidade).forEach((m) => acoes.push([`${uic('ic_viajar', '🐴')} ${m.nome} (Nv. ${m.nivelRecomendado})`, () => ctx.onViajar(m.id)]));
+    if (def.papel === 'caca') acoes.push([`${uic('ic_quadro', '📜')} Ver o quadro de caça`, () => { this.log('Quadro de caça: os primeiros pedidos chegam em breve!', 'info'); fechar(); }]);
     acoes.push(['Tchau!', fechar]);
     this.el.modal.innerHTML = `
       <div class="modal-card npc-dialogo">
@@ -727,7 +732,11 @@ export class Hud {
       p.nivelTalento >= B.nivelTalentoMaximo ? 'Talento máximo' : `Talento ${pct(p.xpTalento / tMax)}`,
     );
     this.el.zeny.textContent = `${fmt(p.zeny)} zeny`;
-    this.el.poder.textContent = `⚡ ${fmt(pontosDePoder(p))} de Poder`;
+    const poder = `${fmt(pontosDePoder(p))} de Poder`;
+    if (this.el.poder.dataset.v !== poder) {
+      this.el.poder.dataset.v = poder;
+      this.el.poder.innerHTML = `${uic('ic_poder', '⚡')} ${poder}`;
+    }
     const nova = p.mochila.filter((i) => !i.identificado).length;
     this.el.bag.textContent = nova ? String(nova) : '';
     this.el.bag.classList.toggle('hidden', !nova);
@@ -809,7 +818,7 @@ export class Hud {
         ${ATRIBUTOS.map(
           (a) => `
           <div class="attr" data-a="${a}">
-            <div class="attr-name"><b>${a}</b> ${ATTR_INFO[a][0]}<small>${ATTR_INFO[a][1]}</small></div>
+            <div class="attr-name">${uic(`attr_${a.toLowerCase()}`, ATTR_EMOJI[a])}<b>${a}</b> ${ATTR_INFO[a][0]}<small>${ATTR_INFO[a][1]}</small></div>
             <div class="attr-val"></div>
             <button class="plus" aria-label="Colocar ponto em ${a}">+</button>
           </div>`,
@@ -1100,7 +1109,7 @@ export class Hud {
     if (!it) return `<div class="slot vazio ${extra}"></div>`;
     const d = ITENS[it.id];
     return `<button class="slot r-${d.raridade} ${it.identificado ? '' : 'nid'} ${this.selecionado === it.uid ? 'sel' : ''} ${extra}" data-uid="${it.uid}" title="${nomeItem(it)}">
-      <span>${it.identificado ? icone(it.id) : '❓'}</span>${it.refino ? `<i>+${it.refino}</i>` : ''}<em class="cad${it.travado ? ' on' : ''}" data-lock="${it.uid}" title="${it.travado ? 'Travado: não pode ser vendido. Toque para destravar.' : 'Toque para travar (não vende por engano)'}">${it.travado ? '🔒' : '🔓'}</em></button>`;
+      <span>${it.identificado ? icone(it.id) : uic('ic_desconhecido', '❓')}</span>${it.refino ? `<i>+${it.refino}</i>` : ''}<em class="cad${it.travado ? ' on' : ''}" data-lock="${it.uid}" title="${it.travado ? 'Travado: não pode ser vendido. Toque para destravar.' : 'Toque para travar (não vende por engano)'}">${it.travado ? uic('cadeado_fechado', '🔒') : uic('cadeado_aberto', '🔓')}</em></button>`;
   }
 
   private linhasBonus(b: Bonus | undefined, comparar?: Bonus): string {
@@ -1126,7 +1135,7 @@ export class Hud {
     if (!it.identificado) {
       const velas = p.estoque[ID_VELA] ?? 0;
       return `<div class="detalhe r-${d.raridade}">
-        <h3>❓ ${nomeItem(it)}</h3>
+        <h3>${uic('ic_desconhecido', '❓')} ${nomeItem(it)}</h3>
         <p class="help">Um item ${NOME_RARIDADE[d.raridade].toLowerCase()} coberto de névoa. Acenda uma <b>Vela da Verdade</b> para descobrir o que é. (Você tem ${velas}.)</p>
         <div class="acoes">
           <button class="acao identificar" ${velas ? '' : 'disabled'}>🕯️ Identificar</button>
@@ -1138,7 +1147,7 @@ export class Hud {
     const motivo = vestido ? null : motivoNaoEquipa(p, it);
     const tipo = d.arma ? ARMA_NOME[d.arma] : d.encaixe === 'acessorio' ? 'Acessório' : NOME_ENCAIXE[d.encaixe as Encaixe];
     return `<div class="detalhe r-${d.raridade}">
-      <h3>${it.identificado ? icone(it.id) : '❓'} ${nomeItem(it)}</h3>
+      <h3>${it.identificado ? icone(it.id) : uic('ic_desconhecido', '❓')} ${nomeItem(it)}</h3>
       <div class="sub"><span class="r-${d.raridade}">${NOME_RARIDADE[d.raridade]}</span> · ${tipo} · Nível ${d.nivelMin ?? 1}</div>
       ${d.descricao ? `<p class="help">${d.descricao}</p>` : ''}
       <div class="derived">${this.linhasBonus(d.bonus, atual ? ITENS[atual.id].bonus : vestido ? undefined : {})}</div>
@@ -1146,7 +1155,7 @@ export class Hud {
       ${motivo ? `<p class="aviso">${motivo}</p>` : ''}
       <div class="acoes">
         ${vestido ? `<button class="acao tirar">Tirar</button>` : `<button class="acao equipar" ${motivo ? 'disabled' : ''}>Equipar</button>${this.botaoVender(it)}`}
-        <button class="acao travar">${it.travado ? '🔓 Destravar' : '🔒 Travar'}</button>
+        <button class="acao travar">${it.travado ? `${uic('cadeado_aberto', '🔓')} Destravar` : `${uic('cadeado_fechado', '🔒')} Travar`}</button>
       </div></div>`;
   }
 
@@ -1162,7 +1171,7 @@ export class Hud {
   }
 
   private botaoVender(it: ItemInst): string {
-    return it.travado ? `<button class="acao vender" disabled>🔒 Travado</button>` : `<button class="acao vender">Vender (${precoVenda(it)} z)</button>`;
+    return it.travado ? `<button class="acao vender" disabled>${uic('cadeado_fechado', '🔒')} Travado</button>` : `<button class="acao vender">Vender (${precoVenda(it)} z)</button>`;
   }
 
   private renderMochila(): void {
@@ -1177,9 +1186,9 @@ export class Hud {
     this.el.sheet.innerHTML = `
       ${this.sheetHeader(`Mochila <small>${p.mochila.length}/${B.mochila.espacos}</small>`)}
       <div class="equipados">
-        ${ENCAIXES.map((k) => `<div class="eq"><small>${NOME_ENCAIXE[k]}</small>${this.iconeItem(p.equipado[k])}</div>`).join('')}
+        ${ENCAIXES.map((k) => `<div class="eq"><small>${NOME_ENCAIXE[k]}</small>${p.equipado[k] ? this.iconeItem(p.equipado[k]) : `<div class="slot vazio">${uic(`silh_${k.replace(/d$/, '')}`, '')}</div>`}</div>`).join('')}
       </div>
-      <div class="poder-linha">⚡ ${fmt(pontosDePoder(p))} de Poder</div>
+      <div class="poder-linha">${uic('ic_poder', '⚡')} ${fmt(pontosDePoder(p))} de Poder</div>
       ${naMochila || vestido ? this.detalhe((naMochila ?? vestido)!, vestidoSlot) : '<p class="help">Toque num item para ver, equipar ou vender.</p>'}
       <h3>Equipamentos</h3>
       <div class="grade">${ordem.map((it) => this.iconeItem(it)).join('') || '<p class="help">Vazia. Os itens caem dos monstros.</p>'}</div>
@@ -1192,7 +1201,7 @@ export class Hud {
           })
           .join('') || '<p class="help">Nada ainda.</p>'
       }</div>
-      ${frag ? `<button class="wide juntar" ${frag >= B.loot.fragmentosParaMitico ? '' : 'disabled'}>✨ Juntar ${B.loot.fragmentosParaMitico} fragmentos num item mítico (${frag}/${B.loot.fragmentosParaMitico})</button>` : ''}
+      ${frag ? `<button class="wide juntar" ${frag >= B.loot.fragmentosParaMitico ? '' : 'disabled'}>${uic('ic_fragmento', '✨')} Juntar ${B.loot.fragmentosParaMitico} fragmentos num item mítico (${frag}/${B.loot.fragmentosParaMitico})</button>` : ''}
       <h3>Automático</h3>
       <div class="linha-chave" title="Ligado: sempre veste os itens que dão MAIS Poder (quando cai item novo ou você sobe de nível). Desligado: você escolhe o que vestir.">
         <span>Auto-equipar (mais ⚡ Poder)</span>${chave(p.opcoes.autoEquipar, 'auto-eq')}
@@ -1203,7 +1212,7 @@ export class Hud {
           <option value="comum">Comuns</option>
           <option value="incomum">Comuns e incomuns</option>
         </select></label>
-      <p class="help">Se a mochila encher, o que cair é vendido sozinho de qualquer jeito. Itens com 🔒 nunca são vendidos.</p>
+      <p class="help">Se a mochila encher, o que cair é vendido sozinho de qualquer jeito. Itens com ${uic('cadeado_fechado', '🔒')} nunca são vendidos.</p>
       <label class="linha">Usar poção quando a vida ficar abaixo de:
         <select class="pocao-auto">
           ${[0, 0.25, 0.35, 0.5, 0.7].map((v) => `<option value="${v}">${v ? `${v * 100}%` : 'Nunca'}</option>`).join('')}
@@ -1386,7 +1395,7 @@ export class Hud {
         <div><b>Região ${regiao.numero} · ${regiao.nome}</b><small>Mapas ${(regiao.numero - 1) * MAPAS_POR_REGIAO + 1} a ${regiao.numero * MAPAS_POR_REGIAO} · Mini Boss no 5º mapa</small></div>
         <button class="reg-seta" data-r="${regiao.numero}" ${regiao.numero < nReg ? '' : 'disabled'} aria-label="Próxima região">▶</button>
       </div>
-      ${regiao.numero === 1 ? mapas.filter((q) => q.cidade).map((c) => `<button class="no no-cidade ${c.id === this.ctx.mapaAtual ? 'aqui' : ''} ${c.id === this.mapaVisto ? 'sel' : ''}" data-id="${c.id}">🏘️ <b>${c.nome}</b><small>Cidade: lojas, pousada e quadro de caça · o caminho começa aqui</small>${c.id === this.ctx.mapaAtual ? '<i class="voce">Você</i>' : ''}</button>`).join('') : ''}
+      ${regiao.numero === 1 ? mapas.filter((q) => q.cidade).map((c) => `<button class="no no-cidade ${c.id === this.ctx.mapaAtual ? 'aqui' : ''} ${c.id === this.mapaVisto ? 'sel' : ''}" data-id="${c.id}">${uic('ic_cidade', '🏘️')} <b>${c.nome}</b><small>Cidade: lojas, pousada e quadro de caça · o caminho começa aqui</small>${c.id === this.ctx.mapaAtual ? '<i class="voce">Você</i>' : ''}</button>`).join('') : ''}
       ${regiao.numero === nReg ? `<p class="reg-breve">Depois daqui: <b>Região ${nReg + 1}</b> — em breve, com mapas de Boss para farmar em grupo.</p>` : ''}`;
     const m = mapas.find((mm) => mm.id === this.mapaVisto) ?? mapas[0];
     const aqui = m.id === this.ctx.mapaAtual;

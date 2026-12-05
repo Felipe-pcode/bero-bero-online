@@ -215,4 +215,27 @@ Abra uma conversa nova, envie tudo junto e escreva **comece**. Primeiro ela escr
 
 **Situação:** completa (itens 1–70) e no jogo. Mapas refeitos e cidade em JPG, 8 NPCs e 4 retratos, 16 emotes, peças de interface, e F_0/M_0 de costas (andando e parados) com as poses de golpe e de arco. As propostas de tela e a revisão da interface ficaram em `referencias-ui/`, para refazer os painéis depois.
 
-**Depois da Parte 8 (Parte 9):** as mesmas costas e poses de ataque para os outros 10 personagens e para as outras famílias de arma (espada de uma mão/maça, adaga, cajado, escudo), e o "kit por região" para os mapas grandes (texturas de chão que se repetem, objetos soltos e marcos de cada mapa). Está descrito no fim do `BRIEFING-PARTE-8.txt` (seção 12).
+## Parte 9: um mundo que parece vivo
+
+Use o pacote **`ARTE-PARTE-9.zip`**. Ele tem o **`BRIEFING-PARTE-9.txt`** e duas pastas:
+
+- **`1-enviar-junto`**: 9 imagens. Envie junto com o `.txt` logo no começo.
+- **`2-enviar-quando-pedir`**: todo o resto (personagens, NPCs, monstros, mapas). São muitas imagens para mandar de uma vez, então a IA vai pedir cada arquivo na hora em que precisar ("Me envie o arquivo personagem/F_1_andar.png"). É só mandar esse.
+
+Abra uma conversa nova, envie o `.txt` e as 9 imagens, e escreva **comece**. São 134 imagens em 5 lotes:
+
+| Lote | O que tem | Imagens |
+|---|---|---|
+| A | todos os ícones que ainda eram emoji ou desenho meu (moeda zeny, Poder, mapa do mundo, auto-ataque, item não identificado, botões do NPC, atributos, silhuetas dos espaços vazios), o balão de conversa do NPC e os **5 cursores** | 1–34 |
+| B | **arma e escudo de verdade nas mãos**: pontinhos nas mãos das caminhadas, costas dos outros 10 personagens e os 9 itens de cabeça vistos de costas | 35–79 |
+| C | **NPCs com vida**: respirar, piscar e um gesto do trabalho de cada um; o Pipo andando; 4 retratos que faltavam | 80–92 |
+| D | **monstros com vida**: parado, agachado, no ar e machucado, para os 16 | 93–108 |
+| E | **grama que dobra** quando alguém passa e **bichinhos que voam** (borboletas, vagalume, gaivota, libélula, abelha…), por mapa | 109–134 |
+
+**Testes no meio:** a IA para nas imagens 35 (caminhada da F_0 com os pontinhos), 80 (ferreiro com vida), 93 (slime com poses) e 109 (primeiro tufo de grama) para você testar no jogo antes de seguir.
+
+**O truque dos pontinhos:** em cada pose, a IA pinta um ponto **magenta** no punho da arma e um **ciano** no punho do escudo. O jogo acha os pontos, apaga e prende a arma e o escudo ali em todo quadro. Assim eles acompanham a mão quando o personagem anda, e um conjunto de poses serve para as 57 armas e os 8 escudos. Nas imagens que já existem, a IA **não redesenha**: só acrescenta os pontos.
+
+**O jogo já está pronto para receber tudo:** basta colocar na pasta e recarregar. O que faltar continua como está hoje.
+
+**Depois (Parte 10):** poses de ataque para os outros 10 personagens e para as outras armas (espada de uma mão, maça, adaga, cajado, defesa com escudo), água e luz animadas por cima dos mapas (cachoeira, ondas, fonte), o "kit por região" e os painéis redesenhados a partir das propostas da Parte 8.

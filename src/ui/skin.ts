@@ -10,6 +10,9 @@
  *   btn_atributos.png, btn_mochila.png, btn_loja.png, btn_mapa.png,
  *   btn_emotes.png, btn_sentar.png, btn_opcoes.png   ícones da barra de baixo
  *   (abertura.png e logo.png: ver titulo.ts)
+ *   ic_*.png, coroa_*.png, cadeado_*.png   ícones pequenos (ver ICONES_UI); cada um
+ *                       troca sozinho o emoji que estiver no lugar dele
+ *   chave_on.png, chave_off.png   chave liga/desliga das opções
  *
  * As molduras usam "9 fatias": os cantos ficam como estão e as bordas esticam,
  * então servem para painéis de qualquer tamanho.
@@ -56,6 +59,7 @@ export async function carregarSkin(): Promise<void> {
     corpo.add(classe);
   };
   await Promise.all([
+    ligarIconesUi(),
     moldura('painel', '--skin-painel', 'skin-painel', 360),
     moldura('botao', '--skin-botao', 'skin-botao', 200),
     (async () => {
@@ -71,6 +75,90 @@ export async function carregarSkin(): Promise<void> {
       corpo.add('skin-mapa');
     })(),
   ]);
+}
+
+/**
+ * Ícones pequenos da interface. No HTML, cada um é escrito com uic(nome, emoji):
+ * enquanto a imagem não existir aparece o emoji; quando assets/ui/<nome>.png
+ * existir, a imagem entra no lugar sozinha (mesmo em telas já abertas).
+ */
+export const ICONES_UI: Record<string, string> = {
+  ic_xp: 'analisador de XP (pergaminho com seta subindo)',
+  ic_ping: 'ping (barrinhas de sinal)',
+  ic_relogio: 'hora do servidor (relógio de bolso)',
+  ic_zeny: 'moeda zeny',
+  ic_poder: 'Pontos de Poder',
+  ic_mundo: 'botão do mapa do mundo, no minimapa',
+  ic_auto: 'auto-ataque',
+  ic_habilidade: 'habilidade (espaço vazio da barra)',
+  ic_desconhecido: 'item não identificado',
+  ic_loja: 'ver a loja (diálogo do NPC)',
+  ic_armas: 'ver armas e escudos (diálogo do NPC)',
+  ic_descansar: 'descansar na pousada',
+  ic_viajar: 'viajar de carruagem',
+  ic_quadro: 'quadro de caça',
+  ic_cidade: 'a cidade no mapa do mundo',
+  ic_fragmento: 'fragmento mítico / brilho',
+  coroa_prata: 'coroa de prata (Mini Boss)',
+  coroa_ouro: 'coroa de ouro (Boss)',
+  cadeado_fechado: 'item travado',
+  cadeado_aberto: 'item destravado',
+  attr_for: 'Força (punho)',
+  attr_vit: 'Vitalidade (coração)',
+  attr_agi: 'Agilidade (pena)',
+  attr_des: 'Destreza (alvo)',
+  attr_int: 'Inteligência (livro)',
+  attr_sor: 'Sorte (trevo)',
+  silh_arma: 'espaço vazio: arma',
+  silh_secundaria: 'espaço vazio: escudo / mão secundária',
+  silh_cabeca: 'espaço vazio: cabeça',
+  silh_corpo: 'espaço vazio: armadura',
+  silh_capa: 'espaço vazio: capa',
+  silh_botas: 'espaço vazio: botas',
+  silh_acessorio: 'espaço vazio: acessório (anel)',
+};
+
+/** Ícone pequeno: <i> com o emoji de reserva, trocado pela imagem quando ela existir. */
+export function uic(nome: string, reserva: string, titulo = ''): string {
+  return `<i class="uic" data-uic="${nome}"${titulo ? ` title="${titulo}"` : ''}>${reserva}</i>`;
+}
+
+async function urlDe(c: HTMLCanvasElement): Promise<string> {
+  const b = await new Promise<Blob | null>((r) => c.toBlob(r));
+  return b ? URL.createObjectURL(b) : c.toDataURL();
+}
+
+/** Procura os ícones pequenos e as chaves ON/OFF e liga os que existirem (por CSS). */
+async function ligarIconesUi(): Promise<void> {
+  const regras: string[] = [];
+  await Promise.all(
+    Object.keys(ICONES_UI).map(async (nome) => {
+      const c = await preparar(nome);
+      if (!c) return;
+      const r = reduzirPara(c, 96);
+      const url = await urlDe(r);
+      imagensUi.set(nome, url);
+      regras.push(`[data-uic="${nome}"]{background:url("${url}") center/contain no-repeat;color:transparent!important;text-indent:200%;}`);
+      if (nome === 'ic_zeny') regras.push(`.status .zeny::before{background:url("${url}") center/contain no-repeat;border:0;border-radius:0;width:14px;height:14px;vertical-align:-2px;}`);
+    }),
+  );
+  const [on, off] = await Promise.all([preparar('chave_on'), preparar('chave_off')]);
+  if (on && off) {
+    const [uOn, uOff] = await Promise.all([urlDe(reduzirPara(on, 160)), urlDe(reduzirPara(off, 160))]);
+    regras.push(
+      `.chave{background:url("${uOff}") center/100% 100% no-repeat!important;border:0!important;width:60px;height:30px;}`,
+      `.chave.on{background-image:url("${uOn}")!important;}`,
+      `.chave i,.chave b{display:none;}`,
+      // As caixinhas de marcar dos painéis viram a mesma chave, menor
+      `.sheet input[type=checkbox],.modal input[type=checkbox]{appearance:none;-webkit-appearance:none;width:40px;height:20px;flex:none;margin:0 8px 0 0;border:0;vertical-align:middle;background:url("${uOff}") center/100% 100% no-repeat;}`,
+      `.sheet input[type=checkbox]:checked,.modal input[type=checkbox]:checked{background-image:url("${uOn}");}`,
+    );
+  }
+  if (!regras.length) return;
+  const st = document.createElement('style');
+  st.id = 'icones-ui';
+  st.textContent = regras.join('\n');
+  document.head.appendChild(st);
 }
 
 /** Imagens dos botões da barra já prontas (nome → imagem), para reaproveitar na barra de atalhos. */

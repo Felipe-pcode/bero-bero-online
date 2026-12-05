@@ -5,7 +5,7 @@
  */
 import { Container, Sprite, Texture } from 'pixi.js';
 import { Rng } from '../core/rng';
-import { arteDoMonstro, tex } from './assets';
+import { arteDoMonstro, tex, posesDoMonstro } from './assets';
 import { MONSTROS } from '../core/farm';
 import { toScreen } from './iso';
 import { isOnPath, type MapDef } from './ground';
@@ -206,12 +206,14 @@ function tamanhoDe(id: string): number {
 }
 
 function tintaDe(id: string): number {
-  if (arteDoMonstro(id)) return 0xffffff; // arte própria já vem com as cores certas
+  if (arteDoMonstro(id) || posesDoMonstro(id)) return 0xffffff; // arte própria já vem com as cores certas
   const t = MONSTROS[id]?.tinta;
   return t ? parseInt(t.slice(1), 16) : 0xffffff;
 }
 
 export class Slime extends Walker {
+  /** Avisa quando o monstro pousa de um pulo (para a poeira do chão). */
+  static aoPousar: ((x: number, y: number, forca: number) => void) | null = null;
   private sombra = 18;
   /** Cor provisória do monstro (até ele ter arte própria). */
   private tinta = 0xffffff;
@@ -313,6 +315,8 @@ export class Slime extends Walker {
       if (this.dieT >= 0) {
         this.dieT += dt;
         const p = Math.min(1, this.dieT / 0.4);
+        const poses = posesDoMonstro(this.monsterId);
+        if (poses) this.sprite.texture = poses[3];
         this.sprite.scale.set(sign * (1 + p * 0.7) * this.tamanho, (1 - p * 0.85) * this.tamanho);
         this.sprite.alpha = 1 - p;
         this.shadow.alpha = 0.38 * (1 - p);
@@ -336,6 +340,8 @@ export class Slime extends Walker {
       if (p >= 1) {
         this.hopT = -1;
         this.squash = 1;
+        const q = this.screenPos;
+        Slime.aoPousar?.(q.x, q.y, 1.5 * this.tamanho);
         this.wait = this.rng.range(0.6, 2.8);
       }
     } else {
@@ -359,7 +365,18 @@ export class Slime extends Walker {
     this.squash *= Math.pow(0.0005, dt);
     const breath = this.frozen ? Math.sin(performance.now() / 180) * 0.05 : 0;
     const k = grow * this.tamanho;
-    this.sprite.scale.set(sign * (1 + this.squash * 0.22) * k, (1 - this.squash * 0.2 + breath) * k);
+    // Poses desenhadas (se houver): agacha antes e depois do pulo, estica no ar, faz careta ao apanhar
+    const poses = posesDoMonstro(this.monsterId);
+    let amassa = this.squash;
+    if (poses) {
+      let q = 0;
+      if (this.hitFlash > 0) q = 3;
+      else if (this.hopT >= 0) q = this.hopT < 0.1 ? 1 : 2;
+      else if (this.squash > 0.45) q = 1;
+      this.sprite.texture = poses[q];
+      amassa *= 0.35; // o desenho já amassa; o código só dá o toque final
+    }
+    this.sprite.scale.set(sign * (1 + amassa * 0.22) * k, (1 - amassa * 0.2 + breath) * k);
     this.sprite.alpha = grow;
     this.shadow.alpha = 0.38 * grow;
     this.hitFlash = Math.max(0, this.hitFlash - dt);

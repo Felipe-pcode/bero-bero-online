@@ -16,7 +16,7 @@
  * Quem decide QUANDO atacar é o motor (core). Aqui só tem o "como".
  */
 import { Container, Sprite, Texture } from 'pixi.js';
-import { heroFrames, texturaDoEquip, texturaVestido, type CabecaMedida, type PoseTex, type TexturasHeroi, type VestidoTex } from './assets';
+import { heroFrames, texturaDoEquip, texturaVestido, type CabecaMedida, type PoseTex, type TexturasHeroi, type VestidoTex, type MaosMundo } from './assets';
 import { ART_H, FEET_Y } from './heroArt';
 import { Walker } from './entities';
 import type { Cenario } from './cenario';
@@ -36,9 +36,17 @@ const TAMANHO_ARMA: Record<TipoArma, number> = {
 };
 const TAMANHO_ESCUDO = 17;
 
-/** Onde fica a mão da frente e a de trás (a partir dos pés, olhando para a direita). */
-const MAO_FRENTE = { x: 9, y: -21 };
-const MAO_TRAS = { x: -9, y: -22 };
+/**
+ * Onde ficam as mãos (a partir dos pés, com a arte sem espelhar), medido nos desenhos:
+ * - de frente (olhando para baixo-direita) a mão DIREITA (arma) fica à esquerda da tela
+ *   e a ESQUERDA (escudo) à direita;
+ * - de costas (olhando para cima-direita) inverte: a direita fica à direita da tela.
+ * Assim a arma e o escudo nunca vão para a mesma mão, em nenhuma direção.
+ */
+const MAOS = {
+  frente: { arma: { x: -7.5, y: -19 }, escudo: { x: 11.5, y: -19 } },
+  costas: { arma: { x: 11, y: -19.5 }, escudo: { x: -13, y: -19.5 } },
+};
 
 /** Ângulo do braço móvel parado (0 = pendurado reto; positivo = para a frente). */
 const BRACO_PARADO = 0.3;
@@ -150,6 +158,8 @@ export class Hero extends Walker {
   private deCostas = false;
   /** O desenho atual é de costas (a arma e o escudo vão por trás do corpo). */
   private mostrandoCostas = false;
+  /** Mãos marcadas na arte do quadro atual (a arma e o escudo vão exatamente ali). */
+  private maosQuadro: MaosMundo | undefined;
 
   // Golpe em andamento
   private golpe: { tipo: Golpe; t: number; sai: () => void; saiu: boolean; dur: number } | null = null;
@@ -397,6 +407,7 @@ export class Hero extends Walker {
       this.targetJ = n.j;
     }
     this.cabAtual = this.q.cabeca;
+    this.maosQuadro = this.q.maosParado;
     if (walking) {
       this.animTime += dt;
       this.deCostas = subindo && this.q.costas.length > 0;
@@ -404,12 +415,14 @@ export class Hero extends Walker {
         const f = Math.floor(this.animTime * 8) % this.q.costas.length;
         this.sprite.texture = this.q.costas[f];
         this.cabAtual = this.q.cabecaCostas[f] ?? this.q.cabeca;
+        this.maosQuadro = this.q.maosCostas[f];
         lift = Math.abs(Math.sin(this.animTime * Math.PI * 4)) * 0.6;
       } else if (this.q.andar.length) {
         // Quadros de caminhada de verdade (o chapéu acompanha a cabeça de cada quadro)
         const f = Math.floor(this.animTime * 8) % this.q.andar.length;
         this.sprite.texture = this.q.andar[f];
         this.cabAtual = this.q.cabecaAndar[f] ?? this.q.cabeca;
+        this.maosQuadro = this.q.maosAndar[f];
         lift = Math.abs(Math.sin(this.animTime * Math.PI * 4)) * 0.6;
       } else {
         // Só a figura parada: balanço de passo (sobe e desce macio, inclina de leve)
@@ -424,7 +437,11 @@ export class Hero extends Walker {
       if (this.sitting) {
         this.sprite.texture = this.q.sentado;
         this.cabAtual = this.q.cabecaSentado;
-      } else if (this.deCostas && this.q.costasParado) this.sprite.texture = this.q.costasParado;
+      } else if (this.deCostas && this.q.costasParado) {
+        this.sprite.texture = this.q.costasParado;
+        this.maosQuadro = this.q.maosCostasParado;
+        if (this.q.cabecaCostasParado) this.cabAtual = this.q.cabecaCostasParado;
+      }
       else this.sprite.texture = this.q.rig ? this.q.rig.corpo : this.q.parado;
       // "Respirar" parado
       escalaY = 1 + Math.sin(this.idleTime * 3) * (this.sitting ? 0.015 : 0.025);
@@ -514,7 +531,20 @@ export class Hero extends Walker {
     const v = this.vestido;
     const temCabeca = vivo && !!this.equip.cabeca;
     tr.visible = false;
-    if (temCabeca && v) {
+    if (temCabeca && v && this.mostrandoCostas && v.costas) {
+      // De costas, com a arte de costas do item (sem a parte "de trás", que agora fica na frente)
+      const vc = v.costas;
+      const k = c.largura / vc.larguraRef;
+      const p = this.noMundo(c.centro + vc.dx * k, c.topo + vc.dy * k);
+      ch.texture = vc.tex;
+      ch.anchor.set(0, 0);
+      ch.position.set(p.x, p.y);
+      ch.scale.set(L * k, k);
+      ch.rotation = rot;
+      ch.zIndex = z + 0.03;
+      ch.tint = tinta;
+      ch.visible = true;
+    } else if (temCabeca && v) {
       // Ajusta ao tamanho desta cabeça (a arte foi feita na cabeça da F_0)
       const k = (sentado ? this.q.cabecaSentado.largura : this.q.cabeca.largura) / v.larguraRef;
       const p = this.noMundo(c.centro + v.dx * k, c.topo + v.dy * k);
@@ -551,12 +581,20 @@ export class Hero extends Walker {
       }
     }
 
-    // ---- Escudo: na mão de trás
+    // ---- Escudo: na mão esquerda (do outro lado da arma), acompanhando o balanço do corpo
+    const padrao = this.mostrandoCostas ? MAOS.costas : MAOS.frente;
+    // Se a arte marcou as mãos neste quadro, usa os pontos dela (acompanha o balanço da caminhada)
+    const mq = this.maosQuadro;
+    const maos = { arma: mq?.arma ?? padrao.arma, escudo: mq?.escudo ?? padrao.escudo };
+    const marcada = (p: { x: number; y: number }) => p === mq?.arma || p === mq?.escudo;
     const es = this.escudo;
     es.visible = mostrarArmas && !!this.equip.secundaria && es.texture !== Texture.EMPTY;
     if (es.visible) {
-      es.position.set(bx + MAO_TRAS.x * L, by + MAO_TRAS.y);
+      const p = this.noMundo(maos.escudo.x, maos.escudo.y - (marcada(maos.escudo) ? lift : lift * 0.5));
+      es.position.set(p.x, p.y);
       es.scale.x = L;
+      es.rotation = rot;
+      // De frente o escudo fica no braço da frente do corpo; de costas, meio escondido atrás
       es.zIndex = this.mostrandoCostas ? z - 0.02 : z + 0.01;
       es.tint = tinta;
     }
@@ -717,8 +755,9 @@ export class Hero extends Walker {
       if (t >= 1) this.golpe = null;
     }
     if (ar.visible) {
-      ar.position.set(bx + (MAO_FRENTE.x + ox) * L, by + MAO_FRENTE.y + oy - lift * 0.5);
-      ar.rotation = rotA * L * espelho;
+      const p = this.noMundo(maos.arma.x + ox, maos.arma.y + oy - (marcada(maos.arma) ? lift : lift * 0.5));
+      ar.position.set(p.x, p.y);
+      ar.rotation = rotA * L * espelho + rot;
       ar.scale.set(sx * L * espelho, 1);
       // Na hora do golpe a arma passa na frente do corpo; de costas, fica por trás
       ar.zIndex = this.mostrandoCostas ? z - 0.02 : z + 0.02;

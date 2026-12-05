@@ -20,6 +20,7 @@ import { carregarPintura, loadAssets } from './render/assets';
 import { buildGround, buildPaintedGround, isOnPath, type MapDef } from './render/ground';
 import { toScreen } from './render/iso';
 import { Slime, scatterDecor, updateSway } from './render/entities';
+import { VidaDoMapa } from './render/vida';
 import { Hero } from './render/hero';
 import { Atmosphere } from './render/atmosphere';
 import { Effects } from './render/fx';
@@ -300,6 +301,22 @@ async function start() {
   const farm = novoFarm({ id: map.id, monstros: map.monstros, miniBoss: map.miniBoss }, p);
   const farmRng = new Rng((Date.now() & 0x7fffffff) || 1);
   const fx = new Effects(numbers, air, shadows, world);
+  // Poeira do chão com a cor de cada lugar (pedra da vila, terra do prado, areia da costa…)
+  fx.corPoeira = ({ vila_do_amanhecer: 0xd8ccb4, prado: 0xdcd09c, bosque_sussurrante: 0xbdb88e, costa_das_conchas: 0xf2e0b4, pantano_das_ninfeias: 0xb0b090, colinas_de_algodao: 0xf6eaf2 } as Record<string, number>)[map.id] ?? 0xe0d2b0;
+  Slime.aoPousar = (x, y, forca) => fx.poeira(x, y, forca);
+  /** Passos: uma nuvenzinha de poeira a cada passo de quem anda. */
+  const passos = new Map<object, { x: number; y: number; d: number }>();
+  const pisar = (quem: object, pos: { x: number; y: number }, andando: boolean) => {
+    const a = passos.get(quem);
+    if (!a || !andando) return void passos.set(quem, { x: pos.x, y: pos.y, d: a?.d ?? 0 });
+    a.d += Math.hypot(pos.x - a.x, pos.y - a.y);
+    if (a.d > 15) {
+      a.d = 0;
+      fx.poeira(pos.x, pos.y, 1, Math.sign(pos.x - a.x));
+    }
+    a.x = pos.x;
+    a.y = pos.y;
+  };
   const emotes = new Emotes(numbers);
   const battle = new BattleView(hero, slimes, fx, emotes, map, air, numbers, world, p.nome);
   const h = hero;
@@ -310,6 +327,14 @@ async function start() {
   if (map.cidade) await Cidade.carregarArte(map);
   const cidade = map.cidade ? new Cidade(map, ground, shadows, entities, numbers, world, !!pintura && !recolorir, cenario) : null;
   if (cenario && teste?.get('grade')) ground.addChild(cenario.desenhoDaGrade()); // só para testes: mostra onde se anda
+  // Grama que dobra, bichinhos que voam (se o mapa tiver a arte)
+  const vida = await VidaDoMapa.criar(map.id, cenario, entities, map.semente ?? 1);
+  const corposVivos = (): { x: number; y: number }[] => [
+    h.screenPos,
+    ...slimes.filter((s) => s.alive).map((s) => s.screenPos),
+    ...(bots?.corpos ?? []).map((b) => b.screenPos),
+    ...(cidade?.npcs ?? []).map((n) => n.hero.screenPos),
+  ];
   const bots = map.area && !map.cidade ? new Aventureiros(map, 4, shadows, entities, numbers, world, battle, slimes, fx) : null;
 
   // Minimapa: um retrato pequeno do chão + pontos (você, monstros, Mini Boss, aventureiros, moradores)
@@ -589,14 +614,17 @@ async function start() {
         const n = falarCom;
         falarCom = null;
         h.sprite.scale.x = (n.hero.screenPos.x > h.screenPos.x ? 1 : -1) * Math.abs(h.sprite.scale.x);
+        cidade.cumprimentar(n, h.screenPos.x);
         hud.abrirNpc(n.def, n.look);
       }
-      cidade.update(dt, perto);
+      cidade.update(dt, perto, h);
       h.setEquip({ arma: p.equipado.arma?.id, secundaria: p.equipado.secundaria?.id, cabeca: p.equipado.cabeca?.id });
       const antes = h.screenPos;
       h.update(dt);
       colidir(antes, comTeclas);
-      cenario?.atualizarFrentes([h.screenPos], dt);
+      pisar(h, h.screenPos, h.moving);
+      vida.update(dt, corposVivos(), { x: camX, y: camY });
+      cenario?.atualizarFrentes([h.screenPos, ...cidade.npcs.map((n) => n.hero.screenPos)], dt);
       const saida = cenario?.saidaEm(h.i, h.j);
       if (saida && !saindo) {
         saindo = true;
@@ -649,6 +677,9 @@ async function start() {
     cenario?.atualizarFrentes([h.screenPos], dt);
     slimes.forEach((s) => s.update(gdt));
     bots?.update(gdt);
+    pisar(h, h.screenPos, h.moving);
+    for (const b of bots?.corpos ?? []) pisar(b, b.screenPos, b.moving);
+    vida.update(dt, corposVivos(), { x: camX, y: camY });
     const s = statusDoJogador(p);
     const m = farm.monstro;
     battle.mostrarBarras = p.opcoes.mostrarBarras;
@@ -667,7 +698,7 @@ async function start() {
   window.addEventListener('beforeunload', persist);
   document.addEventListener('visibilitychange', () => document.hidden && persist());
 
-  if (import.meta.env.DEV) Object.assign(window, { __jogo: { app, hero, slimes, world, farm, p, battle, map, setSpeed: (x: number) => (speed = x) } });
+  if (import.meta.env.DEV) Object.assign(window, { __jogo: { app, hero, slimes, world, farm, p, battle, map, cidade, setSpeed: (x: number) => (speed = x) } });
 }
 
 start();

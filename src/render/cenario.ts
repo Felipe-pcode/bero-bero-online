@@ -146,6 +146,11 @@ export class Cenario {
     return sp;
   }
 
+  /** Ponto da pintura (frações) → ponto do mundo. */
+  pontoMundo(u: number, v: number): { x: number; y: number } {
+    return { x: this.M.x + u * this.M.w, y: this.M.y + v * this.M.h };
+  }
+
   /** Ponto da pintura (frações) → tile. */
   tileDe(u: number, v: number): { i: number; j: number } {
     return toTile(this.M.x + u * this.M.w, this.M.y + v * this.M.h);

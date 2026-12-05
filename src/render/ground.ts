@@ -81,6 +81,10 @@ export interface NpcDef {
   /** Arte do NPC (figura inteira) e retrato do diálogo, se houver. */
   imagem?: string;
   retrato?: string;
+  /** Frases soltas que o NPC fala sozinho num balãozinho (dá vida à cidade). */
+  conversa?: string[];
+  /** Passeia em volta do lugar dele (raio em quadradinhos). */
+  passeia?: number;
   /** Placa/casa desenhada atrás (cidade provisória). */
   casa?: { icone: string; cor: string };
 }

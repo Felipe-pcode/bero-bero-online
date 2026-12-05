@@ -8,9 +8,11 @@
  *  falar    balão de fala           (em cima de um morador)
  *  abrir    chave                   (em cima de um baú)
  *
- * Para trocar por imagens desenhadas: ponha public/assets/ui/cursor_<nome>.png
- * (32 x 32) e mude o "url" do cursor aqui.
+ * Imagens desenhadas: public/assets/ui/cursor_<nome>.png (quadrada, fundo branco).
+ * Se existir, o jogo tira o fundo, reduz para 32 x 32 e usa no lugar do desenho
+ * daqui (o ponto que "clica" continua o mesmo: veja "ponto").
  */
+import { carregarImagem, tirarFundoERecortar } from '../render/heroPack';
 const TINTA = '#3b2f5c';
 
 const svg = (corpo: string) =>
@@ -71,6 +73,37 @@ function css(nome: string): string {
 export function ligarCursores(): void {
   const raiz = document.documentElement.style;
   for (const nome of Object.keys(CURSORES)) raiz.setProperty(`--cur-${nome}`, css(nome));
+  void cursoresDesenhados();
+}
+
+/**
+ * Troca pelos cursores desenhados que existirem. A figura é encaixada no
+ * quadrado de 32 x 32 pelo canto que "clica" (ponta da seta, da espada ou da
+ * chave: em cima à esquerda; balão: a pontinha, embaixo à esquerda).
+ */
+async function cursoresDesenhados(): Promise<void> {
+  const raiz = document.documentElement.style;
+  await Promise.all(
+    Object.keys(CURSORES).map(async (nome) => {
+      const img = await carregarImagem(`assets/ui/cursor_${nome}.png`);
+      if (!img) return;
+      const fig = tirarFundoERecortar(img, true);
+      const c = document.createElement('canvas');
+      c.width = c.height = 32;
+      const g = c.getContext('2d')!;
+      g.imageSmoothingQuality = 'high';
+      const k = Math.min(30 / fig.width, 30 / fig.height);
+      const w = Math.round(fig.width * k);
+      const h = Math.round(fig.height * k);
+      const embaixo = nome === 'falar';
+      const x = 1;
+      const y = embaixo ? 31 - h : 1;
+      g.drawImage(fig, x, y, w, h);
+      const ponto: [number, number] = embaixo ? [3, 30] : [2, 2];
+      const r = CURSORES[nome].reserva;
+      raiz.setProperty(`--cur-${nome}`, `url("${c.toDataURL()}") ${ponto[0]} ${ponto[1]}, ${r}`);
+    }),
+  );
 }
 
 let atual = '';

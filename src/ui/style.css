@@ -1292,3 +1292,13 @@ html, body { cursor: var(--cur-normal, default); }
 :is(button, a, label, select, summary, [role='switch'], .mm-canvas, .op, .slot):not(:disabled) { cursor: var(--cur-mao, pointer); }
 input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 #game canvas { cursor: inherit; }
+
+/* Ícones pequenos (emoji de reserva, trocado pela imagem assets/ui/<nome>.png quando ela existir) */
+.uic { display: inline-block; width: 1.3em; height: 1.3em; line-height: 1.3em; text-align: center; vertical-align: -0.3em; font-style: normal; overflow: hidden; white-space: nowrap; }
+.uic .coroa-svg { width: 100%; height: 100%; }
+.mm-abrir .uic { width: 22px; height: 22px; line-height: 22px; font-size: 16px; }
+.auto-at .uic { width: 22px; height: 22px; line-height: 22px; }
+.mm-ic .uic { width: 16px; height: 16px; line-height: 16px; }
+.slot .cad .uic { width: 14px; height: 14px; line-height: 14px; }
+.attr-name .uic { width: 18px; height: 18px; line-height: 18px; margin-right: 4px; font-size: 13px; }
+.slot.vazio .uic { width: 70%; height: 70%; opacity: .35; }

@@ -1,0 +1,355 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 9
+("A WORLD THAT FEELS ALIVE": interface icons and cursors, equipment really held in the hands, living NPCs,
+ living monsters, grass that bends and creatures that fly)
+=================================================================================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+THE GAME IS CALLED:  Bero Bero Online
+
+REFERENCE IMAGES (in ARTE-PARTE-9.zip). There are too many to send at once, so:
+- The person sends NOW, with this file, the 9 images of the folder "1-enviar-junto": painel.png, ic_xp.png,
+  ic_relogio.png, chave_on.png (interface style), F_0.png, F_0_andar.png, F_0_costas.png, M_0.png (characters) and
+  01_tela_de_jogo.jpg (the game today).
+- Everything else is in the folder "2-enviar-quando-pedir". BEFORE an item that needs an image you do not have yet
+  (for example the strip you must edit, the NPC or the monster you must animate, the map whose colors you need),
+  ASK the person in Portuguese to send it, with the exact file name and folder, e.g.:
+  "Me envie o arquivo personagem/F_1_andar.png (da pasta 2-enviar-quando-pedir)." — then wait for it.
+What is in "2-enviar-quando-pedir":
+  estilo/           painel.png, botao.png, ic_xp.png, ic_relogio.png, chave_on.png, coroa_prata.png
+                     = APPROVED interface pieces. Every new icon must look like it belongs to this set.
+  personagem/        F_0.png … F_5.png, M_0.png … M_5.png   = the 12 APPROVED characters (standing, front)
+                     F_0_andar.png … M_5_andar.png          = their APPROVED walking strips (4 poses, front)
+                     F_0_costas.png, F_0_costas_andar.png, M_0_costas.png, M_0_costas_andar.png
+                                                            = the APPROVED back views (only F_0 and M_0 today)
+  vestir/            the 9 head items as they look WORN today (front), e.g. chapeu_de_cogumelo_vestido.png
+  npcs/              the 8 APPROVED town NPCs (npc_*.png) and the 4 portraits that exist
+  monstros/          the 16 APPROVED monsters (slime_1/2/3 are the three slimes of the first map)
+  mapas/             the 5 maps of Region 1 + the town (to pick the colors of grass and creatures)
+  fotos/             a screenshot of the game today (what looks wrong is explained in section 3)
+Everything must look like it was made by the SAME ARTIST as the approved images.
+
+WHO YOU ARE TALKING TO
+- The person is the creator of an original browser game. Not an artist, not a programmer.
+- ALWAYS talk to them in Brazilian Portuguese (pt-BR), in short and simple sentences.
+- Generate the items of section 10, ONE IMAGE PER MESSAGE, in the order given.
+
+HOW THE SESSION WORKS
+1. When the person says "comece", write in Portuguese a SHORT summary (5–8 lines) of what this part will change in the
+   game (use section 3), then ask "Posso começar?".
+2. Under each image write, in Portuguese, exactly:
+   "Imagem N de 134 — salve como: <FILE NAME>  (pasta: <FOLDER>)"
+   then: "Gostou? Responda 'próxima' para seguir ou diga o que mudar."
+3. Change requests: regenerate THE SAME item with the changes, same file name.
+4. "próxima": go to the next item. A file name (e.g. "ic_zeny"): jump to it.
+5. The list has 5 batches (LOTE A … E). At the end of each batch say in Portuguese:
+   "Fim do lote X. Se quiser, diga 'zip' para baixar as imagens deste lote."
+6. "zip" or "lote": deliver all approved images in a ZIP that keeps the folder paths (public/assets/...).
+7. TESTS — stop and ask the person to test in the game before going on
+   (in Portuguese: "Teste no jogo e me diga se posso continuar."):
+   - after item #35 (F_0_andar with the hand dots),
+   - after item #80 (npc_armeiro_vida),
+   - after item #93 (slime_agua_anim),
+   - after item #109 (prado_tufo_1).
+
+--------------------------------------------------------------------
+1. THE GAME
+--------------------------------------------------------------------
+Bero Bero Online is an original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute monsters
+automatically on big painted maps; the player can also walk with the mouse or the keyboard. Warm, sunny, cheerful,
+adventurous. ORIGINAL game: do not copy any character, design, logo or interface from any existing game or anime.
+The world is split into REGIONS of 5 maps; before the first map there is a TOWN, "Vila do Amanhecer".
+
+--------------------------------------------------------------------
+2. STYLE (same as all approved parts)
+--------------------------------------------------------------------
+- Illustrated HD pixel art: small crisp pixels, soft painterly shading, thin dark outlines tinted by color
+  (never pure black). Pastel but saturated palette. Warm light from the top-left.
+- Interface: cream parchment, honey wood, a thin gold line, tiny leaf/flower ornaments (like estilo/painel.png).
+- Small icons: a chunky readable silhouette first, details second. They are seen at 16–24 px.
+
+--------------------------------------------------------------------
+3. DESIGN STUDY — WHY PART 9 (what the creator asked, and the plan)
+--------------------------------------------------------------------
+The creator said: "our character, the monsters and the NPCs look like they were just PLACED ON TOP of a picture.
+I want our world to feel REAL: physics, texture, movement. NPCs must look alive, not a static pasted image.
+Weapons, shields and hats look GLUED on the character; in some directions the weapon and the shield end up in the
+same hand. And some icons are really ugly."
+
+What makes a 2D world feel "pasted", and what this part does about each point:
+a) NOTHING MOVES except the hero. A painted map is a still photo; a figure that never changes pose is a sticker.
+   → NPCs get a 4-pose "life" strip (breathe, blink, a gesture of their job). Monsters get 4 poses (idle, crouch,
+     in the air, hurt) so their hops have anticipation and landing. Small creatures fly over the maps.
+     (The game already adds: breathing, little hops, turning to the player, footstep dust, speech bubbles, a kid NPC
+     that wanders around the square, monsters landing with a dust puff.)
+b) NO CONTACT WITH THE GROUND. Feet float on top of the painting.
+   → Grass tufts and flowers are separate pieces: the game scatters them, they sway in the wind and BEND when someone
+     walks through them, and they cover the feet of whoever is behind them. That single trick sells "physics".
+c) EQUIPMENT IS NOT HELD. The game puts the weapon at a fixed point, but in the walking poses the hand moves, so the
+   weapon floats; from the back the head items show their front.
+   → HAND DOTS (section 5): in every walking/back pose you paint a tiny MAGENTA dot on the fist that holds the weapon
+     and a tiny CYAN dot on the fist that holds the shield. The game finds the dots, erases them, and pins the weapon
+     and the shield there in EVERY FRAME. One set of poses still works for all 57 weapons and 8 shields.
+   → Back views for the 10 characters that do not have one, and the 9 head items drawn from the back.
+d) UGLY ICONS. Several icons are still plain emoji (coin, lightning, map, sword, question mark, house…) and the mouse
+   cursor is a code drawing.
+   → LOTE A redraws every one of them in the approved interface style.
+
+--------------------------------------------------------------------
+4. TECHNICAL RULES
+--------------------------------------------------------------------
+a) Background PLAIN PURE WHITE (#FFFFFF), perfectly flat. No ground shadow. No text.
+b) Do not use pure white on the outer edge of a subject; use cream or light gray.
+c) Icons and cursors: square, at least 512 x 512, ONE object, about 80% of the square, readable at 16–24 px.
+d) Characters: SAME canvas size (1184 x 1328), SAME scale and SAME ground line as the attached F_0.png / M_0.png.
+   Hair LIME GREEN as in the approved images (the game recolors it). NO weapon, NO shield, NO hat (empty fists).
+e) STRIPS ("_andar", "_costas_andar", "_vida", "_anim"): FOUR poses side by side in ONE row, each pose centered in
+   its own quarter of the image, all at the SAME scale, feet on the SAME ground line. The game cuts the image in
+   4 equal parts, so nothing may cross into the next quarter. Exception: "_voa" strips have TWO poses (two halves).
+f) NPC strips: canvas 4 x (the NPC's approved canvas), same scale and ground line as the approved npc_*.png.
+g) Monster strips: 4 poses, each the same scale as the approved monster image.
+h) HAND DOTS — see section 5. ONLY in the items that say "with hand dots".
+
+--------------------------------------------------------------------
+5. THE HAND DOTS (very important, read twice)
+--------------------------------------------------------------------
+- MAGENTA dot (#FF00FF, pure, flat, no shading, no outline) = the fist that holds the WEAPON (the character's RIGHT
+  hand).
+- CYAN dot (#00FFFF, pure, flat, no shading, no outline) = the fist that holds the SHIELD (the character's LEFT hand).
+- Each dot is a small filled circle about 14 px wide (on the 1184 x 1328 canvas), placed EXACTLY at the CENTER of
+  the closed fist (where the handle of a sword would pass through), ON TOP of the drawing.
+- One magenta + one cyan dot in EVERY pose of the strip (so 4 + 4 dots in a 4-pose strip). If a fist is completely
+  hidden behind the body in a pose, still put its dot where the fist is (it may sit on top of the body/cloak).
+- Nothing else in the image may be magenta or cyan.
+- Front view (facing bottom-right, like F_0.png): the RIGHT hand (magenta) is the one on the LEFT side of the image;
+  the LEFT hand (cyan) is on the RIGHT side of the image.
+- Back view (facing top-right, like F_0_costas.png): the RIGHT hand (magenta) is on the RIGHT side of the image,
+  the LEFT hand (cyan) on the LEFT side.
+- When the file ALREADY EXISTS and is approved (the walking strips of all 12 and the back views of F_0 and M_0):
+  DO NOT REDRAW IT. Take the attached image and only ADD the dots on top (image edit). Same size, same pixels,
+  only the 8 dots are new.
+
+--------------------------------------------------------------------
+6. LOTE A — INTERFACE ICONS AND MOUSE CURSORS  (folder public/assets/ui/)
+--------------------------------------------------------------------
+Same family as estilo/ic_xp.png and ic_relogio.png: a cute object with honey/gold/cream materials, thin warm-dark
+outline, soft highlight top-left, tiny leaf or flower accent when it fits. Clear silhouette at 16 px.
+Mouse cursors: the CLICK POINT is the TOP-LEFT tip of the image for the arrow, the hand-arrow, the sword and the key
+(put the tip in the top-left corner, about 5% from the edges); for the speech bubble it is the little TAIL at the
+BOTTOM-LEFT. Cursors are seen at 32 x 32 px: very thick outline, big simple shapes.
+
+--------------------------------------------------------------------
+7. LOTE B — EQUIPMENT THAT IS REALLY HELD  (folders public/assets/personagem/ and public/assets/vestir/)
+--------------------------------------------------------------------
+- Items 35–46: the 12 approved walking strips WITH HAND DOTS (edit, do not redraw). #35 is the TEST.
+- Items 47–50: F_0 and M_0 back views WITH HAND DOTS (edit, do not redraw).
+- Items 51–70: back views of the other 10 characters, NEW drawings, made exactly like F_0_costas.png /
+  F_0_costas_andar.png (seen from behind, facing TOP-RIGHT, same canvas, same scale, same ground line, same clothes,
+  same hairstyle seen from behind, lime-green hair, empty fists) — WITH HAND DOTS.
+- Head items seen FROM THE BACK ("_vestido_costas"): draw the item exactly as it would look worn on F_0 seen from
+  behind (put it on the head of F_0_costas.png), then DELETE the character and leave ONLY the item, in the SAME
+  position on the SAME 1184 x 1328 canvas (like the front "_vestido" images were made on F_0.png).
+
+--------------------------------------------------------------------
+8. LOTE C — NPCs WITH LIFE  (folder public/assets/npcs/)
+--------------------------------------------------------------------
+Each NPC gets a "_vida" strip with 4 poses (same NPC, same clothes, same scale and ground line as the approved image):
+  pose 1 = IDLE (like the approved image),
+  pose 2 = BLINK (eyes closed, a tiny breath in: shoulders a hair higher),
+  pose 3 and 4 = a small GESTURE of their job, in two steps (the game plays 3-4-3-4 now and then).
+The gestures (from the town):
+  tia_marta: lifts a potion and shakes it / looks at it against the light.
+  armeiro: raises the hammer / hammer down on the little sword on his hand (sparks are OK).
+  estalajadeira: lifts the tray / gives a cheerful wave with the free hand.
+  quadro_de_caca: checks the clipboard / points ahead with the pencil.
+  guarda_bau: spins the big key on her finger / hugs the small chest.
+  cocheiro: lifts the lantern / pats an invisible horse beside him (reins in hand).
+  mestre: opens the book / strokes the beard (or adjusts the scarf) thinking.
+  crianca: hugs the Berossauro plush / holds it up high, laughing.
+Plus: npc_crianca_andar = the kid WALKING (4 steps, hop-hop, plush under the arm), and the 4 missing PORTRAITS
+(square bust, white background, same style as npc_tia_marta_retrato.png).
+
+--------------------------------------------------------------------
+9. LOTE D — MONSTERS WITH LIFE (folder public/assets/monstros/)  and  LOTE E — GRASS AND FLYING CREATURES
+--------------------------------------------------------------------
+LOTE D: one "_anim" strip per monster, 4 poses of the SAME approved monster, same scale:
+  pose 1 = IDLE (like the approved image),
+  pose 2 = CROUCH (squashed down, ready to jump; also used when landing),
+  pose 3 = IN THE AIR (stretched up, little legs/feet/wings off the ground, happy),
+  pose 4 = HURT (eyes shut tight like > <, body leaning back, a tiny sweat drop) — cute, never gory.
+For the three slimes of the first map, use monstros/slime_1.png (Slime d'Água), slime_2.png (Slime Rosa) and
+slime_3.png (Slime de Mel) as the base.
+
+LOTE E (folder public/assets/cenario/):
+- TUFTS ("_tufo_N"): ONE small clump per image — a clump of tall grass, of flowers, of reeds… — seen from the same
+  three-quarter top-down camera as the maps, drawn standing UP, the base flat at the bottom of the object, roots NOT
+  visible, about as tall as a character's knee. Colors picked from that map's painting (mapas/), so they blend in.
+  No ground patch under them (the map is the ground). The game scatters about 300 of them and makes them bend.
+- FLYING CREATURES ("_voa_N"): a tiny creature in TWO poses side by side (left half: wings UP/open; right half: wings
+  DOWN/closed), seen from above at three-quarter, about the size of a hand. The game makes them flutter around.
+
+--------------------------------------------------------------------
+10. THE LIST  (in this order — 134 images)
+--------------------------------------------------------------------
+LOTE A — interface icons and mouse cursors                       folder: public/assets/ui/
+  1  ic_zeny.png           a shiny gold coin with a tiny engraved leaf (the money: "zeny")
+  2  ic_poder.png          Power Points: a small golden crest with a lightning bolt
+  3  ic_mundo.png          world map: a rolled parchment map with a red pin (button on the mini-map)
+  4  ic_auto.png           auto-attack: a small sword with a circular "repeat" arrow around it
+  5  ic_habilidade.png     an empty skill slot: a glowing sparkle orb
+  6  ic_desconhecido.png   an unidentified item: a little cloth sack tied with string, a "?" shape in the knot
+  7  ic_loja.png           shop: a round pink potion bottle with a price tag
+  8  ic_armas.png          weapons: a sword crossed with a small round shield
+  9  ic_descansar.png      rest at the inn: a soft pillow with a crescent moon
+ 10  ic_viajar.png         travel: a little carriage wheel with a horseshoe
+ 11  ic_quadro.png         hunt board: a wooden board with a pinned paper note
+ 12  ic_cidade.png         the town on the world map: three tiny houses around a fountain
+ 13  ic_fragmento.png      a Mythic Fragment: a sparkling orange crystal shard
+ 14  ic_aviso.png          a small warning bell (the Mini Boss appeared)
+ 15  ic_trofeu.png         a small gold trophy cup with a leaf (boss defeated)
+ 16  attr_for.png          Strength: a fist
+ 17  attr_vit.png          Vitality: a heart
+ 18  attr_agi.png          Agility: a feather
+ 19  attr_des.png          Dexterity: a target
+ 20  attr_int.png          Intelligence: a book
+ 21  attr_sor.png          Luck: a four-leaf clover
+ 22  silh_arma.png         EMPTY-SLOT GHOST: a sword as a SOFT FLAT BROWN-GRAY SHAPE, no details, no outline color
+ 23  silh_secundaria.png   ghost shape: a shield
+ 24  silh_cabeca.png       ghost shape: a helmet
+ 25  silh_corpo.png        ghost shape: a tunic/armor
+ 26  silh_capa.png         ghost shape: a cape
+ 27  silh_botas.png        ghost shape: a pair of boots
+ 28  silh_acessorio.png    ghost shape: a ring
+ 29  balao_npc.png         the "you can talk" bubble above an NPC: a small cream speech bubble with three dots, honey outline
+ 30  cursor_normal.png     mouse arrow: a chunky CREAM arrow, warm-dark thick outline, tiny gold rim (tip top-left)
+ 31  cursor_mao.png        over buttons: the same arrow in GOLD with a little sparkle (tip top-left)
+ 32  cursor_atacar.png     over a monster: a cute small SWORD pointing to the top-left (tip = click point)
+ 33  cursor_falar.png      over an NPC: a cream SPEECH BUBBLE with three dots, the tail at the BOTTOM-LEFT (click point)
+ 34  cursor_abrir.png      over a chest: a gold KEY, its bit pointing to the top-left (click point)
+LOTE B — equipment really held                                   folder: public/assets/personagem/ (unless said)
+ 35  F_0_andar.png         EDIT the attached F_0_andar.png: ONLY ADD the hand dots (4 magenta + 4 cyan)  ← TEST
+ 36  F_1_andar.png         EDIT the attached strip: ONLY ADD the hand dots
+ 37  F_2_andar.png         EDIT the attached strip: ONLY ADD the hand dots
+ 38  F_3_andar.png         EDIT the attached strip: ONLY ADD the hand dots
+ 39  F_4_andar.png         EDIT the attached strip: ONLY ADD the hand dots
+ 40  F_5_andar.png         EDIT the attached strip: ONLY ADD the hand dots
+ 41  M_0_andar.png         EDIT the attached strip: ONLY ADD the hand dots
+ 42  M_1_andar.png         EDIT the attached strip: ONLY ADD the hand dots
+ 43  M_2_andar.png         EDIT the attached strip: ONLY ADD the hand dots
+ 44  M_3_andar.png         EDIT the attached strip: ONLY ADD the hand dots
+ 45  M_4_andar.png         EDIT the attached strip: ONLY ADD the hand dots
+ 46  M_5_andar.png         EDIT the attached strip: ONLY ADD the hand dots
+ 47  F_0_costas_andar.png  EDIT: only add the hand dots
+ 48  F_0_costas.png        EDIT: only add one magenta + one cyan dot
+ 49  M_0_costas_andar.png  EDIT: only add the hand dots
+ 50  M_0_costas.png        EDIT: only add one magenta + one cyan dot
+ 51  F_1_costas_andar.png  NEW: F_1 walking seen from the BACK (facing top-right), 4 poses, WITH hand dots
+ 52  F_1_costas.png        NEW: F_1 standing seen from the BACK, empty fists, WITH hand dots
+ 53  F_2_costas_andar.png  NEW: F_2 walking seen from the BACK (facing top-right), 4 poses, WITH hand dots
+ 54  F_2_costas.png        NEW: F_2 standing seen from the BACK, empty fists, WITH hand dots
+ 55  F_3_costas_andar.png  NEW: F_3 walking seen from the BACK (facing top-right), 4 poses, WITH hand dots
+ 56  F_3_costas.png        NEW: F_3 standing seen from the BACK, empty fists, WITH hand dots
+ 57  F_4_costas_andar.png  NEW: F_4 walking seen from the BACK (facing top-right), 4 poses, WITH hand dots
+ 58  F_4_costas.png        NEW: F_4 standing seen from the BACK, empty fists, WITH hand dots
+ 59  F_5_costas_andar.png  NEW: F_5 walking seen from the BACK (facing top-right), 4 poses, WITH hand dots
+ 60  F_5_costas.png        NEW: F_5 standing seen from the BACK, empty fists, WITH hand dots
+ 61  M_1_costas_andar.png  NEW: M_1 walking seen from the BACK (facing top-right), 4 poses, WITH hand dots
+ 62  M_1_costas.png        NEW: M_1 standing seen from the BACK, empty fists, WITH hand dots
+ 63  M_2_costas_andar.png  NEW: M_2 walking seen from the BACK (facing top-right), 4 poses, WITH hand dots
+ 64  M_2_costas.png        NEW: M_2 standing seen from the BACK, empty fists, WITH hand dots
+ 65  M_3_costas_andar.png  NEW: M_3 walking seen from the BACK (facing top-right), 4 poses, WITH hand dots
+ 66  M_3_costas.png        NEW: M_3 standing seen from the BACK, empty fists, WITH hand dots
+ 67  M_4_costas_andar.png  NEW: M_4 walking seen from the BACK (facing top-right), 4 poses, WITH hand dots
+ 68  M_4_costas.png        NEW: M_4 standing seen from the BACK, empty fists, WITH hand dots
+ 69  M_5_costas_andar.png  NEW: M_5 walking seen from the BACK (facing top-right), 4 poses, WITH hand dots
+ 70  M_5_costas.png        NEW: M_5 standing seen from the BACK, empty fists, WITH hand dots
+  (head items seen from the back)                                 folder: public/assets/vestir/
+ 71  chapeu_de_cogumelo_vestido_costas.png
+ 72  coroa_do_slime_rei_vestido_costas.png
+ 73  capuz_do_berossauro_vestido_costas.png
+ 74  elmo_caranguejo_vestido_costas.png
+ 75  elmo_de_ferro_vestido_costas.png
+ 76  elmo_de_aco_vestido_costas.png
+ 77  elmo_de_mitrilo_vestido_costas.png
+ 78  elmo_runico_vestido_costas.png
+ 79  gorro_de_la_vestido_costas.png
+LOTE C — NPCs with life                                          folder: public/assets/npcs/
+ 80  npc_armeiro_vida.png        the blacksmith: idle, blink, hammer up, hammer down  ← TEST
+ 81  npc_tia_marta_vida.png      idle, blink, lifts a potion, shakes it
+ 82  npc_estalajadeira_vida.png  idle, blink, lifts the tray, waves
+ 83  npc_quadro_de_caca_vida.png idle, blink, checks the clipboard, points ahead
+ 84  npc_guarda_bau_vida.png     idle, blink, spins the key, hugs the chest
+ 85  npc_cocheiro_vida.png       idle, blink, lifts the lantern, pats the (invisible) horse
+ 86  npc_mestre_vida.png         idle, blink, opens the book, strokes the beard thinking
+ 87  npc_crianca_vida.png        idle, blink, hugs the plush, holds it up laughing
+ 88  npc_crianca_andar.png       the kid WALKING, 4 steps, hop-hop, plush under the arm
+ 89  npc_guarda_bau_retrato.png  square bust portrait, like npc_tia_marta_retrato.png
+ 90  npc_cocheiro_retrato.png    square bust portrait, like npc_tia_marta_retrato.png
+ 91  npc_mestre_retrato.png      square bust portrait, like npc_tia_marta_retrato.png
+ 92  npc_crianca_retrato.png     square bust portrait, like npc_tia_marta_retrato.png
+LOTE D — monsters with life (idle, crouch, in the air, hurt)    folder: public/assets/monstros/
+ 93  slime_agua_anim.png         base: slime_1.png (Slime d'Água)  ← TEST
+ 94  slime_rosa_anim.png         base: slime_2.png (Slime Rosa)
+ 95  slime_mel_anim.png          base: slime_3.png (Slime de Mel)
+ 96  cogumelo_saltitante_anim.png
+ 97  raposa_do_musgo_anim.png
+ 98  slime_musgo_anim.png
+ 99  caranguejo_ermitao_anim.png
+100  agua_viva_bolha_anim.png
+101  slime_coral_anim.png
+102  sapo_ninfeia_anim.png
+103  libelula_vitral_anim.png
+104  slime_lodo_anim.png
+105  carneiro_algodao_anim.png
+106  abelha_pelucia_anim.png
+107  slime_nuvem_anim.png
+108  berossauro_anim.png         the Mini Boss: idle, crouch with a roar, big jump, hurt — cute but grand
+LOTE E — grass tufts and flying creatures                        folder: public/assets/cenario/
+109  prado_tufo_1.png                  tall soft green grass clump  ← TEST
+110  prado_tufo_2.png                  grass with small pink flowers
+111  prado_tufo_3.png                  yellow buttercups
+112  prado_tufo_4.png                  a clover patch with one white-cream flower
+113  bosque_sussurrante_tufo_1.png     a fern
+114  bosque_sussurrante_tufo_2.png     moss with tiny mushrooms
+115  bosque_sussurrante_tufo_3.png     dark teal grass
+116  bosque_sussurrante_tufo_4.png     bluebells
+117  costa_das_conchas_tufo_1.png      beach grass
+118  costa_das_conchas_tufo_2.png      sea pinks (little pink flowers)
+119  costa_das_conchas_tufo_3.png      dune grass with a small shell at its base
+120  pantano_das_ninfeias_tufo_1.png   reeds / cattails
+121  pantano_das_ninfeias_tufo_2.png   lilac marsh flowers
+122  pantano_das_ninfeias_tufo_3.png   wet dark grass
+123  colinas_de_algodao_tufo_1.png     a cotton bush (fluffy cream balls, NOT pure white)
+124  colinas_de_algodao_tufo_2.png     dandelion puffs
+125  colinas_de_algodao_tufo_3.png     pastel pink-lilac grass
+126  prado_voa_1.png                   a pink-and-yellow butterfly (2 poses)
+127  prado_voa_2.png                   a small blue butterfly (2 poses)
+128  bosque_sussurrante_voa_1.png      a firefly with a glowing yellow tail (2 poses)
+129  costa_das_conchas_voa_1.png       a tiny gray-cream seagull seen from above (2 poses)
+130  pantano_das_ninfeias_voa_1.png    a dragonfly with stained-glass wings (2 poses)
+131  colinas_de_algodao_voa_1.png      a fluffy round bumblebee (2 poses)
+132  colinas_de_algodao_voa_2.png      a floating dandelion seed (2 poses)
+133  vila_do_amanhecer_voa_1.png       a little sparrow (2 poses)
+134  vila_do_amanhecer_voa_2.png       an orange-and-cream butterfly (2 poses)
+
+--------------------------------------------------------------------
+11. CHECK EACH IMAGE BEFORE SENDING
+--------------------------------------------------------------------
+- Same artist, same style as the approved images? Original (not copied from any game)?
+- White background, no shadow, no text?
+- Icons/cursors: one object, readable at 16–24 px? Cursor tip in the top-left (bubble tail bottom-left)?
+- Characters: canvas 1184 x 1328, same scale and ground line, lime-green hair, empty fists, no weapon, no hat?
+- Hand dots: exactly one MAGENTA (right hand / weapon) and one CYAN (left hand / shield) per pose, flat colors,
+  at the center of the fist? Nothing else magenta or cyan? Edits of approved images: nothing else changed?
+- Strips: 4 poses (or 2 for "_voa"), each inside its own equal part, same scale, same ground line?
+- Tufts: standing, no ground patch, colors from the map, about knee-high?
+
+--------------------------------------------------------------------
+12. FUTURE (do NOT generate now — only so you know what is coming)
+--------------------------------------------------------------------
+- Attack poses (empty fists + hand dots) for the other 10 characters, and the other weapon families (one-handed sword
+  and mace, dagger, staff) plus a shield-block pose.
+- Animated water and light overlays drawn on BLACK background (the game adds them as light): waterfall foam, waves on
+  the beach, the town fountain, sun sparkles on the marsh.
+- The "region kit" for big maps (ground textures, transitions, props and landmarks) — see Part 8, section 12.
+- The panels redrawn from the Part 8 mockups.

@@ -12,6 +12,7 @@
  * vazio), ou vá em Opções → Barra de atalhos (lá também dá para trocar a tecla).
  */
 import { ITENS, nomeItem, POR_LINHA, TECLAS_ATALHO } from '../core/items';
+import { uic } from './skin';
 import type { Atalho, ItemInst, Personagem } from '../core/types';
 import { EMOTES, imagemDoEmote } from '../render/emotes';
 import { icone } from './icones';
@@ -19,7 +20,7 @@ import { icone } from './icones';
 /** Ações que cabem na barra: id, ícone (emoji ou imagem da barra), nome. */
 export const ACOES: { id: string; ic: string; ui?: string; nome: string }[] = [
   { id: 'sentar', ic: '💤', ui: 'btn_sentar', nome: 'Sentar / levantar' },
-  { id: 'auto', ic: '⚔️', nome: 'Auto-ataque (liga/desliga)' },
+  { id: 'auto', ic: '⚔️', ui: 'ic_auto', nome: 'Auto-ataque (liga/desliga)' },
   { id: 'painel:mochila', ic: '🎒', ui: 'btn_mochila', nome: 'Abrir a Mochila' },
   { id: 'painel:atributos', ic: '💪', ui: 'btn_atributos', nome: 'Abrir os Atributos' },
   { id: 'painel:mapa', ic: '🗺️', ui: 'btn_mapa', nome: 'Abrir o Mapa' },
@@ -127,7 +128,7 @@ export class BarraAtalhos {
     if (a.tipo === 'equip') {
       const r = this.itemDoUid(a.uid);
       if (!r) return { ic: '❔', nome: 'Equipamento que não está mais com você', apagado: true };
-      return { ic: r.it.identificado ? icone(r.it.id) : '❓', nome: nomeItem(r.it), vestido: r.vestido };
+      return { ic: r.it.identificado ? icone(r.it.id) : uic('ic_desconhecido', '❓'), nome: nomeItem(r.it), vestido: r.vestido };
     }
     if (a.tipo === 'acao') {
       const ac = ACOES.find((x) => x.id === a.id);
@@ -136,7 +137,7 @@ export class BarraAtalhos {
       const img = em ? imagemDoEmote(em) : ac.ui ? this.ctx.imagemUi(ac.ui) : undefined;
       return { ic: img ? `<img class="icn" src="${img}" alt="" onerror="this.replaceWith('${ac.ic}')">` : ac.ic, nome: ac.nome };
     }
-    return { ic: '✨', nome: 'Habilidade' };
+    return { ic: uic('ic_habilidade', '✨'), nome: 'Habilidade' };
   }
 
   /** Redesenha só se algo mudou (chamado várias vezes por segundo). */
@@ -177,7 +178,7 @@ export class BarraAtalhos {
         <h3>Poções</h3>
         <div class="ops">${consumiveis.map((d) => opc(JSON.stringify({ tipo: 'item', id: d.id }), icone(d.id), d.nome, `<b class="at-n">${p.estoque[d.id] ?? 0}</b>`)).join('')}</div>
         <h3>Equipamentos <span class="help">(troca rápida: aperte a tecla e ele é vestido)</span></h3>
-        <div class="ops">${equips.length ? equips.map((it) => opc(JSON.stringify({ tipo: 'equip', uid: it.uid }), it.identificado ? icone(it.id) : '❓', nomeItem(it))).join('') : '<p class="help">Nenhum equipamento.</p>'}</div>
+        <div class="ops">${equips.length ? equips.map((it) => opc(JSON.stringify({ tipo: 'equip', uid: it.uid }), it.identificado ? icone(it.id) : uic('ic_desconhecido', '❓'), nomeItem(it))).join('') : '<p class="help">Nenhum equipamento.</p>'}</div>
         <h3>Ações</h3>
         <div class="ops">${ACOES.map((a) => opc(JSON.stringify({ tipo: 'acao', id: a.id }), this.visual({ tipo: 'acao', id: a.id }).ic, a.nome)).join('')}</div>
         <h3>Habilidades</h3>

@@ -107,19 +107,47 @@ export function retratoDoMonstro(id: string): string | null {
  * monsters.json. Se o arquivo não existir, o monstro usa o slime pintado.
  */
 const MONSTRO_ARTE = new Map<string, Texture>();
+/**
+ * Poses do monstro (opcional): public/assets/monstros/<id>_anim.png, 4 poses lado
+ * a lado: parado, agachado (antes e depois do pulo), no ar, machucado.
+ */
+const MONSTRO_ANIM = new Map<string, Texture[]>();
 async function carregarMonstros(): Promise<void> {
   await Promise.all(
-    Object.values(MONSTROS)
-      .filter((m) => m.alturaArte)
-      .map(async (m) => {
-        const img = await carregarImagem(`assets/monstros/${m.id}.png`);
-        if (!img) return;
-        // Para o painel, uma versão um pouco maior (fica nítida no HTML)
-        const recorte = tirarFundoERecortar(img, true);
-        MONSTRO_ARTE.set(m.id, texturaHD(reduzir(recorte, Math.round(m.alturaArte! / HERO_PIXEL))));
-        MONSTRO_CANVAS.set(m.id, reduzir(recorte, 96));
+    Object.values(MONSTROS).map(async (m) => {
+        // Slimes do começo (sem "alturaArte") usam os slime_N.png: só as poses são deles
+        if (m.alturaArte) {
+          const img = await carregarImagem(`assets/monstros/${m.id}.png`);
+          if (!img) return;
+          // Para o painel, uma versão um pouco maior (fica nítida no HTML)
+          const recorte = tirarFundoERecortar(img, true);
+          MONSTRO_ARTE.set(m.id, texturaHD(reduzir(recorte, Math.round(m.alturaArte / HERO_PIXEL))));
+          MONSTRO_CANVAS.set(m.id, reduzir(recorte, 96));
+        }
+        const tira = await carregarImagem(`assets/monstros/${m.id}_anim.png`);
+        if (tira) {
+          const w = Math.floor(tira.width / 4);
+          const partes = [0, 1, 2, 3].map((n) => {
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = tira.height;
+            c.getContext('2d')!.drawImage(tira, n * w, 0, w, tira.height, 0, 0, w, tira.height);
+            return tirarFundoERecortar(c, true);
+          });
+          // Mesma escala em todas: o primeiro quadro tem a altura do monstro
+          const alt = (m.alturaArte ?? POR_NOME['mob.slime'].altura) / HERO_PIXEL;
+          MONSTRO_ANIM.set(
+            m.id,
+            partes.map((p) => texturaHD(reduzir(p, Math.max(2, Math.round((alt * p.height) / partes[0].height))))),
+          );
+        }
       }),
   );
+}
+
+/** Poses desenhadas do monstro (parado, agachado, no ar, machucado), se existirem. */
+export function posesDoMonstro(id: string): Texture[] | undefined {
+  return MONSTRO_ANIM.get(id);
 }
 
 /** A arte própria do monstro, se ela existir. */
@@ -216,6 +244,8 @@ export function texturaDoEquip(id: string, tamanho: number, porLargura = false, 
 export interface VestidoTex {
   frente: Texture;
   tras?: Texture;
+  /** Versão de costas (com a medida da cabeça de costas). */
+  costas?: { tex: Texture; dx: number; dy: number; larguraRef: number };
   /** Canto de cima à esquerda, a partir do centro/topo da cabeça de referência. */
   dx: number;
   dy: number;
@@ -235,6 +265,9 @@ export function texturaVestido(id: string): Promise<VestidoTex | null> {
             dx: v.dx * HERO_PIXEL,
             dy: v.dy * HERO_PIXEL,
             larguraRef: v.larguraRef * HERO_PIXEL,
+            costas: v.costas
+              ? { tex: texturaHD(v.costas.img), dx: v.costas.dx * HERO_PIXEL, dy: v.costas.dy * HERO_PIXEL, larguraRef: v.costas.larguraRef * HERO_PIXEL }
+              : undefined,
           }
         : null,
     );
@@ -255,6 +288,16 @@ export interface PoseTex {
   cabeca: CabecaMedida;
 }
 
+export interface MaosMundo {
+  arma?: { x: number; y: number };
+  escudo?: { x: number; y: number };
+}
+const maosMundo = (m?: { arma?: { x: number; y: number }; escudo?: { x: number; y: number } }): MaosMundo | undefined => {
+  if (!m || (!m.arma && !m.escudo)) return undefined;
+  const f = (p?: { x: number; y: number }) => (p ? { x: p.x * HERO_PIXEL, y: p.y * HERO_PIXEL } : undefined);
+  return { arma: f(m.arma), escudo: f(m.escudo) };
+};
+
 export interface TexturasHeroi {
   parado: Texture;
   andar: Texture[];
@@ -262,6 +305,12 @@ export interface TexturasHeroi {
   costas: Texture[];
   cabecaCostas: CabecaMedida[];
   costasParado?: Texture;
+  cabecaCostasParado?: CabecaMedida;
+  /** Onde ficam a mão da arma e a do escudo em cada quadro (unidades do mundo, a partir dos pés), se a arte marcar. */
+  maosAndar: (MaosMundo | undefined)[];
+  maosCostas: (MaosMundo | undefined)[];
+  maosCostasParado?: MaosMundo;
+  maosParado?: MaosMundo;
   /** Poses de ataque (punho vazio) e a pega da arma em cada uma (unidades do mundo, a partir dos pés). */
   poseGolpe?: PoseTex[];
   poseArco?: PoseTex[];
@@ -300,6 +349,11 @@ export function heroFrames(look: Look): TexturasHeroi {
     costas: q.costas.map(texturaHD),
     cabecaCostas: q.costas.map(cabecaEmMundo),
     costasParado: q.costasParado ? texturaHD(q.costasParado) : undefined,
+    cabecaCostasParado: q.costasParado ? cabecaEmMundo(q.costasParado) : undefined,
+    maosAndar: (q.maosAndar ?? []).map(maosMundo),
+    maosCostas: (q.maosCostas ?? []).map(maosMundo),
+    maosCostasParado: maosMundo(q.maosCostasParado),
+    maosParado: maosMundo(q.maosPe),
     poseGolpe: q.golpe?.map((p) => ({ tex: texturaHD(p.img), pega: { x: p.pega.x * HERO_PIXEL, y: p.pega.y * HERO_PIXEL }, cabeca: cabecaEmMundo(p.img) })),
     poseArco: q.arco?.map((p) => ({ tex: texturaHD(p.img), pega: { x: p.pega.x * HERO_PIXEL, y: p.pega.y * HERO_PIXEL }, cabeca: cabecaEmMundo(p.img) })),
     sentado: texturaHD(q.sentado),

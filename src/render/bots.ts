@@ -86,6 +86,11 @@ export class Aventureiros {
     b.alvo = null;
   }
 
+  /** Corpos dos aventureiros (para a poeira dos passos). */
+  get corpos() {
+    return this.bots.map((b) => b.hero);
+  }
+
   update(dt: number): void {
     for (const b of this.bots) {
       const h = b.hero;

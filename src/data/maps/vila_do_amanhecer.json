@@ -52,7 +52,12 @@
         "cor": "#e8a0b0"
       },
       "imagem": "assets/npcs/npc_tia_marta.png",
-      "retrato": "assets/npcs/npc_tia_marta_retrato.png"
+      "retrato": "assets/npcs/npc_tia_marta_retrato.png",
+      "conversa": [
+        "Poções fresquinhas, saídas do caldeirão!",
+        "Não saia da vila sem umas poções, viu?",
+        "Hmm… acho que pus mel demais nessa aqui."
+      ]
     },
     {
       "id": "armeiro",
@@ -73,7 +78,12 @@
         "cor": "#a8b4c8"
       },
       "imagem": "assets/npcs/npc_armeiro.png",
-      "retrato": "assets/npcs/npc_armeiro_retrato.png"
+      "retrato": "assets/npcs/npc_armeiro_retrato.png",
+      "conversa": [
+        "*tim! tim!* Essa lâmina tá quase pronta.",
+        "Arma boa é arma bem cuidada.",
+        "Os slimes entopem a forja de gosma… de novo."
+      ]
     },
     {
       "id": "estalajadeira",
@@ -94,7 +104,12 @@
         "cor": "#f0c890"
       },
       "imagem": "assets/npcs/npc_estalajadeira.png",
-      "retrato": "assets/npcs/npc_estalajadeira_retrato.png"
+      "retrato": "assets/npcs/npc_estalajadeira_retrato.png",
+      "conversa": [
+        "Sopa quentinha pra quem volta da caça!",
+        "Os quartos estão arrumadinhos.",
+        "Ouvi dizer que o Berossauro ronca alto…"
+      ]
     },
     {
       "id": "quadro_de_caca",
@@ -115,7 +130,12 @@
         "cor": "#c8a070"
       },
       "imagem": "assets/npcs/npc_quadro_de_caca.png",
-      "retrato": "assets/npcs/npc_quadro_de_caca_retrato.png"
+      "retrato": "assets/npcs/npc_quadro_de_caca_retrato.png",
+      "conversa": [
+        "O quadro tem caçadas novas!",
+        "Fiquem de olho nas Colinas de Algodão.",
+        "Prado tranquilo hoje. Até demais."
+      ]
     },
     {
       "id": "guarda_bau",
@@ -135,7 +155,12 @@
         "icone": "📦",
         "cor": "#b8a0d8"
       },
-      "imagem": "assets/npcs/npc_guarda_bau.png"
+      "imagem": "assets/npcs/npc_guarda_bau.png",
+      "conversa": [
+        "Seus tesouros ficam seguros comigo.",
+        "Esta chave abre… bom, segredo.",
+        "Tudo guardado, tudo contado."
+      ]
     },
     {
       "id": "cocheiro",
@@ -155,7 +180,12 @@
         "icone": "🐴",
         "cor": "#d0b080"
       },
-      "imagem": "assets/npcs/npc_cocheiro.png"
+      "imagem": "assets/npcs/npc_cocheiro.png",
+      "conversa": [
+        "A carruagem sai quando você quiser!",
+        "Os cavalos adoram cenoura… e eu também.",
+        "Estrada boa até o Prado!"
+      ]
     },
     {
       "id": "mestre",
@@ -175,7 +205,12 @@
         "icone": "📖",
         "cor": "#a0c8e8"
       },
-      "imagem": "assets/npcs/npc_mestre.png"
+      "imagem": "assets/npcs/npc_mestre.png",
+      "conversa": [
+        "Todo grande aventureiro começou no Prado.",
+        "Paciência: o talento cresce com o tempo.",
+        "Hmm… o vento mudou."
+      ]
     },
     {
       "id": "crianca",
@@ -192,7 +227,13 @@
         "hairColor": "#f29bb6"
       },
       "casa": null,
-      "imagem": "assets/npcs/npc_crianca.png"
+      "imagem": "assets/npcs/npc_crianca.png",
+      "conversa": [
+        "Rawr! Sou o Berossauro!",
+        "Quando eu crescer vou ser aventureiro!",
+        "Você já viu um slime de perto?"
+      ],
+      "passeia": 3
     }
   ],
   "entrada": [

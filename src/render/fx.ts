@@ -72,6 +72,44 @@ export class Effects {
   private timed: { node: Container; t: number; life: number; tick: (p: number, node: Container) => void }[] = [];
   private sparkTex = radialGlow(32, 'rgba(255,250,220,1)', 'rgba(255,250,220,0)', 0.2);
   private pillarTex = pillarTexture();
+  private fumacaTex = radialGlow(32, 'rgba(255,255,255,0.95)', 'rgba(255,255,255,0)', 0.35);
+  /** Cor da poeira do chão deste mapa (terra, pedra, areia…). */
+  corPoeira = 0xe0d2b0;
+
+  /**
+   * Poeira do chão: nuvenzinhas que saem dos pés ao andar, ao pousar de um
+   * pulo ou ao cair. Ficam no chão (atrás dos corpos) e somem rápido.
+   * forca: 1 = um passo; 2–3 = pouso/queda.
+   */
+  poeira(worldX: number, worldY: number, forca = 1, lado = 0): void {
+    const n = forca >= 2 ? 6 : 2;
+    for (let k = 0; k < n; k++) {
+      const s = new Sprite(this.fumacaTex);
+      s.anchor.set(0.5);
+      s.tint = this.corPoeira;
+      const ang = forca >= 2 ? (k / n) * Math.PI * 2 + Math.random() * 0.5 : Math.PI + (Math.random() - 0.5) * 1.2;
+      const v = (forca >= 2 ? 16 : 7) * (0.7 + Math.random() * 0.6);
+      const vx = Math.cos(ang) * v - lado * 4;
+      const vy = Math.sin(ang) * v * 0.45;
+      const tam = (forca >= 2 ? 0.32 : 0.22) * (0.8 + Math.random() * 0.4);
+      s.position.set(worldX + (Math.random() - 0.5) * 6, worldY);
+      this.groundLayer.addChild(s);
+      const x0 = s.x;
+      const y0 = s.y;
+      const life = 0.45 + Math.random() * 0.25;
+      this.timed.push({
+        node: s,
+        t: 0,
+        life,
+        tick: (p, node) => {
+          const e = 1 - (1 - p) * (1 - p);
+          node.position.set(x0 + vx * e * life, y0 + vy * e * life - 5 * p);
+          node.scale.set(tam * (1 + p * 1.4), tam * 0.6 * (1 + p * 1.4));
+          node.alpha = 0.55 * (1 - p);
+        },
+      });
+    }
+  }
 
   constructor(
     private screenLayer: Container,
