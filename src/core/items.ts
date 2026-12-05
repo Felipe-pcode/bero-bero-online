@@ -50,6 +50,9 @@ export function tipoDoItem(d: ItemDef): string | null {
 
 
 /** Preenche campos novos em personagens de saves antigos. */
+/** Teclas da barra de atalhos (padrão): 1 a 9, 0 e -. */
+export const TECLAS_ATALHO = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-'];
+
 export function garantirCampos(p: Personagem): void {
   p.mochila ??= [];
   p.equipado ??= {};
@@ -59,6 +62,18 @@ export function garantirCampos(p: Personagem): void {
   p.opcoes ??= { vendaAuto: null, pocaoAuto: 0.35, autoEquipar: false, mostrarBarras: true };
   p.opcoes.autoEquipar ??= false;
   p.opcoes.mostrarBarras ??= true;
+  p.opcoes.autoAtaque ??= true;
+  p.opcoes.naoAtacar ??= {};
+  // Barra de atalhos: começa com as poções e o Sentar
+  p.teclasAtalho ??= [...TECLAS_ATALHO];
+  if (!p.atalhos) {
+    p.atalhos = TECLAS_ATALHO.map(() => null);
+    p.atalhos[0] = { tipo: 'item', id: 'pocao_pequena' };
+    p.atalhos[1] = { tipo: 'item', id: 'pocao_media' };
+    p.atalhos[2] = { tipo: 'item', id: 'pocao_grande' };
+    p.atalhos[TECLAS_ATALHO.length - 1] = { tipo: 'acao', id: 'sentar' };
+  }
+  while (p.atalhos.length < TECLAS_ATALHO.length) p.atalhos.push(null);
   // O preset de atributos saiu do jogo; o automático começa desligado.
   const velho = p as Personagem & { preset?: unknown };
   if (velho.preset !== undefined || p.autoAtributos === undefined) {

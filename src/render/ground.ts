@@ -65,6 +65,8 @@ export interface MapDef {
   npcs?: NpcDef[];
   /** Calculado pelo jogo (ver render/area.ts). */
   area?: import("./area").Area;
+  /** Montado pelo jogo: o cenário de verdade (onde dá para pisar). */
+  cen?: import("./cenario").Cenario;
 }
 
 export interface NpcDef {

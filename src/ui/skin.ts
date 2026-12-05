@@ -73,13 +73,23 @@ export async function carregarSkin(): Promise<void> {
   ]);
 }
 
+/** Imagens dos botões da barra já prontas (nome → imagem), para reaproveitar na barra de atalhos. */
+export const imagensUi = new Map<string, string>();
+
 /** Troca os emojis da barra de baixo pelas imagens btn_<nome>.png que existirem. */
 export async function iconesDaBarra(raizHud: HTMLElement): Promise<void> {
   const alvos = [...raizHud.querySelectorAll<HTMLElement>('.dk-ic[data-ui]')];
   await Promise.all(
     alvos.map(async (el) => {
-      const c = await preparar(el.dataset.ui!);
-      if (c) el.innerHTML = `<img src="${reduzirPara(c, 96).toDataURL()}" alt="">`;
+      const nome = el.dataset.ui!;
+      let src = imagensUi.get(nome);
+      if (!src) {
+        const c = await preparar(nome);
+        if (!c) return;
+        src = reduzirPara(c, 96).toDataURL();
+        imagensUi.set(nome, src);
+      }
+      el.innerHTML = `<img src="${src}" alt="">`;
     }),
   );
 }

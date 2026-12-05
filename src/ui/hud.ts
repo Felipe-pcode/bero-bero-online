@@ -26,13 +26,16 @@ import {
   vender,
   venderAte,
   venderEstoque,
+  tirarEstoque,
 } from '../core/items';
 import type { EventoDrop } from '../core/loot';
 import { MONSTROS } from '../core/farm';
 import { carregarIcones, icone } from './icones';
 import { retratoDoMonstro } from '../render/assets';
 import { retratoDoHeroi } from '../render/heroPack';
-import { iconesDaBarra } from './skin';
+import { iconesDaBarra, imagensUi } from './skin';
+import { BarraAtalhos } from './atalhos';
+import { gravar, ler } from '../game/armazem';
 import type { ResumoOffline } from '../core/offline';
 import type { Rng } from '../core/rng';
 import type { MapDef, NpcDef } from '../render/ground';
@@ -83,6 +86,10 @@ export interface HudCtx {
   proporcaoMinimapa?: number;
   /** Pousada: recupera a vida. */
   onDescansar?: () => void;
+  /** Poção usada pela barra de atalhos (para o efeito na tela). */
+  onPocao?: (id: string, cura: number) => void;
+  /** Clique no minimapa (frações 0..1 do mapa): o personagem vai até lá. */
+  onMinimapa?: (fx: number, fy: number) => void;
 }
 
 type Ponto = { x: number; y: number };
@@ -227,9 +234,17 @@ export class Hud {
           ${CANAIS.map((c) => `<button data-canal="${c}">${NOME_CANAL[c]}<i class="novo hidden"></i></button>`).join('')}
           <button class="min" aria-label="Minimizar o chat" data-dica="Minimizar">–</button>
         </div>
+        <i class="chat-puxar" aria-label="Arraste para mudar o tamanho do chat" data-dica="Arraste para mudar o tamanho (dois cliques: volta ao normal)"></i>
         <div class="msgs"></div>
         <form class="enviar"><input maxlength="80" placeholder="Escreva no chat…" aria-label="Mensagem"><button>Enviar</button></form>
       </div>
+      <div class="panel barra">
+      <div class="auto-grupo${ctx.mapas.find((m) => m.id === ctx.mapaAtual)?.cidade ? ' hidden' : ''}">
+        <button class="auto-at" data-dica="Auto-ataque (liga/desliga)" aria-label="Ligar ou desligar o auto-ataque"><span>⚔️</span><b>AUTO</b></button>
+        <button class="auto-cfg" data-dica="Quais monstros atacar neste mapa" aria-label="Escolher quais monstros atacar">▾</button>
+      </div>
+      <div class="atalhos-lugar"></div>
+      <i class="barra-sep"></i>
       <div class="dock">
         ${DOCK.map(
           ([p, ic, dica]) =>
@@ -237,6 +252,7 @@ export class Hud {
               p === 'atributos' ? '<b class="badge hidden"></b>' : p === 'mochila' ? '<b class="badge bag hidden"></b>' : ''
             }</button>`,
         ).join('')}
+      </div>
       </div>
       <div class="sheet hidden"></div>
       <div class="mundo hidden"></div>
@@ -274,7 +290,25 @@ export class Hud {
     );
     this.el.sit.addEventListener('click', () => ctx.onSit());
     this.ligarChat();
-    void iconesDaBarra(this.root);
+    this.barra = new BarraAtalhos({
+      p: ctx.personagem,
+      modal: this.el.modal,
+      usarItem: (id) => this.usarPocao(id),
+      equipar: (uid) => this.equiparRapido(uid),
+      acao: (id) => {
+        if (id === 'sentar') ctx.onSit();
+        else if (id === 'auto') this.alternarAuto();
+        else if (id.startsWith('painel:')) this.toggle(id.slice(7) as Panel);
+        else if (id.startsWith('emote:')) ctx.onEmote(id.slice(6) as EmoteId);
+      },
+      mudou: () => ctx.onChange(),
+      imagemUi: (n) => imagensUi.get(n),
+    });
+    this.root.querySelector('.atalhos-lugar')!.replaceWith(this.barra.el);
+    this.root.querySelector('.auto-at')!.addEventListener('click', () => this.alternarAuto());
+    this.root.querySelector('.auto-cfg')!.addEventListener('click', () => this.configurarAuto());
+    this.desenharAuto();
+    void iconesDaBarra(this.root).then(() => this.barra.atualizar());
     // Clicar fora do cartão do mapa do mundo fecha
     this.el.mundo.addEventListener('click', (e) => e.target === this.el.mundo && this.toggle('mapa'));
     this.update();
@@ -340,6 +374,13 @@ export class Hud {
     );
     mini.querySelector('.mm-centro')!.addEventListener('click', () => this.toggle('mapa'));
     mini.querySelector('.mm-abrir')!.addEventListener('click', () => this.toggle('mapa'));
+    // Clique no minimapa: o personagem anda até o lugar clicado
+    const cv = mini.querySelector<HTMLCanvasElement>('.mm-canvas')!;
+    cv.addEventListener('click', (e) => {
+      const r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      ctx.onMinimapa?.((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    });
     mini.querySelector('.mm-xp')!.addEventListener('click', () => {
       this.xpAnalise.abertos = !this.xpAnalise.abertos;
       mini.querySelector('.mm-xp-card')!.classList.toggle('hidden', !this.xpAnalise.abertos);
@@ -498,6 +539,7 @@ export class Hud {
       }),
     );
     chat.querySelector('.min')!.addEventListener('click', () => chat.classList.toggle('mini'));
+    this.ligarTamanhoDoChat();
     const form = chat.querySelector('form')!;
     const input = form.querySelector('input')!;
     form.addEventListener('submit', (e) => {
@@ -516,6 +558,63 @@ export class Hud {
     });
     for (const c of ['grupo', 'guild', 'mercado'] as Canal[]) this.mensagens[c].push({ msg: AVISO_CANAL[c], cls: 'info' });
     this.desenharChat();
+  }
+
+  /**
+   * Tamanho do chat: arrasta o cantinho de cima à direita (para cima = mais
+   * alto, para o lado = mais largo). Dois cliques voltam ao normal. Fica guardado.
+   */
+  private ligarTamanhoDoChat(): void {
+    const chat = this.el.chat;
+    const puxar = chat.querySelector<HTMLElement>('.chat-puxar')!;
+    const CHAVE = 'bero:tamanho-chat';
+    const aplicar = (w: number | null, h: number | null) => {
+      if (w === null || h === null) {
+        this.root.style.removeProperty('--chat-w');
+        this.root.style.removeProperty('--chat-h');
+        return;
+      }
+      // Não passa por baixo da barra de atalhos (no celular, a barra fica embaixo do chat)
+      const barra = this.root.querySelector<HTMLElement>('.barra')?.offsetWidth ?? 0;
+      const livre = window.innerWidth > 640 ? window.innerWidth - barra - 34 : window.innerWidth - 16;
+      const maxW = Math.max(240, Math.min(760, livre));
+      const maxH = Math.max(60, Math.min(520, window.innerHeight * 0.6));
+      this.root.style.setProperty('--chat-w', `${Math.round(Math.min(maxW, Math.max(240, w)))}px`);
+      this.root.style.setProperty('--chat-h', `${Math.round(Math.min(maxH, Math.max(48, h)))}px`);
+    };
+    try {
+      const salvo = JSON.parse(ler('local', CHAVE) ?? 'null') as { w: number; h: number } | null;
+      if (salvo) aplicar(salvo.w, salvo.h);
+    } catch {
+      /* tamanho guardado estragado: fica o normal */
+    }
+    puxar.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      puxar.setPointerCapture(e.pointerId);
+      const msgs = this.el.msgs;
+      const x0 = e.clientX;
+      const y0 = e.clientY;
+      const w0 = chat.offsetWidth;
+      const h0 = msgs.offsetHeight;
+      chat.classList.remove('mini');
+      chat.classList.add('mudando');
+      const mover = (ev: PointerEvent) => aplicar(w0 + ev.clientX - x0, h0 - (ev.clientY - y0));
+      const soltar = () => {
+        puxar.removeEventListener('pointermove', mover);
+        puxar.removeEventListener('pointerup', soltar);
+        puxar.removeEventListener('pointercancel', soltar);
+        chat.classList.remove('mudando');
+        gravar('local', CHAVE, JSON.stringify({ w: chat.offsetWidth, h: msgs.offsetHeight }));
+        msgs.scrollTop = msgs.scrollHeight;
+      };
+      puxar.addEventListener('pointermove', mover);
+      puxar.addEventListener('pointerup', soltar);
+      puxar.addEventListener('pointercancel', soltar);
+    });
+    puxar.addEventListener('dblclick', () => {
+      aplicar(null, null);
+      gravar('local', CHAVE, 'null');
+    });
   }
 
   /** Escreve uma mensagem num canal do chat. */
@@ -571,6 +670,7 @@ export class Hud {
 
   /** Atualiza números e barras (chamado várias vezes por segundo). */
   update(): void {
+    this.barra.atualizar();
     const p = this.ctx.personagem;
     const f = this.ctx.farm;
     const s = statusDoJogador(p);
@@ -753,6 +853,9 @@ export class Hud {
       ${(Object.keys(FX_LABELS) as (keyof FxToggles)[])
         .map((k) => `<label class="check"><input type="checkbox" data-fx="${k}" ${atmo.toggles[k] ? 'checked' : ''}/> ${FX_LABELS[k]}</label>`)
         .join('')}
+      <h3>Barra de atalhos</h3>
+      <p class="help">Clique na tecla para trocar a tecla; em "Trocar" para escolher o que fica no espaço. Na própria barra: botão direito troca.</p>
+      ${this.barra.htmlOpcoes()}
       <h3>Tela</h3>
       <div class="linha-chave"><span>Mostrar a vida embaixo do personagem</span>${chave(this.ctx.personagem.opcoes.mostrarBarras, 'barras')}</div>
       <h3>Velocidade do jogo (só para testes)</h3>
@@ -784,11 +887,117 @@ export class Hud {
       this.ctx.personagem.opcoes.mostrarBarras = on;
       this.ctx.onChange();
     });
+    this.barra.ligarOpcoes(sheet, () => {
+      const rolagem = sheet.scrollTop;
+      this.renderOpcoes();
+      sheet.scrollTop = rolagem;
+    });
     sheet.querySelector('.aparencia')!.addEventListener('click', () => this.ctx.onAparencia());
     sheet.querySelector('.reset')!.addEventListener('click', () => {
       if (confirm('Apagar o personagem atual? Isso não pode ser desfeito.')) this.ctx.onReset();
     });
   }
+  // ------------------------------------------------------------ Barra de atalhos
+
+  private barra!: BarraAtalhos;
+
+  // ------------------------------------------------------------ Auto-ataque
+
+  private desenharAuto(): void {
+    const on = this.ctx.personagem.opcoes.autoAtaque !== false;
+    const b = this.root.querySelector<HTMLElement>('.auto-at')!;
+    b.classList.toggle('on', on);
+    b.querySelector('b')!.textContent = on ? 'AUTO' : 'OFF';
+  }
+
+  private alternarAuto(): void {
+    const o = this.ctx.personagem.opcoes;
+    o.autoAtaque = o.autoAtaque === false;
+    this.desenharAuto();
+    this.log(o.autoAtaque ? '⚔️ Auto-ataque ligado: o personagem caça sozinho.' : '✋ Auto-ataque desligado: clique num monstro para lutar com ele.', 'info');
+    this.ctx.onChange();
+  }
+
+  /** Janela: quais monstros deste mapa o auto-ataque caça. */
+  private configurarAuto(): void {
+    const ctx = this.ctx;
+    const o = ctx.personagem.opcoes;
+    const mapa = ctx.mapas.find((m) => m.id === ctx.mapaAtual);
+    if (!mapa) return;
+    const ids = [...new Set([...mapa.monstros.map((m) => m.id), ...(mapa.miniBoss ? [mapa.miniBoss.id] : [])])].filter((id) => MONSTROS[id]);
+    const fora = new Set(o.naoAtacar?.[mapa.id] ?? []);
+    const m = this.el.modal;
+    m.innerHTML = `
+      <div class="modal-card auto-card">
+        <h2>Auto-ataque em ${mapa.nome}</h2>
+        <div class="linha-chave"><span>Auto-ataque</span>${chave(o.autoAtaque !== false, 'auto-liga')}</div>
+        <p class="help">Marque os monstros que o personagem deve caçar sozinho. Os desmarcados ele deixa em paz (mas você ainda pode clicar neles para lutar).</p>
+        <div class="auto-lista">${ids
+          .map((id) => {
+            const d = MONSTROS[id];
+            return `<label class="check auto-mon"><input type="checkbox" data-mon="${id}" ${fora.has(id) ? '' : 'checked'}/> ${retratoDoMonstro(id) ? `<img alt="" src="${retratoDoMonstro(id)}">` : ""} <span>${d.chefe ? coroa('prata') + ' ' : ''}${d.nome} <small>Nv. ${d.nivel}</small></span></label>`;
+          })
+          .join('')}</div>
+        <div class="linha-botoes"><button class="wide todos">Marcar todos</button><button class="wide ok">Pronto</button></div>
+      </div>`;
+    m.classList.remove('hidden');
+    const salvar = () => {
+      const lista = [...m.querySelectorAll<HTMLInputElement>('input[data-mon]')].filter((i) => !i.checked).map((i) => i.dataset.mon!);
+      o.naoAtacar ??= {};
+      if (lista.length) o.naoAtacar[mapa.id] = lista;
+      else delete o.naoAtacar[mapa.id];
+      ctx.onChange();
+    };
+    m.querySelectorAll<HTMLInputElement>('input[data-mon]').forEach((i) => i.addEventListener('change', salvar));
+    ligarChave(m.querySelector<HTMLButtonElement>('.chave.auto-liga')!, (on) => {
+      o.autoAtaque = on;
+      this.desenharAuto();
+      ctx.onChange();
+    });
+    m.querySelector('.todos')!.addEventListener('click', () => {
+      m.querySelectorAll<HTMLInputElement>('input[data-mon]').forEach((i) => (i.checked = true));
+      salvar();
+    });
+    const fechar = () => {
+      m.classList.add('hidden');
+      m.innerHTML = '';
+    };
+    m.querySelector('.ok')!.addEventListener('click', fechar);
+  }
+
+  /** Poção pela barra de atalhos (mesma espera da poção automática). */
+  private usarPocao(id: string): void {
+    const p = this.ctx.personagem;
+    const f = this.ctx.farm;
+    const d = ITENS[id];
+    if (!d?.efeito?.curaPct) return;
+    if (f.morto > 0) return;
+    if (!((p.estoque[id] ?? 0) > 0)) return this.log(`Você não tem ${d.nome}.`, 'bad');
+    const s = statusDoJogador(p);
+    if (f.hp >= s.hpMax) return this.log('A vida já está cheia.', 'info');
+    if (f.pocaoEspera > 0) return this.log(`Espere ${f.pocaoEspera.toFixed(1)} s para outra poção.`, 'info');
+    if (!tirarEstoque(p, id)) return;
+    const cura = Math.round(s.hpMax * d.efeito.curaPct);
+    f.hp = Math.min(s.hpMax, f.hp + cura);
+    f.pocaoEspera = B.pocao.intervalo;
+    this.ctx.onPocao?.(id, cura);
+    this.ctx.onChange();
+    this.update();
+  }
+
+  /** Troca rápida de equipamento pela barra de atalhos. */
+  private equiparRapido(uid: number): void {
+    const p = this.ctx.personagem;
+    const it = p.mochila.find((i) => i.uid === uid);
+    if (!it) return; // já está vestido (ou não existe mais)
+    const err = equipar(p, uid);
+    if (err) return this.log(err, 'bad');
+    this.log(`Vestiu ${nomeItem(it)}.`, 'info');
+    this.ctx.onChange();
+    if (this.open === 'mochila') this.renderMochila();
+    this.update();
+  }
+
   // ------------------------------------------------------------ Drops e offline
 
   /** Avisos de item que caiu (no registro e, se for raro, no banner). */

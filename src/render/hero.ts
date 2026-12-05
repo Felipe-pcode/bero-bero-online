@@ -19,6 +19,7 @@ import { Container, Sprite, Texture } from 'pixi.js';
 import { heroFrames, texturaDoEquip, texturaVestido, type CabecaMedida, type PoseTex, type TexturasHeroi, type VestidoTex } from './assets';
 import { ART_H, FEET_Y } from './heroArt';
 import { Walker } from './entities';
+import type { Cenario } from './cenario';
 import { ITENS } from '../core/items';
 import { B } from '../core/formulas';
 import type { Look, TipoArma } from '../core/types';
@@ -235,7 +236,32 @@ export class Hero extends Walker {
     return this.tipoArma === 'arco' || this.tipoArma === 'cajado';
   }
 
-  walkTo(i: number, j: number, speed = 2.4): void {
+  /** Mapa com cenário de verdade: quem anda desvia das árvores, pedras e água. */
+  static cenario: Cenario | null = null;
+  /** Pontos que faltam do caminho (o alvo atual já saiu daqui). */
+  private rota: { i: number; j: number }[] = [];
+
+  override get moving(): boolean {
+    return super.moving || this.rota.length > 0;
+  }
+
+  /** Onde o personagem vai parar (fim do caminho). */
+  get destino(): { i: number; j: number } {
+    return this.rota[this.rota.length - 1] ?? { i: this.targetI, j: this.targetJ };
+  }
+
+  /** direto: sem procurar caminho (teclas: quem cuida da parede é o jogo). */
+  walkTo(i: number, j: number, speed = 2.4, direto = false): void {
+    const c = Hero.cenario;
+    this.rota = [];
+    if (c && !direto && !c.retaLivre(this.i, this.j, i, j)) {
+      // Algo no meio: vai por um caminho que desvia (ou até o ponto livre mais perto)
+      const r = c.caminho(this.i, this.j, i, j);
+      const p = r.shift() ?? c.livreMaisPerto(i, j);
+      i = p.i;
+      j = p.j;
+      this.rota = r;
+    }
     this.targetI = i;
     this.targetJ = j;
     this.speed = speed;
@@ -365,6 +391,11 @@ export class Hero extends Walker {
     // Subindo na tela (i + j diminuindo): usa a caminhada de costas, se houver a arte
     const subindo = this.targetI + this.targetJ < this.i + this.j - 0.02;
     const walking = this.step(dt, this.speed);
+    if (!super.moving && this.rota.length) {
+      const n = this.rota.shift()!;
+      this.targetI = n.i;
+      this.targetJ = n.j;
+    }
     this.cabAtual = this.q.cabeca;
     if (walking) {
       this.animTime += dt;

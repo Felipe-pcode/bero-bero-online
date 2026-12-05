@@ -23,12 +23,17 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 
 ## O que tem no jogo (Etapa 3,5)
 
+- **Os 5 mapas de farm são lugares de verdade:** a pintura inteira é o mapa; árvores, pedras, cercas e água são sólidos. O farm é automático, mas você pode **clicar no chão**, usar **WASD / setas** ou **clicar no minimapa** para levar o personagem (ex.: até o Mini Boss, ou para longe dele); ao chegar, ele volta a caçar sozinho. Clique num monstro para lutar com ele.
+- **Auto-ataque** (botão ⚔️ AUTO na barra de baixo): liga/desliga a caça automática. A setinha ▾ ao lado escolhe quais monstros do mapa ele caça.
+- **Barra de atalhos (teclas 1 a 9, 0 e -):** poções, troca rápida de equipamento, sentar, abrir painéis e emotes. Botão direito num espaço troca o que tem nele; em **Opções → Barra de atalhos** dá para trocar também a tecla. As habilidades entram quando as classes chegarem.
+- **Chat com tamanho ajustável:** arraste o cantinho de cima à direita do chat (dois cliques voltam ao normal).
+- **Objetos na frente ficam meio transparentes** quando o personagem passa atrás deles (fonte, postes, árvores).
 - **Mapas grandes:** a câmera segue o personagem pelo mapa. O **minimapa** (canto de cima, à direita) mostra você, os monstros, os outros aventureiros e onde nasce o Mini Boss (com contagem). Outros 4 aventureiros caçam no mesmo mapa e disputam os monstros com você.
 - **Vila do Amanhecer:** na cidade o farm para. Ande **clicando no chão** (o personagem desvia sozinho da fonte, dos postes e das pessoas) ou com **WASD / setas**, e clique num morador para conversar (loja, armas, pousada, cocheiro que leva aos mapas). Prédios, fonte, portão e moradores são sólidos e dá para passar atrás deles. O **portão** leva ao Prado das Flores.
 - **F_0 e M_0** (piloto): andam e ficam parados **de costas**, e atacam com **poses desenhadas** com espada grande, machado e arco.
 - **Emotes do Berossauro:** 16 expressões (botão 😊).
 - **Tela de abertura:** Continuar, Criar personagem e Opções. Quem abre o jogo vê essa tela antes do mapa.
-- **Barra de ícones** (embaixo, à direita): passe o mouse em cima para ver o nome de cada botão.
+- **Barra de baixo** (à direita): auto-ataque, atalhos e os botões do menu numa moldura só. Passe o mouse em cima para ver o nome de cada botão.
 - **Chat** (embaixo, à esquerda): abas Exp, Geral, Grupo, Guild e Mercado. Grupo, Guild e Mercado ainda são só a aba; funcionam quando o jogo for online.
 - **Regiões e Mini Boss:** 5 mapas na Região 1. No 5º mapa (Colinas de Algodão) aparece, de vez em quando, o Mini Boss **Berossauro**.
 - **Mapa do mundo:** trilha de mapa a mapa, uma região por vez. Clique num mapa para ver a pintura, o nível recomendado, os monstros e o que eles dropam. Botão **Viajar**.

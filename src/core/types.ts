@@ -16,6 +16,13 @@ export interface Look {
   outfit: string; // cor da roupa (no jogo virá da classe)
 }
 
+/** Um espaço da barra de atalhos: poção, equipamento (troca rápida), ação ou habilidade. */
+export type Atalho =
+  | { tipo: 'item'; id: string }
+  | { tipo: 'equip'; uid: number }
+  | { tipo: 'acao'; id: string }
+  | { tipo: 'habilidade'; id: string };
+
 export interface Personagem {
   nome: string;
   look: Look;
@@ -39,6 +46,10 @@ export interface Personagem {
   /** Monstros derrotados desde o último drop raro ou melhor (contador de azar). */
   pity: number;
   proximoUid: number;
+  /** Barra de atalhos (teclas 1 a -): o que tem em cada espaço. */
+  atalhos?: (Atalho | null)[];
+  /** Tecla de cada espaço da barra (o jogador pode trocar). */
+  teclasAtalho?: string[];
   opcoes: {
     /** Vende sozinho o que cair com esta raridade ou menor (null = não vende nada). */
     vendaAuto: Raridade | null;
@@ -48,6 +59,10 @@ export interface Personagem {
     autoEquipar: boolean;
     /** Mostra a vida e a mana embaixo do personagem. */
     mostrarBarras: boolean;
+    /** Auto-ataque: o personagem caça sozinho. Desligado, só luta com quem você clicar. */
+    autoAtaque?: boolean;
+    /** Por mapa: monstros que o auto-ataque deixa em paz (id do mapa → ids dos monstros). */
+    naoAtacar?: Record<string, string[]>;
   };
 }
 

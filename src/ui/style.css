@@ -759,8 +759,8 @@ button:disabled { opacity: 0.45; }
     bottom: 64px;
     width: calc(100% - 16px);
   }
-  .chat .msgs { height: 74px; font-size: 11px; }
-  .dock {
+  .chat .msgs { height: var(--chat-h, 74px); font-size: 11px; }
+  .dock-velho {
     left: 8px;
     right: 8px;
     bottom: 8px;
@@ -773,7 +773,7 @@ button:disabled { opacity: 0.45; }
     top: auto;
     left: 8px;
     right: 8px;
-    bottom: 64px;
+    bottom: 150px;
     width: auto;
     max-height: 64%;
   }
@@ -976,7 +976,7 @@ button:disabled { opacity: 0.45; }
 .skin-perfil .retrato img { box-shadow: none; }
 
 /* ---------- Visual desenhado (aparece só se as imagens existirem em public/assets/ui) */
-.skin-painel :is(.panel.status, .panel.alvo, .panel.minimapa, .sheet, .mundo-card, .titulo-menu, .modal-card, .creation-card) {
+.skin-painel :is(.panel.status, .panel.alvo, .panel.minimapa, .panel.barra, .sheet, .mundo-card, .titulo-menu, .modal-card, .creation-card) {
   background: none;
   border-style: solid;
   border-width: 20px;
@@ -1113,3 +1113,166 @@ button:disabled { opacity: 0.45; }
 .npc-topo p { margin: 0; }
 .npc-acoes { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
 @media (min-width: 641px) { .painel-aberto .mm-mapa { display: none; } }
+
+/* ---------- Chat com tamanho ajustável (cantinho de cima à direita) */
+.chat { width: var(--chat-w, min(380px, calc(100% - 20px))); max-width: calc(100% - 20px); }
+.chat .msgs { height: var(--chat-h, 118px); }
+.chat-puxar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nesw-resize;
+  z-index: 3;
+  touch-action: none;
+  background:
+    linear-gradient(225deg, transparent 0 3px, rgba(255, 238, 210, 0.9) 3px 5px, transparent 5px 7px, rgba(255, 238, 210, 0.9) 7px 9px, transparent 9px) no-repeat;
+  border-top-right-radius: 12px;
+  opacity: 0.75;
+}
+.chat-puxar:hover, .chat.mudando .chat-puxar { opacity: 1; }
+.chat.mudando { user-select: none; }
+.chat .abas { padding-right: 16px; }
+.chat-puxar[data-dica]::after { left: auto; right: 0; transform: translateY(4px); }
+.chat-puxar[data-dica]:hover::after { transform: none; }
+
+/* ---------- Barra única: auto-ataque + atalhos (1 a -) + botões do menu, numa moldura só */
+.panel.barra {
+  left: auto;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.barra .dock { position: static; display: flex; gap: 4px; }
+.barra .dock button { width: 44px; height: 44px; font-size: 22px; box-shadow: 0 3px 0 rgba(59, 47, 92, 0.2); }
+.barra-sep { width: 2px; align-self: stretch; margin: 2px 2px; border-radius: 2px; background: linear-gradient(rgba(232, 200, 150, 0), rgba(176, 130, 80, 0.7), rgba(232, 200, 150, 0)); }
+.atalhos { display: flex; gap: 3px; }
+.atalho {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  line-height: 1;
+  background: rgba(70, 52, 104, 0.82);
+  border: 2px solid #b8925c;
+  border-radius: 9px;
+  box-shadow: inset 0 2px 5px rgba(20, 10, 40, 0.55);
+  color: #fff;
+}
+.atalho:hover { border-color: #ffd98a; }
+.atalho.apertado { transform: scale(0.9); border-color: #fff3c0; }
+.atalho.vazio { background: rgba(70, 52, 104, 0.45); }
+.atalho.apagado .at-ic { filter: grayscale(1) opacity(0.45); }
+.atalho.vestido { border-color: #8fe0a0; }
+.atalho .at-ic { display: grid; place-items: center; width: 100%; height: 100%; }
+.atalho .at-ic img, .op .at-ic img, .op-at .at-ic img { width: 32px; height: 32px; object-fit: contain; }
+.atalho kbd {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font: 900 10px/1 "Trebuchet MS", Verdana, sans-serif;
+  color: #fff3d6;
+  text-shadow: 0 1px 2px #1d1230, 0 0 2px #1d1230;
+}
+.at-n {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font: 900 11px/1 "Trebuchet MS", Verdana, sans-serif;
+  color: #fff;
+  text-shadow: 0 1px 2px #1d1230, 0 0 2px #1d1230;
+}
+.at-e { position: absolute; right: 2px; top: 1px; font: 900 9px/1 Verdana, sans-serif; font-style: normal; color: #8fe0a0; text-shadow: 0 1px 2px #1d1230; }
+.auto-grupo { display: flex; align-items: stretch; }
+.auto-at {
+  height: 44px;
+  min-width: 54px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  gap: 0;
+  border: 2px solid var(--edge);
+  border-radius: 10px 0 0 10px;
+  background: #e9e1f2;
+  color: #8a7ca8;
+  line-height: 1;
+}
+.auto-at span { font-size: 18px; filter: grayscale(1); opacity: 0.6; }
+.auto-at b { font-size: 10px; font-weight: 900; }
+.auto-at.on { background: linear-gradient(#ffe9a8, #ffc65c); border-color: #d99a2b; color: #7a4a00; }
+.auto-at.on span { filter: none; opacity: 1; }
+.auto-cfg { width: 20px; height: 44px; padding: 0; border: 2px solid var(--edge); border-left: 0; border-radius: 0 10px 10px 0; background: var(--paper); font-size: 12px; }
+.barra [data-dica]::after { bottom: calc(100% + 12px); }
+
+/* Janela de escolher atalho */
+.escolha-atalho { max-width: 560px; max-height: 80vh; overflow-y: auto; }
+.escolha-atalho h3 { margin: 10px 0 4px; }
+.escolha-atalho .ops { display: flex; flex-wrap: wrap; gap: 6px; }
+.escolha-atalho .op {
+  position: relative;
+  width: 74px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 22px;
+  background: var(--paper);
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+}
+.escolha-atalho .op:hover { border-color: var(--accent); }
+.escolha-atalho .op small { font-size: 10px; font-weight: 800; line-height: 1.1; text-align: center; max-height: 2.2em; overflow: hidden; }
+.escolha-atalho .op .at-n { color: var(--ink); text-shadow: none; top: 2px; bottom: auto; }
+.linha-botoes { display: flex; gap: 8px; margin-top: 10px; }
+.linha-botoes .wide { flex: 1; }
+
+/* Opções → Barra de atalhos */
+.op-atalhos { display: grid; gap: 4px; }
+.op-at { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.op-at .tecla { min-width: 34px; height: 30px; font-weight: 900; border: 2px solid var(--edge); border-radius: 8px; background: #fff; }
+.op-at .tecla.esperando { background: #ffe6f0; border-color: var(--accent); }
+.op-at .at-ic { width: 30px; text-align: center; font-size: 20px; }
+.op-at .at-ic img { width: 26px; height: 26px; }
+.op-at .op-nome { flex: 1; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.op-at .trocar { padding: 4px 10px; font-size: 12px; font-weight: 900; border: 2px solid var(--edge); border-radius: 8px; background: var(--paper); }
+
+/* Auto-ataque: quais monstros caçar */
+.auto-card { max-width: 420px; }
+.auto-lista { display: grid; gap: 4px; margin-top: 6px; }
+.auto-mon { display: flex; align-items: center; gap: 8px; }
+.auto-mon img { width: 34px; height: 34px; object-fit: contain; }
+.auto-mon small { opacity: 0.7; }
+
+/* Telas mais estreitas: a moldura continua uma só, com os botões do menu em cima e os atalhos embaixo */
+@media (max-width: 1360px) {
+  .panel.barra {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-areas: 'dock dock' 'auto at';
+    justify-items: end;
+    row-gap: 6px;
+  }
+  .barra .auto-grupo { grid-area: auto; }
+  .barra .atalhos { grid-area: at; }
+  .barra .dock { grid-area: dock; }
+  .barra-sep { display: none; }
+}
+@media (max-width: 640px) {
+  .panel.barra { left: 8px; right: 8px; bottom: 8px; padding: 4px; grid-template-columns: auto 1fr; grid-template-areas: 'auto dock' 'at at'; justify-items: stretch; gap: 4px; }
+  .barra .dock { justify-content: flex-end; }
+  .barra .atalhos { justify-content: space-between; }
+  .atalho { width: 29px; height: 34px; font-size: 16px; }
+  .atalho .at-ic img { width: 24px; height: 24px; }
+  .barra .dock button { width: 40px; height: 40px; }
+  .auto-at { height: 40px; }
+  .auto-cfg { height: 40px; }
+  .chat { bottom: 150px; }
+}

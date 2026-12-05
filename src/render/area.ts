@@ -48,7 +48,9 @@ export function limitar(map: MapDef, i: number, j: number, margem = 0.5): { i: n
   const my = margem * 9;
   const x = Math.min(a.x1 - mx, Math.max(a.x0 + mx, p.x));
   const y = Math.min(a.y1 - my, Math.max(a.y0 + my, p.y));
-  return toTile(x, y);
+  const t = toTile(x, y);
+  // Cenário de verdade: nada de parar dentro de árvore, pedra ou água
+  return map.cen ? map.cen.livreMaisPerto(t.i, t.j) : t;
 }
 
 /** Ponto do mapa em fração da área (0..1) → tile. */
@@ -85,6 +87,17 @@ export function lugarDeNascer(map: MapDef, rng: Rng, monsterId: string): { i: nu
   if (!map.area) {
     return { i: rng.range(1.5, map.largura - 1.5), j: rng.range(1.5, map.altura - 1.5) };
   }
+  // Cenário de verdade: sorteia de novo se cair fora do chão
+  for (let k = 0; k < 12; k++) {
+    const t = sortearNascer(map, rng, monsterId);
+    if (!map.cen) return limitar(map, t.i, t.j, 1);
+    if (map.cen.livreTile(t.i, t.j)) return t;
+  }
+  const t = sortearNascer(map, rng, monsterId);
+  return limitar(map, t.i, t.j, 1);
+}
+
+function sortearNascer(map: MapDef, rng: Rng, monsterId: string): { i: number; j: number } {
   let fx: number;
   let fy: number;
   if (rng.chance(0.25)) {
@@ -96,12 +109,12 @@ export function lugarDeNascer(map: MapDef, rng: Rng, monsterId: string): { i: nu
     fx = z.x + (rng.range(-0.5, 0.5) + rng.range(-0.5, 0.5)) * 0.32;
     fy = z.y + (rng.range(-0.5, 0.5) + rng.range(-0.5, 0.5)) * 0.42;
   }
-  const p = pontoDaArea(map, Math.min(0.96, Math.max(0.04, fx)), Math.min(0.94, Math.max(0.06, fy)));
-  return limitar(map, p.i, p.j, 1);
+  return pontoDaArea(map, Math.min(0.96, Math.max(0.04, fx)), Math.min(0.94, Math.max(0.06, fy)));
 }
 
 /** Lugar qualquer da área (para passeios). */
 export function lugarQualquer(map: MapDef, rng: Rng): { i: number; j: number } {
   if (!map.area) return { i: rng.range(1.2, map.largura - 1.2), j: rng.range(1.2, map.altura - 1.2) };
-  return pontoDaArea(map, rng.range(0.05, 0.95), rng.range(0.08, 0.92));
+  const p = pontoDaArea(map, rng.range(0.05, 0.95), rng.range(0.08, 0.92));
+  return map.cen ? map.cen.livreMaisPerto(p.i, p.j) : p;
 }

@@ -148,14 +148,26 @@ export class BattleView {
    */
   escolher = (): string | null => {
     const c = this.chefe;
-    if (c && c.alive && !this.condenados.has(c) && !this.ocupados.has(c)) return c.monsterId;
     const hp = this.hero.screenPos;
+    const livre = (s: Slime) => s.alive && !this.condenados.has(s) && !this.ocupados.has(s);
+    // O jogador clicou num monstro: é ele
+    const pf = this.preferido;
+    this.preferido = null;
+    if (pf && livre(pf)) {
+      this.escolhido = pf;
+      return pf.monsterId;
+    }
+    if (!this.autoLigado()) return null;
+    // Mini Boss: vai atrás dele em qualquer canto, a não ser que o jogador esteja
+    // levando o personagem (aí só se ele estiver perto, para dar para fugir)
+    const levando = performance.now() - this.ultimoComando < 60_000;
+    if (c && livre(c) && this.podeAtacar(c.monsterId) && (!levando || Math.hypot(c.screenPos.x - hp.x, c.screenPos.y - hp.y) < 520)) return c.monsterId;
     // Monstro agressivo que te viu vem primeiro (ele te ataca, você revida)
     const raio = B.combate.raioAgressivo * 18;
     let melhor: Slime | null = null;
     let md = Infinity;
     for (const s of this.slimes) {
-      if (!s.alive || this.condenados.has(s) || this.ocupados.has(s) || !ehAgressivo(MONSTROS[s.monsterId] ?? {})) continue;
+      if (!s.alive || this.condenados.has(s) || this.ocupados.has(s) || !ehAgressivo(MONSTROS[s.monsterId] ?? {}) || !this.podeAtacar(s.monsterId)) continue;
       const p = s.screenPos;
       const d = Math.hypot(p.x - hp.x, p.y - hp.y);
       if (d < raio && d < md) {
@@ -169,7 +181,7 @@ export class BattleView {
     }
     md = Infinity;
     for (const s of this.slimes) {
-      if (!s.alive || s === c || this.condenados.has(s) || this.ocupados.has(s)) continue;
+      if (!s.alive || s === c || !this.podeAtacar(s.monsterId) || this.condenados.has(s) || this.ocupados.has(s)) continue;
       const p = s.screenPos;
       const d = Math.hypot(p.x - hp.x, p.y - hp.y);
       if (d < md) {
@@ -181,6 +193,14 @@ export class BattleView {
     return melhor?.monsterId ?? null;
   };
   private escolhido: Slime | null = null;
+  /** Auto-ataque ligado? (desligado: só luta com quem o jogador clicar) */
+  autoLigado: () => boolean = () => true;
+  /** O auto-ataque pode ir atrás deste tipo de monstro? */
+  podeAtacar: (id: string) => boolean = () => true;
+  /** Monstro em que o jogador clicou (o próximo alvo). */
+  preferido: Slime | null = null;
+  /** Quando o jogador mandou andar pela última vez (performance.now). */
+  ultimoComando = -1e9;
 
   /** Escolhe qual slime representa o monstro que o motor chamou. */
   private pickSlime(monsterId: string): Slime | null {
@@ -442,7 +462,8 @@ export class BattleView {
       this.chefeT -= dt;
       if (this.chefeT <= 0) {
         const c = covilDoChefe(this.map);
-        const p = pontoDaArea(this.map, c.x, c.y);
+        const q = pontoDaArea(this.map, c.x, c.y);
+        const p = limitar(this.map, q.i, q.j, 1);
         ch.respawn(p.i, p.j, this.map.miniBoss.id, MONSTROS[this.map.miniBoss.id].variante);
         this.fx.ring(ch.screenPos.x, ch.screenPos.y);
         this.gritar(ch);

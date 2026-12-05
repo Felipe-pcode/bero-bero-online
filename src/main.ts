@@ -95,8 +95,8 @@ async function start() {
   scene.addChild(back, world);
   app.stage.addChild(scene, overlay, numbers);
   scene.filterArea = app.screen;
-  // Só a cidade recebe clique (no farm o personagem anda sozinho)
-  app.stage.eventMode = map.cidade ? 'static' : 'none';
+  // Cidade e mapas com cenário de verdade recebem clique (o jogador anda pelo mapa)
+  app.stage.eventMode = map.cidade || map.cenario ? 'static' : 'none';
   app.stage.hitArea = app.screen;
 
   // --- Mapa e atmosfera
@@ -110,8 +110,8 @@ async function start() {
   let limites: { x: number; y: number; w: number; h: number } | null = null;
   let cenario: Cenario | null = null;
   let sway: ReturnType<typeof scatterDecor> = [];
-  if (pintura && map.area && map.cidade && !recolorir) {
-    // Cidade com arte própria: a pintura inteira é o mapa (prédios, fonte, portão)
+  if (pintura && map.area && (map.cidade || map.cenario) && !recolorir) {
+    // Arte própria: a pintura inteira é o mapa (prédios, fonte, árvores, água)
     map.semCaminho = true;
     const a = map.area;
     const sp = new Sprite(pintura);
@@ -124,6 +124,8 @@ async function start() {
     if (map.cenario) {
       cenario = new Cenario(map.cenario, limites);
       cenario.montarFrentes(pintura, entities);
+      map.cen = cenario;
+      Hero.cenario = cenario;
     }
   } else if (pintura && map.area) {
     map.semCaminho = true;
@@ -287,7 +289,7 @@ async function start() {
 
   // --- Personagem, motor de luta e visual da luta
   // Mapa grande: entra pela esquerda (vindo do mapa anterior); na cidade, perto do portão
-  const entrada = cenario && map.entrada ? cenario.tileDe(map.entrada[0], map.entrada[1]) : map.area ? (map.cidade ? pontoDaArea(map, map.entrada?.[0] ?? 0.82, map.entrada?.[1] ?? 0.5) : pontoDaArea(map, 0.07, 0.5)) : { i: map.largura / 2, j: map.altura / 2 };
+  const entrada = cenario && map.entrada ? ((t) => cenario.livreMaisPerto(t.i, t.j))(cenario.tileDe(map.entrada[0], map.entrada[1])) : map.area ? (map.cidade ? pontoDaArea(map, map.entrada?.[0] ?? 0.82, map.entrada?.[1] ?? 0.5) : pontoDaArea(map, 0.07, 0.5)) : { i: map.largura / 2, j: map.altura / 2 };
   const visualTeste = teste?.get('visual')?.split('_');
   const lookHeroi = visualTeste ? { ...p.look, sex: visualTeste[0] as 'F' | 'M', hairStyle: Number(visualTeste[1]) } : p.look;
   hero = new Hero(entrada.i, entrada.j, lookHeroi, shadows, entities);
@@ -300,6 +302,8 @@ async function start() {
   const battle = new BattleView(hero, slimes, fx, emotes, map, air, numbers, world, p.nome);
   const h = hero;
   if (map.area && !map.cidade) farm.escolher = battle.escolher; // caça o monstro mais perto de verdade
+  battle.autoLigado = () => p.opcoes.autoAtaque !== false;
+  battle.podeAtacar = (id) => !(p.opcoes.naoAtacar?.[map.id] ?? []).includes(id);
   if (chefe) battle.configurarChefe(chefe, (map.grande?.intervaloChefe ?? 4) * 60, 90);
   if (map.cidade) await Cidade.carregarArte(map);
   const cidade = map.cidade ? new Cidade(map, ground, shadows, entities, numbers, world, !!pintura && !recolorir, cenario) : null;
@@ -330,6 +334,20 @@ async function start() {
   });
 
   let speed = 1;
+  /** Clique no minimapa (frações do mapa): definido junto com os controles de andar. */
+  let irParaFracao: (fx: number, fy: number) => void = () => {};
+  function sentar(): void {
+    farm.sentado = !farm.sentado;
+    if (farm.sentado && farm.monstro) {
+      // Levanta a mão da luta: o monstro volta a passear
+      if (battle.target) battle.target.frozen = false;
+      battle.target = null;
+      farm.monstro = null;
+      farm.proximo = 1;
+    }
+    h.sitting = farm.sentado;
+    if (farm.sentado) h.walkTo(h.i, h.j);
+  }
   const persist = () => salvar(S);
   const hud = new Hud({
     personagem: p,
@@ -338,18 +356,9 @@ async function start() {
     mapaNome: map.nome,
     nivelRecomendado: map.nivelRecomendado,
     onEmote: (id) => emotes.show('jogador', id, battle.heroHead),
-    onSit: () => {
-      farm.sentado = !farm.sentado;
-      if (farm.sentado && farm.monstro) {
-        // Levanta a mão da luta: o monstro volta a passear
-        if (battle.target) battle.target.frozen = false;
-        battle.target = null;
-        farm.monstro = null;
-        farm.proximo = 1;
-      }
-      h.sitting = farm.sentado;
-      if (farm.sentado) h.walkTo(h.i, h.j);
-    },
+    onSit: () => sentar(),
+    onMinimapa: (x, y) => irParaFracao(x, y),
+    onPocao: (id, cura) => battle.onEvent({ tipo: 'pocao', id, cura }),
     onSpeed: (x) => (speed = x),
     onAparencia: () => {
       void telaDeAparencia(p.look).then((novo) => {
@@ -408,12 +417,65 @@ async function start() {
     window.removeEventListener('beforeunload', persist);
     location.reload();
   }
-  // --- Cidade: o jogador anda com clique ou WASD e conversa com os moradores
+  // --- Andar: na cidade e nos mapas com cenário, o jogador anda com clique, WASD ou pelo minimapa
   const teclas = new Set<string>();
   let falarCom: Npc | null = null;
-  let rota: { i: number; j: number }[] = [];
   let saindo = false;
-  if (cidade) {
+  /** Segundos em que o farm automático espera (o jogador mandou andar). */
+  let pausaAuto = 0;
+  /** O jogador está levando o personagem (clique, minimapa ou teclas). */
+  let aMao = false;
+  const andaAMao = !!cidade || !!cenario;
+  /** O jogador assumiu: larga a luta da vez e o farm espera ele chegar. */
+  const assumir = (): boolean => {
+    if (h.down) return false;
+    if (cidade) return true;
+    battle.ultimoComando = performance.now();
+    pausaAuto = 2.5;
+    aMao = true;
+    if (farm.sentado) sentar();
+    if (farm.monstro) {
+      if (battle.target) battle.target.frozen = false;
+      battle.target = null;
+      farm.monstro = null;
+      farm.aproximar = 0;
+    }
+    farm.proximo = Math.max(farm.proximo, 0.5);
+    return true;
+  };
+  /** Monstro vivo embaixo do ponto (mundo), ou null. */
+  const monstroEm = (x: number, y: number) => {
+    let melhor: (typeof slimes)[number] | null = null;
+    let md = Infinity;
+    for (const s of slimes) {
+      if (!s.alive) continue;
+      const p = s.screenPos;
+      const lx = Math.max(14, s.altura * 0.5);
+      if (Math.abs(x - p.x) > lx || y < p.y - s.altura - 6 || y > p.y + 8) continue;
+      const d = Math.hypot(x - p.x, y - (p.y - s.altura / 2));
+      if (d < md) {
+        md = d;
+        melhor = s;
+      }
+    }
+    return melhor;
+  };
+  /** Vai até (i, j), desviando do que houver no caminho. Mostra o anel onde vai parar. */
+  function irPara(i: number, j: number, anel = true): void {
+    if (!assumir()) return;
+    const alvo = limitar(map, i, j, 0.6);
+    h.walkTo(alvo.i, alvo.j, 3.2);
+    const fim = h.destino;
+    if (anel) fx.ring(toScreen(fim.i, fim.j).x, toScreen(fim.i, fim.j).y);
+  }
+  irParaFracao = (fx0, fy0) => {
+    const L = limites;
+    if (!L || !andaAMao) return;
+    const t = toTile(L.x + fx0 * L.w, L.y + fy0 * L.h);
+    falarCom = null;
+    irPara(t.i, t.j);
+  };
+  if (andaAMao) {
     const digitando = () => {
       const el = document.activeElement;
       return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement;
@@ -431,7 +493,7 @@ async function start() {
     window.addEventListener('blur', () => teclas.clear());
     app.stage.on('pointerdown', (e) => {
       const w = world.toLocal(e.global);
-      const npc = cidade.npcEm(w.x, w.y);
+      const npc = cidade?.npcEm(w.x, w.y);
       if (npc) {
         falarCom = npc;
         // Para do lado do NPC que fica virado para o jogador (sem passar por cima dele)
@@ -439,27 +501,24 @@ async function start() {
         const b = h.screenPos;
         const d = Math.hypot(b.x - a.x, (b.y - a.y) * 2) || 1;
         const t = toTile(a.x + ((b.x - a.x) / d) * 24, a.y + ((b.y - a.y) * 2 / d) * 12);
-        irPara(t.i, t.j);
+        irPara(t.i, t.j, false);
         return;
       }
       falarCom = null;
+      // Clicou num monstro: é ele o próximo alvo
+      const s = cidade ? null : monstroEm(w.x, w.y);
+      if (s) {
+        if (!assumir()) return;
+        aMao = false;
+        pausaAuto = 0;
+        battle.preferido = s;
+        farm.proximo = 0.05;
+        fx.ring(s.screenPos.x, s.screenPos.y);
+        return;
+      }
       const t = toTile(w.x, w.y);
-      const fim = irPara(t.i, t.j);
-      if (fim) fx.ring(toScreen(fim.i, fim.j).x, toScreen(fim.i, fim.j).y);
+      irPara(t.i, t.j);
     });
-  }
-  /** Vai até (i, j): na cidade de verdade, por um caminho que desvia de tudo. Devolve o ponto de chegada. */
-  function irPara(i: number, j: number): { i: number; j: number } | null {
-    if (cenario) {
-      rota = cenario.caminho(h.i, h.j, i, j);
-      const fim = rota[rota.length - 1] ?? null;
-      const prox = rota.shift();
-      if (prox) h.walkTo(prox.i, prox.j, 3.2);
-      return fim;
-    }
-    const alvo = limitar(map, i, j, 0.6);
-    h.walkTo(alvo.i, alvo.j, 3.2);
-    return alvo;
   }
   const npcPerto = (): Npc | null => {
     if (!cidade) return null;
@@ -474,28 +533,43 @@ async function start() {
     }
     return melhor;
   };
+  /** WASD / setas: anda na direção da tela. Devolve se alguma tecla está apertada. */
+  const andarComTeclas = (): boolean => {
+    if (!andaAMao) return false;
+    let dx = 0;
+    let dy = 0;
+    if (teclas.has('w') || teclas.has('arrowup')) dy -= 1;
+    if (teclas.has('s') || teclas.has('arrowdown')) dy += 1;
+    if (teclas.has('a') || teclas.has('arrowleft')) dx -= 1;
+    if (teclas.has('d') || teclas.has('arrowright')) dx += 1;
+    if (!dx && !dy) return false;
+    if (!assumir()) return true;
+    const d = Math.hypot(dx, dy);
+    const q = h.screenPos;
+    const t = toTile(q.x + (dx / d) * 40, q.y + (dy / d) * 40);
+    const alvo = cenario ? t : limitar(map, t.i, t.j, 0.6);
+    h.walkTo(alvo.i, alvo.j, 3.2, true);
+    return true;
+  };
+  /** Depois de andar: se entrou em algo, escorrega ao longo da parede (só o x ou só o y), ou para. */
+  const colidir = (antes: { x: number; y: number }, comTeclas: boolean) => {
+    if (!cenario || cenario.livreTile(h.i, h.j)) return;
+    const agora = h.screenPos;
+    const tentativas = [
+      { x: agora.x, y: antes.y },
+      { x: antes.x, y: agora.y },
+    ];
+    const ok = tentativas.find((q) => cenario!.livre(q.x, q.y)) ?? (cenario.livre(antes.x, antes.y) ? antes : null);
+    const t = ok ? toTile(ok.x, ok.y) : cenario.livreMaisPerto(h.i, h.j);
+    h.i = t.i;
+    h.j = t.j;
+    if (ok === antes && !comTeclas) h.walkTo(h.i, h.j);
+  };
 
   onFrame = (dt: number) => {
     const gdt = dt * speed;
     if (cidade) {
-      // WASD / setas: anda na direção da tela
-      let dx = 0;
-      let dy = 0;
-      if (teclas.has('w') || teclas.has('arrowup')) dy -= 1;
-      if (teclas.has('s') || teclas.has('arrowdown')) dy += 1;
-      if (teclas.has('a') || teclas.has('arrowleft')) dx -= 1;
-      if (teclas.has('d') || teclas.has('arrowright')) dx += 1;
-      if (dx || dy) {
-        rota = [];
-        const d = Math.hypot(dx, dy);
-        const q = h.screenPos;
-        const t = toTile(q.x + (dx / d) * 40, q.y + (dy / d) * 40);
-        const alvo = cenario ? t : limitar(map, t.i, t.j, 0.6);
-        h.walkTo(alvo.i, alvo.j, 3.2);
-      } else if (rota.length && !h.moving) {
-        const prox = rota.shift()!;
-        h.walkTo(prox.i, prox.j, 3.2);
-      }
+      const comTeclas = andarComTeclas();
       const perto = npcPerto();
       if (falarCom && !h.moving && perto === falarCom) {
         const n = falarCom;
@@ -504,24 +578,11 @@ async function start() {
         hud.abrirNpc(n.def, n.look);
       }
       cidade.update(dt, perto);
+      h.setEquip({ arma: p.equipado.arma?.id, secundaria: p.equipado.secundaria?.id, cabeca: p.equipado.cabeca?.id });
       const antes = h.screenPos;
       h.update(dt);
-      if (cenario && !cenario.livreTile(h.i, h.j)) {
-        // Bateu: escorrega ao longo da parede (só o x ou só o y), ou para
-        const agora = h.screenPos;
-        const tentativas = [
-          { x: agora.x, y: antes.y },
-          { x: antes.x, y: agora.y },
-        ];
-        const ok = tentativas.find((q) => cenario!.livre(q.x, q.y)) ?? antes;
-        const t = toTile(ok.x, ok.y);
-        h.i = t.i;
-        h.j = t.j;
-        if (ok === antes && !(dx || dy)) {
-          rota = [];
-          h.walkTo(h.i, h.j);
-        }
-      }
+      colidir(antes, comTeclas);
+      cenario?.atualizarFrentes([h.screenPos], dt);
       const saida = cenario?.saidaEm(h.i, h.j);
       if (saida && !saindo) {
         saindo = true;
@@ -538,6 +599,14 @@ async function start() {
         hud.update();
       }
       return;
+    }
+    // O jogador levando o personagem: o farm automático espera ele chegar (e um pouquinho mais)
+    const comTeclas = andarComTeclas();
+    if (aMao && !h.moving && !comTeclas) aMao = false;
+    if (aMao || comTeclas) pausaAuto = Math.max(pausaAuto, 1.5);
+    if (pausaAuto > 0) {
+      pausaAuto -= dt;
+      if (!farm.monstro) farm.proximo = Math.max(farm.proximo, 0.2);
     }
     // Mapa grande: a luta só começa quando o personagem chega no monstro
     if (battle.chegando) farm.aproximar = Math.max(farm.aproximar, 0.15);
@@ -560,7 +629,10 @@ async function start() {
     }
     h.setEquip({ arma: p.equipado.arma?.id, secundaria: p.equipado.secundaria?.id, cabeca: p.equipado.cabeca?.id });
     hud.tickXp(gdt);
+    const antes = h.screenPos;
     h.update(gdt);
+    colidir(antes, comTeclas);
+    cenario?.atualizarFrentes([h.screenPos], dt);
     slimes.forEach((s) => s.update(gdt));
     bots?.update(gdt);
     const s = statusDoJogador(p);

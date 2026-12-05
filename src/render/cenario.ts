@@ -60,6 +60,8 @@ export class Cenario {
   private rows: number;
   private livreGrade: Uint8Array;
   private saidas: { mascara: Uint8Array; mapa: string }[] = [];
+  /** Pedaços da pintura que ficam na frente (para ficarem transparentes com o personagem atrás). */
+  private frentes: { sp: Sprite; base: number }[] = [];
 
   constructor(
     private def: CenarioDef,
@@ -331,6 +333,45 @@ export class Cenario {
       sp.scale.set(this.M.w / PW);
       sp.zIndex = this.M.y + f.base * this.M.h;
       entities.addChild(sp);
+      this.frentes.push({ sp, base: sp.zIndex });
     }
+  }
+
+  /**
+   * Personagem atrás de um objeto: o objeto fica meio transparente (aos poucos),
+   * e o personagem aparece através dele. Embaixo da frente está a mesma pintura,
+   * então só o objeto "some" um pouco, sem emenda nenhuma.
+   */
+  atualizarFrentes(corpos: { x: number; y: number }[], dt: number): void {
+    const k = 1 - Math.pow(0.0001, dt);
+    for (const f of this.frentes) {
+      const sp = f.sp;
+      const x0 = sp.x;
+      const y0 = sp.y;
+      const x1 = sp.x + sp.width;
+      const y1 = sp.y + sp.height;
+      // Corpo do personagem: ~24 px de largura e ~60 px de altura acima dos pés
+      const atras = corpos.some((c) => c.y < f.base && c.x + 12 > x0 && c.x - 12 < x1 && c.y > y0 && c.y - 58 < y1);
+      const alvo = atras ? 0.5 : 1;
+      sp.alpha += (alvo - sp.alpha) * k;
+    }
+  }
+
+  /** Ponto livre mais perto de (i, j) (o próprio ponto, se já for livre). */
+  livreMaisPerto(i: number, j: number): { i: number; j: number } {
+    const p = toScreen(i, j);
+    if (this.livre(p.x, p.y)) return { i, j };
+    const c = this.maisPerto(...this.celula(p.x, p.y));
+    if (!c) return { i, j };
+    return toTile(this.M.x + (c[0] + 0.5) * CELULA, this.M.y + (c[1] + 0.5) * CELULA);
+  }
+
+  /** Dá para ir em linha reta entre dois tiles? */
+  retaLivre(i0: number, j0: number, i1: number, j1: number): boolean {
+    const a = toScreen(i0, j0);
+    const b = toScreen(i1, j1);
+    const [ax, ay] = this.celula(a.x, a.y);
+    const [bx, by] = this.celula(b.x, b.y);
+    return this.livreCel(bx, by) && this.linhaLivre(ax, ay, bx, by);
   }
 }
