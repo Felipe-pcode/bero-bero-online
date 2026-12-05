@@ -1807,3 +1807,12 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 .moch-larga .moch-total { margin-top: 6px; padding: 6px 10px; }
 .moch-larga .moch-dir .detalhe.compacto { margin-top: 8px; }
 .tal-roupas .roupa-img { image-rendering: pixelated; }
+
+/* Mapa do mundo: regiões que ainda vão chegar ("Em breve") */
+.trilha.futura .no.breve span { background: linear-gradient(#b8a7cc, #8a7a9e); color: #fff; font-weight: 800; }
+.trilha.futura .no.breve b { white-space: nowrap; }
+.mapa-detalhe.futura .info { flex: 1; }
+.tag-breve { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #8a7a9e; color: #fff; font-size: 11px; vertical-align: middle; }
+.fut-lista { margin: 4px 0 8px 18px; padding: 0; font-size: 13px; line-height: 1.7; }
+.fut-lista .coroa-svg, .fut-lista img { width: 16px; height: 12px; vertical-align: -1px; }
+.trilha.futura { filter: grayscale(0.85) brightness(0.92); }

@@ -51,7 +51,7 @@ import { gravar, ler } from '../game/armazem';
 import type { ResumoOffline } from '../core/offline';
 import type { MapDef, NpcDef } from '../render/ground';
 import type { Look } from '../core/types';
-import { MAPAS_POR_REGIAO, REGIOES, regiaoDoMapa } from '../game/maps';
+import { MAPAS_POR_REGIAO, REGIOES, REGIOES_FUTURAS, regiaoDoMapa, type RegiaoFutura } from '../game/maps';
 import type { EstadoFarm } from '../core/farm';
 import type { Atmosphere, FxToggles } from '../render/atmosphere';
 import { EMOTES, imagemDoEmote, type EmoteId } from '../render/emotes';
@@ -868,7 +868,10 @@ export class Hud {
     this.el.mundo.classList.toggle('hidden', this.open !== 'mapa');
     // Com um painel aberto do lado direito, o minimapa recolhe (só nome, setas e ícones)
     this.root.classList.toggle('painel-aberto', !!this.open && this.open !== 'mapa');
-    if (this.open !== 'mapa') this.mapaVisto = null;
+    if (this.open !== 'mapa') {
+      this.mapaVisto = null;
+      this.regiaoFutura = null;
+    }
     if (this.open === 'atributos') this.renderAtributos();
     if (this.open === 'emotes') this.renderEmotes();
     if (this.open === 'comunidade') this.renderComunidade();
@@ -1974,12 +1977,15 @@ export class Hud {
 
   /** Mapa escolhido na trilha (começa no mapa atual). */
   private mapaVisto: string | null = null;
+  /** Região "em breve" que o jogador está olhando no mapa do mundo (null = uma região que já existe). */
+  private regiaoFutura: number | null = null;
 
   /**
    * MAPA DO MUNDO: uma trilha ligando os mapas, um depois do outro. Tocar
    * num mapa mostra a pintura dele, os monstros, os drops e o nível indicado.
    */
   private renderMapa(): void {
+    if (this.regiaoFutura != null) return this.renderRegiaoFutura(this.regiaoFutura);
     const p = this.ctx.personagem;
     const mapas = this.ctx.mapas;
     this.mapaVisto ??= this.ctx.mapaAtual;
@@ -2009,10 +2015,10 @@ export class Hud {
       <div class="regiao">
         <button class="reg-seta" data-r="${regiao.numero - 2}" ${regiao.numero > 1 ? '' : 'disabled'} aria-label="Região anterior">◀</button>
         <div><b>Região ${regiao.numero} · ${regiao.nome}</b><small>Mapas ${(regiao.numero - 1) * MAPAS_POR_REGIAO + 1} a ${regiao.numero * MAPAS_POR_REGIAO} · Mini Boss no 5º mapa</small></div>
-        <button class="reg-seta" data-r="${regiao.numero}" ${regiao.numero < nReg ? '' : 'disabled'} aria-label="Próxima região">▶</button>
+        <button class="reg-seta" data-r="${regiao.numero}" ${regiao.numero < nReg + REGIOES_FUTURAS.length ? '' : 'disabled'} aria-label="Próxima região">▶</button>
       </div>
       ${regiao.numero === 1 ? mapas.filter((q) => q.cidade).map((c) => `<button class="no no-cidade ${c.id === this.ctx.mapaAtual ? 'aqui' : ''} ${c.id === this.mapaVisto ? 'sel' : ''}" data-id="${c.id}">${uic('ic_cidade', '🏘️')} <b>${c.nome}</b><small>Cidade: lojas, pousada e quadro de caça · o caminho começa aqui</small>${c.id === this.ctx.mapaAtual ? '<i class="voce">Você</i>' : ''}</button>`).join('') : ''}
-      ${regiao.numero === nReg ? `<p class="reg-breve">Depois daqui: <b>Região ${nReg + 1}</b> — em breve, com mapas de Boss para farmar em grupo.</p>` : ''}`;
+      ${regiao.numero === nReg && REGIOES_FUTURAS[0] ? `<p class="reg-breve">Depois daqui: <b>Região ${nReg + 1} · ${REGIOES_FUTURAS[0].nome}</b> — em breve (use a seta ▶ para espiar).</p>` : ''}`;
     const m = mapas.find((mm) => mm.id === this.mapaVisto) ?? mapas[0];
     const aqui = m.id === this.ctx.mapaAtual;
     const total = m.monstros.reduce((s, x) => s + x.peso, 0);
@@ -2073,12 +2079,70 @@ export class Hud {
     );
     this.el.mundo.querySelectorAll<HTMLButtonElement>('.reg-seta').forEach((b) =>
       b.addEventListener('click', () => {
-        const r = REGIOES[Number(b.dataset.r)];
+        const k = Number(b.dataset.r);
+        if (k >= REGIOES.length) {
+          this.regiaoFutura = k + 1;
+          return this.renderMapa();
+        }
+        const r = REGIOES[k];
         if (!r) return;
         this.mapaVisto = (r.mapas.find((q) => q.id === this.ctx.mapaAtual) ?? r.mapas[0]).id;
         this.renderMapa();
       }),
     );
     this.el.mundo.querySelector<HTMLButtonElement>('.viajar')?.addEventListener('click', (e) => this.ctx.onViajar((e.currentTarget as HTMLElement).dataset.id!));
+  }
+
+  /** Uma região que ainda vai chegar: trilha com os nomes planejados, trancada. */
+  private renderRegiaoFutura(numero: number): void {
+    const r = REGIOES_FUTURAS.find((x) => x.numero === numero);
+    if (!r) {
+      this.regiaoFutura = null;
+      return this.renderMapa();
+    }
+    const n = r.mapas.length;
+    const pos = r.mapas.map((_, k) => ({ x: 10 + (80 * k) / (n - 1), y: k % 2 ? 30 : 70 }));
+    const caminho = pos.map((q, k) => (k ? `S ${q.x - (80 / (n - 1)) * 0.45} ${q.y} ${q.x} ${q.y}` : `M ${q.x} ${q.y}`)).join(' ');
+    const ultima = REGIOES_FUTURAS[REGIOES_FUTURAS.length - 1].numero;
+    const no = (mm: RegiaoFutura['mapas'][number], k: number) => `<div class="no breve" style="left:${pos[k].x}%;top:${pos[k].y}%">
+        <span>?</span><b>${mm.nome}</b><small>Nv. ${mm.niveis}</small>
+        ${mm.boss ? `<i class="coroa">${coroa('ouro')}</i>` : mm.mini ? `<i class="coroa">${coroa('prata')}</i>` : ''}
+      </div>`;
+    this.el.mundo.innerHTML = `
+      <div class="mundo-card">
+        <div class="sheet-head"><h2>Mapa do mundo</h2><button class="close" aria-label="Fechar">×</button></div>
+        <div class="regiao">
+          <button class="reg-seta" data-r="${numero - 2}" aria-label="Região anterior">◀</button>
+          <div><b>Região ${numero} · ${r.nome}</b><small>Níveis ${r.niveis} · Em breve</small></div>
+          <button class="reg-seta" data-r="${numero}" ${numero < ultima ? '' : 'disabled'} aria-label="Próxima região">▶</button>
+        </div>
+        <div class="trilha futura">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${caminho}"/></svg>
+          ${r.mapas.map(no).join('')}
+        </div>
+        <div class="mapa-detalhe futura">
+          <div class="info">
+            <h3>${r.nome} <span class="tag-breve">Em breve</span></h3>
+            <p class="help">${r.tema}</p>
+            <h4>Vila</h4><p class="help">${uic('ic_cidade', '🏘️')} ${r.vila}</p>
+            <h4>Caminho</h4>
+            <ol class="fut-lista">${r.mapas.map((mm) => `<li><b>${mm.nome}</b> · Nv. ${mm.niveis}${mm.mini ? ` · ${coroa('prata')} Mini Boss: <b>${mm.mini}</b>` : ''}${mm.boss ? ` · ${coroa('ouro')} Boss: <b>${mm.boss}</b>` : ''}</li>`).join('')}</ol>
+            <p class="help">Esta região ainda está sendo pintada. Continue subindo de nível: quando ela chegar, o caminho abre a partir do fim da região anterior.</p>
+          </div>
+        </div>
+      </div>`;
+    this.el.mundo.querySelector('.close')!.addEventListener('click', () => this.toggle('mapa'));
+    this.el.mundo.querySelectorAll<HTMLButtonElement>('.reg-seta').forEach((b) =>
+      b.addEventListener('click', () => {
+        const k = Number(b.dataset.r);
+        if (k >= REGIOES.length) this.regiaoFutura = k + 1;
+        else {
+          this.regiaoFutura = null;
+          const rr = REGIOES[k];
+          this.mapaVisto = (rr.mapas.find((q) => q.id === this.ctx.mapaAtual) ?? rr.mapas[0]).id;
+        }
+        this.renderMapa();
+      }),
+    );
   }
 }

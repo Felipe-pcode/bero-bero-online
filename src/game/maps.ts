@@ -39,6 +39,66 @@ export const REGIOES: Regiao[] = Array.from({ length: Math.ceil(MAPAS.length / M
   mapas: MAPAS.slice(k * MAPAS_POR_REGIAO, (k + 1) * MAPAS_POR_REGIAO),
 }));
 
+/**
+ * REGIÕES QUE AINDA VÃO CHEGAR (plano das 5 regiões, PLANO-5-REGIOES.md).
+ * Aparecem no mapa do mundo como "Em breve", com os nomes e níveis planejados.
+ */
+export interface RegiaoFutura {
+  numero: number;
+  nome: string;
+  tema: string;
+  niveis: string;
+  vila: string;
+  mapas: { nome: string; niveis: string; mini?: string; boss?: string }[];
+}
+
+export const REGIOES_FUTURAS: RegiaoFutura[] = [
+  {
+    numero: 2, nome: 'Deserto de Âmbar', niveis: '20 a 40', vila: 'Oásis de Âmbar',
+    tema: 'Areia dourada, cânions vermelhos, oásis e ruínas de um templo antigo. Alguns monstros já atacam sozinhos.',
+    mapas: [
+      { nome: 'Dunas Douradas', niveis: '20 a 24' },
+      { nome: 'Oásis das Palmeiras', niveis: '24 a 28' },
+      { nome: 'Cânion Vermelho', niveis: '28 a 32', mini: 'Escorpião de Âmbar' },
+      { nome: 'Ruínas do Sol', niveis: '32 a 36' },
+      { nome: 'Templo Soterrado', niveis: '36 a 40', boss: 'Faraó Escaravelho' },
+    ],
+  },
+  {
+    numero: 3, nome: 'Picos Gelados', niveis: '40 a 60', vila: 'Aldeia Floco de Neve',
+    tema: 'Neve, pinheiros, lagos congelados e cavernas de gelo. Muitos monstros atacam sozinhos.',
+    mapas: [
+      { nome: 'Trilha Nevada', niveis: '40 a 44' },
+      { nome: 'Bosque de Pinheiros', niveis: '44 a 48', mini: 'Lobo da Geada' },
+      { nome: 'Lago Congelado', niveis: '48 a 52' },
+      { nome: 'Caverna de Cristal de Gelo', niveis: '52 a 56' },
+      { nome: 'Cume da Nevasca', niveis: '56 a 60', boss: 'Yeti Ancião' },
+    ],
+  },
+  {
+    numero: 4, nome: 'Terras Vulcânicas', niveis: '60 a 80', vila: 'Vila Brasa',
+    tema: 'Rocha escura, rios de lava, cinzas e forjas antigas. Quase todos os monstros atacam sozinhos.',
+    mapas: [
+      { nome: 'Campos de Cinza', niveis: '60 a 64' },
+      { nome: 'Rio de Lava', niveis: '64 a 68' },
+      { nome: 'Forjas Esquecidas', niveis: '68 a 72' },
+      { nome: 'Cratera Fumegante', niveis: '72 a 76', mini: 'Golem de Obsidiana' },
+      { nome: 'Coração do Vulcão', niveis: '76 a 80', boss: 'Dragão de Magma' },
+    ],
+  },
+  {
+    numero: 5, nome: 'Reino Celestial', niveis: '80 a 99', vila: 'Capital: Cidade Aurora',
+    tema: 'Ilhas flutuantes, cristais e ruínas brancas sob um céu de aurora. Todos os monstros atacam sozinhos. Aqui fica a Capital.',
+    mapas: [
+      { nome: 'Pontes de Nuvem', niveis: '80 a 84' },
+      { nome: 'Jardins Suspensos', niveis: '84 a 88' },
+      { nome: 'Ruínas Estelares', niveis: '88 a 92', mini: 'Quimera Estelar' },
+      { nome: 'Bosque de Cristal', niveis: '92 a 96' },
+      { nome: 'Trono da Aurora', niveis: '96 a 99', boss: 'Guardião da Aurora' },
+    ],
+  },
+].filter((r) => r.numero > Math.ceil(MAPAS.length / MAPAS_POR_REGIAO));
+
 export function regiaoDoMapa(id: string): Regiao {
   return REGIOES.find((r) => r.mapas.some((m) => m.id === id)) ?? REGIOES[0];
 }

@@ -35,7 +35,7 @@ Nomes como *zeny*, *runa* e *Vela da Verdade* são **provisórios** e ficam nos 
 
 ## 2.1 Curva de XP e ritmo (Etapa 1)
 
-- XP do nível N para o N+1 = **17,9 × N^2,3 × 1,044^N**. Nível de Talento: **30 × N^2,3 × 1,115^N**.
+- XP do nível N para o N+1 = **17,9 × N^2,3 × 1,03^N** (do 1 ao 99 em ~124 h de caça; antes 1,044 = ~362 h). Nível de Talento: **30 × N^2,3 × 1,115^N**.
 - Metas usadas para calcular a curva (farm sem parar, sem equipamento, contra monstros do mesmo nível):
 
   | Nível | Tempo total de farm |

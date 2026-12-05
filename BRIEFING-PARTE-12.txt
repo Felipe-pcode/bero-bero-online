@@ -1,0 +1,187 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 12
+(REGION 2 "DESERTO DE ÂMBAR": 5 connected maps, the desert town and its NPCs, 15 monsters + Mini Boss + Boss,
+ and the chat frame)
+=================================================================================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+THE GAME IS CALLED:  Bero Bero Online  (same game, same style as Parts 1–11 in this conversation)
+
+REFERENCE IMAGES. The person sends, with this file (ARTE-PARTE-12.zip, folder ref/):
+  ref/costa_das_conchas.jpg      = an APPROVED Region 1 map (camera, scale, open fighting area, path).
+  ref/vila_do_amanhecer.jpg      = the APPROVED Region 1 town (layout of a town).
+  ref/mapa_mundo.jpg             = the APPROVED world-map trail.
+  ref/abelha_pelucia.png, ref/abelha_pelucia_anim.png
+                                 = an APPROVED monster and its 4-pose strip (style, size, poses).
+  ref/berossauro.png             = the APPROVED Mini Boss (how a boss is bigger and more detailed).
+  ref/npc_tia_marta.png, ref/npc_tia_marta_retrato.png, ref/npc_tia_marta_vida.png
+                                 = an APPROVED town NPC: full body, portrait and 4-pose "life" strip.
+  ref/painel.png                 = the APPROVED interface frame (for LOTE A). Today the chat box is the only part of
+                                   the screen WITHOUT this frame — LOTE A fixes it.
+If you need another image, ASK in Portuguese for the exact file name.
+Everything must look like it was made by the SAME ARTIST as the approved images.
+
+WHO YOU ARE TALKING TO
+- The person is the creator of an original browser game. Not an artist, not a programmer. The messages may also be
+  typed for them by their assistant. ALWAYS answer in Brazilian Portuguese (pt-BR), short and simple sentences.
+- Generate the items of section 8, ONE IMAGE PER MESSAGE, in the order given.
+
+HOW THE SESSION WORKS
+1. When the person says "comece", write in Portuguese a SHORT summary (5–8 lines) of what this part adds, then ask
+   "Posso começar?".
+2. Under each image write, in Portuguese, exactly:
+   "Imagem N de 68 — salve como: <FILE NAME>  (pasta: <FOLDER>)"
+   then: "Gostou? Responda 'próxima' para seguir ou diga o que mudar."
+3. Change requests: regenerate THE SAME item with the changes, same file name.
+4. "próxima": go to the next item. A file name: jump to it.
+5. "faça tudo" / "pode seguir sem parar": generate the rest of the current batch without waiting between images.
+6. At the end of each batch (LOTE A … E) say in Portuguese:
+   "Fim do lote X. Se quiser, diga 'zip' para baixar as imagens deste lote."
+7. "zip": deliver all images of the batch in ONE ZIP that keeps the folder paths (public/assets/ui/...,
+   public/assets/mapas/..., public/assets/npcs/..., public/assets/monstros/...), every file with EXACTLY the name
+   of the list.
+
+--------------------------------------------------------------------
+1. THE GAME
+--------------------------------------------------------------------
+Bero Bero Online is an original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute monsters
+automatically on big painted maps. Warm, sunny, cheerful, adventurous. ORIGINAL game: do not copy any character,
+design, logo, emblem or interface from any existing game or anime.
+
+--------------------------------------------------------------------
+2. WHAT IS NEW (why Part 12)
+--------------------------------------------------------------------
+The game goes from level 1 to 99 through 5 REGIONS of 5 maps each. Region 1 (flowery coast) is done.
+Each region has a COMPLETELY DIFFERENT theme, its own TOWN, and (from Region 2 on) a MINI BOSS on one map and a
+BOSS at the end of map 5. This part makes REGION 2: "Deserto de Âmbar" (Amber Desert), levels 20–40.
+
+The 5 maps must feel CONNECTED, like one road through the desert that ends at the Boss:
+- each map has a path that ENTERS on the left/bottom-left and LEAVES on the right/top-right;
+- the RIGHT edge of map N and the LEFT edge of map N+1 use the same ground and the same kind of scenery, so walking
+  from one to the next feels continuous;
+- the landscape changes gradually along the road: open dunes → a green oasis → a red canyon → sun ruins → a buried
+  temple (the Boss).
+
+--------------------------------------------------------------------
+3. STYLE (same as all approved parts)
+--------------------------------------------------------------------
+- Illustrated HD pixel art: small crisp pixels, soft painterly shading, thin dark outlines tinted by color
+  (never pure black). Pastel but saturated palette. Warm light from the top-left.
+- Desert palette: warm golden sand, amber, terracotta, turquoise water and tiles, palm greens, soft lilac shadows.
+  Bright and friendly, never harsh or scary.
+
+--------------------------------------------------------------------
+4. TECHNICAL RULES
+--------------------------------------------------------------------
+a) Background PLAIN PURE WHITE (#FFFFFF), perfectly flat, EXCEPT maps, the town and the chat frame (rule e).
+b) Do not use pure white on the outer edge of a subject; use cream or light gray.
+c) No text inside images. No ground shadows under characters/monsters (the game draws them).
+d) MAPS and TOWN: landscape 3344 x 1882 (16:9), same three-quarter top-down camera and same scale as
+   ref/costa_das_conchas.jpg (characters are small). If you cannot make that size, make the biggest you can with the
+   same 16:9 proportion and tell the person.
+e) CHAT FRAME (LOTE A): transparent background (PNG with alpha) outside the frame.
+f) NPCs: SAME canvas size (1184 x 1328), SAME chibi proportions and SAME ground line as ref/npc_tia_marta.png,
+   facing bottom-left. Portrait: square bust like ref/npc_tia_marta_retrato.png. Life strip: 4 poses side by side in
+   one row, same scale, like ref/npc_tia_marta_vida.png (breathe, blink, a gesture of the job, back to calm).
+g) MONSTERS: like ref/abelha_pelucia.png (one monster, centered, white background, cute, never gory, facing LEFT).
+   Strip "_anim": 4 poses of the SAME monster, same scale, one row, like ref/abelha_pelucia_anim.png:
+   pose 1 IDLE · pose 2 CROUCH (ready to jump / attack) · pose 3 ATTACK (lunging forward, or shooting for the ranged
+   ones: the mouth/stinger/hand glowing) · pose 4 HURT (eyes shut like > <, leaning back, a sweat drop).
+   MINI BOSS: about 1.6x a normal monster. BOSS: about 2.2x, more details, a crown/halo-like element, still cute.
+
+--------------------------------------------------------------------
+5. THE MAPS (LOTE B)  — all with a WIDE OPEN fighting area (at least 60% of the image, flat, walkable),
+   scenery mostly around the edges, the SHAPE of the open area different on each map, no text/UI/characters.
+--------------------------------------------------------------------
+- dunas_douradas (Nv 20–24): first steps into the desert. Rolling golden dunes with wind ripples, a few cacti and
+  dry bushes, bleached bones of a giant (friendly-looking) creature half buried, a stone road marker. The path comes
+  from the left where the ground is still a bit grassy (it continues from Region 1).
+- oasis_das_palmeiras (Nv 24–28): a turquoise lake with palm trees, reeds and flowers, colorful tents of a resting
+  caravan at one edge, stepping stones. Landmark: the lake. Ground: sand with green patches.
+- canion_vermelho (Nv 28–32, MINI BOSS): red-orange canyon walls on both sides making a long winding floor, rope
+  bridges above, layered rock, a big rocky den in the top-right corner for the Mini Boss (Escorpião de Âmbar) with
+  amber crystals around it. Ground: packed red earth.
+- ruinas_do_sol (Nv 32–36): ancient sun ruins: broken columns, a sundial plaza, half-buried sun statues, turquoise
+  tiles peeking from the sand, golden banners. Ground: sand over stone tiles.
+- templo_soterrado (Nv 36–40, BOSS): the entrance yard of a great temple half swallowed by the dunes; a long stair
+  and an open gate at the top-right with a big scarab emblem made of amber light (no letters) — the Boss arena is
+  the plaza in front of the gate; obelisks and braziers around. It must feel like the end of the road.
+
+THE TOWN — oasis_de_ambar (no monsters): a cozy desert town around a small oasis well, same camera/scale/size as
+the maps. Sand-brick houses with rounded roofs and colorful awnings, hanging lanterns, carpets, potted cacti and
+palms. Buildings easy to recognize from shape and sign PICTURE (no letters): an INN (moon sign), a WEAPON SHOP
+(sword-and-shield sign, anvil), an ITEM SHOP (potion sign), a HUNT BOARD, a small WAREHOUSE (chest sign), a CARAVAN
+stop with a friendly camel (travel). A town gate on the right with the road to Dunas Douradas. Free space in front
+of each building for an NPC.
+
+--------------------------------------------------------------------
+6. THE TOWN NPCs (LOTE C) — same jobs as the Region 1 town, NEW people (names are only for you):
+--------------------------------------------------------------------
+- npc_r2_loja          "Vovó Tâmara": cheerful old lady shopkeeper, turban-like scarf, apron with potion bottles,
+                       a basket of dates and potions.
+- npc_r2_armeiro       "Mestre Basalto": strong smith with a bronze apron, curved hammer, round shield on the back.
+- npc_r2_estalajadeira "Lua": young innkeeper with a teapot and tiny cups on a tray, a key ring.
+- npc_r2_quadro_de_caca "Batedora Sirocco": desert ranger with goggles on the hat, scarf, a rolled map and a list.
+- npc_r2_guarda_bau    "Guardiã Duna": calm lady with a big ornate key and a small amber-studded chest.
+- npc_r2_cocheiro      "Caravaneiro Ventura": smiling caravan guide with a staff, a lantern and a camel bell.
+- npc_r2_mestre        "Sábia Miragem": wise mentor with a starry shawl and an hourglass.
+- npc_r2_crianca       "Pipo": a small kid in a sun hat hugging a plush scarab.
+For each: <name>.png (full body), <name>_retrato.png (portrait), <name>_vida.png (4-pose life strip).
+
+--------------------------------------------------------------------
+7. THE MONSTERS (LOTE D and E) — cute, plush/toy-like, clearly desert-themed. "longe" = attacks from a distance
+   (its pose 3 shows it shooting), "perto" = walks up and hits.
+--------------------------------------------------------------------
+Map 1 dunas_douradas:   slime_areia (perto) golden sand slime with a tiny cactus flower on top;
+                        lagartixa_duna (perto) round little gecko with big eyes and a striped tail;
+                        cacto_saltitante (longe, shoots spines) a hopping potted cactus with a happy face.
+Map 2 oasis_palmeiras:  tartaruga_palmeira (perto) small turtle with a palm tree growing on its shell;
+                        passaro_tamara (longe, spits date seeds) round desert bird with a big beak;
+                        slime_oasis (perto) turquoise water slime with a lily leaf hat.
+Map 3 canion_vermelho:  raposa_feneco (perto) fennec fox cub with huge ears and a red scarf;
+                        abutre_poeira (longe, throws dust balls) fluffy little vulture, more silly than scary;
+                        escaravelho_rubi (perto) round ruby-shelled beetle.
+Map 4 ruinas_do_sol:    mumia_pelucia (perto) plush mummy toy with loose cloth strips and button eyes;
+                        cobra_cesto (longe, spits a green blob) a little snake peeking from a woven basket;
+                        golem_arenito (perto) a chubby sandstone golem with a sun mark.
+Map 5 templo_soterrado: gato_esfinge (longe, casts small amber magic) a regal little sphinx cat with a golden collar;
+                        escaravelho_dourado (perto) golden scarab with turquoise spots;
+                        slime_ambar (perto) amber slime with a tiny fossil inside.
+MINI BOSS (map 3): escorpiao_ambar — a big chunky scorpion made of amber crystal, cute angry eyebrows, glowing tail.
+BOSS (map 5):      farao_escaravelho — a big royal scarab king with a pharaoh-like striped headdress (original
+                   design), a sun disk above its head, golden and turquoise, round and cute but imposing.
+
+--------------------------------------------------------------------
+8. THE LIST (68 images)
+--------------------------------------------------------------------
+LOTE A — chat frame (4)                                                   folder: public/assets/ui/
+  1  chat_moldura.png   9-slice frame in the style of ref/painel.png (cream wood, flower corners), 512 x 512, corners
+                        ~64 px. The MIDDLE must be TRANSPARENT or very dark translucent purple, because the chat text
+                        is read over the map.
+  2  chat_abas.png      the tab buttons (Geral, Exp, Grupo, Guild, Mercado, Privado) as 2 blank button shapes in one
+                        image: normal and selected (no text; the game writes the names).
+  3  chat_campo.png     the text field + a "send" button shape, with a small square space right of the send button
+                        for the emotes button.
+  4  proposta_chat.png  a mockup of the whole chat assembled (tabs on top, messages in the middle, field + send +
+                        emotes at the bottom), all inside ONE frame. This one MAY show sample text.
+LOTE B — maps and town (6)                                                folder: public/assets/mapas/
+  5  dunas_douradas.png      6  oasis_das_palmeiras.png      7  canion_vermelho.png
+  8  ruinas_do_sol.png       9  templo_soterrado.png        10  oasis_de_ambar.png
+LOTE C — town NPCs (24)                                                   folder: public/assets/npcs/
+ 11–13 npc_r2_loja.png, npc_r2_loja_retrato.png, npc_r2_loja_vida.png
+ 14–16 npc_r2_armeiro (same 3)           17–19 npc_r2_estalajadeira (same 3)    20–22 npc_r2_quadro_de_caca (same 3)
+ 23–25 npc_r2_guarda_bau (same 3)        26–28 npc_r2_cocheiro (same 3)         29–31 npc_r2_mestre (same 3)
+ 32–34 npc_r2_crianca (same 3)
+LOTE D — monsters (17)                                                    folder: public/assets/monstros/
+ 35 slime_areia  36 lagartixa_duna  37 cacto_saltitante  38 tartaruga_palmeira  39 passaro_tamara  40 slime_oasis
+ 41 raposa_feneco  42 abutre_poeira  43 escaravelho_rubi  44 mumia_pelucia  45 cobra_cesto  46 golem_arenito
+ 47 gato_esfinge  48 escaravelho_dourado  49 slime_ambar  50 escorpiao_ambar (MINI BOSS)  51 farao_escaravelho (BOSS)
+ (each saved as <name>.png)
+LOTE E — monster strips (17)                                              folder: public/assets/monstros/
+ 52–68 <name>_anim.png for items 35–51, in the same order as LOTE D
+ (52 slime_areia_anim … 67 escorpiao_ambar_anim, 68 farao_escaravelho_anim).
+
+TESTS — stop and ask the person to test in the game before going on (in Portuguese: "Teste no jogo e me diga se
+posso continuar."):
+   - after item #5 (the first map: if camera/scale is wrong, the rest would be wrong too),
+   - after item #35 (the first monster).

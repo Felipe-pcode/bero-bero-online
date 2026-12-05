@@ -545,8 +545,9 @@ async function start() {
       const el = document.activeElement;
       return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement;
     };
+    const emAventura = () => document.body.classList.contains('em-aventura');
     window.addEventListener('keydown', (e) => {
-      if (digitando()) return;
+      if (digitando() || emAventura()) return;
       const k = e.key.toLowerCase();
       if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
         teclas.add(k);
@@ -557,6 +558,7 @@ async function start() {
     window.addEventListener('keyup', (e) => teclas.delete(e.key.toLowerCase()));
     window.addEventListener('blur', () => teclas.clear());
     app.stage.on('pointerdown', (e) => {
+      if (emAventura()) return;
       const w = world.toLocal(e.global);
       const npc = cidade?.npcEm(w.x, w.y);
       if (npc) {

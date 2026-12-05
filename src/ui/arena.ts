@@ -74,6 +74,7 @@ export function abrirArena(p: Personagem, cfg: ConfigArena, ctx: AventurasCtx, c
     logEl.prepend(d);
     while (logEl.children.length > 4) logEl.lastChild!.remove();
   };
+  if (cena && !continuando) log('Clique no chão ou use WASD para andar. Parado, você segue o grupo sozinho.');
   const aviso = (m: string, cls = '') => {
     const av = q('.aviso-meio');
     av.textContent = m;

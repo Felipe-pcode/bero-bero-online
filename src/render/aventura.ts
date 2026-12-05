@@ -7,11 +7,16 @@
  * Torre: uma sala quadrada (um andar). Ao entrar, todos os monstros do andar
  * aparecem de uma vez.
  *
+ * O JOGADOR ANDA como nos mapas de caça: clique no chão ou WASD/setas. Parado
+ * por uns segundos, o personagem volta a seguir o grupo sozinho (o jogo é
+ * idle). A próxima onda só aparece quando o jogador chega perto dela.
+ * Monstros de longe soltam um projétil; os de perto vão até o alvo e batem.
+ *
  * As regras continuam em src/core/arena.ts: aqui só se desenha o que o motor
  * conta (EventoArena) e se avisa o motor quando o grupo está andando
  * (a.andando), para a próxima onda esperar o grupo chegar.
  */
-import { Application, ColorMatrixFilter, Container, Graphics, Sprite } from 'pixi.js';
+import { Application, ColorMatrixFilter, Container, Graphics, Sprite, type FederatedPointerEvent } from 'pixi.js';
 import type { EstadoArena, EventoArena, Lutador } from '../core/arena';
 import { MONSTROS } from '../core/farm';
 import { HABILIDADE } from '../core/talentos';
@@ -24,6 +29,14 @@ import type { MapDef } from './ground';
 import { animarHabilidade, carregarFxHabilidades, tiroSimples, tremer } from './habFx';
 
 type Ponto = { x: number; y: number };
+
+/** Cor do projétil dos monstros de longe, pelo elemento (igual aos mapas de caça). */
+const COR_ELEMENTO: Record<string, number> = { agua: 0x6ec8ff, vento: 0xb8f0a8, terra: 0xc89a5a, fogo: 0xff7a3a, sagrado: 0xfff2a0, sombra: 0x9a6ad8, neutro: 0xf0d8c0, gelo: 0xbfefff, raio: 0xfff36a, veneno: 0x9ad84a };
+/** Segundos parado até o personagem voltar a seguir o grupo sozinho. */
+const VOLTA_SOZINHO = 3;
+/** Distância (pixels do mapa) da próxima onda em que o jogador precisa chegar para ela aparecer. */
+const PERTO_DA_ONDA = 260;
+const TECLAS = ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'];
 
 /**
  * Caminho em frações da imagem (0..1). Masmorra: do canto de baixo à esquerda
@@ -86,6 +99,16 @@ export class CenaAventura {
   private pronto = false;
   private cenarioAntes = Hero.cenario;
   private mitica: boolean;
+  /** Teclas de andar apertadas agora. */
+  private teclas = new Set<string>();
+  /** Segundos desde a última vez que o jogador mandou andar (Infinity = nunca). */
+  private semComando = Infinity;
+  /** Lugar do jogador na luta da onda atual (para onde ele volta sozinho). */
+  private posLuta: { i: number; j: number } | null = null;
+  /** Projéteis dos monstros de longe voando. */
+  private tiros: { g: Graphics; de: Ponto; para: () => Ponto; t: number; dur: number; cor: number; chega: () => void }[] = [];
+  /** Monstros de perto indo até o alvo: batem quando chegam (ou depois de 1,6 s). */
+  private investidas: { s: Slime; t: number; golpe: () => void }[] = [];
 
   constructor(
     private app: Application,
@@ -167,6 +190,11 @@ export class CenaAventura {
     this.app.stage.addChild(this.raiz);
     this.redimensionar();
     window.addEventListener('resize', this.redimensionar);
+    window.addEventListener('keydown', this.teclaDesce);
+    window.addEventListener('keyup', this.teclaSobe);
+    window.addEventListener('blur', this.soltarTeclas);
+    this.app.stage.eventMode = 'static';
+    this.app.stage.on('pointerdown', this.clicou);
     this.pronto = true;
     // Masmorra: anda até o primeiro grupo; torre: os monstros já estão na sala
     if (torre) this.a.andando = false;
@@ -180,6 +208,73 @@ export class CenaAventura {
     this.zoom = Math.max(cobrir, (h * 0.13) / 62);
     this.world.scale.set(this.zoom);
   };
+
+  // ------------------------------------------------------------ o jogador anda
+
+  private get eu(): Hero | undefined {
+    return this.herois.get('jogador');
+  }
+
+  /** Ponto dentro da pintura (não sai pelas bordas). */
+  private dentro(x: number, y: number): { i: number; j: number } {
+    const m = 24;
+    return toTile(Math.max(m, Math.min(this.larg - m, x)), Math.max(m, Math.min(this.alt - m, y)));
+  }
+
+  /** O jogador assumiu o personagem: larga a rota automática. */
+  private assumir(): Hero | null {
+    const h = this.eu;
+    if (!h || h.down) return null;
+    this.rotas.delete(h);
+    this.semComando = 0;
+    return h;
+  }
+
+  private teclaDesce = (e: KeyboardEvent): void => {
+    const el = document.activeElement;
+    if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return;
+    const k = e.key.toLowerCase();
+    if (!TECLAS.includes(k)) return;
+    this.teclas.add(k);
+    e.preventDefault();
+  };
+  private teclaSobe = (e: KeyboardEvent): void => {
+    this.teclas.delete(e.key.toLowerCase());
+  };
+  private soltarTeclas = (): void => this.teclas.clear();
+
+  private clicou = (e: FederatedPointerEvent): void => {
+    const h = this.assumir();
+    if (!h) return;
+    const w = this.world.toLocal(e.global);
+    const t = this.dentro(w.x, w.y);
+    h.walkTo(t.i, t.j, 3.4, true);
+    const fim = toScreen(t.i, t.j);
+    this.fx.ring(fim.x, fim.y);
+  };
+
+  /** WASD / setas: anda na direção da tela. */
+  private andarComTeclas(): void {
+    if (!this.teclas.size) return;
+    let dx = 0;
+    let dy = 0;
+    if (this.teclas.has('w') || this.teclas.has('arrowup')) dy -= 1;
+    if (this.teclas.has('s') || this.teclas.has('arrowdown')) dy += 1;
+    if (this.teclas.has('a') || this.teclas.has('arrowleft')) dx -= 1;
+    if (this.teclas.has('d') || this.teclas.has('arrowright')) dx += 1;
+    if (!dx && !dy) return;
+    const h = this.assumir();
+    if (!h) return;
+    const d = Math.hypot(dx, dy);
+    const q = h.screenPos;
+    const t = this.dentro(q.x + (dx / d) * 40, q.y + (dy / d) * 40);
+    h.walkTo(t.i, t.j, 3.4, true);
+  }
+
+  /** O jogador está levando o personagem (mandou andar há pouco). */
+  private get aMao(): boolean {
+    return this.semComando < VOLTA_SOZINHO;
+  }
 
   // ------------------------------------------------------------ andar pelo caminho
 
@@ -198,9 +293,12 @@ export class CenaAventura {
     this.noCaminho = alvoIdx;
     this.indoPara = n;
     this.a.andando = true;
+    this.posLuta = null;
     let k = 0;
-    for (const [, h] of this.herois) {
+    for (const [id, h] of this.herois) {
       if (h.down) continue;
+      // O jogador que está andando sozinho não ganha rota: ele vai por conta própria
+      const pular = id === 'jogador' && this.aMao;
       const lado = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 16;
       const atras = k * 12;
       const rota = pontos.map((p, idx) => {
@@ -211,7 +309,8 @@ export class CenaAventura {
         const dd = Math.hypot(dx, dy) || 1;
         return toTile(p.x - (dx / dd) * atras - (dy / dd) * lado, p.y - (dy / dd) * atras + (dx / dd) * lado);
       });
-      this.rotas.set(h, rota);
+      if (!pular) this.rotas.set(h, rota);
+      if (id === 'jogador') this.posLuta = rota[rota.length - 1] ?? null;
       k++;
     }
   }
@@ -357,8 +456,11 @@ export class CenaAventura {
       const lado = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.55;
       const ang = Math.atan2(dy, dx) + lado;
       const t = toTile(centro.x + Math.cos(ang) * dist, centro.y + Math.sin(ang) * dist * 0.75);
-      this.rotas.set(h, [t]);
-      void id;
+      if (id === 'jogador') {
+        this.posLuta = t;
+        // Andando por conta própria: fica onde está (volta sozinho quando parar)
+        if (!this.aMao) this.rotas.set(h, [t]);
+      } else this.rotas.set(h, [t]);
       k++;
     }
     // Monstros olham para o grupo
@@ -397,22 +499,66 @@ export class CenaAventura {
       });
       return;
     }
-    // Golpe de um monstro no grupo
+    // Golpe de um monstro no grupo: o número aparece quando o golpe chega
     const s = this.monstros.get(ev.de);
     const alvo = this.herois.get(ev.alvo);
     if (!s || !alvo) return;
-    s.lunge(alvo.i, alvo.j);
-    const p = alvo.screenPos;
-    if (ev.acertou) {
-      alvo.flash();
-      this.fx.damage(p.x, p.y - 20, ev.dano, 'recebido');
-    } else this.fx.damage(p.x, p.y - 20, 'Esquivou', 'errou');
+    const levou = () => {
+      const p = alvo.screenPos;
+      if (ev.acertou) {
+        alvo.flash();
+        this.fx.damage(p.x, p.y - 20, ev.dano, 'recebido');
+      } else this.fx.damage(p.x, p.y - 20, 'Esquivou', 'errou');
+    };
+    const def = MONSTROS[s.monsterId];
+    if (def?.ataque === 'distancia') {
+      // De longe: pulinho e um projétil na cor do elemento
+      s.lunge(alvo.i, alvo.j);
+      const cor = COR_ELEMENTO[def.elemento] ?? 0xff9a7a;
+      const g = new Graphics();
+      g.circle(0, 0, 5).fill({ color: cor, alpha: 0.35 });
+      g.circle(0, 0, 3).fill(cor);
+      g.circle(-0.8, -0.8, 1.1).fill(0xffffff);
+      this.air.addChild(g);
+      const sp = s.screenPos;
+      const de = { x: sp.x, y: sp.y - Math.min(18, s.altura / 2) };
+      const hp = alvo.screenPos;
+      const dist = Math.hypot(hp.x - de.x, hp.y - de.y);
+      this.tiros.push({ g, de, para: () => ({ x: alvo.screenPos.x, y: alvo.screenPos.y - 14 }), t: 0, dur: Math.max(0.15, dist / 240), cor, chega: levou });
+      return;
+    }
+    // De perto: se o alvo está longe, vai até encostar e só então bate
+    const bater = () => {
+      s.lunge(alvo.i, alvo.j);
+      levou();
+    };
+    const di = alvo.i - s.i;
+    const dj = alvo.j - s.j;
+    const d = Math.hypot(di, dj) || 1;
+    const encosta = s.raio + 0.42;
+    const indo = this.investidas.some((x) => x.s === s);
+    if (indo) this.investidas.push({ s, t: 0, golpe: bater });
+    else if (d > encosta + 0.35) {
+      s.targetI = alvo.i - (di / d) * encosta;
+      s.targetJ = alvo.j - (dj / d) * encosta;
+      this.investidas.push({ s, t: 0, golpe: bater });
+    } else bater();
   }
 
   // ------------------------------------------------------------ quadro a quadro
 
   update(dt: number): void {
     if (!this.pronto) return;
+    this.semComando += dt;
+    this.andarComTeclas();
+    const eu = this.eu;
+    const vivosAgora = this.a.inimigos.some((x) => x.hp > 0);
+    // Parado há uns segundos: volta a seguir o grupo sozinho
+    if (eu && !eu.down && !this.aMao && !eu.moving && !this.rotas.has(eu) && this.posLuta) {
+      const alvoLuta = toScreen(this.posLuta.i, this.posLuta.j);
+      const ep = eu.screenPos;
+      if (Math.hypot(alvoLuta.x - ep.x, alvoLuta.y - ep.y) > 30 && (this.a.andando || vivosAgora)) this.rotas.set(eu, [this.posLuta]);
+    }
     // Rotas: cada um segue os pontos dele
     let andando = false;
     for (const [h, rota] of this.rotas) {
@@ -427,8 +573,8 @@ export class CenaAventura {
       }
       if (h.moving || rota.length) andando = true;
     }
-    // Chegou: libera a próxima onda
-    if (this.a.andando && !andando) this.a.andando = false;
+    // Chegou (o grupo e o jogador, que pode estar andando por conta própria): libera a próxima onda
+    if (this.a.andando && !andando && this.jogadorPerto()) this.a.andando = false;
     // Onda vencida e ainda tem mais: anda até a próxima
     const vivos = this.a.inimigos.some((x) => x.hp > 0);
     const total = this.a.cfg.ondas.length + (this.a.cfg.chefe ? 1 : 0);
@@ -437,9 +583,9 @@ export class CenaAventura {
     }
     for (const [, h] of this.herois) h.update(dt);
     for (const [, s] of this.monstros) s.update(dt);
+    this.voarTiros(dt);
     this.fx.update(dt);
     // Câmera: segue o jogador (ou o meio do grupo)
-    const eu = this.herois.get('jogador');
     const alvo = eu && !eu.down ? eu.screenPos : this.meioDoGrupo();
     const k = 1 - Math.pow(0.03, dt);
     this.camX += (alvo.x - this.camX) * k;
@@ -451,6 +597,42 @@ export class CenaAventura {
     wx = Math.min(0, Math.max(w - this.larg * this.zoom, wx));
     wy = Math.min(0, Math.max(hh - this.alt * this.zoom, wy));
     this.world.position.set(Math.round(wx), Math.round(wy));
+  }
+
+  /** O jogador chegou perto da próxima onda (ou caiu, ou é a torre). */
+  private jogadorPerto(): boolean {
+    const eu = this.eu;
+    if (!eu || eu.down || this.op.tipo === 'torre') return true;
+    const c = this.pontoDaOnda(this.indoPara);
+    const p = eu.screenPos;
+    return Math.hypot(c.x - p.x, c.y - p.y) < PERTO_DA_ONDA;
+  }
+
+  private voarTiros(dt: number): void {
+    for (let k = this.tiros.length - 1; k >= 0; k--) {
+      const pr = this.tiros[k];
+      pr.t += dt / pr.dur;
+      const alvo = pr.para();
+      const t = Math.min(1, pr.t);
+      const x = pr.de.x + (alvo.x - pr.de.x) * t;
+      const y = pr.de.y + (alvo.y - pr.de.y) * t - Math.sin(t * Math.PI * 3) * 2;
+      if (Math.random() < 0.5) this.fx.burst(x, y, pr.cor, 1, 0.4);
+      pr.g.position.set(x, y);
+      if (pr.t >= 1) {
+        pr.g.destroy();
+        this.tiros.splice(k, 1);
+        pr.chega();
+      }
+    }
+    for (let k = this.investidas.length - 1; k >= 0; k--) {
+      const iv = this.investidas[k];
+      iv.t += dt;
+      if (!iv.s.alive) this.investidas.splice(k, 1);
+      else if (!iv.s.moving || iv.t > 1.6) {
+        this.investidas.splice(k, 1);
+        iv.golpe();
+      }
+    }
   }
 
   private meioDoGrupo(): Ponto {
@@ -469,6 +651,8 @@ export class CenaAventura {
   /** Torre: o grupo sobe a escada do canto (antes do próximo andar). */
   subirEscada(): Promise<void> {
     const alvo = toTile(this.larg * 0.86, this.alt * 0.17);
+    this.semComando = Infinity;
+    this.teclas.clear();
     for (const [, h] of this.herois) {
       h.down = false;
       this.rotas.set(h, [alvo]);
@@ -478,6 +662,10 @@ export class CenaAventura {
 
   destruir(): void {
     window.removeEventListener('resize', this.redimensionar);
+    window.removeEventListener('keydown', this.teclaDesce);
+    window.removeEventListener('keyup', this.teclaSobe);
+    window.removeEventListener('blur', this.soltarTeclas);
+    this.app.stage.off('pointerdown', this.clicou);
     Hero.cenario = this.cenarioAntes;
     this.raiz.destroy({ children: true });
   }

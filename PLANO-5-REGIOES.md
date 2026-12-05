@@ -1,7 +1,7 @@
 # Plano: o jogo do nível 1 ao 99 em 5 regiões
 
 Pedido do criador do jogo (2026-12-05). Este é o plano para a versão que vai ao público.
-Os itens marcados **[confirmar]** esperam o "ok" do criador.
+Plano aprovado pelo criador em 2026-12-05 (temas, curva, e o Berossauro segue como Mini Boss da Região 1).
 
 ## 1. Regras gerais
 
@@ -16,7 +16,7 @@ Os itens marcados **[confirmar]** esperam o "ok" do criador.
   - as Regiões 2 a 5 têm **um Boss**, no fim do mapa 5 (covil no fim da trilha).
 - **Mini Boss:** um por região, nas Regiões 2 a 5, cada um num mapa diferente.
   - Proposta: R2 no mapa 3, R3 no mapa 2, R4 no mapa 4 e R5 no mapa 3.
-  - **[confirmar]** O Berossauro continua como Mini Boss da Região 1 (Colinas de Algodão)? Ele é o mascote do jogo.
+  - O Berossauro continua como Mini Boss da Região 1 (Colinas de Algodão)? Ele é o mascote do jogo.
 - **Vilas:**
   - cada região tem uma **Vila**;
   - todas as vilas têm NPCs com **as mesmas funções**, mas **nomes e aparência diferentes**;
@@ -56,7 +56,7 @@ Medido com o jogo de hoje: um monstro do mesmo nível leva cerca de 3 s para mor
 - A proposta continua **ficando mais difícil a cada nível**: cada região leva 2 a 4 vezes mais tempo que a anterior.
 - Mas o 99 fica alcançável. Na curva atual, a Região 5 sozinha levaria ~240 horas de farm.
 - Em números: `balance.json → xp.c` passa de 1,044 para 1,03.
-- **[confirmar]** Usar a curva proposta?
+- Usar a curva proposta?
 
 ## 3. Monstros agressivos por região
 
@@ -70,7 +70,7 @@ Medido com o jogo de hoje: um monstro do mesmo nível leva cerca de 3 s para mor
 
 Bosses são sempre agressivos. Os Mini Bosses alternam entre reativos e agressivos.
 
-## 4. Temas (proposta) **[confirmar]**
+## 4. Temas (proposta)
 
 1. **Região 1 · Litoral Florido** (já existe):
    - mapas: Prado das Flores, Costa das Conchas, Bosque Sussurrante, Pântano das Ninfeias, Colinas de Algodão;
@@ -134,14 +134,15 @@ E também:
 ## 7. Ordem de entrega (cada etapa vai ao ar jogável)
 
 1. ✅ **Feito agora:** projétil dos monstros de longe e investida dos de perto.
-2. **Etapa A (só código, já dá para fazer):**
-   - curva de nível nova;
-   - regiões no mapa do mundo;
+2. **Etapa A (só código):**
+   - ✅ curva de nível nova (xp.c = 1,03);
+   - ✅ regiões 2 a 5 no mapa do mundo, como "Em breve";
    - Boss do mapa 5 no fim da trilha;
    - % de agressivos por região;
-   - Masmorra/Torre/Mítica+ andáveis com a arte que já temos.
+   - ✅ Masmorra/Torre/Mítica+ andáveis (clique/WASD; parado, segue o grupo) com projétil e investida dos monstros;
+   - o Boss no fim do mapa 5 e os agressivos entram junto com a Região 2 (precisam dos mapas novos).
 3. **Etapa B, Região 2:**
-   - briefing de arte;
+   - ✅ briefing de arte enviado (Parte 12);
    - montar os 5 mapas, a vila, os monstros e o Boss;
    - renivelar a Região 1 para 1–20.
 4. **Etapa C:** Região 3.
