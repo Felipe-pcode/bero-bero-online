@@ -5,6 +5,7 @@
  */
 import type { Personagem } from '../core/types';
 import { uic } from './skin';
+import { carregarRoupa, corpoDoHeroi, roupaCarregada } from '../render/heroPack';
 import {
   HABILIDADE, LINHA, NO, TALENTOS, aprender, aprenderAscensao, aprendidos, ascensaoAtiva, classeDe, custoReset, habilidadesDe,
   nomeRoupa, podeAprender, podeRemover, pontosAscensaoTotal, pontosPorLinha, removerComPena, resetarTalentos, type BonusTalento, type NoTalento,
@@ -89,6 +90,16 @@ const prender = () => {
   vista.y = Math.min(lim, Math.max(-lim, vista.y));
 };
 let aba: 'nada' | 'asc' | 'roupas' = 'nada';
+
+/** Prévia do SEU personagem com a roupa (null = a roupa de aventureiro, a de sempre). */
+function previaRoupa(p: Personagem, roupa: string | null, redesenhar: () => void): string {
+  if (roupa && !roupaCarregada(roupa)) {
+    // Enquanto a roupa carrega, mostra a arte dela; quando chegar, redesenha com o personagem
+    void carregarRoupa(roupa).then((ok) => ok && redesenhar());
+    return `assets/roupas/F_0_roupa_${roupa}.png`;
+  }
+  return corpoDoHeroi({ ...p.look, roupa });
+}
 
 function corDoNo(id: string): string {
   const n = NO[id];
@@ -209,9 +220,9 @@ export function renderTalentos(c: PainelCtx): void {
   if (aba === 'roupas')
     extra = roupas.length
       ? `<div class="tal-roupas">
-          <button class="roupa-op ${!p.roupa ? 'on' : ''}" data-roupa=""><span class="roupa-img padrao">🧑</span><small>Aventureiro</small></button>
-          ${roupas.map((r) => `<button class="roupa-op ${p.roupa === r ? 'on' : ''}" data-roupa="${r}"><img class="roupa-img" src="assets/roupas/F_0_roupa_${r}.png" alt=""><small>${nomeRoupa(r).replace('Roupa de ', '')}</small></button>`).join('')}
-        </div><p class="help">Prévia da roupa na aventureira. A roupa em todos os personagens chega numa próxima parte da arte.</p>`
+          <button class="roupa-op ${!p.roupa ? 'on' : ''}" data-roupa=""><img class="roupa-img" src="${previaRoupa(p, null, c.rerender)}" alt=""><small>Aventureiro</small></button>
+          ${roupas.map((r) => `<button class="roupa-op ${p.roupa === r ? 'on' : ''}" data-roupa="${r}"><img class="roupa-img" src="${previaRoupa(p, r, c.rerender)}" alt=""><small>${nomeRoupa(r).replace('Roupa de ', '')}</small></button>`).join('')}
+        </div><p class="help">Cada prévia mostra o seu personagem com a roupa.</p>`
       : '<p class="help">Cada classe reconhecida libera a roupa dela.</p>';
 
   c.sheet.innerHTML = `

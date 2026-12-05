@@ -1788,3 +1788,22 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 .equipados .eq.alvo-em .slot { outline-style: solid; box-shadow: 0 0 12px rgba(58, 163, 95, 0.7); }
 .moch-esq.alvo-ok { outline: 3px dashed #3aa35f; outline-offset: -3px; border-radius: 12px; }
 .moch-esq.alvo-em { background: #eef8f1; }
+
+/* Mochila: item escolhido só com nome e botões (sem rolagem à direita); comparação ao passar o mouse */
+.detalhe.compacto { padding: 8px 10px; }
+.detalhe.compacto .det-topo { display: flex; align-items: center; gap: 10px; }
+.detalhe.compacto .det-topo .ic { font-size: 30px; width: 44px; height: 44px; display: grid; place-items: center; }
+.detalhe.compacto .det-topo .ic .icn, .detalhe.compacto .det-topo .ic img { width: 42px; height: 42px; }
+.detalhe.compacto h3 { font-size: 16px; }
+.detalhe.compacto .acoes { margin-top: 6px; }
+.cmp-pop { position: fixed; left: 0; top: 0; z-index: 9000; display: flex; gap: 10px; align-items: flex-start; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.1s; }
+.cmp-pop.on { opacity: 1; visibility: visible; }
+.cmp-col { width: 270px; background: var(--paper, #fff8ea); border: 2px solid #c9a06a; border-radius: 14px; padding: 6px 8px 8px; box-shadow: 0 10px 30px rgba(42, 24, 64, 0.45); }
+.cmp-col .detalhe { margin: 0; border: 0; box-shadow: none; padding: 2px; background: transparent; }
+.cmp-rot { display: block; font-weight: 900; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #8a6a40; margin: 0 0 2px 2px; }
+@media (hover: none) { .cmp-pop { display: none; } }
+.moch-larga .equipados { margin: 2px 0; gap: 4px 8px; }
+.moch-larga .poder-linha { margin: 2px 0; }
+.moch-larga .moch-total { margin-top: 6px; padding: 6px 10px; }
+.moch-larga .moch-dir .detalhe.compacto { margin-top: 8px; }
+.tal-roupas .roupa-img { image-rendering: pixelated; }

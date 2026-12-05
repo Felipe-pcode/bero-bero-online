@@ -862,6 +862,7 @@ export class Hud {
 
   private toggle(panel: Panel): void {
     this.open = this.open === panel ? null : panel;
+    this.cmpPop?.classList.remove('on');
     this.root.querySelectorAll<HTMLButtonElement>('.dock button[data-p]').forEach((b) => b.classList.toggle('on', b.dataset.p === this.open));
     this.el.sheet.classList.toggle('hidden', !this.open || this.open === 'mapa');
     this.el.mundo.classList.toggle('hidden', this.open !== 'mapa');
@@ -1287,7 +1288,49 @@ export class Hud {
       <span>${it.identificado ? icone(it.id) : uic('ic_desconhecido', '❓')}</span>${it.refino ? `<i>+${it.refino}</i>` : ''}${it.identificado && (it.subs ?? []).length ? `<u class="q-bol">${(it.subs ?? []).map((s) => `<b class="qb${s.q}"></b>`).join('')}</u>` : ''}<em class="cad${it.travado ? ' on' : ''}" data-lock="${it.uid}" title="${it.travado ? 'Travado: não pode ser vendido. Toque para destravar.' : 'Toque para travar (não vende por engano)'}">${it.travado ? uic('cadeado_fechado', '🔒') : uic('cadeado_aberto', '🔓')}</em></button>`;
   }
 
-/** Quadro com a soma dos bônus de tudo que está vestido. */
+  /** Janelinha ao passar o mouse num item: ele e o que está vestido no mesmo lugar, lado a lado. */
+  private cmpPop: HTMLDivElement | null = null;
+  private ligarComparar(sheet: HTMLElement): void {
+    const p = this.ctx.personagem;
+    if (!this.cmpPop) {
+      this.cmpPop = document.createElement('div');
+      this.cmpPop.className = 'cmp-pop';
+      document.body.appendChild(this.cmpPop);
+    }
+    const pop = this.cmpPop;
+    const esconder = () => pop.classList.remove('on');
+    esconder();
+    const semAcoes = (html: string) => html.replace(/<div class="acoes">[\s\S]*$/, '</div>');
+    sheet.querySelectorAll<HTMLElement>('.slot[data-uid]').forEach((s) => {
+      s.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        const uid = Number(s.dataset.uid);
+        const vestido = ENCAIXES.find((k) => p.equipado[k]?.uid === uid) ?? null;
+        const it = vestido ? p.equipado[vestido] : p.mochila.find((i) => i.uid === uid);
+        if (!it) return;
+        const d = ITENS[it.id];
+        const slot: Encaixe | undefined = d.encaixe === 'acessorio' ? 'acessorio1' : (d.encaixe as Encaixe);
+        const atual = !vestido && it.identificado && slot ? p.equipado[slot] : undefined;
+        pop.innerHTML = `<div class="cmp-col"><small class="cmp-rot">${vestido ? 'Vestido' : 'Este item'}</small>${semAcoes(this.detalhe(it, vestido))}</div>${
+          atual ? `<div class="cmp-col"><small class="cmp-rot">Vestido agora</small>${semAcoes(this.detalhe(atual, slot!))}</div>` : ''
+        }`;
+        pop.classList.add('on');
+        // Ao lado do item, sem sair da tela
+        const r = s.getBoundingClientRect();
+        const c = pop.getBoundingClientRect();
+        let left = r.right + 12;
+        if (left + c.width > innerWidth - 8) left = r.left - c.width - 12;
+        left = Math.max(8, left);
+        const top = Math.max(8, Math.min(innerHeight - c.height - 8, r.top + r.height / 2 - c.height / 2));
+        pop.style.left = `${Math.round(left)}px`;
+        pop.style.top = `${Math.round(top)}px`;
+      });
+      s.addEventListener('pointerleave', esconder);
+      s.addEventListener('pointerdown', esconder);
+    });
+  }
+
+  /** Quadro com a soma dos bônus de tudo que está vestido. */
   private totalBonusEquip(p: Personagem): string {
     const e = bonusEquipado(p);
     const linhas = BONUS_INFO.filter(([k]) => (e[k] ?? 0) > 0).map(([k, n, f]) => `<div><span>${n}</span><b>${f(e[k]!)}</b></div>`);
@@ -1380,9 +1423,15 @@ export class Hud {
   }
 
   /** Painel de detalhe de um item (na mochila ou vestido). */
-  private detalhe(it: ItemInst, vestido: Encaixe | null): string {
+  private detalhe(it: ItemInst, vestido: Encaixe | null, compacto = false): string {
     const p = this.ctx.personagem;
     const d = ITENS[it.id];
+    if (!it.identificado && compacto) {
+      const velas = p.estoque[ID_VELA] ?? 0;
+      return `<div class="detalhe compacto r-${d.raridade}">
+        <div class="det-topo"><span class="ic">${uic('ic_desconhecido', '❓')}</span><div><h3 class="serifa">${nomeItem(it)}</h3><small>Não identificado · você tem ${velas} vela${velas === 1 ? '' : 's'}</small></div></div>
+        <div class="acoes"><button class="acao identificar" ${velas ? '' : 'disabled'}>🕯️ Identificar</button>${this.botaoVender(it)}</div></div>`;
+    }
     if (!it.identificado) {
       const velas = p.estoque[ID_VELA] ?? 0;
       return `<div class="detalhe r-${d.raridade}">
@@ -1398,6 +1447,15 @@ export class Hud {
     const subs = (it.subs ?? []).length ? this.linhasSubs(it) : '';
     const motivo = vestido ? null : motivoNaoEquipa(p, it);
     const tipo = d.arma ? ARMA_NOME[d.arma] : d.encaixe === 'acessorio' ? 'Acessório' : NOME_ENCAIXE[d.encaixe as Encaixe];
+    if (compacto)
+      return `<div class="detalhe compacto r-${d.raridade}">
+        <div class="det-topo"><span class="ic">${icone(it.id)}</span><div><h3 class="serifa">${nomeItem(it)}</h3><small>${tipo} · Nível ${d.nivelMin ?? 1} · <span class="r-${d.raridade} rar">${NOME_RARIDADE[d.raridade]}</span>${vestido ? ' · vestido' : ''}</small></div></div>
+        ${motivo ? `<p class="aviso">${motivo}</p>` : ''}
+        <div class="acoes">
+          ${vestido ? `<button class="acao btn-verde tirar">Tirar</button>` : `<button class="acao btn-verde equipar" ${motivo ? 'disabled' : ''}>Equipar</button>${this.botaoVender(it)}`}
+          ${this.ctx.personagem.vip ? `<button class="acao forjar">${uic('ic_forja', '🔨')} Forja</button>` : ''}
+          <button class="acao travar">${it.travado ? `${uic('cadeado_aberto', '🔓')} Destravar` : `${uic('cadeado_fechado', '🔒')} Travar`}</button>
+        </div></div>`;
     return `<div class="detalhe r-${d.raridade}">
       <div class="det-topo"><div class="det-vitrine"><span class="ic">${icone(it.id)}</span><small class="r-${d.raridade} rar">${NOME_RARIDADE[d.raridade]}</small></div>
         <div><h3 class="serifa">${nomeItem(it)}</h3><small>${tipo} · Nível ${d.nivelMin ?? 1}</small></div></div>
@@ -1670,9 +1728,8 @@ export class Hud {
         ${ENCAIXES.map((k) => `<div class="eq" data-slot="${k}"><small>${NOME_ENCAIXE[k]}</small>${p.equipado[k] ? this.iconeItem(p.equipado[k]) : `<div class="slot vazio">${uic(`silh_${k.replace(/d$/, '')}`, '')}</div>`}</div>`).join('')}
       </div>
       <div class="poder-linha">${uic('ic_poder', '⚡')} ${fmt(pontosDePoder(p))} de Poder</div>
-      <p class="help moch-arraste">Arraste um item da lista até um espaço acima para vestir, ou de volta para a lista para tirar.</p>
       ${this.totalBonusEquip(p)}
-      ${naMochila || vestido ? this.detalhe((naMochila ?? vestido)!, vestidoSlot) : '<p class="help moch-dica">Toque num item para ver, equipar ou vender.</p>'}
+      ${naMochila || vestido ? this.detalhe((naMochila ?? vestido)!, vestidoSlot, true) : '<p class="help moch-dica">Passe o mouse num item para comparar com o que está vestido. Toque nele para equipar, vender ou travar, ou arraste até um espaço acima para vestir (e de volta para a lista para tirar).</p>'}
       </div><div class="moch-esq">
       <div class="seg filtros">${FILTROS_MOCHILA.map(([k, n]) => `<button data-f="${k}" class="${k === filtro ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div class="ff-linha"><button class="ff-abrir${ff.aberto ? ' on' : ''}">⚙️ Filtros${qtdFinos ? ` <b>${qtdFinos}</b>` : ''}</button>
@@ -1803,6 +1860,7 @@ export class Hud {
       this.renderMochila();
     });
     this.ligarArrastar(sheet, salvar);
+    this.ligarComparar(sheet);
     sheet.querySelector('.forjar')?.addEventListener('click', () => {
       this.forjaSel = it!.uid;
       this.abrir('forja');
