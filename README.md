@@ -1,5 +1,9 @@
 # Bero Bero Online — Protótipo
 
+**Jogar no navegador:** https://felipe-pcode.github.io/bero-bero-online/
+
+Cada envio para a branch `main` do GitHub atualiza esse link sozinho em cerca de 1 minuto (fluxo em `.github/workflows/site.yml`). Cada pessoa tem o próprio save, guardado no navegador dela.
+
 ## Como rodar
 
 1. Abra o PowerShell na pasta do projeto.
