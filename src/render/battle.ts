@@ -5,7 +5,7 @@
  */
 import { Container, Graphics, Text, TextStyle } from 'pixi.js';
 import type { EventoFarm } from '../core/farm';
-import { MONSTROS } from '../core/farm';
+import { MONSTROS, ehAgressivo } from '../core/farm';
 import { Rng } from '../core/rng';
 import type { Slime } from './entities';
 import { separarCorpos, type Corpo } from './entities';
@@ -15,6 +15,8 @@ import type { Emotes } from './emotes';
 import type { MapDef } from './ground';
 import { isOnPath } from './ground';
 import { ITENS, nomeItem } from '../core/items';
+import { B } from '../core/formulas';
+import { covilDoChefe, limitar, lugarDeNascer, lugarQualquer, pontoDaArea } from './area';
 
 /** Raio do corpo do personagem (em tiles). */
 const RAIO_HEROI = 0.32;
@@ -96,7 +98,8 @@ export class BattleView {
     if (f) this.emotes.falar(`chefe`, f, this.cabecaDe(s), '#2f7a5e');
   }
 
-  private randomSpot(): { i: number; j: number } {
+  private randomSpot(id: string): { i: number; j: number } {
+    if (this.map.area) return lugarDeNascer(this.map, this.rng, id);
     for (let k = 0; k < 30; k++) {
       const i = this.rng.range(1.2, this.map.largura - 1.2);
       const j = this.rng.range(1.2, this.map.altura - 1.2);
@@ -105,9 +108,89 @@ export class BattleView {
     return { i: this.map.largura / 2, j: this.map.altura / 2 };
   }
 
+  // ---------------------------------------------------------------- Mapa grande: caça e Mini Boss
+
+  /** Mini Boss do mapa (um só, nasce no covil de tempos em tempos). */
+  chefe: Slime | null = null;
+  /** Segundos de jogo até o Mini Boss nascer de novo. */
+  chefeT = 0;
+  private chefeIntervalo = 0;
+  /** Avisos para a interface (o Mini Boss nasceu). */
+  aoSurgirChefe: (nome: string) => void = () => {};
+  /** Monstros que outro aventureiro (bot) já pegou: o jogador não disputa o mesmo. */
+  ocupados = new Set<Slime>();
+
+  configurarChefe(s: Slime, intervaloSeg: number, primeiroSeg: number): void {
+    this.chefe = s;
+    this.chefeIntervalo = intervaloSeg;
+    this.chefeT = primeiroSeg;
+    s.die();
+  }
+
+  /** Outro aventureiro derrubou este monstro: some e renasce depois. */
+  derrotadoPorOutro(s: Slime): void {
+    const p = s.screenPos;
+    s.die();
+    this.ocupados.delete(s);
+    this.fx.burst(p.x, p.y - 6, 0xfff6d0, 10, 1);
+    if (s === this.chefe) this.chefeT = this.chefeIntervalo;
+    else this.respawns.push({ slime: s, t: 4 });
+  }
+
+  /** O personagem ainda está andando até o monstro da vez (a luta espera). */
+  get chegando(): boolean {
+    return !!this.target && this.hero.moving && !this.hero.down;
+  }
+
+  /**
+   * Quem caçar agora (o motor pergunta): o Mini Boss, se estiver vivo; senão
+   * o monstro livre mais perto. Null = ninguém por perto ainda.
+   */
+  escolher = (): string | null => {
+    const c = this.chefe;
+    if (c && c.alive && !this.condenados.has(c) && !this.ocupados.has(c)) return c.monsterId;
+    const hp = this.hero.screenPos;
+    // Monstro agressivo que te viu vem primeiro (ele te ataca, você revida)
+    const raio = B.combate.raioAgressivo * 18;
+    let melhor: Slime | null = null;
+    let md = Infinity;
+    for (const s of this.slimes) {
+      if (!s.alive || this.condenados.has(s) || this.ocupados.has(s) || !ehAgressivo(MONSTROS[s.monsterId] ?? {})) continue;
+      const p = s.screenPos;
+      const d = Math.hypot(p.x - hp.x, p.y - hp.y);
+      if (d < raio && d < md) {
+        md = d;
+        melhor = s;
+      }
+    }
+    if (melhor) {
+      this.escolhido = melhor;
+      return melhor.monsterId;
+    }
+    md = Infinity;
+    for (const s of this.slimes) {
+      if (!s.alive || s === c || this.condenados.has(s) || this.ocupados.has(s)) continue;
+      const p = s.screenPos;
+      const d = Math.hypot(p.x - hp.x, p.y - hp.y);
+      if (d < md) {
+        md = d;
+        melhor = s;
+      }
+    }
+    this.escolhido = melhor;
+    return melhor?.monsterId ?? null;
+  };
+  private escolhido: Slime | null = null;
+
   /** Escolhe qual slime representa o monstro que o motor chamou. */
   private pickSlime(monsterId: string): Slime | null {
-    const alive = this.slimes.filter((s) => s.alive && !this.condenados.has(s));
+    if (this.chefe && this.chefe.alive && this.chefe.monsterId === monsterId) return this.chefe;
+    if (this.escolhido && this.escolhido.alive && this.escolhido.monsterId === monsterId && !this.ocupados.has(this.escolhido)) {
+      const e = this.escolhido;
+      this.escolhido = null;
+      return e;
+    }
+    const alive = this.slimes.filter((s) => s.alive && !this.condenados.has(s) && !this.ocupados.has(s) && s !== this.chefe);
     if (!alive.length) return null;
     const dist = (s: Slime) => Math.hypot(s.i - this.hero.i, s.j - this.hero.j);
     const same = alive.filter((s) => s.monsterId === monsterId).sort((a, b) => dist(a) - dist(b));
@@ -155,7 +238,7 @@ export class BattleView {
           this.fx.ring(sp.x, sp.y);
           this.fx.burst(sp.x, sp.y - s.altura / 2, 0xffd84a, 24, 1.6);
           this.gritar(s);
-          this.emotes.show('jogador', 'exclamacao', this.heroHead);
+          this.emotes.show('jogador', 'surpresa', this.heroHead);
         }
         // Para perto do monstro (de longe, com arco ou cajado), do lado em que o personagem está
         const di = hero.i - s.i;
@@ -172,12 +255,15 @@ export class BattleView {
           // Chefe alto: o personagem para AO LADO dele na tela (não na frente nem atrás)
           const lado = hero.screenPos.x >= s.screenPos.x ? 1 : -1;
           const k = Math.max(perto, 1.2) / Math.SQRT2;
-          ti = Math.min(this.map.largura - 0.8, Math.max(0.8, s.i + lado * k));
-          tj = Math.min(this.map.altura - 0.8, Math.max(0.8, s.j - lado * k));
+          const lim = limitar(this.map, s.i + lado * k, s.j - lado * k, 0.8);
+          ti = lim.i;
+          tj = lim.j;
           s.sprite.scale.x = -lado * Math.abs(s.sprite.scale.x);
         }
         const far = Math.hypot(ti - hero.i, tj - hero.j);
-        hero.walkTo(ti, tj, Math.max(2.4, far / 1.0)); // chega dentro do tempo de aproximação
+        // Mapa grande: anda de verdade até o monstro (a luta espera ele chegar)
+        if (this.map.area) hero.walkTo(ti, tj, 3.4);
+        else hero.walkTo(ti, tj, Math.max(2.4, far / 1.0)); // chega dentro do tempo de aproximação
         break;
       }
       case 'golpe': {
@@ -242,8 +328,9 @@ export class BattleView {
         this.pilhaItens = 0;
         this.fx.burst(sp.x, sp.y - 6, 0xfff6d0, 14, 1.2);
         this.fx.damage(sp.x, sp.y - 4, ev.xp, 'xp');
-        this.respawns.push({ slime: s, t: 2.5 });
-        if (this.rng.chance(0.06)) this.emotes.show('jogador', this.rng.pick(['musica', 'riso', 'estrela'] as const), this.heroHead);
+        if (s === this.chefe) this.chefeT = this.chefeIntervalo;
+        else this.respawns.push({ slime: s, t: this.map.area ? 4 : 2.5 });
+        if (this.rng.chance(0.06)) this.emotes.show('jogador', this.rng.pick(['feliz', 'risada', 'estrela'] as const), this.heroHead);
         break;
       }
       case 'nivel': {
@@ -262,7 +349,8 @@ export class BattleView {
         if (s) {
           this.gritar(s, 'Bero bero bero!');
           s.die();
-          this.respawns.push({ slime: s, t: 2.5 });
+          if (s === this.chefe) this.chefeT = this.chefeIntervalo;
+          else this.respawns.push({ slime: s, t: 2.5 });
         }
         this.target = null;
         break;
@@ -271,7 +359,7 @@ export class BattleView {
         hero.down = true;
         if (this.target) this.target.frozen = false;
         this.target = null;
-        this.emotes.show('jogador', 'reticencias', this.heroHead);
+        this.emotes.show('jogador', 'duvida', this.heroHead);
         break;
       }
       case 'drop': {
@@ -282,7 +370,7 @@ export class BattleView {
         if (r === 'raro' || r === 'epico' || r === 'mitico') {
           this.fx.burst(u.x, u.y - 10, r === 'raro' ? 0x7cc4ff : r === 'epico' ? 0xd39bff : 0xffb84a, 26, 1.6);
           this.fx.ring(u.x, u.y);
-          this.emotes.show('jogador', 'exclamacao', this.heroHead);
+          this.emotes.show('jogador', 'surpresa', this.heroHead);
         }
         break;
       }
@@ -341,10 +429,24 @@ export class BattleView {
       const r = this.respawns[k];
       r.t -= dt;
       if (r.t <= 0) {
-        const spot = this.randomSpot();
         const id = this.rng.pick(this.map.monstros.flatMap((m) => Array(m.peso).fill(m.id) as string[]));
+        const spot = this.randomSpot(id);
         r.slime.respawn(spot.i, spot.j, id, MONSTROS[id].variante);
         this.respawns.splice(k, 1);
+      }
+    }
+
+    // Mini Boss: nasce no covil quando o tempo acaba
+    const ch = this.chefe;
+    if (ch && !ch.alive && this.map.miniBoss) {
+      this.chefeT -= dt;
+      if (this.chefeT <= 0) {
+        const c = covilDoChefe(this.map);
+        const p = pontoDaArea(this.map, c.x, c.y);
+        ch.respawn(p.i, p.j, this.map.miniBoss.id, MONSTROS[this.map.miniBoss.id].variante);
+        this.fx.ring(ch.screenPos.x, ch.screenPos.y);
+        this.gritar(ch);
+        this.aoSurgirChefe(MONSTROS[this.map.miniBoss.id].nome);
       }
     }
 
@@ -353,9 +455,8 @@ export class BattleView {
       this.wanderT -= dt;
       if (this.wanderT <= 0) {
         this.wanderT = this.rng.range(3, 6);
-        const ni = Math.min(this.map.largura - 1.5, Math.max(1.5, this.hero.i + this.rng.range(-1.5, 1.5)));
-        const nj = Math.min(this.map.altura - 1.5, Math.max(1.5, this.hero.j + this.rng.range(-1.5, 1.5)));
-        this.hero.walkTo(ni, nj);
+        const n = limitar(this.map, this.hero.i + this.rng.range(-1.5, 1.5), this.hero.j + this.rng.range(-1.5, 1.5), 1.5);
+        this.hero.walkTo(n.i, n.j);
       }
     }
 
@@ -366,7 +467,7 @@ export class BattleView {
       if (!s.alive) continue;
       corpos.push({ w: s, raio: s.raio, cede: s === this.target ? 0.4 : 1 });
     }
-    separarCorpos(corpos, this.map.largura, this.map.altura);
+    separarCorpos(corpos, this.map);
 
     // Barrinhas de vida (no mundo, acima das cabeças)
     const g = this.bars;

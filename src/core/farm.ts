@@ -42,6 +42,11 @@ export interface EstadoFarm {
   sentado: boolean;
   acumulado: number; // tempo ainda não processado (< 1 TICK)
   pocaoEspera: number; // segundos até poder usar outra poção
+  /**
+   * Mapa grande: quem decide o próximo monstro é quem vê o mapa (o mais perto
+   * de verdade). Devolve o id do monstro, ou null se não há nenhum livre agora.
+   */
+  escolher?: () => string | null;
 }
 
 export type EventoFarm =
@@ -55,6 +60,11 @@ export type EventoFarm =
   | { tipo: 'pocao'; id: string; cura: number }
   | EventoDrop
   | EventoNivel;
+
+/** Agressivo: ataca quem entra no alcance. Todo Boss é. */
+export function ehAgressivo(def: { chefe?: 'mini' | 'boss'; agressivo?: boolean }): boolean {
+  return def.chefe === 'boss' || !!def.agressivo;
+}
 
 export function novoFarm(mapa: MapaFarm, p: Personagem): EstadoFarm {
   return {
@@ -121,12 +131,18 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
     e.hp = Math.min(s.hpMax, e.hp + s.hpMax * j.regenForaDeCombate * TICK);
     e.proximo -= TICK;
     if (e.proximo <= 0) {
-      const def = sortearMonstro(e.mapa, rng);
+      const id = e.escolher ? e.escolher() : undefined;
+      if (id === null) {
+        e.proximo = 0.5; // ninguém livre por perto: espera um pouco
+        return;
+      }
+      const def = id && MONSTROS[id] ? MONSTROS[id] : sortearMonstro(e.mapa, rng);
       const status = statusDoMonstro(def);
       e.monstro = { def, status, hp: status.hpMax };
       e.aproximar = B.combate.tempoAproximar;
       e.timerJogador = 0;
-      e.timerMonstro = 1 / status.velAtaque; // o monstro reage um pouco depois
+      // O monstro revida logo (reativo) ou já chega atacando (agressivo)
+      e.timerMonstro = ehAgressivo(def) ? B.combate.reacaoAgressivo : B.combate.reacaoMonstro;
       out.push({ tipo: 'surgiu', monstro: e.monstro });
     }
     return;

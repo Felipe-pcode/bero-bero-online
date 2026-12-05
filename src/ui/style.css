@@ -491,6 +491,13 @@ button:disabled {
   font-size: 24px;
   font-weight: 900;
 }
+.emotes img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 2px;
+  object-fit: contain;
+}
 .emotes small {
   font-size: 11px;
 }
@@ -1085,3 +1092,24 @@ button:disabled { opacity: 0.45; }
 @media (max-width: 640px) {
   .minimapa { top: auto; bottom: auto; top: 132px; right: 8px; width: 240px; transform: scale(0.85); transform-origin: top right; }
 }
+
+/* ------------------------------------------------ Minimapa de verdade (mapa grande) */
+.mm-mapa { position: relative; width: 100%; border-radius: 10px; overflow: hidden; border: 2px solid var(--edge); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); margin-bottom: 6px; background: #a8d08a; }
+.mm-canvas { display: block; width: 100%; height: 100%; }
+.mm-abrir { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; padding: 0; border-radius: 8px; font-size: 14px; }
+.mm-aviso { position: absolute; left: 4px; bottom: 4px; padding: 1px 7px; border-radius: 8px; font-size: 10.5px; font-weight: 900; background: rgba(59,47,92,.82); color: #e6ebf3; }
+.mm-aviso.vivo { background: #e6ebf3; color: #3b2f5c; animation: brilho 1.2s infinite; }
+.mm-topo .mm-centro { padding: 2px 6px; }
+.mm-txt small { white-space: normal; }
+.mundo-card .no-cidade { position: static; display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 8px; padding: 6px 10px; border-radius: 10px; text-align: left; transform: none; }
+.mundo-card .no-cidade small { color: var(--ink-soft); }
+.mundo-card .no-cidade.sel { outline: 3px solid var(--accent); }
+.mundo-card .no-cidade .voce { position: static; margin-left: auto; }
+/* Conversa com morador */
+.npc-dialogo { max-width: 420px; }
+.npc-topo { display: flex; gap: 12px; align-items: center; }
+.npc-topo img { width: 84px; height: 84px; object-fit: cover; object-position: top; border-radius: 12px; border: 2px solid var(--edge); background: #fff8ec; flex: none; }
+.npc-topo h2 { margin: 0 0 4px; }
+.npc-topo p { margin: 0; }
+.npc-acoes { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+@media (min-width: 641px) { .painel-aberto .mm-mapa { display: none; } }

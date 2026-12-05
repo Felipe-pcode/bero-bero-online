@@ -7,11 +7,11 @@
   "altura": 20,
   "semente": 27,
   "pintado": {
-    "imagem": "assets/mapas/colinas_de_algodao.png",
-    "reserva": "assets/mapas/prado_costeiro.png",
+    "imagem": "assets/mapas/colinas_de_algodao.jpg",
+    "reserva": "assets/mapas/prado_costeiro.jpg",
     "matiz": -45,
     "brilho": 1.06,
-    "escala": 0.65,
+    "escala": 0.325,
     "centro": [
       0.55,
       0.5
@@ -49,5 +49,15 @@
   "miniBoss": {
     "id": "berossauro",
     "chance": 0.005
+  },
+  "grande": {
+    "largura": 3200,
+    "altura": 1700,
+    "monstros": 36,
+    "covil": [
+      0.86,
+      0.22
+    ],
+    "intervaloChefe": 4
   }
 }

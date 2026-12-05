@@ -259,3 +259,22 @@ LOTE E — character pilot (section 8)                             folder: publi
   next regions: Region 2 — a desert of pink sand with ruins and cacti; Region 3 — a snowy mountain with hot springs;
   Region 4 — a mushroom-and-crystal cave lit by glowing plants; Region 5 — sky islands with windmills and clouds.
   Each region: its own palette, ground, music mood, monster families and a different shape of open area.
+
+--------------------------------------------------------------------
+12. NEXT PART (Part 9) — "REGION KIT" FOR BIG MAPS  (do NOT generate now)
+--------------------------------------------------------------------
+STATUS (2026-12-05): items 1–53 were received and are in the game. The maps of LOTE C are used as a TEMPORARY big map:
+the game stretches each painting into a map 3 to 4 times bigger than the screen (the camera follows the character,
+a minimap shows where you are). It works, but the open ground repeats. The town painting is used as it is (perfect).
+
+WHY A KIT: the game is becoming an MMORPG with many players on the same map, competing for monsters and the Mini Boss.
+Maps must be BIG (several screens wide) and every corner must look hand-made. One painting cannot do that, so each
+region will get a KIT that the game assembles:
+  a) GROUND TILES — 4 to 6 SEAMLESS square textures, 1024 x 1024, top-down three-quarter like the maps, no shadows
+     of objects, no props: e.g. grass, grass with small flowers, dirt road, sand, wet sand, moss. They must repeat
+     without a visible seam on all 4 sides, with NO big recognizable details (so the repetition does not show).
+  b) TRANSITIONS — the road and the water edges as long strips (2048 x 512) that also repeat left-to-right.
+  c) PROPS — 30 to 40 loose objects on WHITE background, one per image, same camera and scale as the characters:
+     trees (3 sizes), bushes, rocks, flower patches, fences, signposts, logs, mushrooms, shells… per region.
+  d) LANDMARKS — 2 or 3 big unique pieces per map (the waterfall, the shrine, the pier, the willow, the boss nest).
+The game scatters the props, draws the road, and puts the landmarks at fixed places (the minimap shows them).

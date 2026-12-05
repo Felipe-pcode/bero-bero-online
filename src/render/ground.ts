@@ -40,6 +40,44 @@ export interface MapDef {
   };
   /** Ligado pelo jogo quando a imagem pintada foi carregada (não há caminho por código). */
   semCaminho?: boolean;
+  /**
+   * MAPA GRANDE (como num MMORPG: maior que a tela, a câmera acompanha).
+   * largura/altura em unidades do mundo (a tela mostra ~750 x 560).
+   * monstros = quantos ficam espalhados. zonas = centro (0..1) da caça de cada tipo.
+   * covil = onde o Mini Boss aparece.
+   */
+  grande?: {
+    largura: number;
+    altura: number;
+    monstros: number;
+    zonas?: Record<string, [number, number]>;
+    covil?: [number, number];
+    /** Minutos de jogo entre um Mini Boss e outro. */
+    intervaloChefe?: number;
+  };
+  /** Cidade: sem monstros, o jogador anda com clique ou WASD. */
+  cidade?: boolean;
+  /** Onde o jogador aparece ao chegar (fração da área). */
+  entrada?: [number, number];
+  npcs?: NpcDef[];
+  /** Calculado pelo jogo (ver render/area.ts). */
+  area?: import("./area").Area;
+}
+
+export interface NpcDef {
+  id: string;
+  nome: string;
+  /** O que acontece ao conversar. */
+  papel: "loja" | "armas" | "inn" | "caca" | "bau" | "viagem" | "mestre" | "conversa";
+  /** Posição na área (0..1). */
+  pos: [number, number];
+  fala: string;
+  look: { sex: "M" | "F"; hairStyle: number; hairColor: string };
+  /** Arte do NPC (figura inteira) e retrato do diálogo, se houver. */
+  imagem?: string;
+  retrato?: string;
+  /** Placa/casa desenhada atrás (cidade provisória). */
+  casa?: { icone: string; cor: string };
 }
 
 const GRASS = ['#5f9e50', '#6bb25a', '#7cc263', '#8fcf6b', '#a3da78', '#b8e588'];

@@ -10,6 +10,7 @@ import { MONSTROS } from '../core/farm';
 import { toScreen } from './iso';
 import { isOnPath, type MapDef } from './ground';
 import { radialGlow } from './pixel';
+import { limitar } from './area';
 
 const shadowTex = radialGlow(64, 'rgba(59,47,92,1)', 'rgba(59,47,92,0)', 0.45);
 
@@ -277,8 +278,9 @@ export class Slime extends Walker {
     const di = this.i - fromI;
     const dj = this.j - fromJ;
     const d = Math.hypot(di, dj) || 1;
-    this.i = Math.min(this.map.largura - 0.5, Math.max(0.5, this.i + (di / d) * 0.08));
-    this.j = Math.min(this.map.altura - 0.5, Math.max(0.5, this.j + (dj / d) * 0.08));
+    const lim = limitar(this.map, this.i + (di / d) * 0.08, this.j + (dj / d) * 0.08);
+    this.i = lim.i;
+    this.j = lim.j;
     this.targetI = this.i;
     this.targetJ = this.j;
   }
@@ -339,8 +341,9 @@ export class Slime extends Walker {
     } else {
       this.wait -= dt;
       if (this.wait <= 0) {
-        this.targetI = Math.min(this.map.largura - 0.8, Math.max(0.8, this.i + this.rng.range(-1, 1)));
-        this.targetJ = Math.min(this.map.altura - 0.8, Math.max(0.8, this.j + this.rng.range(-1, 1)));
+        const alvo = limitar(this.map, this.i + this.rng.range(-1, 1), this.j + this.rng.range(-1, 1), 0.8);
+        this.targetI = alvo.i;
+        this.targetJ = alvo.j;
         this.hopT = 0;
         this.squash = -0.6; // estica antes de pular
       }
@@ -379,7 +382,7 @@ export interface Corpo {
  * NINGUÉM OCUPA O MESMO ESPAÇO: se dois corpos se sobrepõem, empurra um para
  * longe do outro (quem "cede" mais se mexe mais). Roda a cada quadro.
  */
-export function separarCorpos(corpos: Corpo[], largura: number, altura: number): void {
+export function separarCorpos(corpos: Corpo[], map: MapDef): void {
   for (let a = 0; a < corpos.length; a++) {
     for (let b = a + 1; b < corpos.length; b++) {
       const A = corpos[a];
@@ -400,16 +403,15 @@ export function separarCorpos(corpos: Corpo[], largura: number, altura: number):
       const falta = min - d;
       const ui = di / d;
       const uj = dj / d;
-      mover(A.w, -ui * falta * (A.cede / total), -uj * falta * (A.cede / total), largura, altura);
-      mover(Bc.w, ui * falta * (Bc.cede / total), uj * falta * (Bc.cede / total), largura, altura);
+      mover(A.w, -ui * falta * (A.cede / total), -uj * falta * (A.cede / total), map);
+      mover(Bc.w, ui * falta * (Bc.cede / total), uj * falta * (Bc.cede / total), map);
     }
   }
 }
 
-function mover(w: Walker, di: number, dj: number, largura: number, altura: number): void {
+function mover(w: Walker, di: number, dj: number, map: MapDef): void {
   if (!di && !dj) return;
-  const ni = Math.min(largura - 0.5, Math.max(0.5, w.i + di));
-  const nj = Math.min(altura - 0.5, Math.max(0.5, w.j + dj));
+  const { i: ni, j: nj } = limitar(map, w.i + di, w.j + dj);
   // O destino anda junto, para ninguém tentar voltar para dentro do outro
   w.targetI += ni - w.i;
   w.targetJ += nj - w.j;

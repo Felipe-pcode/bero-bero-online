@@ -213,4 +213,6 @@ Abra uma conversa nova, envie tudo junto e escreva **comece**. Primeiro ela escr
 
 **Por que "punho vazio":** desenhar cada personagem com cada arma, cada chapéu, cada direção e cada ação daria uns 20 mil desenhos. Com a pose de punho vazio, o jogo coloca a arma e o chapéu certos em cada pose: um conjunto de poses serve para as 57 armas e os 9 chapéus.
 
-**Situação:** pedida (aguardando a arte).
+**Situação:** itens 1–53 chegaram (Teste 1) e estão no jogo: mapas refeitos e cidade (em JPG, mais leves), 8 NPCs e 4 retratos, 16 emotes, peças de interface e a F_0 de costas andando. As 7 propostas de tela e a revisão da interface ficaram em `referencias-ui/`, para refazer os painéis depois. **Próximo passo:** você testa a F_0 de costas no jogo e responde à IA se ela pode continuar o lote E (itens 54–70).
+
+**Depois da Parte 8 (Parte 9):** o "kit por região" para os mapas grandes (texturas de chão que se repetem, objetos soltos e marcos de cada mapa). Está descrito no fim do `BRIEFING-PARTE-8.txt` (seção 12).

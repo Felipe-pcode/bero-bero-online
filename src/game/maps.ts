@@ -11,9 +11,16 @@ import bosque from '../data/maps/bosque_sussurrante.json';
 import costa from '../data/maps/costa_das_conchas.json';
 import pantano from '../data/maps/pantano_das_ninfeias.json';
 import colinas from '../data/maps/colinas_de_algodao.json';
+import vila from '../data/maps/vila_do_amanhecer.json';
 import type { MapDef } from '../render/ground';
 
 export const MAPAS: MapDef[] = [prado, bosque, costa, pantano, colinas] as unknown as MapDef[];
+
+/** A primeira cidade (sem monstros). Fica antes do 1º mapa na trilha. */
+export const CIDADE: MapDef = vila as unknown as MapDef;
+
+/** Cidade + mapas, na ordem das setas do painel de mapa. */
+export const TODOS: MapDef[] = [CIDADE, ...MAPAS];
 
 export const MAPAS_POR_REGIAO = 5;
 
@@ -37,5 +44,5 @@ export function regiaoDoMapa(id: string): Regiao {
 }
 
 export function mapaPorId(id: string | undefined): MapDef {
-  return MAPAS.find((m) => m.id === id) ?? MAPAS[0];
+  return TODOS.find((m) => m.id === id) ?? MAPAS[0];
 }

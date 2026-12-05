@@ -23,6 +23,9 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 
 ## O que tem no jogo (Etapa 3,5)
 
+- **Mapas grandes:** a câmera segue o personagem pelo mapa. O **minimapa** (canto de cima, à direita) mostra você, os monstros, os outros aventureiros e onde nasce o Mini Boss (com contagem). Outros 4 aventureiros caçam no mesmo mapa e disputam os monstros com você.
+- **Vila do Amanhecer:** na cidade o farm para. Ande **clicando no chão** ou com **WASD / setas** e clique num morador para conversar (loja, armas, pousada, cocheiro que leva aos mapas).
+- **Emotes do Berossauro:** 16 expressões (botão 😊).
 - **Tela de abertura:** Continuar, Criar personagem e Opções. Quem abre o jogo vê essa tela antes do mapa.
 - **Barra de ícones** (embaixo, à direita): passe o mouse em cima para ver o nome de cada botão.
 - **Chat** (embaixo, à esquerda): abas Exp, Geral, Grupo, Guild e Mercado. Grupo, Guild e Mercado ainda são só a aba; funcionam quando o jogo for online.

@@ -7,11 +7,11 @@
   "altura": 20,
   "semente": 26,
   "pintado": {
-    "imagem": "assets/mapas/pantano_das_ninfeias.png",
-    "reserva": "assets/mapas/bosque_sussurrante.png",
+    "imagem": "assets/mapas/pantano_das_ninfeias.jpg",
+    "reserva": "assets/mapas/bosque_sussurrante.jpg",
     "matiz": 55,
     "brilho": 0.92,
-    "escala": 0.65,
+    "escala": 0.325,
     "centro": [
       0.55,
       0.5
@@ -45,5 +45,10 @@
       "id": "slime_lodo",
       "peso": 2
     }
-  ]
+  ],
+  "grande": {
+    "largura": 3000,
+    "altura": 1600,
+    "monstros": 34
+  }
 }

@@ -2,18 +2,41 @@
  * Emotes: balões em cima da cabeça. Funciona para o jogador e, no futuro,
  * para os bots também (basta passar outra função de posição).
  */
-import { Container, Graphics, Text, TextStyle } from 'pixi.js';
+import { Container, Graphics, Sprite, Text, TextStyle, Texture } from 'pixi.js';
+import { carregarImagem, tirarFundoERecortar } from './heroPack';
 
+/** Expressões do Berossauro (public/assets/emotes/emote_<id>.png). O símbolo é a reserva sem a imagem. */
 export const EMOTES = [
+  { id: 'oi', simbolo: 'o/', cor: '#ff9a3c', nome: 'Oi!' },
+  { id: 'feliz', simbolo: '♪', cor: '#9a6ad6', nome: 'Feliz' },
+  { id: 'risada', simbolo: '^^', cor: '#4fb07a', nome: 'Risada' },
   { id: 'coracao', simbolo: '♥', cor: '#ff6f93', nome: 'Coração' },
-  { id: 'exclamacao', simbolo: '!', cor: '#ff9a3c', nome: 'Surpresa' },
+  { id: 'surpresa', simbolo: '!', cor: '#ff9a3c', nome: 'Surpresa' },
   { id: 'duvida', simbolo: '?', cor: '#5aa0e6', nome: 'Dúvida' },
-  { id: 'musica', simbolo: '♪', cor: '#9a6ad6', nome: 'Feliz' },
+  { id: 'ideia', simbolo: '💡', cor: '#f0b020', nome: 'Ideia' },
   { id: 'estrela', simbolo: '★', cor: '#f0b020', nome: 'Estrela' },
-  { id: 'riso', simbolo: '^^', cor: '#4fb07a', nome: 'Risada' },
-  { id: 'reticencias', simbolo: '…', cor: '#7a7290', nome: 'Hmm' },
+  { id: 'obrigado', simbolo: 'Vlw', cor: '#4fb07a', nome: 'Obrigado' },
+  { id: 'gg', simbolo: 'GG', cor: '#5aa0e6', nome: 'GG' },
+  { id: 'dinheiro', simbolo: '$', cor: '#f0b020', nome: 'Dinheiro' },
+  { id: 'fome', simbolo: '🍖', cor: '#e86a5a', nome: 'Fome' },
+  { id: 'choro', simbolo: 'T_T', cor: '#5aa0e6', nome: 'Choro' },
+  { id: 'bravo', simbolo: '#', cor: '#e86a5a', nome: 'Bravo' },
   { id: 'sono', simbolo: 'zZ', cor: '#6a8ad0', nome: 'Sono' },
+  { id: 'bero', simbolo: 'Bero!', cor: '#2f7a5e', nome: 'Bero Bero!' },
 ] as const;
+
+export const imagemDoEmote = (id: string): string => `assets/emotes/emote_${id}.png`;
+const TEXTURAS = new Map<string, Texture>();
+/** Carrega as imagens dos emotes (as que faltarem usam o símbolo). */
+export async function carregarEmotes(): Promise<void> {
+  await Promise.all(
+    EMOTES.map(async (e) => {
+      const img = await carregarImagem(imagemDoEmote(e.id));
+      // Tira o fundo branco de fora do balão (sem imagem: usa o símbolo)
+      if (img) TEXTURAS.set(e.id, Texture.from(tirarFundoERecortar(img)));
+    }),
+  );
+}
 export type EmoteId = (typeof EMOTES)[number]['id'];
 
 interface Bubble {
@@ -30,6 +53,19 @@ export class Emotes {
   /** Mostra um emote para "quem" (ex.: "jogador"), substituindo o anterior. */
   show(who: string, id: EmoteId, anchor: () => { x: number; y: number }): void {
     const e = EMOTES.find((x) => x.id === id)!;
+    const t = TEXTURAS.get(id);
+    if (t) {
+      // Com a arte: só a expressão do Berossauro, sem balão
+      this.bubbles.get(who)?.node.destroy({ children: true });
+      const node = new Container();
+      const sp = new Sprite(t);
+      sp.anchor.set(0.5, 1);
+      sp.scale.set(62 / t.height);
+      node.addChild(sp);
+      this.layer.addChild(node);
+      this.bubbles.set(who, { node, t: 0, anchor });
+      return;
+    }
     this.balao(who, e.simbolo, e.cor, 22, anchor);
   }
 

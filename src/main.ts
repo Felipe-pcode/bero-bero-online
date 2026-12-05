@@ -15,7 +15,7 @@
  *   overlay   névoa quente e vinheta (fora dos filtros)
  *   numbers   números de dano, nome e emotes (sempre nítidos)
  */
-import { Application, ColorMatrixFilter, Container } from 'pixi.js';
+import { Application, ColorMatrixFilter, Container, Sprite } from 'pixi.js';
 import { carregarPintura, loadAssets } from './render/assets';
 import { buildGround, buildPaintedGround, isOnPath, type MapDef } from './render/ground';
 import { toScreen } from './render/iso';
@@ -23,7 +23,7 @@ import { Slime, scatterDecor, updateSway } from './render/entities';
 import { Hero } from './render/hero';
 import { Atmosphere } from './render/atmosphere';
 import { Effects } from './render/fx';
-import { Emotes } from './render/emotes';
+import { Emotes, carregarEmotes } from './render/emotes';
 import { BattleView } from './render/battle';
 import { Rng } from './core/rng';
 import { novoPersonagem } from './core/character';
@@ -32,7 +32,12 @@ import { B, statusDoJogador } from './core/formulas';
 import { Hud } from './ui/hud';
 import { telaDeAparencia, telaDeCriacao } from './ui/creation';
 import { apagar, carregar, salvar, type Save } from './game/save';
-import { MAPAS, mapaPorId } from './game/maps';
+import { TODOS, mapaPorId } from './game/maps';
+import { lugarDeNascer, limitar, pontoDaArea, prepararArea } from './render/area';
+import { buildGroundGrande } from './render/groundGrande';
+import { Cidade, type Npc } from './render/cidade';
+import { Aventureiros } from './render/bots';
+import { toTile } from './render/iso';
 import { simularOffline, tempoOffline } from './core/offline';
 import { garantirCampos } from './core/items';
 import { apagarChave, gravar, ler } from './game/armazem';
@@ -64,11 +69,14 @@ async function start() {
     resolution: Math.min(2, window.devicePixelRatio || 1),
   });
   document.getElementById('game')!.appendChild(app.canvas);
-  await loadAssets();
+  await Promise.all([loadAssets(), carregarEmotes()]);
 
   // O save é lido antes de montar o mapa (o mapa salvo é o que aparece)
   let save: Save | null = carregar();
-  const map: MapDef = structuredClone(mapaPorId(save?.mapa));
+  // Só no modo de desenvolvimento: ?mapa=<id> abre outro mapa e ?visual=F_0 troca o visual (para testes, sem mexer no save)
+  const teste = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
+  const map: MapDef = structuredClone(mapaPorId(teste?.get('mapa') ?? save?.mapa));
+  prepararArea(map); // mapa grande: a câmera mostra parte por parte
 
   // --- Camadas
   const scene = new Container();
@@ -86,8 +94,9 @@ async function start() {
   scene.addChild(back, world);
   app.stage.addChild(scene, overlay, numbers);
   scene.filterArea = app.screen;
-  // Nada no canvas recebe clique por enquanto (o farm é automático)
-  app.stage.eventMode = 'none';
+  // Só a cidade recebe clique (no farm o personagem anda sozinho)
+  app.stage.eventMode = map.cidade ? 'static' : 'none';
+  app.stage.hitArea = app.screen;
 
   // --- Mapa e atmosfera
   // Mapa pintado (imagem inteira) se existir; senão, a ilha desenhada por código
@@ -99,7 +108,28 @@ async function start() {
   }
   let limites: { x: number; y: number; w: number; h: number } | null = null;
   let sway: ReturnType<typeof scatterDecor> = [];
-  if (pintura) {
+  if (pintura && map.area && map.cidade && !recolorir) {
+    // Cidade com arte própria: a pintura inteira é o mapa (prédios, fonte, portão)
+    map.semCaminho = true;
+    const a = map.area;
+    const sp = new Sprite(pintura);
+    sp.anchor.set(0.5);
+    sp.scale.set(map.pintado!.escala);
+    sp.position.set((a.x0 + a.x1) / 2, (a.y0 + a.y1) / 2);
+    ground.addChild(sp);
+    limites = { x: sp.x - sp.width / 2, y: sp.y - sp.height / 2, w: sp.width, h: sp.height };
+  } else if (pintura && map.area) {
+    map.semCaminho = true;
+    const g = buildGroundGrande(map, pintura);
+    if (recolorir) {
+      const cm = new ColorMatrixFilter();
+      cm.hue(map.pintado!.matiz ?? 0, false);
+      cm.brightness(map.pintado!.brilho ?? 1, true);
+      g.node.filters = [cm];
+    }
+    ground.addChild(g.node);
+    limites = g.bounds;
+  } else if (pintura) {
     map.semCaminho = true;
     const g = buildPaintedGround(map, pintura);
     if (recolorir) {
@@ -120,7 +150,19 @@ async function start() {
   // Slimes espalhados (cada um representa um monstro da lista do mapa)
   const rng = new Rng(map.semente);
   const slimes: Slime[] = [];
-  for (let k = 0; k < map.slimes; k++) {
+  const pesos = map.monstros.flatMap((m) => Array(m.peso).fill(m.id) as string[]);
+  if (map.area && pesos.length) {
+    // Mapa grande: muitos monstros, cada tipo perto da sua zona de caça
+    for (let k = 0; k < (map.grande?.monstros ?? 0); k++) {
+      const id = rng.pick(pesos);
+      const p = lugarDeNascer(map, rng, id);
+      slimes.push(new Slime(p.i, p.j, id, MONSTROS[id].variante, 500 + k, shadows, entities, map));
+    }
+  }
+  // Mini Boss: um só, nasce no covil de tempos em tempos
+  const chefe = map.area && map.miniBoss ? new Slime(1, 1, map.miniBoss.id, MONSTROS[map.miniBoss.id].variante, 999, shadows, entities, map) : null;
+  if (chefe) slimes.push(chefe);
+  for (let k = 0; k < (map.area ? 0 : map.slimes); k++) {
     const m = map.monstros[k % map.monstros.length];
     let i = 0;
     let j = 0;
@@ -237,13 +279,47 @@ async function start() {
   atmo.applyFilters();
 
   // --- Personagem, motor de luta e visual da luta
-  hero = new Hero(map.largura / 2, map.altura / 2, p.look, shadows, entities);
+  // Mapa grande: entra pela esquerda (vindo do mapa anterior); na cidade, perto do portão
+  const entrada = map.area ? (map.cidade ? pontoDaArea(map, map.entrada?.[0] ?? 0.82, map.entrada?.[1] ?? 0.5) : pontoDaArea(map, 0.07, 0.5)) : { i: map.largura / 2, j: map.altura / 2 };
+  const visualTeste = teste?.get('visual')?.split('_');
+  const lookHeroi = visualTeste ? { ...p.look, sex: visualTeste[0] as 'F' | 'M', hairStyle: Number(visualTeste[1]) } : p.look;
+  hero = new Hero(entrada.i, entrada.j, lookHeroi, shadows, entities);
+  camX = hero.screenPos.x;
+  camY = hero.screenPos.y - 16;
   const farm = novoFarm({ id: map.id, monstros: map.monstros, miniBoss: map.miniBoss }, p);
   const farmRng = new Rng((Date.now() & 0x7fffffff) || 1);
   const fx = new Effects(numbers, air, shadows, world);
   const emotes = new Emotes(numbers);
   const battle = new BattleView(hero, slimes, fx, emotes, map, air, numbers, world, p.nome);
   const h = hero;
+  if (map.area && !map.cidade) farm.escolher = battle.escolher; // caça o monstro mais perto de verdade
+  if (chefe) battle.configurarChefe(chefe, (map.grande?.intervaloChefe ?? 4) * 60, 90);
+  if (map.cidade) await Cidade.carregarArte(map);
+  const cidade = map.cidade ? new Cidade(map, ground, shadows, entities, numbers, world, !!pintura && !recolorir) : null;
+  const bots = map.area && !map.cidade ? new Aventureiros(map, 4, shadows, entities, numbers, world, battle, slimes, fx) : null;
+
+  // Minimapa: um retrato pequeno do chão + pontos (você, monstros, Mini Boss, aventureiros, moradores)
+  let fundoMini: HTMLCanvasElement | null = null;
+  if (limites) {
+    try {
+      fundoMini = app.renderer.extract.canvas({ target: ground, resolution: 300 / limites.w }) as HTMLCanvasElement;
+    } catch {
+      fundoMini = null;
+    }
+  }
+  const naMoldura = (i: number, j: number) => {
+    const q = toScreen(i, j);
+    const L = limites ?? { x: -320, y: 0, w: 640, h: 320 };
+    return { x: (q.x - L.x) / L.w, y: (q.y - L.y) / L.h };
+  };
+  const dadosMini = () => ({
+    jogador: naMoldura(h.i, h.j),
+    monstros: slimes.filter((s) => s.alive && s !== chefe).map((s) => naMoldura(s.i, s.j)),
+    chefe: chefe && chefe.alive ? naMoldura(chefe.i, chefe.j) : null,
+    chefeEm: chefe && !chefe.alive && map.miniBoss ? Math.max(0, battle.chefeT) : null,
+    bots: bots ? bots.posicoes.map((b) => naMoldura(b.i, b.j)) : [],
+    npcs: cidade ? cidade.npcs.map((n) => naMoldura(n.hero.i, n.hero.j)) : [],
+  });
 
   let speed = 1;
   const persist = () => salvar(S);
@@ -286,7 +362,13 @@ async function start() {
       S.opcoes.efeitos = { ...atmo.toggles };
       persist();
     },
-    mapas: MAPAS,
+    mapas: TODOS,
+    minimapa: dadosMini,
+    fundoMinimapa: () => fundoMini,
+    proporcaoMinimapa: limites ? limites.w / limites.h : 2,
+    onDescansar: () => {
+      farm.hp = statusDoJogador(p).hpMax;
+    },
     mapaAtual: map.id,
     onViajar: (id) => {
       S.mapa = id;
@@ -297,11 +379,16 @@ async function start() {
     },
     rng: farmRng,
   });
-  hud.log(`Bem-vindo(a), ${p.nome}! O farm é automático.`, 'info');
+  hud.log(map.cidade ? `Você está na ${map.nome}. Clique no chão ou use WASD para andar; clique num morador para conversar.` : `Bem-vindo(a), ${p.nome}! O farm é automático.`, 'info');
+  battle.aoSurgirChefe = (nome) => {
+    hud.log(`⚠️ O Mini Boss ${nome} apareceu no covil! Veja no minimapa.`, 'tal');
+    hud.chat('geral', `[Aviso] ${nome} apareceu em ${map.nome}!`, 'chefe');
+  };
+  if (bots) bots.aoAvisar = (msg) => hud.log(msg, 'bad');
   void carregarIcones(() => hud.redesenhar()); // ícones de item em segundo plano
 
   // --- Progresso offline: roda o farm pelo tempo em que o jogo ficou fechado
-  if (!eraNovo) {
+  if (!eraNovo && !map.cidade) {
     const t = tempoOffline(S.ultimoAcesso, Date.now());
     if (t.simular > 0) {
       const resumo = simularOffline(p, { id: map.id, monstros: map.monstros, miniBoss: map.miniBoss }, t.simular, t.ausente, farmRng);
@@ -312,8 +399,95 @@ async function start() {
   }
 
   let hudT = 0;
+  // --- Cidade: o jogador anda com clique ou WASD e conversa com os moradores
+  const teclas = new Set<string>();
+  let falarCom: Npc | null = null;
+  if (cidade) {
+    const digitando = () => {
+      const el = document.activeElement;
+      return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement;
+    };
+    window.addEventListener('keydown', (e) => {
+      if (digitando()) return;
+      const k = e.key.toLowerCase();
+      if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+        teclas.add(k);
+        falarCom = null;
+        e.preventDefault();
+      }
+    });
+    window.addEventListener('keyup', (e) => teclas.delete(e.key.toLowerCase()));
+    window.addEventListener('blur', () => teclas.clear());
+    app.stage.on('pointerdown', (e) => {
+      const w = world.toLocal(e.global);
+      const npc = cidade.npcEm(w.x, w.y);
+      if (npc) {
+        falarCom = npc;
+        const lado = h.screenPos.x < npc.hero.screenPos.x ? -1 : 1;
+        const alvo = limitar(map, npc.hero.i + lado * 0.9, npc.hero.j - lado * 0.9, 0.6);
+        h.walkTo(alvo.i, alvo.j, 3.2);
+        return;
+      }
+      falarCom = null;
+      const t = toTile(w.x, w.y);
+      const alvo = limitar(map, t.i, t.j, 0.6);
+      h.walkTo(alvo.i, alvo.j, 3.2);
+      fx.ring(toScreen(alvo.i, alvo.j).x, toScreen(alvo.i, alvo.j).y);
+    });
+  }
+  const npcPerto = (): Npc | null => {
+    if (!cidade) return null;
+    let melhor: Npc | null = null;
+    let md = 1.6;
+    for (const n of cidade.npcs) {
+      const d = Math.hypot(n.hero.i - h.i, n.hero.j - h.j);
+      if (d < md) {
+        md = d;
+        melhor = n;
+      }
+    }
+    return melhor;
+  };
+
   onFrame = (dt: number) => {
     const gdt = dt * speed;
+    if (cidade) {
+      // WASD / setas: anda na direção da tela
+      let dx = 0;
+      let dy = 0;
+      if (teclas.has('w') || teclas.has('arrowup')) dy -= 1;
+      if (teclas.has('s') || teclas.has('arrowdown')) dy += 1;
+      if (teclas.has('a') || teclas.has('arrowleft')) dx -= 1;
+      if (teclas.has('d') || teclas.has('arrowright')) dx += 1;
+      if (dx || dy) {
+        const d = Math.hypot(dx, dy);
+        const q = h.screenPos;
+        const t = toTile(q.x + (dx / d) * 40, q.y + (dy / d) * 40);
+        const alvo = limitar(map, t.i, t.j, 0.6);
+        h.walkTo(alvo.i, alvo.j, 3.2);
+      }
+      const perto = npcPerto();
+      if (falarCom && !h.moving && perto === falarCom) {
+        const n = falarCom;
+        falarCom = null;
+        h.sprite.scale.x = (n.hero.screenPos.x > h.screenPos.x ? 1 : -1) * Math.abs(h.sprite.scale.x);
+        hud.abrirNpc(n.def, n.look);
+      }
+      cidade.update(dt, perto);
+      h.update(dt);
+      fx.update(dt);
+      emotes.update(dt);
+      battle.mostrarBarras = p.opcoes.mostrarBarras;
+      battle.update(dt, farm.hp / statusDoJogador(p).hpMax, null);
+      hudT -= dt;
+      if (hudT <= 0) {
+        hudT = 0.1;
+        hud.update();
+      }
+      return;
+    }
+    // Mapa grande: a luta só começa quando o personagem chega no monstro
+    if (battle.chegando) farm.aproximar = Math.max(farm.aproximar, 0.15);
     for (const ev of avancarFarm(farm, p, gdt, farmRng)) {
       battle.onEvent(ev);
       if (ev.tipo === 'derrotou') hud.registrarXp(ev.xp);
@@ -321,7 +495,7 @@ async function start() {
       if (ev.tipo === 'nivel') hud.log(`Subiu para o nível ${ev.nivel}! +${B.pontosAtributoPorNivel} pontos de atributo`, 'up');
       if (ev.tipo === 'nivelTalento') hud.log(`Nível de Talento ${ev.nivel}! +${B.pontosTalentoPorNivel} ponto de talento`, 'tal');
       if (ev.tipo === 'surgiu' && ev.monstro.def.chefe) {
-        hud.log(`⚠️ Mini Boss apareceu: ${ev.monstro.def.nome} (Nv. ${ev.monstro.def.nivel})!`, 'tal');
+        hud.log(map.area ? `⚔️ Indo enfrentar o Mini Boss ${ev.monstro.def.nome} (Nv. ${ev.monstro.def.nivel})!` : `⚠️ Mini Boss apareceu: ${ev.monstro.def.nome} (Nv. ${ev.monstro.def.nivel})!`, 'tal');
         if (ev.monstro.def.fala) hud.chat('geral', `${ev.monstro.def.nome}: ${ev.monstro.def.fala}`, 'chefe');
       }
       if (ev.tipo === 'derrotou' && ev.monstro.def.chefe) hud.log(`🏆 Você venceu o Mini Boss ${ev.monstro.def.nome}!`, 'tal');
@@ -335,6 +509,7 @@ async function start() {
     hud.tickXp(gdt);
     h.update(gdt);
     slimes.forEach((s) => s.update(gdt));
+    bots?.update(gdt);
     const s = statusDoJogador(p);
     const m = farm.monstro;
     battle.mostrarBarras = p.opcoes.mostrarBarras;
@@ -353,7 +528,7 @@ async function start() {
   window.addEventListener('beforeunload', persist);
   document.addEventListener('visibilitychange', () => document.hidden && persist());
 
-  if (import.meta.env.DEV) Object.assign(window, { __jogo: { app, hero, slimes, world, farm, p, setSpeed: (x: number) => (speed = x) } });
+  if (import.meta.env.DEV) Object.assign(window, { __jogo: { app, hero, slimes, world, farm, p, battle, map, setSpeed: (x: number) => (speed = x) } });
 }
 
 start();

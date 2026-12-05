@@ -356,11 +356,18 @@ export class Hero extends Walker {
     let lift = 0;
     let giro = 0;
     let escalaY = 1;
+    // Subindo na tela (i + j diminuindo): usa a caminhada de costas, se houver a arte
+    const subindo = this.targetI + this.targetJ < this.i + this.j - 0.02;
     const walking = this.step(dt, this.speed);
     this.cabAtual = this.q.cabeca;
     if (walking) {
       this.animTime += dt;
-      if (this.q.andar.length) {
+      if (subindo && this.q.costas.length) {
+        const f = Math.floor(this.animTime * 8) % this.q.costas.length;
+        this.sprite.texture = this.q.costas[f];
+        this.cabAtual = this.q.cabecaCostas[f] ?? this.q.cabeca;
+        lift = Math.abs(Math.sin(this.animTime * Math.PI * 4)) * 0.6;
+      } else if (this.q.andar.length) {
         // Quadros de caminhada de verdade (o chapéu acompanha a cabeça de cada quadro)
         const f = Math.floor(this.animTime * 8) % this.q.andar.length;
         this.sprite.texture = this.q.andar[f];

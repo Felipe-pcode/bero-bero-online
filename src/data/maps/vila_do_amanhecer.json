@@ -1,0 +1,202 @@
+{
+  "_leia": "Cidade (sem monstros). O jogador anda com clique ou WASD e conversa com os NPCs. A pintura inteira é o mapa (escala = tamanho dela no mundo); pos dos NPCs = fração da área, na frente de cada prédio.",
+  "id": "vila_do_amanhecer",
+  "nome": "Vila do Amanhecer",
+  "descricao": "A primeira cidade. Lojas, pousada, quadro de caça e gente simpática.",
+  "cidade": true,
+  "largura": 20,
+  "altura": 20,
+  "semente": 7,
+  "pintado": {
+    "imagem": "assets/mapas/vila_do_amanhecer.jpg",
+    "reserva": "assets/mapas/prado_costeiro.jpg",
+    "matiz": -8,
+    "brilho": 1.04,
+    "escala": 0.66,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 0,
+    "frequencia": 0,
+    "largura": 0
+  },
+  "decoracao": {},
+  "slimes": 0,
+  "nivelRecomendado": "Cidade",
+  "monstros": [],
+  "grande": {
+    "largura": 2100,
+    "altura": 1150,
+    "monstros": 0
+  },
+  "npcs": [
+    {
+      "id": "tia_marta",
+      "nome": "Tia Marta",
+      "papel": "loja",
+      "pos": [
+        0.185,
+        0.327
+      ],
+      "fala": "Poções fresquinhas! Quem cai muito precisa de muitas, viu?",
+      "look": {
+        "sex": "F",
+        "hairStyle": 3,
+        "hairColor": "#e86a5a"
+      },
+      "casa": {
+        "icone": "🧪",
+        "cor": "#e8a0b0"
+      },
+      "imagem": "assets/npcs/npc_tia_marta.png",
+      "retrato": "assets/npcs/npc_tia_marta_retrato.png"
+    },
+    {
+      "id": "armeiro",
+      "nome": "Armeiro Bruno",
+      "papel": "armas",
+      "pos": [
+        0.721,
+        0.316
+      ],
+      "fala": "Armas e escudos para quem está começando. Nada de sair por aí de mãos vazias!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 2,
+        "hairColor": "#3b3b4f"
+      },
+      "casa": {
+        "icone": "⚔️",
+        "cor": "#a8b4c8"
+      },
+      "imagem": "assets/npcs/npc_armeiro.png",
+      "retrato": "assets/npcs/npc_armeiro_retrato.png"
+    },
+    {
+      "id": "estalajadeira",
+      "nome": "Estalajadeira Lia",
+      "papel": "inn",
+      "pos": [
+        0.416,
+        0.262
+      ],
+      "fala": "Bem-vindo à Pousada do Sol! Um descanso e você sai novinho.",
+      "look": {
+        "sex": "F",
+        "hairStyle": 1,
+        "hairColor": "#ffd25a"
+      },
+      "casa": {
+        "icone": "🛏️",
+        "cor": "#f0c890"
+      },
+      "imagem": "assets/npcs/npc_estalajadeira.png",
+      "retrato": "assets/npcs/npc_estalajadeira_retrato.png"
+    },
+    {
+      "id": "quadro_de_caca",
+      "nome": "Guarda Tomé",
+      "papel": "caca",
+      "pos": [
+        0.873,
+        0.468
+      ],
+      "fala": "O quadro de caça vai ter pedidos dos moradores. Volte logo!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 0,
+        "hairColor": "#7a5a3c"
+      },
+      "casa": {
+        "icone": "📜",
+        "cor": "#c8a070"
+      },
+      "imagem": "assets/npcs/npc_quadro_de_caca.png",
+      "retrato": "assets/npcs/npc_quadro_de_caca_retrato.png"
+    },
+    {
+      "id": "guarda_bau",
+      "nome": "Guardiã Íris",
+      "papel": "bau",
+      "pos": [
+        0.153,
+        0.597
+      ],
+      "fala": "Em breve vou guardar seus itens num baú só seu.",
+      "look": {
+        "sex": "F",
+        "hairStyle": 4,
+        "hairColor": "#b48be8"
+      },
+      "casa": {
+        "icone": "📦",
+        "cor": "#b8a0d8"
+      },
+      "imagem": "assets/npcs/npc_guarda_bau.png"
+    },
+    {
+      "id": "cocheiro",
+      "nome": "Cocheiro Zé",
+      "papel": "viagem",
+      "pos": [
+        0.794,
+        0.835
+      ],
+      "fala": "A carruagem leva você para qualquer mapa que você já conhece. Para onde vamos?",
+      "look": {
+        "sex": "M",
+        "hairStyle": 4,
+        "hairColor": "#f4efe4"
+      },
+      "casa": {
+        "icone": "🐴",
+        "cor": "#d0b080"
+      },
+      "imagem": "assets/npcs/npc_cocheiro.png"
+    },
+    {
+      "id": "mestre",
+      "nome": "Mestra Odete",
+      "papel": "mestre",
+      "pos": [
+        0.437,
+        0.511
+      ],
+      "fala": "Quando você ficar mais forte, eu ensino as classes. Por enquanto: distribua bem seus atributos!",
+      "look": {
+        "sex": "F",
+        "hairStyle": 5,
+        "hairColor": "#9ad0f5"
+      },
+      "casa": {
+        "icone": "📖",
+        "cor": "#a0c8e8"
+      },
+      "imagem": "assets/npcs/npc_mestre.png"
+    },
+    {
+      "id": "crianca",
+      "nome": "Pipo",
+      "papel": "conversa",
+      "pos": [
+        0.321,
+        0.662
+      ],
+      "fala": "Você já viu o Berossauro?! Dizem que ele mora nas Colinas de Algodão!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 1,
+        "hairColor": "#f29bb6"
+      },
+      "casa": null,
+      "imagem": "assets/npcs/npc_crianca.png"
+    }
+  ],
+  "entrada": [
+    0.626,
+    0.446
+  ]
+}

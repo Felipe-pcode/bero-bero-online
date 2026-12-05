@@ -35,11 +35,12 @@ import { retratoDoHeroi } from '../render/heroPack';
 import { iconesDaBarra } from './skin';
 import type { ResumoOffline } from '../core/offline';
 import type { Rng } from '../core/rng';
-import type { MapDef } from '../render/ground';
+import type { MapDef, NpcDef } from '../render/ground';
+import type { Look } from '../core/types';
 import { MAPAS_POR_REGIAO, REGIOES, regiaoDoMapa } from '../game/maps';
 import type { EstadoFarm } from '../core/farm';
 import type { Atmosphere, FxToggles } from '../render/atmosphere';
-import { EMOTES, type EmoteId } from '../render/emotes';
+import { EMOTES, imagemDoEmote, type EmoteId } from '../render/emotes';
 
 const ATTR_INFO: Record<Atributo, [string, string]> = {
   FOR: ['Força', 'Ataque físico'],
@@ -74,6 +75,25 @@ export interface HudCtx {
   mapaAtual: string;
   onViajar: (id: string) => void;
   rng: Rng;
+  /** Pontos do minimapa (frações 0..1 do mapa inteiro). */
+  minimapa?: () => DadosMinimapa;
+  /** Retrato pequeno do chão do mapa (fundo do minimapa). */
+  fundoMinimapa?: () => HTMLCanvasElement | null;
+  /** Largura / altura do mapa (para o minimapa ter a forma certa). */
+  proporcaoMinimapa?: number;
+  /** Pousada: recupera a vida. */
+  onDescansar?: () => void;
+}
+
+type Ponto = { x: number; y: number };
+export interface DadosMinimapa {
+  jogador: Ponto;
+  monstros: Ponto[];
+  chefe: Ponto | null;
+  /** Segundos até o Mini Boss nascer (null: o mapa não tem, ou ele está vivo). */
+  chefeEm: number | null;
+  bots: Ponto[];
+  npcs: Ponto[];
 }
 
 type Panel = 'atributos' | 'mochila' | 'loja' | 'mapa' | 'emotes' | 'opcoes' | null;
@@ -82,7 +102,6 @@ type Panel = 'atributos' | 'mochila' | 'loja' | 'mapa' | 'emotes' | 'opcoes' | n
 const DOCK: [Exclude<Panel, null> | 'sentar', string, string][] = [
   ['atributos', '💪', 'Atributos'],
   ['mochila', '🎒', 'Mochila'],
-  ['loja', '🏪', 'Loja'],
   ['mapa', '🗺️', 'Mapa'],
   ['emotes', '😊', 'Emotes'],
   ['sentar', '💤', 'Sentar'],
@@ -285,13 +304,18 @@ export class Hud {
     const nReg = reg.mapas.findIndex((x) => x.id === m.id) + 1;
     const ant = lista[k - 1];
     const prox = lista[k + 1];
-    const img = m.pintado?.imagem ?? m.pintado?.reserva;
+    const cidade = !!m.cidade;
+    const prop = Math.min(3, Math.max(1.5, ctx.proporcaoMinimapa ?? 2));
     this.el.mini.innerHTML = `
+      <div class="mm-mapa" style="aspect-ratio:${prop}">
+        <canvas class="mm-canvas"></canvas>
+        <button class="mm-abrir" data-dica="Mapa do mundo" aria-label="Abrir o mapa do mundo">🗺️</button>
+        <span class="mm-aviso hidden"></span>
+      </div>
       <div class="mm-topo">
         <button class="mm-seta" data-ir="${ant?.id ?? ''}" ${ant ? '' : 'disabled'} data-dica="${ant ? `Voltar: ${ant.nome}` : 'Primeiro mapa'}" aria-label="Mapa anterior">◀</button>
         <button class="mm-centro" data-dica="Abrir o mapa do mundo" aria-label="Abrir o mapa do mundo">
-          <span class="mm-thumb" ${img ? `style="background-image:url('${img}')"` : ''}>${m.miniBoss ? `<i class="mm-coroa">${coroa('prata')}</i>` : ''}</span>
-          <span class="mm-txt"><b>${m.nome}</b><small>Região ${reg.numero} · Mapa ${nReg}/${MAPAS_POR_REGIAO}</small><small>Nv. ${m.nivelRecomendado}</small><em class="dif"></em></span>
+          <span class="mm-txt"><b>${m.miniBoss ? `${coroa('prata')} ` : ''}${m.nome}</b><small>${cidade ? 'Cidade · sem monstros' : `Região ${reg.numero} · Mapa ${nReg}/${MAPAS_POR_REGIAO} · Nv. ${m.nivelRecomendado}`}</small><em class="dif ${cidade ? 'hidden' : ''}"></em></span>
         </button>
         <button class="mm-seta" data-ir="${prox?.id ?? ''}" ${prox ? '' : 'disabled'} data-dica="${prox ? `Ir para: ${prox.nome}` : 'Em breve'}" aria-label="Próximo mapa">▶</button>
       </div>
@@ -315,6 +339,7 @@ export class Hud {
       }),
     );
     mini.querySelector('.mm-centro')!.addEventListener('click', () => this.toggle('mapa'));
+    mini.querySelector('.mm-abrir')!.addEventListener('click', () => this.toggle('mapa'));
     mini.querySelector('.mm-xp')!.addEventListener('click', () => {
       this.xpAnalise.abertos = !this.xpAnalise.abertos;
       mini.querySelector('.mm-xp-card')!.classList.toggle('hidden', !this.xpAnalise.abertos);
@@ -339,16 +364,103 @@ export class Hud {
     setInterval(() => void medir(), 10000);
   }
 
+  /** Minimapa: o chão em miniatura e os pontos (você, monstros, Mini Boss, aventureiros, moradores). */
+  private desenharMinimapa(): void {
+    const cv = this.el.mini.querySelector<HTMLCanvasElement>('.mm-canvas');
+    const dados = this.ctx.minimapa?.();
+    if (!cv || !dados) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.round(cv.clientWidth * dpr);
+    const H = Math.round(cv.clientHeight * dpr);
+    if (!W || !H) return;
+    if (cv.width !== W || cv.height !== H) {
+      cv.width = W;
+      cv.height = H;
+    }
+    const g = cv.getContext('2d')!;
+    const fundo = this.ctx.fundoMinimapa?.();
+    if (fundo) g.drawImage(fundo, 0, 0, W, H);
+    else {
+      g.fillStyle = '#a8d08a';
+      g.fillRect(0, 0, W, H);
+    }
+    g.fillStyle = 'rgba(40, 30, 60, 0.12)';
+    g.fillRect(0, 0, W, H);
+    const ponto = (q: Ponto, r: number, cor: string, borda = '#3b2f5c') => {
+      g.beginPath();
+      g.arc(q.x * W, q.y * H, r * dpr, 0, Math.PI * 2);
+      g.fillStyle = cor;
+      g.fill();
+      g.lineWidth = dpr;
+      g.strokeStyle = borda;
+      g.stroke();
+    };
+    dados.monstros.forEach((q) => ponto(q, 1.8, '#ff7a7a', 'rgba(90,30,40,.8)'));
+    dados.npcs.forEach((q) => ponto(q, 3, '#ffd84a'));
+    dados.bots.forEach((q) => ponto(q, 2.6, '#7cc4ff'));
+    if (dados.chefe) {
+      // Coroa prateada piscando onde o Mini Boss está
+      const x = dados.chefe.x * W;
+      const y = dados.chefe.y * H;
+      const k = 1 + Math.abs(Math.sin(performance.now() / 300)) * 0.25;
+      const u = 4.5 * dpr * k;
+      g.beginPath();
+      g.moveTo(x - u * 1.2, y + u * 0.6);
+      g.lineTo(x - u * 1.2, y - u * 0.5);
+      g.lineTo(x - u * 0.5, y);
+      g.lineTo(x, y - u * 0.9);
+      g.lineTo(x + u * 0.5, y);
+      g.lineTo(x + u * 1.2, y - u * 0.5);
+      g.lineTo(x + u * 1.2, y + u * 0.6);
+      g.closePath();
+      g.fillStyle = '#e6ebf3';
+      g.fill();
+      g.lineWidth = 1.4 * dpr;
+      g.strokeStyle = '#3b2f5c';
+      g.stroke();
+    }
+    ponto(dados.jogador, 3.6, '#ffffff', '#ff6fa8');
+    const aviso = this.el.mini.querySelector<HTMLElement>('.mm-aviso')!;
+    const txt = dados.chefe ? 'Mini Boss no mapa!' : dados.chefeEm !== null ? `Mini Boss em ${Math.floor(dados.chefeEm / 60)}:${String(Math.floor(dados.chefeEm % 60)).padStart(2, '0')}` : '';
+    aviso.textContent = txt;
+    aviso.classList.toggle('hidden', !txt);
+    aviso.classList.toggle('vivo', !!dados.chefe);
+  }
+
+  // ------------------------------------------------------------ Moradores (NPCs)
+
+  /** Conversa com um morador da cidade. */
+  abrirNpc(def: NpcDef, look: Look): void {
+    const ctx = this.ctx;
+    const acoes: [string, () => void][] = [];
+    const fechar = () => this.el.modal.classList.add('hidden');
+    if (def.papel === 'loja' || def.papel === 'armas') acoes.push([def.papel === 'loja' ? '🧪 Ver a loja' : '⚔️ Ver armas e escudos', () => { fechar(); if (this.open !== 'loja') this.toggle('loja'); }]);
+    if (def.papel === 'inn')
+      acoes.push(['🛏️ Descansar (grátis)', () => { ctx.onDescansar?.(); this.log('Você descansou na Pousada do Sol: vida cheia!', 'info'); fechar(); }]);
+    if (def.papel === 'viagem')
+      ctx.mapas.filter((m) => !m.cidade).forEach((m) => acoes.push([`🐴 ${m.nome} (Nv. ${m.nivelRecomendado})`, () => ctx.onViajar(m.id)]));
+    if (def.papel === 'caca') acoes.push(['📜 Ver o quadro de caça', () => { this.log('Quadro de caça: os primeiros pedidos chegam em breve!', 'info'); fechar(); }]);
+    acoes.push(['Tchau!', fechar]);
+    this.el.modal.innerHTML = `
+      <div class="modal-card npc-dialogo">
+        <div class="npc-topo"><img alt="" class="${def.retrato || def.imagem ? 'arte' : ''}" src="${def.retrato ?? def.imagem ?? retratoDoHeroi(look)}"><div><h2>${def.nome}</h2><p>${def.fala}</p></div></div>
+        <div class="npc-acoes">${acoes.map(([t], k) => `<button class="wide" data-k="${k}">${t}</button>`).join('')}</div>
+      </div>`;
+    this.el.modal.classList.remove('hidden');
+    this.el.modal.querySelectorAll<HTMLButtonElement>('.npc-acoes button').forEach((b) => b.addEventListener('click', () => acoes[Number(b.dataset.k)][1]()));
+  }
+
   private atualizarMiniMapa(): void {
     const mini = this.el.mini;
     const p = this.ctx.personagem;
     const m = this.ctx.mapas.find((x) => x.id === this.ctx.mapaAtual) ?? this.ctx.mapas[0];
     const d = dificuldade(p.nivel, m.nivelRecomendado);
     const dif = mini.querySelector<HTMLElement>('.dif')!;
-    if (dif.textContent !== d.nome) {
+    if (!m.cidade && dif.textContent !== d.nome) {
       dif.textContent = d.nome;
       dif.className = `dif ${d.cls}`;
     }
+    this.desenharMinimapa();
     const { xp, tempo } = this.xpAnalise;
     const porHora = tempo > 5 ? (xp / tempo) * 3600 : 0;
     const curto = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', ',')}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1).replace('.', ',')}k` : String(Math.round(n)));
@@ -526,6 +638,8 @@ export class Hud {
     this.root.querySelectorAll<HTMLButtonElement>('.dock button[data-p]').forEach((b) => b.classList.toggle('on', b.dataset.p === this.open));
     this.el.sheet.classList.toggle('hidden', !this.open || this.open === 'mapa');
     this.el.mundo.classList.toggle('hidden', this.open !== 'mapa');
+    // Com um painel aberto do lado direito, o minimapa recolhe (só nome, setas e ícones)
+    this.root.classList.toggle('painel-aberto', !!this.open && this.open !== 'mapa');
     if (this.open !== 'mapa') this.mapaVisto = null;
     if (this.open === 'atributos') this.renderAtributos();
     if (this.open === 'emotes') this.renderEmotes();
@@ -621,7 +735,7 @@ export class Hud {
   private renderEmotes(): void {
     this.el.sheet.innerHTML = `
       ${this.sheetHeader('Emotes')}
-      <div class="emotes">${EMOTES.map((e) => `<button data-e="${e.id}" title="${e.nome}"><span style="color:${e.cor}">${e.simbolo}</span><small>${e.nome}</small></button>`).join('')}</div>
+      <div class="emotes">${EMOTES.map((e) => `<button data-e="${e.id}" title="${e.nome}"><img alt="" src="${imagemDoEmote(e.id)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${e.simbolo}'}))"><small>${e.nome}</small></button>`).join('')}</div>
     `;
     this.bindClose();
     this.el.sheet.querySelectorAll<HTMLButtonElement>('.emotes button').forEach((b) =>
@@ -995,7 +1109,8 @@ export class Hud {
     const mapas = this.ctx.mapas;
     this.mapaVisto ??= this.ctx.mapaAtual;
     // A trilha mostra UMA região (5 mapas). O 5º mapa de cada região tem Mini Boss.
-    const regiao = regiaoDoMapa(this.mapaVisto);
+    const vendoCidade = !!mapas.find((q) => q.id === this.mapaVisto)?.cidade;
+    const regiao = regiaoDoMapa(vendoCidade ? mapas.find((q) => !q.cidade)!.id : this.mapaVisto);
     const nReg = REGIOES.length;
     const pontos = Array.from({ length: MAPAS_POR_REGIAO }, (_, k) => regiao.mapas[k]?.id ?? 'breve');
     const pos = pontos.map((_, k) => ({ x: 10 + (80 * k) / (pontos.length - 1), y: k % 2 ? 30 : 70 }));
@@ -1021,6 +1136,7 @@ export class Hud {
         <div><b>Região ${regiao.numero} · ${regiao.nome}</b><small>Mapas ${(regiao.numero - 1) * MAPAS_POR_REGIAO + 1} a ${regiao.numero * MAPAS_POR_REGIAO} · Mini Boss no 5º mapa</small></div>
         <button class="reg-seta" data-r="${regiao.numero}" ${regiao.numero < nReg ? '' : 'disabled'} aria-label="Próxima região">▶</button>
       </div>
+      ${regiao.numero === 1 ? mapas.filter((q) => q.cidade).map((c) => `<button class="no no-cidade ${c.id === this.ctx.mapaAtual ? 'aqui' : ''} ${c.id === this.mapaVisto ? 'sel' : ''}" data-id="${c.id}">🏘️ <b>${c.nome}</b><small>Cidade: lojas, pousada e quadro de caça · o caminho começa aqui</small>${c.id === this.ctx.mapaAtual ? '<i class="voce">Você</i>' : ''}</button>`).join('') : ''}
       ${regiao.numero === nReg ? `<p class="reg-breve">Depois daqui: <b>Região ${nReg + 1}</b> — em breve, com mapas de Boss para farmar em grupo.</p>` : ''}`;
     const m = mapas.find((mm) => mm.id === this.mapaVisto) ?? mapas[0];
     const aqui = m.id === this.ctx.mapaAtual;
@@ -1062,12 +1178,13 @@ export class Hud {
           <div class="info">
             <h3>${m.nome}</h3>
             <p class="help">${m.descricao ?? ''} Você está no nível ${p.nivel}.</p>
-            <h4>Monstros</h4>
+            ${m.cidade ? `<h4>Moradores</h4><p class="help">${(m.npcs ?? []).map((n) => n.nome).join(' · ')}</p><p class="help">Sem monstros. Aqui você anda com clique ou WASD e conversa com os moradores.</p>` : ''}
+            <h4 class="${m.cidade ? 'hidden' : ''}">Monstros</h4>
             <div class="mobs">
               ${m.monstros.map((x) => linhaMob(x.id, `aparece ${Math.round((x.peso / total) * 100)}% das vezes`)).join('')}
             </div>
             ${blocoChefe}
-            <p class="help">Todos os monstros daqui também derrubam <b>equipamentos de nível ${nivelFaixa}</b> (comuns a épicos), Fragmentos Míticos, Velas da Verdade e Poções.</p>
+            <p class="help ${m.cidade ? 'hidden' : ''}">Todos os monstros daqui também derrubam <b>equipamentos de nível ${nivelFaixa}</b> (comuns a épicos), Fragmentos Míticos, Velas da Verdade e Poções.</p>
             ${aqui ? '<div class="tag">Você está aqui</div>' : `<button class="viajar" data-id="${m.id}">Viajar para ${m.nome}</button>`}
           </div>
         </div>

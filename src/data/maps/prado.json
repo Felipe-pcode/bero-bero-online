@@ -7,8 +7,8 @@
   "altura": 20,
   "semente": 7,
   "pintado": {
-    "imagem": "assets/mapas/prado_costeiro.png",
-    "escala": 0.65,
+    "imagem": "assets/mapas/prado_costeiro.jpg",
+    "escala": 0.325,
     "centro": [
       0.55,
       0.5
@@ -42,5 +42,10 @@
       "id": "slime_mel",
       "peso": 2
     }
-  ]
+  ],
+  "grande": {
+    "largura": 2600,
+    "altura": 1400,
+    "monstros": 30
+  }
 }

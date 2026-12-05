@@ -65,6 +65,8 @@ interface Entrada {
   sentado?: HTMLCanvasElement;
   /** Quadros de caminhada (opcionais): <nome>_andar_1.png … _andar_4.png */
   andar: HTMLCanvasElement[];
+  /** Caminhada de costas (subindo na tela): <nome>_costas_andar.png, 4 poses lado a lado */
+  costas: HTMLCanvasElement[];
 }
 const pack = new Map<string, Entrada>();
 
@@ -111,7 +113,22 @@ export async function carregarPacoteHeroi(): Promise<void> {
           const hMax = Math.max(1, ...poses.map((r) => r.height));
           const andar = poses.map((r) => reduzir(r, Math.round((ALTURA * r.height) / hMax), ART_H, FEET_Y + 1));
           const peRecorte = tirarFundoERecortar(pe);
-          const e: Entrada = { pe: prepararImagem(pe), sentado: sentado ? prepararImagem(sentado, 0.72) : undefined, andar };
+          // Caminhada de costas (opcional), mesma tira de 4 poses e mesma escala da de frente
+          const tiraC = await carregarImagem(`${PASTA}${nome}_costas_andar.png`);
+          const posesC: HTMLCanvasElement[] = [];
+          if (tiraC) {
+            const w = Math.floor(tiraC.width / 4);
+            for (let n = 0; n < 4; n++) {
+              const c = document.createElement('canvas');
+              c.width = w;
+              c.height = tiraC.height;
+              c.getContext('2d')!.drawImage(tiraC, n * w, 0, w, tiraC.height, 0, 0, w, tiraC.height);
+              posesC.push(tirarFundoERecortar(c));
+            }
+          }
+          const hMaxC = Math.max(1, ...posesC.map((r) => r.height));
+          const costas = posesC.map((r) => reduzir(r, Math.round((ALTURA * r.height) / hMaxC), ART_H, FEET_Y + 1));
+          const e: Entrada = { pe: prepararImagem(pe), sentado: sentado ? prepararImagem(sentado, 0.72) : undefined, andar, costas };
           const mapa = mapaDe(peRecorte, pe.width);
           e.mapa = mapa;
           // Peças opcionais (mesma tela e lugar da figura em pé)
@@ -498,6 +515,8 @@ function sentadoFalso(base: HTMLCanvasElement): HTMLCanvasElement {
 export interface QuadrosHeroi {
   parado: HTMLCanvasElement;
   andar: HTMLCanvasElement[];
+  /** Caminhada de costas (vazia se não houver arte). */
+  costas: HTMLCanvasElement[];
   sentado: HTMLCanvasElement;
   /** Corpo sem o braço da frente + o braço (só quem tem a arte). */
   corpo?: HTMLCanvasElement;
@@ -515,6 +534,7 @@ export function quadrosDaImagem(look: Look): QuadrosHeroi | null {
   return {
     parado: pe,
     andar: e.andar.map(cor),
+    costas: e.costas.map(cor),
     sentado,
     corpo: e.corpo ? cor(e.corpo) : undefined,
     braco: e.braco ? { ...e.braco, img: cor(e.braco.img) } : undefined,
@@ -527,7 +547,7 @@ export function quadrosDoHeroi(look: Look): QuadrosHeroi {
   const q = quadrosDaImagem(look);
   if (q) return q;
   const poses = POSES.map((pose) => drawHeroPixel(look, pose));
-  return { parado: poses[0], andar: poses.slice(0, 4), sentado: poses[4] };
+  return { parado: poses[0], andar: poses.slice(0, 4), costas: [], sentado: poses[4] };
 }
 
 /**

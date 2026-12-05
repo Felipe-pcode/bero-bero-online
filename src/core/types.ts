@@ -144,6 +144,11 @@ export interface MonstroDef {
   alturaArte?: number;
   /** Mini Boss ("mini") ou Boss de verdade ("boss"). */
   chefe?: 'mini' | 'boss';
+  /**
+   * Agressivo: ataca assim que você entra no alcance dele (sem isso é reativo:
+   * só luta quando você ataca). Todo Boss é agressivo; Mini Boss pode ser um ou outro.
+   */
+  agressivo?: boolean;
   /** O que ele grita durante a luta (ex.: "Bero Bero!"). */
   fala?: string;
   /** Tamanho do slime provisório (até a arte própria chegar). */

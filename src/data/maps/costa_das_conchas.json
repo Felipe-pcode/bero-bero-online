@@ -7,11 +7,11 @@
   "altura": 20,
   "semente": 24,
   "pintado": {
-    "imagem": "assets/mapas/costa_das_conchas.png",
-    "reserva": "assets/mapas/prado_costeiro.png",
+    "imagem": "assets/mapas/costa_das_conchas.jpg",
+    "reserva": "assets/mapas/prado_costeiro.jpg",
     "matiz": 25,
     "brilho": 0.95,
-    "escala": 0.65,
+    "escala": 0.325,
     "centro": [
       0.55,
       0.5
@@ -45,5 +45,10 @@
       "id": "slime_coral",
       "peso": 2
     }
-  ]
+  ],
+  "grande": {
+    "largura": 3000,
+    "altura": 1500,
+    "monstros": 34
+  }
 }

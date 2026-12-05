@@ -252,6 +252,9 @@ export interface CabecaMedida {
 export interface TexturasHeroi {
   parado: Texture;
   andar: Texture[];
+  /** Caminhada de costas (vazia se não houver arte). */
+  costas: Texture[];
+  cabecaCostas: CabecaMedida[];
   sentado: Texture;
   /** Cabeça na figura parada, em unidades do mundo a partir dos pés. */
   cabeca: CabecaMedida;
@@ -284,6 +287,8 @@ export function heroFrames(look: Look): TexturasHeroi {
   return {
     parado: texturaHD(q.parado),
     andar: q.andar.map(texturaHD),
+    costas: q.costas.map(texturaHD),
+    cabecaCostas: q.costas.map(cabecaEmMundo),
     sentado: texturaHD(q.sentado),
     cabeca: cabecaEmMundo(q.parado),
     cabecaAndar: q.andar.map(cabecaEmMundo),
