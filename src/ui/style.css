@@ -1576,3 +1576,57 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 .rev-topo small { color: var(--ink-soft); }
 .rev-card h4 { margin: 8px 0 4px; }
 .revelar .fechar-rev { min-width: 60%; }
+
+/* Habilidades na barra de atalhos (recarga em sombra que desce) */
+.atalho .at-ic .uic, .op .at-ic .uic { width: 32px; height: 32px; line-height: 32px; font-size: 22px; }
+.atalho.hab { --cd: 0; overflow: hidden; }
+.atalho.hab .at-cd { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--cd) * 100%); background: rgba(20, 10, 40, 0.68); pointer-events: none; }
+.atalho.hab .at-cd-t { position: absolute; inset: 0; display: grid; place-items: center; font: 900 13px/1 "Trebuchet MS", Verdana, sans-serif; color: #fff; text-shadow: 0 1px 0 #000, 0 0 3px #000; pointer-events: none; }
+.atalho.hab.pronta { border-color: #ffd36a; box-shadow: inset 0 2px 5px rgba(20, 10, 40, 0.55), 0 0 6px rgba(255, 210, 110, 0.55); }
+.atalho .at-auto { position: absolute; right: 2px; bottom: 1px; font: italic 900 9px/1 "Trebuchet MS", Verdana, sans-serif; color: #9fe8a8; text-shadow: 0 1px 0 #000; }
+.hab-modos { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; font-size: 13px; }
+
+/* ================= Parte 11: aventura num mapa de verdade (a luta é no mapa; aqui só o HUD por cima) */
+.arena { background: none; pointer-events: none; display: block; z-index: 40; }
+.arena > * { pointer-events: auto; }
+.arena > .arena-topo { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: min(560px, 70vw); border: 2px solid #6b4426; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+.arena > .arena-quebra { position: absolute; top: 66px; left: 50%; transform: translateX(-50%); width: min(520px, 70vw); }
+.arena > .lado.grupo { position: absolute; left: 10px; top: 130px; width: 200px; }
+.arena > .meio { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); pointer-events: none; }
+.arena > .meio > * { pointer-events: auto; }
+.arena > .arena-log { position: absolute; right: 10px; bottom: 96px; width: min(320px, 40vw); min-height: 0; border: 2px solid #6b4426; }
+.arena > .arena-log:empty { display: none; }
+.arena > .arena-fim { position: absolute; inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(480px, 92vw); max-height: 80vh; border-radius: 16px; border: 4px solid #6b4426; box-shadow: inset 0 0 0 2px #c8945a, 0 12px 30px rgba(0, 0, 0, 0.5); }
+.arena > .arena-fim.hidden { display: none; }
+.arena.inspirado .pcard { box-shadow: 0 0 12px rgba(255, 200, 90, 0.8); }
+.torre-auto { display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: var(--cur-mao, pointer); }
+.torre-auto .chave { pointer-events: none; }
+@media (max-width: 700px) {
+  .arena > .lado.grupo { top: auto; bottom: 150px; width: auto; right: 10px; flex-direction: row; }
+  .arena > .arena-log { display: none; }
+}
+
+/* Parte 11: arte em cada ponto da roda de talentos */
+.roda .no-ic { pointer-events: none; }
+.roda .no.longe .no-ic, .roda .no.pode .no-ic { filter: saturate(0.7) brightness(0.85); }
+.roda .no.longe { opacity: 0.8; }
+.tal-ponto-topo .tal-ic { width: 44px; height: 44px; image-rendering: pixelated; }
+
+/* Parte 11: interações ao lado do chat (Comunidade em cima, Emotes embaixo) */
+.interacoes { position: absolute; left: 400px; bottom: 10px; padding: 5px; pointer-events: auto; }
+.interacoes .dock { position: static; flex-direction: column; }
+.interacoes .dock button[data-dica]::after { left: 100%; right: auto; top: 50%; bottom: auto; transform: translate(6px, -50%); }
+.chat .msgs .privado { color: #ffb8e0; }
+.cm-lista { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.cm-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.55); border: 1px solid var(--edge); }
+.cm-linha .cm-info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.cm-linha small { color: var(--ink-soft); font-size: 11px; }
+.cm-linha button { padding: 4px 8px; font-size: 12px; }
+.cm-ponto { width: 9px; height: 9px; border-radius: 50%; background: #aaa; flex: none; }
+.cm-ponto.on { background: #4caf6a; box-shadow: 0 0 4px #4caf6a; }
+.cm-busca { display: flex; gap: 6px; margin-top: 8px; }
+.cm-busca input { flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--edge); }
+@media (max-width: 640px) { .interacoes { left: auto !important; right: 10px; bottom: 150px !important; } }
+
+/* Durante a masmorra/torre o minimapa da cidade some */
+.em-aventura .minimapa { visibility: hidden !important; }

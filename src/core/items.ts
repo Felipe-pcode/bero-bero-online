@@ -11,6 +11,7 @@
 import itemsData from '../data/items.json' with { type: 'json' };
 import { B, pontosDePoder } from './formulas.ts';
 import type { Rng } from './rng.ts';
+import { sincronizarAtalhos } from './talentos.ts';
 import { ENCAIXES, RARIDADES, type Bonus, type Encaixe, type ItemDef, type ItemInst, type Personagem, type Raridade, type SubStatus } from './types.ts';
 
 export const ITENS: Record<string, ItemDef> = Object.fromEntries((itemsData.lista as ItemDef[]).map((i) => [i.id, i]));
@@ -93,6 +94,7 @@ export function garantirCampos(p: Personagem): void {
   }
   p.teclasAtalho ??= [...TECLAS_ATALHO];
   while (p.atalhos.length < TECLAS_ATALHO.length) p.atalhos.push(null);
+  sincronizarAtalhos(p);
   // O preset de atributos saiu do jogo; o automático começa desligado.
   const velho = p as Personagem & { preset?: unknown };
   if (velho.preset !== undefined || p.autoAtributos === undefined) {

@@ -18,6 +18,7 @@
 import { Container, Sprite, Texture } from 'pixi.js';
 import { heroFrames, texturaDoEquip, texturaVestido, type CabecaMedida, type PoseTex, type TexturasHeroi, type VestidoTex, type MaosMundo } from './assets';
 import { ART_H, FEET_Y } from './heroArt';
+import { carregarRoupa, roupaCarregada } from './heroPack';
 import { Walker } from './entities';
 import type { Cenario } from './cenario';
 import { ITENS } from '../core/items';
@@ -161,13 +162,36 @@ export class Hero extends Walker {
   /** Mãos marcadas na arte do quadro atual (a arma e o escudo vão exatamente ali). */
   private maosQuadro: MaosMundo | undefined;
 
+  /** Movimento próprio de uma habilidade (giro, investida, conjurar, salto). */
+  private especialT = 0;
+  private especialDur = 0;
+  private especialTipo: 'giro' | 'investida' | 'conjurar' | 'salto' | null = null;
+  private especialDir = { x: 0, y: 0 };
+  private especialLado = 1;
+  especial(tipo: 'giro' | 'investida' | 'conjurar' | 'salto', alvo?: { x: number; y: number }): void {
+    this.especialTipo = tipo;
+    this.especialDur = tipo === 'giro' ? 0.5 : tipo === 'investida' ? 0.42 : tipo === 'conjurar' ? 0.6 : 0.45;
+    this.especialT = this.especialDur;
+    this.especialLado = this.lado;
+    if (alvo) {
+      const a = this.screenPos;
+      const d = Math.hypot(alvo.x - a.x, alvo.y - a.y) || 1;
+      this.especialDir = { x: (alvo.x - a.x) / d, y: (alvo.y - a.y) / d };
+    }
+  }
+
   // Golpe em andamento
   private golpe: { tipo: Golpe; t: number; sai: () => void; saiu: boolean; dur: number } | null = null;
+
+  /** Aparência atual (com a roupa da classe, se houver). */
+  look: Look;
 
   constructor(i: number, j: number, look: Look, shadows: Container, entities: Container) {
     const q = heroFrames(look);
     super(i, j, q.parado, shadows, entities, 30);
     this.q = q;
+    this.look = look;
+    this.esperarRoupa();
     this.cabAtual = q.cabeca;
     // O pé do desenho fica um pouco acima da borda de baixo da imagem
     this.sprite.anchor.set(0.5, FEET_Y / ART_H);
@@ -184,9 +208,20 @@ export class Hero extends Walker {
     this.braco = novo();
   }
 
+  /** A roupa da classe ainda está carregando: quando chegar, veste. */
+  private esperarRoupa(): void {
+    const r = this.look.roupa;
+    if (!r || roupaCarregada(r)) return;
+    void carregarRoupa(r).then((tem) => {
+      if (tem && this.look.roupa === r && !this.sprite.destroyed) this.setLook(this.look);
+    });
+  }
+
   /** Troca a aparência (ex.: depois da criação de personagem). */
   setLook(look: Look): void {
+    this.look = look;
     this.q = heroFrames(look);
+    this.esperarRoupa();
     this.cabAtual = this.q.cabeca;
     this.setEquip(this.equip, true);
   }
@@ -460,6 +495,27 @@ export class Hero extends Walker {
     this.sync(lift, dt);
     this.sprite.x += Math.round(cg.ox);
     this.sprite.y += Math.round(cg.oy);
+    if (this.especialT > 0 && this.especialTipo) {
+      this.especialT = Math.max(0, this.especialT - dt);
+      const p = 1 - this.especialT / this.especialDur;
+      const sx = Math.abs(this.sprite.scale.x);
+      if (this.especialTipo === 'giro') {
+        // Gira duas vezes no lugar (vira de um lado para o outro) com um pulinho
+        this.sprite.scale.x = (Math.floor(p * 8) % 2 && this.especialT > 0 ? -1 : 1) * sx * this.especialLado;
+        this.sprite.y -= Math.round(Math.sin(p * Math.PI) * 5);
+      } else if (this.especialTipo === 'investida') {
+        // Avança forte na direção do alvo e volta
+        const k = p < 0.35 ? p / 0.35 : 1 - (p - 0.35) / 0.65;
+        this.sprite.x += Math.round(this.especialDir.x * 22 * k);
+        this.sprite.y += Math.round(this.especialDir.y * 22 * k - Math.sin(Math.min(1, p / 0.35) * Math.PI) * 4);
+      } else if (this.especialTipo === 'conjurar') {
+        // Sobe um pouco, brilha e desce
+        this.sprite.y -= Math.round(Math.sin(p * Math.PI) * 6);
+        this.sprite.tint = p < 0.8 ? 0xfff3c0 : tinta;
+      } else {
+        this.sprite.y -= Math.round(Math.sin(p * Math.PI) * 12);
+      }
+    }
     this.posicionarEquip(lift, true, tinta, dt);
   }
 

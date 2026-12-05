@@ -50,6 +50,8 @@ export interface EstadoFarm {
   escolher?: () => string | null;
   /** Pausado (o jogador está numa masmorra ou na torre): o farm espera. */
   pausado?: boolean;
+  /** Habilidade pedida pelo jogador (barra de atalhos): sai no próximo passo, se estiver pronta. */
+  fila?: string;
   /** Segundos até cada habilidade ficar pronta. */
   recargas?: Record<string, number>;
   /** Buff de defesa (Muralha): quanto e por quanto tempo. */
@@ -60,9 +62,9 @@ export interface EstadoFarm {
 
 export type EventoFarm =
   | { tipo: 'surgiu'; monstro: MonstroVivo }
-  | { tipo: 'golpe'; de: 'jogador' | 'monstro'; acertou: boolean; critico: boolean; dano: number; habilidade?: string }
+  | { tipo: 'golpe'; de: 'jogador' | 'monstro'; acertou: boolean; critico: boolean; dano: number; habilidade?: string; habId?: string; golpeN?: number }
   /** Habilidade sem dano (buff, cura): só o nome aparece na tela. */
-  | { tipo: 'habilidade'; nome: string }
+  | { tipo: 'habilidade'; nome: string; id?: string }
   | { tipo: 'derrotou'; monstro: MonstroVivo; xp: number; zeny: number }
   | { tipo: 'caiu' }
   /** O jogador caiu lutando com um chefe: ele vai embora (volta a aparecer depois). */
@@ -134,20 +136,23 @@ function derrotar(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): vo
  */
 function usarHabilidades(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out: EventoFarm[]): boolean {
   const r = (e.recargas ??= {});
+  const manual = p.habManual ?? [];
   for (const h of habilidadesDe(p)) {
-    r[h.id] = (r[h.id] ?? h.recarga * 0.4) - TICK;
+    r[h.id] = Math.max(-1, (r[h.id] ?? h.recarga * 0.4) - TICK);
     if (r[h.id] > 0) continue;
+    if (manual.includes(h.id) && e.fila !== h.id) continue;
+    if (e.fila === h.id) e.fila = undefined;
     r[h.id] = h.recarga * (1 - s.reducaoRecarga);
     if (h.cura) {
       const cura = Math.round(s.hpMax * h.cura);
       e.hp = Math.min(s.hpMax, e.hp + cura);
-      out.push({ tipo: 'habilidade', nome: h.nome });
+      out.push({ tipo: 'habilidade', nome: h.nome, id: h.id });
       out.push({ tipo: 'pocao', id: h.id, cura });
       return false;
     }
     if (h.buff) {
       e.buff = { defesaPct: h.buff.defesaPct ?? 0, t: h.buff.dur };
-      out.push({ tipo: 'habilidade', nome: h.nome });
+      out.push({ tipo: 'habilidade', nome: h.nome, id: h.id });
       return false;
     }
     const m = e.monstro!;
@@ -157,7 +162,7 @@ function usarHabilidades(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out:
       const g = golpe(rng, atk, s.precisao + (h.id === 'tiro_certeiro' ? 999 : 0), h.critico ? 1 : s.chanceCritico, s.danoCritico, m.status.defesa, m.status.esquiva);
       m.hp -= g.dano;
       if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida);
-      out.push({ tipo: 'golpe', de: 'jogador', ...g, habilidade: h.nome });
+      out.push({ tipo: 'golpe', de: 'jogador', ...g, habilidade: h.nome, habId: h.id, golpeN: k });
       if (m.hp <= 0) {
         derrotar(e, p, rng, out);
         return true;

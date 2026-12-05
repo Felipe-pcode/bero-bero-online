@@ -7,7 +7,7 @@ import type { Personagem } from '../core/types';
 import { uic } from './skin';
 import {
   HABILIDADE, LINHA, NO, TALENTOS, aprender, aprenderAscensao, aprendidos, ascensaoAtiva, classeDe, custoReset, habilidadesDe,
-  nomeRoupa, podeAprender, podeRemover, pontosAscensaoTotal, pontosPorLinha, removerComPena, resetarTalentos, type BonusTalento,
+  nomeRoupa, podeAprender, podeRemover, pontosAscensaoTotal, pontosPorLinha, removerComPena, resetarTalentos, type BonusTalento, type NoTalento,
 } from '../core/talentos';
 
 export interface PainelCtx {
@@ -36,6 +36,29 @@ const NOME_BONUS: Record<keyof BonusTalento, [string, (v: number) => string]> = 
   precisao: ['Precisão', (v) => `+${v}`],
   esquiva: ['Esquiva', (v) => `+${v}`],
 };
+
+/**
+ * Arte de cada ponto da roda (Parte 11, public/assets/talentos/tn_*.png):
+ * o desenho mostra o que o ponto dá (força, magia, crítico, vida...).
+ * Losangos usam o ícone da habilidade. Sem a arte, fica só a bolinha colorida.
+ */
+const ICONE_BONUS: [string, string][] = [
+  ['FOR+hpPct', 'vida_for'], ['INT+defesaMagicaPct', 'defmag_int'], ['INT+hpPct', 'vida_int'], ['VIT+ataquePct', 'ataque_vit'],
+  ['DES+precisao', 'precisao_des'], ['AGI+esquiva', 'esquiva_agi'],
+  ['FOR', 'for'], ['INT', 'int'], ['VIT', 'vit'], ['DES', 'des'], ['AGI', 'agi'],
+  ['ataquePct', 'ataque'], ['magicoPct', 'ataque_magico'], ['danoCritico', 'dano_critico'], ['reducaoRecarga', 'recarga'],
+  ['rouboVida', 'roubo_vida'], ['hpPct', 'vida'], ['defesaPct', 'defesa'], ['chanceCritico', 'chance_critico'], ['velAtaquePct', 'vel_ataque'],
+];
+const semAcento = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+export function iconeDoNo(n: NoTalento): string | null {
+  if (n.id === 'centro') return 'assets/talentos/tn_origem.png';
+  if (n.habilidade) return `assets/ui/hab_${n.habilidade}.png`;
+  if (n.ponte) return `assets/talentos/tn_trilha_${n.ponte}.png`;
+  if (n.notavel) return `assets/talentos/tn_${semAcento(n.nome)}.png`;
+  const chaves = Object.keys(n.bonus).sort().join('+');
+  const achou = ICONE_BONUS.find(([k]) => k.split('+').sort().join('+') === chaves);
+  return achou ? `assets/talentos/tn_${achou[1]}.png` : null;
+}
 
 export function textoBonus(b: BonusTalento): string {
   return (Object.keys(b) as (keyof BonusTalento)[])
@@ -97,17 +120,20 @@ export function renderTalentos(c: PainelCtx): void {
       const cor = corDoNo(n.id);
       const cls = `no ${ok ? 'tem' : pode ? 'pode' : 'longe'} ${selecionado === n.id ? 'sel' : ''}`;
       let forma: string;
+      const ic = iconeDoNo(n);
+      const tam = n.id === 'centro' ? 12 : n.notavel ? 12 : n.habilidade ? 10 : n.ponte ? 7.6 : 8.4;
+      const img = ic ? `<image href="${ic}" x="${n.x - tam / 2}" y="${n.y - tam / 2}" width="${tam}" height="${tam}" class="no-ic" onerror="this.remove()"/>` : '';
       if (n.id === 'centro') {
         forma = `<circle cx="0" cy="0" r="8" fill="#c98a3e" stroke="#f6d48a" stroke-width="1.6"/><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="#ffe7a8"/>`;
       } else if (n.habilidade) {
-        const r = 3.6;
+        const r = 4.4;
         forma = `<rect x="${n.x - r}" y="${n.y - r}" width="${r * 2}" height="${r * 2}" transform="rotate(45 ${n.x} ${n.y})" fill="${ok ? cor : '#2a2540'}" stroke="${ok ? '#fff3d6' : cor}"/>`;
       } else {
-        const r = n.notavel ? 5 : n.ponte ? 2.2 : 2.8;
+        const r = n.notavel ? 5.6 : n.ponte ? 3.4 : 3.8;
         forma = `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${ok ? cor : '#2a2540'}" stroke="${n.ponte && !ok ? '#bfa67a' : cor}"/>`;
       }
       const halo = selecionado === n.id ? `<circle cx="${n.x}" cy="${n.y}" r="7.5" class="halo"/>` : '';
-      return `<g class="${cls}" data-no="${n.id}">${halo}${forma}</g>`;
+      return `<g class="${cls}" data-no="${n.id}">${halo}${forma}${img}</g>`;
     })
     .join('');
   // Rótulos das linhas, além da ponta
@@ -133,7 +159,7 @@ export function renderTalentos(c: PainelCtx): void {
     ].filter(Boolean).join(' · ');
     detalhe = `<div class="tal-ponto">
       <div class="tal-ponto-topo">
-        ${hab ? uic(`hab_${hab.id}`, '◆') : ''}
+        ${hab ? uic(`hab_${hab.id}`, '◆') : iconeDoNo(sel) ? `<img class="tal-ic" src="${iconeDoNo(sel)}" alt="" onerror="this.remove()">` : ''}
         <div><h3 style="--c:${corDoNo(sel.id)}">${hab ? hab.nome : sel.nome}</h3><small>${ondeFica(sel.id)}${hab ? ' · habilidade ativa' : sel.notavel ? ' · notável' : ''}</small></div>
         ${ok
           ? `<button class="btn-claro tirar-pena" ${podeRemover(p, sel.id) ? '' : 'disabled'} title="Devolve o ponto (só da ponta do caminho)">🪶 Tirar (${p.estoque['pena_do_recomeco'] ?? 0})</button>`

@@ -25,11 +25,22 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - `npm run sim:refino` mostra quantas tentativas, zeny e materiais custam o +10, +15, +20 e o despertar.
 - `npm run sim:aventuras` faz grupos lutarem na masmorra (3 dificuldades), na Torre e na Mítica+ e mostra quantas vezes venceram.
 
+## Novidades da Parte 11
+
+- **Habilidades na barra de atalhos:** cada habilidade ativa aprendida na roda de talentos vai sozinha para o primeiro espaço livre da barra. Tocar nela usa na hora; o círculo escuro mostra a recarga. Ao tocar com o botão direito (ou segurar) no espaço, a caixinha **usar sozinha no combate automático** liga ou desliga o uso na luta automática (o "A" no canto). Cada habilidade tem a **animação própria** (giro, investida, bola de fogo, lança de gelo, chuva de flechas...).
+- **Masmorra e Mítica+ num mapa:** o grupo anda pelo caminho da Toca do Berossauro. Os monstros aparecem conforme vocês avançam, até o chefe na clareira lá em cima. A Mítica+ usa o mesmo mapa, mais escuro.
+- **Torre sem Fim:** cada andar é uma sala quadrada; todos os monstros aparecem de uma vez. Venceu: **Próximo andar** (o grupo sobe a escada) ou **Voltar**. A chave **Subir sozinho** (ON/OFF) sobe sozinha depois de 3 segundos. Caiu: volta para a cidade.
+- **Arte em cada ponto da roda de talentos:** força, magia, crítico, vida, recarga... e as trilhas das classes duais. Tocar num ponto mostra o desenho grande.
+- **Roupa da classe no personagem:** a roupa liberada pela classe (Talentos → Roupas) aparece no corpo do personagem, com o rosto e o cabelo dele. Os bots da masmorra usam a roupa da classe deles. Por enquanto só o **Guerreiro** tem a arte; as outras 11 chegam na próxima leva.
+- **Comunidade (👥):** os botões de Emotes e Comunidade ficam à direita do chat. Na Comunidade: amigos, quem está jogando agora, **+ Amigo** e **Conversar** (abre a aba **Privado** do chat). Ainda sem servidor: os outros jogadores são simulados.
+- **Forja só no Armeiro Bruno, na Vila** (como a loja). Forjar de qualquer lugar vai ser vantagem do VIP (futuro).
+- **Alcance:** arco 5,4 e cajado 4,6 (antes 4 e 3,6).
+
 ## Novidades das Etapas 3 a 7 (com a arte da Parte 10)
 
 **Parte 10 (arte do ChatGPT) instalada:** forja, talentos, detalhe do item com sub-status, revelação, aventuras e arena foram refeitas no desenho da outra IA (modelos em `referencias-ui/proposta_*.png`). Ícones das 12 classes e habilidades, botões, elementos, fraquezas, cenas e as 12 roupas de classe já estão em `public/assets/`.
 
-- **Forja do Armeiro** (Armeiro Bruno, na Vila, ou o botão 🔨 Forja no detalhe de um item): **Refino até +20** (pode falhar, baixar 1 nível ou até quebrar a partir do +4; Trevo da Sorte ajuda, Kit de Reparo conserta) e **Despertar até ✦10** (gasta cópias do mesmo item; Selo de Proteção salva as cópias). Trevo, Selo, Kit e Pena estão na loja da Tia Marta.
+- **Forja do Armeiro** (Armeiro Bruno, na Vila): **Refino até +20** (pode falhar, baixar 1 nível ou até quebrar a partir do +4; Trevo da Sorte ajuda, Kit de Reparo conserta) e **Despertar até ✦10** (gasta cópias do mesmo item; Selo de Proteção salva as cópias). Trevo, Selo, Kit e Pena estão na loja da Tia Marta.
 - **Sub-status nos itens:** cada item que cai sorteia de 0 a 4 status extras, com qualidade Fraco, Bom, Ótimo, **Excelente** (roxo) ou **Lendário** (dourado). Roxo e lendário ganham revelação com suspense ao identificar.
 - **Identificar todos** de uma vez (se tiver velas), **filtros na mochila** (Armas, Armaduras, Acessórios, Consumíveis, Materiais) e **vender até raros**. Na loja, **filtro por nível**.
 - **Zoom:** botões **+ / −** na esquerda da tela ou a roda do mouse em cima do mapa.

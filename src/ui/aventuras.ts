@@ -13,6 +13,7 @@ import type { DanoFisico } from '../core/types';
 import { abrirArena } from './arena';
 import { uic } from './skin';
 import type { PainelCtx } from './talentos';
+import type { Application } from 'pixi.js';
 
 /** O que o painel precisa do jogo. */
 export interface AventurasCtx {
@@ -22,6 +23,12 @@ export interface AventurasCtx {
   /** Depois da luta (para salvar, atualizar o personagem e a barra). */
   depois: () => void;
   log: (msg: string, cls?: string) => void;
+  /** O desenho do jogo: a aventura monta o mapa dela e esconde o mapa do farm. */
+  palco?: () => { app: Application; esconder: (sim: boolean) => void };
+  /** Torre: quem cai volta para a cidade. */
+  voltarCidade?: () => void;
+  /** Liga a barra de atalhos à luta (habilidades e recargas); null desliga. */
+  barra?: (usar: ((id: string) => boolean) | null, recargas: (() => Record<string, number>) | null) => void;
 }
 
 let miticaEscolhida = 1;

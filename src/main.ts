@@ -32,7 +32,7 @@ import { B, statusDoJogador } from './core/formulas';
 import { Hud } from './ui/hud';
 import { telaDeAparencia, telaDeCriacao } from './ui/creation';
 import { apagar, carregar, salvar, type Save } from './game/save';
-import { TODOS, mapaPorId } from './game/maps';
+import { CIDADE, TODOS, mapaPorId } from './game/maps';
 import { lugarDeNascer, limitar, pontoDaArea, prepararArea } from './render/area';
 import { buildGroundGrande } from './render/groundGrande';
 import { Cidade, type Npc } from './render/cidade';
@@ -229,6 +229,8 @@ async function start() {
     onFrame(dt);
     updateSway(sway, time);
     if (hero) {
+      // Trocou a roupa (na tela de talentos): veste no personagem
+      if (!visualTeste && (hero.look.roupa ?? null) !== (p.roupa ?? null)) hero.setLook({ ...p.look, roupa: p.roupa ?? null });
       const t = hero.screenPos;
       const follow = 1 - Math.pow(0.02, dt);
       camX += (t.x - camX) * follow;
@@ -314,7 +316,7 @@ async function start() {
   // Mapa grande: entra pela esquerda (vindo do mapa anterior); na cidade, perto do portão
   const entrada = cenario && map.entrada ? ((t) => cenario.livreMaisPerto(t.i, t.j))(cenario.tileDe(map.entrada[0], map.entrada[1])) : map.area ? (map.cidade ? pontoDaArea(map, map.entrada?.[0] ?? 0.82, map.entrada?.[1] ?? 0.5) : pontoDaArea(map, 0.07, 0.5)) : { i: map.largura / 2, j: map.altura / 2 };
   const visualTeste = teste?.get('visual')?.split('_');
-  const lookHeroi = visualTeste ? { ...p.look, sex: visualTeste[0] as 'F' | 'M', hairStyle: Number(visualTeste[1]) } : p.look;
+  const lookHeroi = visualTeste ? { ...p.look, sex: visualTeste[0] as 'F' | 'M', hairStyle: Number(visualTeste[1]) } : { ...p.look, roupa: p.roupa ?? null };
   hero = new Hero(entrada.i, entrada.j, lookHeroi, shadows, entities);
   camX = hero.screenPos.x;
   camY = hero.screenPos.y - 16;
@@ -403,7 +405,7 @@ async function start() {
       void telaDeAparencia(p.look).then((novo) => {
         if (!novo) return;
         p.look = novo;
-        h.setLook(novo);
+        h.setLook({ ...novo, roupa: p.roupa ?? null });
         hud.atualizarRetrato();
         persist();
         hud.log('Aparência atualizada!', 'info');
@@ -434,6 +436,17 @@ async function start() {
         hud.atualizarRetrato();
       },
       log: (msg, cls) => hud.log(msg, cls),
+      palco: () => ({
+        app,
+        esconder: (sim) => {
+          scene.visible = !sim;
+          overlay.visible = !sim;
+          numbers.visible = !sim;
+          ctlZoom.style.display = sim ? 'none' : '';
+          document.body.classList.toggle('em-aventura', sim);
+        },
+      }),
+      voltarCidade: () => viajarPara(CIDADE.id),
     },
     mapas: TODOS,
     minimapa: dadosMini,

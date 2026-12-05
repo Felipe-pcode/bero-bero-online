@@ -11,6 +11,7 @@ import {
   custoRefino, despertar, materiaisDisponiveis, motivoNaoDesperta, motivoNaoRefina, refinar, reparar,
 } from '../core/refino';
 import { renderTalentos } from './talentos';
+import { HABILIDADE } from '../core/talentos';
 import { renderAventuras, type AventurasCtx } from './aventuras';
 import {
   ID_FRAGMENTO,
@@ -44,9 +45,10 @@ import { retratoDoMonstro } from '../render/assets';
 import { retratoDoHeroi } from '../render/heroPack';
 import { iconesDaBarra, imagensUi, uic } from './skin';
 import { BarraAtalhos } from './atalhos';
+import { Rng } from '../core/rng';
+import { renderComunidade, respostaDe, type Jogador } from './comunidade';
 import { gravar, ler } from '../game/armazem';
 import type { ResumoOffline } from '../core/offline';
-import type { Rng } from '../core/rng';
 import type { MapDef, NpcDef } from '../render/ground';
 import type { Look } from '../core/types';
 import { MAPAS_POR_REGIAO, REGIOES, regiaoDoMapa } from '../game/maps';
@@ -116,7 +118,7 @@ export interface DadosMinimapa {
   npcs: Ponto[];
 }
 
-type Panel = 'atributos' | 'mochila' | 'loja' | 'mapa' | 'emotes' | 'opcoes' | 'forja' | 'talentos' | 'aventuras' | null;
+type Panel = 'atributos' | 'mochila' | 'loja' | 'mapa' | 'emotes' | 'comunidade' | 'opcoes' | 'forja' | 'talentos' | 'aventuras' | null;
 
 /** Botões da barra de baixo: painel, ícone provisório (emoji) e dica. */
 const DOCK: [Exclude<Panel, null> | 'sentar', string, string][] = [
@@ -125,7 +127,6 @@ const DOCK: [Exclude<Panel, null> | 'sentar', string, string][] = [
   ['talentos', '🌀', 'Talentos e classe'],
   ['aventuras', '🏰', 'Masmorra, Torre e Mítica+'],
   ['mapa', '🗺️', 'Mapa'],
-  ['emotes', '😊', 'Emotes'],
   ['sentar', '💤', 'Sentar'],
   ['opcoes', '⚙️', 'Opções'],
 ];
@@ -140,15 +141,16 @@ const FILTROS_MOCHILA: [FiltroMochila, string][] = [
   ['materiais', 'Materiais'],
 ];
 
-export type Canal = 'geral' | 'exp' | 'grupo' | 'guild' | 'mercado';
-const CANAIS: Canal[] = ['geral', 'exp', 'grupo', 'guild', 'mercado'];
-const NOME_CANAL: Record<Canal, string> = { geral: 'Geral', exp: 'Exp', grupo: 'Grupo', guild: 'Guild', mercado: 'Mercado' };
+export type Canal = 'geral' | 'exp' | 'grupo' | 'guild' | 'mercado' | 'privado';
+const CANAIS: Canal[] = ['geral', 'exp', 'grupo', 'guild', 'mercado', 'privado'];
+const NOME_CANAL: Record<Canal, string> = { geral: 'Geral', exp: 'Exp', grupo: 'Grupo', guild: 'Guild', mercado: 'Mercado', privado: 'Privado' };
 const AVISO_CANAL: Record<Canal, string> = {
   geral: '',
   exp: '',
   grupo: 'Você ainda não está em um grupo. Os grupos chegam com as dungeons (Etapa 6).',
   guild: 'Você ainda não está em uma guild. As guilds chegam quando o jogo tiver servidor.',
   mercado: 'O mercado entre jogadores chega quando o jogo tiver servidor.',
+  privado: 'Abra a Comunidade (botão 👥, ao lado do chat) e toque em "Conversar" para falar com alguém.',
 };
 
 /** Nome e formato de cada bônus de item, na ordem em que aparecem. */
@@ -236,6 +238,11 @@ export class Hud {
   private el: Record<string, HTMLElement> = {};
 
   constructor(private ctx: HudCtx) {
+    if (ctx.aventuras)
+      ctx.aventuras.barra = (usar, rec) => {
+        this.habilidadeNaAventura = usar;
+        this.recargasNaAventura = rec;
+      };
     this.root = document.getElementById('hud')!;
     this.root.innerHTML = `
       <div class="panel status">
@@ -266,6 +273,10 @@ export class Hud {
         <div class="msgs"></div>
         <form class="enviar"><input maxlength="80" placeholder="Escreva no chat…" aria-label="Mensagem"><button>Enviar</button></form>
       </div>
+      <div class="panel barra interacoes"><div class="dock dock-v">
+        <button data-p="comunidade" data-dica="Comunidade: amigos e conversa privada" aria-label="Comunidade"><span class="dk-ic" data-ui="btn_comunidade">👥</span></button>
+        <button data-p="emotes" data-dica="Emotes" aria-label="Emotes"><span class="dk-ic" data-ui="btn_emotes">😊</span></button>
+      </div></div>
       <div class="panel barra barra-atalhos">
       <div class="auto-grupo${ctx.mapas.find((m) => m.id === ctx.mapaAtual)?.cidade ? ' hidden' : ''}">
         <button class="auto-at" data-dica="Auto-ataque (liga/desliga)" aria-label="Ligar ou desligar o auto-ataque"><span>${uic('ic_auto', '⚔️')}</span><b>AUTO</b></button>
@@ -331,6 +342,10 @@ export class Hud {
         else if (id.startsWith('emote:')) ctx.onEmote(id.slice(6) as EmoteId);
       },
       mudou: () => ctx.onChange(),
+      usarHabilidade: (id) => {
+        if (this.habilidadeNaAventura?.(id)) return;
+        this.ctx.farm.fila = id;
+      },
       imagemUi: (n) => imagensUi.get(n),
     });
     this.root.querySelector('.atalhos-lugar')!.replaceWith(this.barra.el);
@@ -352,8 +367,12 @@ export class Hud {
         const bw = atalhos.offsetWidth;
         const menuEsq = rm.left - 10;
         // Tela média: o chat fica um pouco mais estreito para a barra caber embaixo
-        this.el.chat.style.maxWidth = Math.max(240, Math.round(menuEsq - bw - 20)) + 'px';
-        const chatDir = this.el.chat.getBoundingClientRect().right + 10;
+        this.el.chat.style.maxWidth = Math.max(240, Math.round(menuEsq - bw - 80)) + 'px';
+        const rc = this.el.chat.getBoundingClientRect();
+        const inter = this.root.querySelector<HTMLElement>('.interacoes')!;
+        inter.style.left = `${Math.round(rc.right + 6)}px`;
+        inter.style.bottom = `${Math.round(H - rc.bottom)}px`;
+        const chatDir = rc.right + 6 + inter.offsetWidth + 10;
         const x = Math.min(Math.max(W / 2 - bw / 2, chatDir), menuEsq - bw);
         if (x >= chatDir) {
           atalhos.style.left = `${Math.round(x)}px`;
@@ -600,7 +619,10 @@ export class Hud {
   // ------------------------------------------------------------ Chat
 
   private canal: Canal = 'exp';
-  private mensagens: Record<Canal, { msg: string; cls: string }[]> = { geral: [], exp: [], grupo: [], guild: [], mercado: [] };
+  private mensagens: Record<Canal, { msg: string; cls: string }[]> = { geral: [], exp: [], grupo: [], guild: [], mercado: [], privado: [] };
+  /** Com quem é a conversa da aba Privado. */
+  private conversaCom: Jogador | null = null;
+  private rngChat = new Rng(Date.now() & 0xffff);
 
   private ligarChat(): void {
     const chat = this.el.chat;
@@ -623,13 +645,17 @@ export class Hud {
       // Na aba Exp não se conversa: a mensagem vai para a Geral
       const c: Canal = this.canal === 'exp' ? 'geral' : this.canal;
       if (c === 'geral') this.chat('geral', `${this.ctx.personagem.nome}: ${t}`, 'eu');
-      else this.chat(c, AVISO_CANAL[c], 'info');
+      else if (c === 'privado' && this.conversaCom) {
+        const j = this.conversaCom;
+        this.chat('privado', `[Para ${j.nome}] ${t}`, 'eu');
+        window.setTimeout(() => this.chat('privado', `[${j.nome}] ${respostaDe(j, this.rngChat)}`, 'privado'), 1200 + Math.random() * 2500);
+      } else this.chat(c, AVISO_CANAL[c], 'info');
       if (this.canal !== c) {
         this.canal = c;
         this.desenharChat();
       }
     });
-    for (const c of ['grupo', 'guild', 'mercado'] as Canal[]) this.mensagens[c].push({ msg: AVISO_CANAL[c], cls: 'info' });
+    for (const c of ['grupo', 'guild', 'mercado', 'privado'] as Canal[]) this.mensagens[c].push({ msg: AVISO_CANAL[c], cls: 'info' });
     this.desenharChat();
   }
 
@@ -749,6 +775,12 @@ export class Hud {
     const p = this.ctx.personagem;
     const f = this.ctx.farm;
     const s = statusDoJogador(p);
+    this.barra.recargas((id) => {
+      const h = HABILIDADE[id];
+      if (!h) return null;
+      const r = this.recargasNaAventura?.() ?? f.recargas ?? {};
+      return { falta: r[id] ?? 0, total: h.recarga * (1 - s.reducaoRecarga) };
+    });
     this.el.nome.textContent = p.nome;
     this.el.nv.textContent = `Nv. ${p.nivel} · Talento ${p.nivelTalento}`;
     this.setBar(this.el.hp, f.hp / s.hpMax, `Vida ${fmt(f.hp)} / ${fmt(s.hpMax)}`);
@@ -822,6 +854,7 @@ export class Hud {
     if (this.open !== 'mapa') this.mapaVisto = null;
     if (this.open === 'atributos') this.renderAtributos();
     if (this.open === 'emotes') this.renderEmotes();
+    if (this.open === 'comunidade') this.renderComunidade();
     if (this.open === 'opcoes') this.renderOpcoes();
     if (this.open === 'mochila') this.renderMochila();
     if (this.open === 'loja') this.renderLoja();
@@ -953,6 +986,27 @@ export class Hud {
       `<p class="help">Sem classe, o ataque básico usa o maior entre ataque físico e mágico.</p>`;
   }
 
+  // ------------------------------------------------------------ Comunidade
+
+  private renderComunidade(): void {
+    renderComunidade({
+      p: this.ctx.personagem,
+      sheet: this.el.sheet,
+      header: (t) => this.sheetHeader(t),
+      bindClose: () => this.bindClose(),
+      mudou: () => this.ctx.onChange(),
+      log: (m, c) => this.log(m, c),
+      conversar: (j) => {
+        this.conversaCom = j;
+        this.canal = 'privado';
+        this.el.chat.classList.remove('mini');
+        this.chat('privado', `Conversa com ${j.nome} (Nv. ${j.nivel}, ${j.classe}).`, 'info');
+        this.desenharChat();
+        this.el.chat.querySelector<HTMLInputElement>('form input')?.focus();
+      },
+    });
+  }
+
   // ------------------------------------------------------------ Emotes
 
   private renderEmotes(): void {
@@ -1023,6 +1077,9 @@ export class Hud {
   // ------------------------------------------------------------ Barra de atalhos
 
   private barra!: BarraAtalhos;
+  /** Numa aventura (masmorra, torre): a barra usa a habilidade lá, não no farm. */
+  habilidadeNaAventura: ((id: string) => boolean) | null = null;
+  recargasNaAventura: (() => Record<string, number>) | null = null;
 
   // ------------------------------------------------------------ Auto-ataque
 
@@ -1237,7 +1294,7 @@ export class Hud {
       ${motivo ? `<p class="aviso">${motivo}</p>` : ''}
       <div class="acoes">
         ${vestido ? `<button class="acao btn-verde tirar">Tirar</button>` : `<button class="acao btn-verde equipar" ${motivo ? 'disabled' : ''}>Equipar</button>${this.botaoVender(it)}`}
-        <button class="acao forjar">${uic('ic_forja', '🔨')} Forja</button>
+        ${this.ctx.personagem.vip ? `<button class="acao forjar">${uic('ic_forja', '🔨')} Forja</button>` : ''}
         <button class="acao travar">${it.travado ? `${uic('cadeado_aberto', '🔓')} Destravar` : `${uic('cadeado_fechado', '🔒')} Travar`}</button>
       </div></div>`;
   }

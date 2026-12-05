@@ -261,6 +261,18 @@ export class Effects {
     });
   }
 
+  /** Camada dos efeitos no mundo (para as animações das habilidades). */
+  get camada(): Container {
+    return this.worldFxLayer;
+  }
+
+  /** Anima um nó por "life" segundos (p vai de 0 a 1); some no fim. */
+  animar(node: Container, life: number, tick: (p: number, node: Container) => void, noChao = false): void {
+    (noChao ? this.groundLayer : this.worldFxLayer).addChild(node);
+    tick(0, node);
+    this.timed.push({ node, t: 0, life, tick });
+  }
+
   update(dt: number): void {
     for (let k = this.floats.length - 1; k >= 0; k--) {
       const f = this.floats[k];

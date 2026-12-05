@@ -14,6 +14,8 @@ export interface Look {
   eyeColor: string;
   skin: string;
   outfit: string; // cor da roupa (no jogo virá da classe)
+  /** Roupa da classe vestida (id da classe; arte em assets/classes). */
+  roupa?: string | null;
 }
 
 /** Um espaço da barra de atalhos: poção, equipamento (troca rápida), ação ou habilidade. */
@@ -52,6 +54,14 @@ export interface Personagem {
   teclasAtalho?: string[];
   /** Linhas visíveis da barra de atalhos (1 ou 2, com 6 espaços cada). */
   linhasAtalho?: number;
+  /** Habilidades que já foram colocadas na barra uma vez (não voltam se o jogador tirar). */
+  habNaBarra?: string[];
+  /** Amigos (Comunidade). */
+  amigos?: { nome: string; nivel: number; classe: string }[];
+  /** VIP (futuro): libera a forja de qualquer lugar, entre outras coisas. */
+  vip?: boolean;
+  /** Habilidades que só são usadas quando o jogador aperta (não no automático). */
+  habManual?: string[];
   // ---- Etapa 4: talentos e classes
   /** Nós da roda de talentos aprendidos (o centro não conta). */
   talentos?: string[];
@@ -80,6 +90,8 @@ export interface Personagem {
     mostrarBarras: boolean;
     /** Auto-ataque: o personagem caça sozinho. Desligado, só luta com quem você clicar. */
     autoAtaque?: boolean;
+    /** Torre sem Fim: sobe sozinho para o próximo andar depois de vencer. */
+    torreAuto?: boolean;
     /** Por mapa: monstros que o auto-ataque deixa em paz (id do mapa → ids dos monstros). */
     naoAtacar?: Record<string, string[]>;
   };

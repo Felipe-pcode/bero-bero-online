@@ -229,6 +229,7 @@ const PEGAS: Record<string, { golpe: [number, number][]; arco: [number, number][
 const pack = new Map<string, Entrada>();
 
 export function carregarImagem(url: string): Promise<HTMLImageElement | null> {
+  if (!url) return Promise.resolve(null);
   return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => resolve(img);
@@ -250,106 +251,114 @@ export async function carregarPacoteHeroi(): Promise<void> {
     for (let estilo = 0; estilo < 6; estilo++) {
       const nome = `${sexo}_${estilo}`;
       tarefas.push(
-        (async () => {
-          const pe = await carregarImagem(`${PASTA}${nome}.png`);
-          if (!pe) return;
-          const sentado = await carregarImagem(`${PASTA}${nome}_sentado.png`);
-          const poses: HTMLCanvasElement[] = [];
-          // Caminhada numa imagem só: 4 poses lado a lado (<nome>_andar.png)
-          const tiraImg = await carregarImagem(`${PASTA}${nome}_andar.png`);
-          const limpaA = tiraImg ? limparComAncoras(tiraImg, `${nome}_andar.png`) : null;
-          const tira = limpaA?.c ?? tiraImg;
-          if (tira) {
-            const w = Math.floor(tira.width / 4);
-            for (let n = 0; n < 4; n++) {
-              const c = document.createElement('canvas');
-              c.width = w;
-              c.height = tira.height;
-              c.getContext('2d')!.drawImage(tira, n * w, 0, w, tira.height, 0, 0, w, tira.height);
-              poses.push(tirarFundoERecortar(c));
-            }
-          }
-          const marcasAndar = poses.map((r, k) => (limpaA ? maosNoRecorte(limpaA.maos[k], r) : acharMarcas(r)));
-          // …ou uma imagem por pose (<nome>_andar_1.png … _andar_4.png)
-          for (let n = 1; n <= 4 && !tira; n++) {
-            const q = await carregarImagem(`${PASTA}${nome}_andar_${n}.png`);
-            if (!q) break;
-            poses.push(tirarFundoERecortar(q));
-          }
-          // Todas as poses na MESMA escala (um pé levantado não pode fazer a figura crescer)
-          const hMax = Math.max(1, ...poses.map((r) => r.height));
-          const andar = poses.map((r) => reduzir(r, Math.round((ALTURA * r.height) / hMax), ART_H, FEET_Y + 1));
-          const maosAndar = poses.map((r, k) => maosReduzidas(marcasAndar[k] ?? {}, r, Math.round((ALTURA * r.height) / hMax), FEET_Y + 1));
-          const peRecorte = tirarFundoERecortar(pe);
-          // Caminhada de costas (opcional), mesma tira de 4 poses e mesma escala da de frente
-          const tiraCImg = await carregarImagem(`${PASTA}${nome}_costas_andar.png`);
-          const limpaC = tiraCImg ? limparComAncoras(tiraCImg, `${nome}_costas_andar.png`) : null;
-          const tiraC = limpaC?.c ?? tiraCImg;
-          const posesC: HTMLCanvasElement[] = [];
-          if (tiraC) {
-            const w = Math.floor(tiraC.width / 4);
-            for (let n = 0; n < 4; n++) {
-              const c = document.createElement('canvas');
-              c.width = w;
-              c.height = tiraC.height;
-              c.getContext('2d')!.drawImage(tiraC, n * w, 0, w, tiraC.height, 0, 0, w, tiraC.height);
-              posesC.push(tirarFundoERecortar(c));
-            }
-          }
-          const marcasC = posesC.map((r, k) => (limpaC ? maosNoRecorte(limpaC.maos[k], r) : acharMarcas(r)));
-          const hMaxC = Math.max(1, ...posesC.map((r) => r.height));
-          const costas = posesC.map((r) => reduzir(r, Math.round((ALTURA * r.height) / hMaxC), ART_H, FEET_Y + 1));
-          const maosCostas = posesC.map((r, k) => maosReduzidas(marcasC[k], r, Math.round((ALTURA * r.height) / hMaxC), FEET_Y + 1));
-          const marcasPe = acharMarcas(peRecorte);
-          const e: Entrada = {
-            pe: reduzir(peRecorte, ALTURA, ART_H, FEET_Y + 1),
-            sentado: sentado ? prepararImagem(sentado, 0.72) : undefined,
-            andar,
-            costas,
-            maosAndar,
-            maosCostas,
-            maosPe: maosReduzidas(marcasPe, peRecorte, ALTURA, FEET_Y + 1),
-          };
-          const mapa = mapaDe(peRecorte, pe.width);
-          e.mapa = mapa;
-          // Peças opcionais (mesma tela e lugar da figura em pé)
-          const [corpo, braco, caindo, caido, levantando] = await Promise.all(
-            ['corpo', 'braco', 'caindo', 'caido', 'levantando'].map((p) => carregarImagem(`${PASTA}${nome}_${p}.png`)),
-          );
-          if (corpo && braco) {
-            e.corpo = noPalco(corpo, mapa);
-            const r = tirarFundoERecortar(braco);
-            const pivo = PIVOS[nome] ?? pivosAutomaticos(r);
-            const o = r.origem ?? { x: 0, y: 0 };
-            const img = reduzir(r, Math.max(2, Math.round(r.height * mapa.s)));
-            e.braco = {
-              img,
-              ancora: { x: (2 + (pivo.ombroBraco.x - o.x) * mapa.s) / img.width, y: ((pivo.ombroBraco.y - o.y) * mapa.s) / img.height },
-              ombro: { x: (pivo.ombroCorpo.x - mapa.cx) * mapa.s, y: (pivo.ombroCorpo.y - mapa.chao) * mapa.s },
-              pega: { x: (pivo.pega.x - pivo.ombroBraco.x) * mapa.s, y: (pivo.pega.y - pivo.ombroBraco.y) * mapa.s },
-              incl: Math.atan2(pivo.pega.x - pivo.ombroBraco.x, pivo.pega.y - pivo.ombroBraco.y),
-            };
-          }
-          if (caindo && caido && levantando)
-            e.queda = { caindo: noPalco(caindo, mapa), caido: noPalco(caido, mapa), levantando: noPalco(levantando, mapa) };
-          // Parado de costas e poses de ataque com o punho vazio (opcionais)
-          const nomesPose = ['costas', 'golpe1', 'golpe2', 'golpe3', 'arco1', 'arco2'];
-          const [costasP, g1, g2, g3, a1, a2] = await Promise.all(nomesPose.map((p) => carregarImagem(`${PASTA}${nome}_${p}.png`)));
-          if (costasP) {
-            const maos: Maos = {};
-            const limpaP = limparComAncoras(costasP, `${nome}_costas.png`);
-            e.costasParado = noPalco(limpaP?.c ?? costasP, mapa, maos, limpaP?.maos[0]);
-            e.maosCostasParado = maos;
-          }
-          const pg = PEGAS[nome];
-          const pega = (p: [number, number]) => ({ x: (p[0] - mapa.cx) * mapa.s, y: (p[1] - mapa.chao) * mapa.s });
-          if (g1 && g2 && g3 && pg) e.golpe = [g1, g2, g3].map((img, k) => ({ img: noPalco(img, mapa), pega: pega(pg.golpe[k]) }));
-          if (a1 && a2 && pg) e.arco = [a1, a2].map((img, k) => ({ img: noPalco(img, mapa), pega: pega(pg.arco[k]) }));
-          pack.set(nome, e);
-        })(),
+        montarEntrada(nome, (pose) => `${PASTA}${nome}${pose ? '_' + pose : ''}.png`).then((e) => {
+          if (e) pack.set(nome, e);
+        }),
       );
     }
   await Promise.all(tarefas);
+}
+
+/**
+ * Monta um personagem a partir dos arquivos. "arq(pose)" diz o arquivo de cada
+ * pose ('' = em pé); devolve '' para pose que não existe (não busca nada).
+ */
+async function montarEntrada(nome: string, arq: (pose: string) => string): Promise<Entrada | null> {
+  const pe = await carregarImagem(arq(''));
+  if (!pe) return null;
+  const sentado = await carregarImagem(arq('sentado'));
+  const poses: HTMLCanvasElement[] = [];
+  // Caminhada numa imagem só: 4 poses lado a lado (<nome>_andar.png)
+  const tiraImg = await carregarImagem(arq('andar'));
+  const limpaA = tiraImg ? limparComAncoras(tiraImg, `${nome}_andar.png`) : null;
+  const tira = limpaA?.c ?? tiraImg;
+  if (tira) {
+    const w = Math.floor(tira.width / 4);
+    for (let n = 0; n < 4; n++) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = tira.height;
+      c.getContext('2d')!.drawImage(tira, n * w, 0, w, tira.height, 0, 0, w, tira.height);
+      poses.push(tirarFundoERecortar(c));
+    }
+  }
+  const marcasAndar = poses.map((r, k) => (limpaA ? maosNoRecorte(limpaA.maos[k], r) : acharMarcas(r)));
+  // …ou uma imagem por pose (<nome>_andar_1.png … _andar_4.png)
+  for (let n = 1; n <= 4 && !tira; n++) {
+    const q = await carregarImagem(arq(`andar_${n}`));
+    if (!q) break;
+    poses.push(tirarFundoERecortar(q));
+  }
+  // Todas as poses na MESMA escala (um pé levantado não pode fazer a figura crescer)
+  const hMax = Math.max(1, ...poses.map((r) => r.height));
+  const andar = poses.map((r) => reduzir(r, Math.round((ALTURA * r.height) / hMax), ART_H, FEET_Y + 1));
+  const maosAndar = poses.map((r, k) => maosReduzidas(marcasAndar[k] ?? {}, r, Math.round((ALTURA * r.height) / hMax), FEET_Y + 1));
+  const peRecorte = tirarFundoERecortar(pe);
+  // Caminhada de costas (opcional), mesma tira de 4 poses e mesma escala da de frente
+  const tiraCImg = await carregarImagem(arq('costas_andar'));
+  const limpaC = tiraCImg ? limparComAncoras(tiraCImg, `${nome}_costas_andar.png`) : null;
+  const tiraC = limpaC?.c ?? tiraCImg;
+  const posesC: HTMLCanvasElement[] = [];
+  if (tiraC) {
+    const w = Math.floor(tiraC.width / 4);
+    for (let n = 0; n < 4; n++) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = tiraC.height;
+      c.getContext('2d')!.drawImage(tiraC, n * w, 0, w, tiraC.height, 0, 0, w, tiraC.height);
+      posesC.push(tirarFundoERecortar(c));
+    }
+  }
+  const marcasC = posesC.map((r, k) => (limpaC ? maosNoRecorte(limpaC.maos[k], r) : acharMarcas(r)));
+  const hMaxC = Math.max(1, ...posesC.map((r) => r.height));
+  const costas = posesC.map((r) => reduzir(r, Math.round((ALTURA * r.height) / hMaxC), ART_H, FEET_Y + 1));
+  const maosCostas = posesC.map((r, k) => maosReduzidas(marcasC[k], r, Math.round((ALTURA * r.height) / hMaxC), FEET_Y + 1));
+  const marcasPe = acharMarcas(peRecorte);
+  const e: Entrada = {
+    pe: reduzir(peRecorte, ALTURA, ART_H, FEET_Y + 1),
+    sentado: sentado ? prepararImagem(sentado, 0.72) : undefined,
+    andar,
+    costas,
+    maosAndar,
+    maosCostas,
+    maosPe: maosReduzidas(marcasPe, peRecorte, ALTURA, FEET_Y + 1),
+  };
+  const mapa = mapaDe(peRecorte, pe.width);
+  e.mapa = mapa;
+  // Peças opcionais (mesma tela e lugar da figura em pé)
+  const [corpo, braco, caindo, caido, levantando] = await Promise.all(
+    ['corpo', 'braco', 'caindo', 'caido', 'levantando'].map((p) => carregarImagem(arq(p))),
+  );
+  if (corpo && braco) {
+    e.corpo = noPalco(corpo, mapa);
+    const r = tirarFundoERecortar(braco);
+    const pivo = PIVOS[nome] ?? pivosAutomaticos(r);
+    const o = r.origem ?? { x: 0, y: 0 };
+    const img = reduzir(r, Math.max(2, Math.round(r.height * mapa.s)));
+    e.braco = {
+      img,
+      ancora: { x: (2 + (pivo.ombroBraco.x - o.x) * mapa.s) / img.width, y: ((pivo.ombroBraco.y - o.y) * mapa.s) / img.height },
+      ombro: { x: (pivo.ombroCorpo.x - mapa.cx) * mapa.s, y: (pivo.ombroCorpo.y - mapa.chao) * mapa.s },
+      pega: { x: (pivo.pega.x - pivo.ombroBraco.x) * mapa.s, y: (pivo.pega.y - pivo.ombroBraco.y) * mapa.s },
+      incl: Math.atan2(pivo.pega.x - pivo.ombroBraco.x, pivo.pega.y - pivo.ombroBraco.y),
+    };
+  }
+  if (caindo && caido && levantando)
+    e.queda = { caindo: noPalco(caindo, mapa), caido: noPalco(caido, mapa), levantando: noPalco(levantando, mapa) };
+  // Parado de costas e poses de ataque com o punho vazio (opcionais)
+  const nomesPose = ['costas', 'golpe1', 'golpe2', 'golpe3', 'arco1', 'arco2'];
+  const [costasP, g1, g2, g3, a1, a2] = await Promise.all(nomesPose.map((p) => carregarImagem(arq(p))));
+  if (costasP) {
+    const maos: Maos = {};
+    const limpaP = limparComAncoras(costasP, `${nome}_costas.png`);
+    e.costasParado = noPalco(limpaP?.c ?? costasP, mapa, maos, limpaP?.maos[0]);
+    e.maosCostasParado = maos;
+  }
+  const pg = PEGAS[nome];
+  const pega = (p: [number, number]) => ({ x: (p[0] - mapa.cx) * mapa.s, y: (p[1] - mapa.chao) * mapa.s });
+  if (g1 && g2 && g3 && pg) e.golpe = [g1, g2, g3].map((img, k) => ({ img: noPalco(img, mapa), pega: pega(pg.golpe[k]) }));
+  if (a1 && a2 && pg) e.arco = [a1, a2].map((img, k) => ({ img: noPalco(img, mapa), pega: pega(pg.arco[k]) }));
+  return e;
 }
 
 type Pivos = { ombroCorpo: { x: number; y: number }; ombroBraco: { x: number; y: number }; pega: { x: number; y: number } };
@@ -714,6 +723,158 @@ export function pintarCabelo(base: HTMLCanvasElement, cor: string): HTMLCanvasEl
   return out;
 }
 
+// ------------------------------------------------------------------ roupa da classe
+
+/**
+ * ROUPA DA CLASSE (public/assets/classes/<classe>_<pose>.png): a roupa vem
+ * desenhada no boneco M_0 (frente, andar, costas, costas_andar, corpo, braco).
+ * O jogo troca a cabeça do boneco pela do personagem: o cabelo e o rosto
+ * continuam os dele, o corpo passa a ser o da roupa.
+ */
+const POSES_ROUPA = ['andar', 'costas', 'costas_andar', 'corpo', 'braco'];
+const ROUPAS = new Map<string, Promise<Entrada | null>>();
+const ROUPA_PRONTA = new Map<string, Entrada | null>();
+
+/** Carrega a roupa da classe (uma vez). Resolve true se ela existir. */
+export function carregarRoupa(classe: string): Promise<boolean> {
+  let p = ROUPAS.get(classe);
+  if (!p) {
+    p = montarEntrada(`roupa_${classe}`, (pose) =>
+      pose === '' ? `assets/classes/${classe}_frente.png` : POSES_ROUPA.includes(pose) ? `assets/classes/${classe}_${pose}.png` : '',
+    ).catch(() => null);
+    p.then((e) => ROUPA_PRONTA.set(classe, e));
+    ROUPAS.set(classe, p);
+  }
+  return p.then((e) => !!e);
+}
+
+/** A roupa já foi carregada (com ou sem arte)? */
+export function roupaCarregada(classe: string): boolean {
+  return ROUPA_PRONTA.has(classe);
+}
+
+/** Pixel do cabelo (verde-limão, antes de pintar): mesma regra de pintarCabelo. */
+function ehCabelo(r: number, g: number, b: number): boolean {
+  const [h, s, l] = rgbToHsl(r, g, b);
+  return h >= 48 && h <= 165 && s >= 0.16 && l >= 0.08;
+}
+
+/** Pescoço: a linha mais estreita (sem contar o cabelo) entre o queixo e os ombros. */
+function medirPescoco(c: HTMLCanvasElement): number {
+  const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
+  let topo = -1;
+  let base = c.height - 1;
+  const larg: number[] = [];
+  for (let y = 0; y < c.height; y++) {
+    let a = -1;
+    let b = -1;
+    let qualquer = false;
+    for (let x = 0; x < c.width; x++) {
+      const k = (y * c.width + x) * 4;
+      if (d[k + 3] < 120) continue;
+      qualquer = true;
+      if (ehCabelo(d[k], d[k + 1], d[k + 2])) continue;
+      if (a < 0) a = x;
+      b = x;
+    }
+    if (qualquer && topo < 0) topo = y;
+    if (qualquer) base = y;
+    larg.push(a < 0 ? 0 : b - a + 1);
+  }
+  const H = base - topo;
+  let melhor = topo + Math.round(H * 0.36);
+  let menor = Infinity;
+  for (let y = topo + Math.round(H * 0.26); y <= topo + Math.round(H * 0.46); y++)
+    if (larg[y] > 0 && larg[y] < menor) {
+      menor = larg[y];
+      melhor = y;
+    }
+  return melhor - topo;
+}
+
+
+/**
+ * Junta o corpo da roupa (abaixo do pescoço) com a cabeça do personagem.
+ * De frente, o cabelo comprido fica atrás do corpo; de costas, por cima.
+ */
+function trocarCabeca(roupa: HTMLCanvasElement, pessoa: HTMLCanvasElement, pescR: number, pescP: number, costas: boolean): HTMLCanvasElement {
+  const cabR = medirCabeca(roupa);
+  const cabP = medirCabeca(pessoa);
+  const corteR = cabR.topo + pescR;
+  const corteP = cabP.topo + pescP;
+  // Leva a cabeça do personagem para o lugar da cabeça do boneco
+  const dx = Math.round(cabR.centro - cabP.centro);
+  const dy = corteR - corteP;
+  const out = document.createElement('canvas');
+  out.width = roupa.width;
+  out.height = roupa.height;
+  const ctx = out.getContext('2d', { willReadFrequently: true })!;
+  // Só o cabelo do personagem abaixo do pescoço (cabelo comprido)
+  const so = (fonte: HTMLCanvasElement, y0: number, y1: number, filtro?: (r: number, g: number, b: number) => boolean) => {
+    const c = document.createElement('canvas');
+    c.width = fonte.width;
+    c.height = fonte.height;
+    const cc = c.getContext('2d', { willReadFrequently: true })!;
+    cc.drawImage(fonte, 0, 0);
+    const img = cc.getImageData(0, 0, c.width, c.height);
+    const d = img.data;
+    for (let y = 0; y < c.height; y++)
+      for (let x = 0; x < c.width; x++) {
+        const k = (y * c.width + x) * 4;
+        if (y < y0 || y > y1 || (filtro && !filtro(d[k], d[k + 1], d[k + 2]))) d[k + 3] = 0;
+      }
+    cc.putImageData(img, 0, 0);
+    return c;
+  };
+  const cabeloBaixo = so(pessoa, corteP + 1, pessoa.height, ehCabelo);
+  const corpo = so(roupa, corteR + 1, roupa.height);
+  const cabeca = so(pessoa, 0, corteP);
+  if (!costas) ctx.drawImage(cabeloBaixo, dx, dy);
+  ctx.drawImage(corpo, 0, 0);
+  ctx.drawImage(cabeca, dx, dy);
+  if (costas) ctx.drawImage(cabeloBaixo, dx, dy);
+  return out;
+}
+
+const VESTIDAS = new Map<string, Entrada>();
+
+/** O personagem (entrada "base") com a roupa da classe. null se a roupa não tiver arte (ou ainda não carregou). */
+function vestirRoupa(chave: string, base: Entrada, classe: string): Entrada | null {
+  const r = ROUPA_PRONTA.get(classe);
+  if (!r) {
+    if (!ROUPAS.has(classe)) void carregarRoupa(classe);
+    return null;
+  }
+  const id = `${chave}|${classe}`;
+  const pronta = VESTIDAS.get(id);
+  if (pronta) return pronta;
+  const pescR = medirPescoco(r.pe);
+  const pescP = medirPescoco(base.pe);
+  const frente = (roupa: HTMLCanvasElement, pessoa: HTMLCanvasElement) => trocarCabeca(roupa, pessoa, pescR, pescP, false);
+  const tras = (roupa: HTMLCanvasElement, pessoa: HTMLCanvasElement) => trocarCabeca(roupa, pessoa, pescR, pescP, true);
+  // Cabeça de costas: a da caminhada de costas do personagem (ou a de frente, se não tiver)
+  const pessoaCostas = base.costasParado ?? base.costas[0] ?? base.pe;
+  const pe = frente(r.pe, base.pe);
+  const e: Entrada = {
+    pe,
+    mapa: r.mapa,
+    andar: r.andar.length ? r.andar.map((q, k) => frente(q, base.andar[k] ?? base.pe)) : [],
+    costas: r.costas.map((q, k) => tras(q, base.costas[k] ?? pessoaCostas)),
+    costasParado: r.costasParado ? tras(r.costasParado, pessoaCostas) : undefined,
+    maosAndar: r.maosAndar,
+    maosCostas: r.maosCostas,
+    maosCostasParado: r.maosCostasParado,
+    maosPe: r.maosPe,
+    // Sem arte da roupa sentada/caindo: a figura de pé achatada e as quedas do personagem
+    sentado: undefined,
+    queda: base.queda,
+    corpo: r.corpo && r.braco ? frente(r.corpo, base.corpo ?? base.pe) : undefined,
+    braco: r.corpo && r.braco ? r.braco : undefined,
+  };
+  VESTIDAS.set(id, e);
+  return e;
+}
+
 // ------------------------------------------------------------------ quadros
 
 function deslocado(base: HTMLCanvasElement, dy: number): HTMLCanvasElement {
@@ -762,8 +923,9 @@ export interface QuadrosHeroi {
 
 /** Quadros a partir das imagens. null se não houver imagem para esse sexo + penteado. */
 export function quadrosDaImagem(look: Look): QuadrosHeroi | null {
-  const e = pack.get(`${look.sex}_${look.hairStyle}`);
-  if (!e) return null;
+  const base = pack.get(`${look.sex}_${look.hairStyle}`);
+  if (!base) return null;
+  const e = (look.roupa && vestirRoupa(`${look.sex}_${look.hairStyle}`, base, look.roupa)) || base;
   const pe = pintarCabelo(e.pe, look.hairColor);
   const sentado = e.sentado ? pintarCabelo(e.sentado, look.hairColor) : sentadoFalso(pe);
   const cor = (c: HTMLCanvasElement) => pintarCabelo(c, look.hairColor);

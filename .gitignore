@@ -5,3 +5,5 @@ dist/
 # Configuração local do Claude
 .claude/
 ARTE-PARTE-10/
+ARTE-PARTE-11/
+ARTE-PARTE-*.zip

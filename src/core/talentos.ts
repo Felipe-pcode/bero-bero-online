@@ -197,6 +197,7 @@ export function aprender(p: Personagem, id: string): string | null {
   (p.talentos ??= []).push(id);
   p.pontosTalento--;
   atualizarRoupas(p);
+  sincronizarAtalhos(p);
   return null;
 }
 
@@ -226,6 +227,7 @@ export function removerComPena(p: Personagem, id: string): string | null {
   p.talentos = (p.talentos ?? []).filter((x) => x !== id);
   p.pontosTalento++;
   limparAscensao(p);
+  sincronizarAtalhos(p);
   return null;
 }
 
@@ -243,6 +245,7 @@ export function resetarTalentos(p: Personagem): string | null {
   p.pontosTalento += (p.talentos ?? []).length;
   p.talentos = [];
   p.ascensao = [];
+  sincronizarAtalhos(p);
   return null;
 }
 
@@ -322,6 +325,27 @@ export function habilidadesDe(p: Personagem): Habilidade[] {
     .filter((h): h is string => !!h)
     .map((h) => HABILIDADE[h])
     .slice(0, RG.maxHabilidadesAtivas);
+}
+
+/**
+ * Habilidades na barra de atalhos: cada habilidade ativa NOVA entra sozinha no
+ * primeiro espaço vazio (uma vez só: se o jogador tirar, ela não volta); a que
+ * o jogador perdeu (reset, pena) sai da barra.
+ */
+export function sincronizarAtalhos(p: Personagem): void {
+  if (!p.atalhos) return;
+  const tem = habilidadesDe(p).map((h) => h.id);
+  p.atalhos = p.atalhos.map((a) => (a?.tipo === 'habilidade' && !tem.includes(a.id) ? null : a));
+  p.habNaBarra = (p.habNaBarra ?? []).filter((id) => tem.includes(id));
+  for (const id of tem) {
+    if (p.habNaBarra.includes(id)) continue;
+    p.habNaBarra.push(id);
+    if (p.atalhos.some((a) => a?.tipo === 'habilidade' && a.id === id)) continue;
+    const k = p.atalhos.findIndex((a) => !a);
+    if (k < 0) continue;
+    p.atalhos[k] = { tipo: 'habilidade', id };
+    if (k >= 6) p.linhasAtalho = 2;
+  }
 }
 
 /** Classe reconhecida libera a roupa dela (fica para sempre). */

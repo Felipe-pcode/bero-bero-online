@@ -6,7 +6,8 @@
  *  - poção (ou outro consumível): usa na hora
  *  - equipamento: veste na hora (troca rápida de arma, escudo...)
  *  - ação: sentar, abrir um painel, mandar um emote
- *  - habilidade: chega junto com as classes
+ *  - habilidade: entra sozinha quando é aprendida nos Talentos; ela é usada
+ *    sozinha na luta quando fica pronta, ou só quando o jogador aperta (manual)
  *
  * Para mudar: clique com o botão direito num espaço (ou clique num espaço
  * vazio), ou vá em Opções → Barra de atalhos (lá também dá para trocar a tecla).
@@ -16,6 +17,7 @@ import { uic } from './skin';
 import type { Atalho, ItemInst, Personagem } from '../core/types';
 import { EMOTES, imagemDoEmote } from '../render/emotes';
 import { icone } from './icones';
+import { HABILIDADE, habilidadesDe } from '../core/talentos';
 
 /** Ações que cabem na barra: id, ícone (emoji ou imagem da barra), nome. */
 export const ACOES: { id: string; ic: string; ui?: string; nome: string }[] = [
@@ -41,6 +43,8 @@ export interface AtalhosCtx {
   acao: (id: string) => void;
   /** Algo mudou (para salvar). */
   mudou: () => void;
+  /** Pede para usar a habilidade agora (sai no próximo golpe, se estiver pronta). */
+  usarHabilidade: (id: string) => void;
   /** Imagem pronta de um botão da barra (btn_mochila...), se existir. */
   imagemUi: (nome: string) => string | undefined;
 }
@@ -105,6 +109,23 @@ export class BarraAtalhos {
     if (a.tipo === 'item') this.ctx.usarItem(a.id);
     else if (a.tipo === 'equip') this.ctx.equipar(a.uid);
     else if (a.tipo === 'acao') this.ctx.acao(a.id);
+    else if (a.tipo === 'habilidade') this.ctx.usarHabilidade(a.id);
+  }
+
+  /**
+   * Recarga das habilidades na barra (chamado várias vezes por segundo):
+   * "falta" = segundos que faltam, "total" = recarga cheia. Só mexe no
+   * sombreado, sem redesenhar a barra.
+   */
+  recargas(falta: (id: string) => { falta: number; total: number } | null): void {
+    this.grade.querySelectorAll<HTMLElement>('[data-hab]').forEach((b) => {
+      const r = falta(b.dataset.hab!);
+      const f = r && r.falta > 0 ? Math.min(1, r.falta / r.total) : 0;
+      b.style.setProperty('--cd', String(f));
+      const t = b.querySelector<HTMLElement>('.at-cd-t');
+      if (t) t.textContent = r && r.falta > 0.05 ? (r.falta >= 10 ? String(Math.ceil(r.falta)) : r.falta.toFixed(1)) : '';
+      b.classList.toggle('pronta', !f);
+    });
   }
 
   /** Item de verdade do atalho de equipamento (na mochila ou vestido). */
@@ -117,7 +138,7 @@ export class BarraAtalhos {
   }
 
   /** Ícone, nome e número (quantidade) de um atalho. */
-  private visual(a: Atalho | null): { ic: string; nome: string; n?: number; apagado?: boolean; vestido?: boolean } {
+  private visual(a: Atalho | null): { ic: string; nome: string; n?: number; apagado?: boolean; vestido?: boolean; hab?: string; manual?: boolean } {
     if (!a) return { ic: '', nome: 'Vazio: clique para escolher' };
     if (a.tipo === 'item') {
       const d = ITENS[a.id];
@@ -137,7 +158,10 @@ export class BarraAtalhos {
       const img = em ? imagemDoEmote(em) : ac.ui ? this.ctx.imagemUi(ac.ui) : undefined;
       return { ic: img ? `<img class="icn" src="${img}" alt="" onerror="this.replaceWith('${ac.ic}')">` : ac.ic, nome: ac.nome };
     }
-    return { ic: uic('ic_habilidade', '✨'), nome: 'Habilidade' };
+    const h = HABILIDADE[a.id];
+    if (!h) return { ic: uic('ic_habilidade', '✨'), nome: 'Habilidade' };
+    const manual = (this.ctx.p.habManual ?? []).includes(h.id);
+    return { ic: uic(`hab_${h.id}`, '✨'), nome: `${h.nome} (recarga ${h.recarga} s)${manual ? ' — manual: só quando você aperta' : ' — usada sozinha na luta'}`, hab: h.id, manual };
   }
 
   /** Redesenha só se algo mudou (chamado várias vezes por segundo). */
@@ -155,8 +179,8 @@ export class BarraAtalhos {
     this.grade.innerHTML = vis
       .map(
         (v, k) =>
-          `<button class="atalho${v.apagado ? ' apagado' : ''}${v.vestido ? ' vestido' : ''}${p.atalhos![k] ? '' : ' vazio'}" data-k="${k}" data-dica="${v.nome.replace(/"/g, '')}" aria-label="Atalho ${nomeTecla(teclas[k])}: ${v.nome.replace(/"/g, '')}">
-            <span class="at-ic">${v.ic}</span><kbd>${nomeTecla(teclas[k])}</kbd>${v.n !== undefined ? `<b class="at-n">${v.n}</b>` : ''}${v.vestido ? '<em class="at-e">E</em>' : ''}
+          `<button class="atalho${v.apagado ? ' apagado' : ''}${v.vestido ? ' vestido' : ''}${v.hab ? ' hab' : ''}${p.atalhos![k] ? '' : ' vazio'}" data-k="${k}"${v.hab ? ` data-hab="${v.hab}"` : ''} data-dica="${v.nome.replace(/"/g, '')}" aria-label="Atalho ${nomeTecla(teclas[k])}: ${v.nome.replace(/"/g, '')}">
+            <span class="at-ic">${v.ic}</span><kbd>${nomeTecla(teclas[k])}</kbd>${v.n !== undefined ? `<b class="at-n">${v.n}</b>` : ''}${v.vestido ? '<em class="at-e">E</em>' : ''}${v.hab ? `<i class="at-cd"></i><b class="at-cd-t"></b>${v.manual ? '' : '<em class="at-auto">A</em>'}` : ''}
           </button>`,
       )
       .join('');
@@ -171,6 +195,7 @@ export class BarraAtalhos {
     const consumiveis = Object.values(ITENS).filter((d) => d.tipo === 'consumivel' && d.efeito);
     const equips: ItemInst[] = [...Object.values(p.equipado).filter((i): i is ItemInst => !!i), ...p.mochila];
     const opc = (dado: string, ic: string, nome: string, extra = '') => `<button class="op" data-op='${dado}' title="${nome.replace(/"/g, '')}"><span class="at-ic">${ic}</span><small>${nome}</small>${extra}</button>`;
+    const habs = habilidadesDe(p);
     const m = this.ctx.modal;
     m.innerHTML = `
       <div class="modal-card escolha-atalho">
@@ -181,8 +206,9 @@ export class BarraAtalhos {
         <div class="ops">${equips.length ? equips.map((it) => opc(JSON.stringify({ tipo: 'equip', uid: it.uid }), it.identificado ? icone(it.id) : uic('ic_desconhecido', '❓'), nomeItem(it))).join('') : '<p class="help">Nenhum equipamento.</p>'}</div>
         <h3>Ações</h3>
         <div class="ops">${ACOES.map((a) => opc(JSON.stringify({ tipo: 'acao', id: a.id }), this.visual({ tipo: 'acao', id: a.id }).ic, a.nome)).join('')}</div>
-        <h3>Habilidades</h3>
-        <p class="help">As habilidades da sua classe entram aqui quando as classes chegarem.</p>
+        <h3>Habilidades <span class="help">(A = usada sozinha na luta; sem o A, só quando você aperta)</span></h3>
+        ${habs.length ? `<div class="ops">${habs.map((h) => opc(JSON.stringify({ tipo: 'habilidade', id: h.id }), uic(`hab_${h.id}`, '✨'), h.nome)).join('')}</div>
+        <div class="hab-modos">${habs.map((h) => `<label><input type="checkbox" data-auto="${h.id}" ${(p.habManual ?? []).includes(h.id) ? '' : 'checked'}> ${h.nome}: usar sozinha no combate automático</label>`).join('')}</div>` : '<p class="help">Aprenda um losango nos Talentos para ganhar habilidades.</p>'}
         <div class="linha-botoes"><button class="wide limpar">Deixar vazio</button><button class="wide fechar">Fechar</button></div>
       </div>`;
     m.classList.remove('hidden');
@@ -196,6 +222,15 @@ export class BarraAtalhos {
         this.ctx.mudou();
         this.atualizar();
         fechar();
+      }),
+    );
+    m.querySelectorAll<HTMLInputElement>('[data-auto]').forEach((c) =>
+      c.addEventListener('change', () => {
+        const id = c.dataset.auto!;
+        p.habManual = (p.habManual ?? []).filter((x) => x !== id);
+        if (!c.checked) p.habManual.push(id);
+        this.ctx.mudou();
+        this.atualizar();
       }),
     );
     m.querySelector('.limpar')!.addEventListener('click', () => {

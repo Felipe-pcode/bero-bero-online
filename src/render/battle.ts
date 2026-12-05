@@ -16,6 +16,7 @@ import type { MapDef } from './ground';
 import { isOnPath } from './ground';
 import { ITENS, nomeItem } from '../core/items';
 import { B } from '../core/formulas';
+import { animarHabilidade, carregarFxHabilidades, tremer } from './habFx';
 import { covilDoChefe, limitar, lugarDeNascer, lugarQualquer, pontoDaArea } from './area';
 
 /** Raio do corpo do personagem (em tiles). */
@@ -69,6 +70,7 @@ export class BattleView {
       }),
     });
     this.nameTag.anchor.set(0.5, 0);
+    void carregarFxHabilidades();
     screenLayer.addChild(this.nameTag);
   }
 
@@ -295,9 +297,9 @@ export class BattleView {
           // O efeito do acerto acontece quando o golpe chega (não na hora do clique do motor)
           const acerto = () => {
             const p = s.screenPos;
-            if (ev.habilidade) {
+            if (ev.habilidade && !ev.golpeN) {
               this.fx.damage(hp.x, hp.y - 46, ev.habilidade, 'critico');
-              this.fx.burst(p.x, p.y - 8, 0xc9a8ff, 18, 1.5);
+              tremer(this.world, 3);
             }
             if (ev.acertou) {
               s.hit(hero.i, hero.j);
@@ -311,6 +313,8 @@ export class BattleView {
           };
           this.golpesNoAr++;
           this.esperaT = 1.2;
+          // Habilidade: animação própria (giro, bola de fogo, chuva de flechas…)
+          if (ev.habId && animarHabilidade(ev.habId, { fx: this.fx, heroi: hero, alvo: () => ({ x: s.screenPos.x, y: s.screenPos.y - Math.min(30, s.altura / 2) }), acerto, golpeN: ev.golpeN })) break;
           hero.atacar(s.i, s.j, () => {
             if (!hero.aDistancia) return acerto();
             const tipo = hero.tipoArma === 'arco' ? 'flecha' : 'magia';
@@ -407,7 +411,7 @@ export class BattleView {
       case 'habilidade': {
         const p = hero.screenPos;
         this.fx.damage(p.x, p.y - 46, ev.nome, 'critico');
-        this.fx.burst(p.x, p.y - 20, 0xc9a8ff, 14, 1.3);
+        if (!ev.id || !animarHabilidade(ev.id, { fx: this.fx, heroi: hero, alvo: () => hero.screenPos, acerto: () => {} })) this.fx.burst(p.x, p.y - 20, 0xc9a8ff, 14, 1.3);
         break;
       }
       case 'pocao': {

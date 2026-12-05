@@ -1,0 +1,197 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 11
+("CLASSES ON THE BODY": talent wheel icons, skill effects, the dungeon and tower maps, and the 12 class outfits
+ drawn on the adventurer's real poses)
+=================================================================================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+THE GAME IS CALLED:  Bero Bero Online  (same game, same style as Parts 1–10 in this conversation)
+
+REFERENCE IMAGES. The person sends, with this file:
+  ref/roda_talentos.png  = the talent wheel as it is TODAY (the person liked it; it only needs an icon in every
+                           little circle and diamond — LOTE A).
+  ref/M_0.png, ref/M_0_corpo.png, ref/M_0_braco.png, ref/M_0_costas.png, ref/M_0_andar.png,
+  ref/M_0_costas_andar.png  = the APPROVED boy adventurer "M_0" in the 6 poses the game uses. LOTE D dresses him.
+  The 12 outfit concepts you drew in Part 10 (F_0_roupa_<class>.png) are APPROVED: use them as the design of each
+  outfit.
+If you need another image, ASK in Portuguese for the exact file name.
+Everything must look like it was made by the SAME ARTIST as the approved images.
+
+WHO YOU ARE TALKING TO
+- The person is the creator of an original browser game. Not an artist, not a programmer. The messages may also be
+  typed for them by their assistant. ALWAYS answer in Brazilian Portuguese (pt-BR), short and simple sentences.
+- Generate the items of section 6, ONE IMAGE PER MESSAGE, in the order given.
+
+HOW THE SESSION WORKS
+1. When the person says "comece", write in Portuguese a SHORT summary (5–8 lines) of what this part adds, then ask
+   "Posso começar?".
+2. Under each image write, in Portuguese, exactly:
+   "Imagem N de 125 — salve como: <FILE NAME>  (pasta: <FOLDER>)"
+   then: "Gostou? Responda 'próxima' para seguir ou diga o que mudar."
+3. Change requests: regenerate THE SAME item with the changes, same file name.
+4. "próxima": go to the next item. A file name: jump to it.
+5. "faça tudo" / "pode seguir sem parar": generate the rest of the current batch without waiting between images.
+6. At the end of each batch (LOTE A … D) say in Portuguese:
+   "Fim do lote X. Se quiser, diga 'zip' para baixar as imagens deste lote."
+7. "zip": deliver all images of the batch in ONE ZIP that keeps the folder paths (public/assets/talentos/...,
+   public/assets/fx/..., public/assets/mapas/..., public/assets/classes/...), every file with EXACTLY the name
+   of the list.
+
+--------------------------------------------------------------------
+1. THE GAME
+--------------------------------------------------------------------
+Bero Bero Online is an original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute monsters
+automatically on big painted maps. Warm, sunny, cheerful, adventurous. ORIGINAL game: do not copy any character,
+design, logo, emblem or interface from any existing game or anime.
+
+--------------------------------------------------------------------
+2. STYLE (same as all approved parts)
+--------------------------------------------------------------------
+- Illustrated HD pixel art: small crisp pixels, soft painterly shading, thin dark outlines tinted by color
+  (never pure black). Pastel but saturated palette. Warm light from the top-left.
+- Small icons: a chunky readable silhouette first, details second. They are seen at 20–34 px.
+
+--------------------------------------------------------------------
+3. WHAT IS NEW (why Part 11)
+--------------------------------------------------------------------
+- Talent wheel: every point of the wheel gets its own little picture that shows WHAT it gives (strength, magic,
+  critical, life...). Diamonds with skills already use the skill icons from Part 10 (hab_*.png).
+- Active skills now go to the action bar and each one has its own attack animation (LOTE B gives the effect art;
+  the game moves, spins, scales and fades it).
+- The dungeon (Toca do Berossauro) and Mythic+ become a real map: the party walks a path, fighting monsters that
+  appear as they advance, until the boss (LOTE C).
+- The Endless Tower becomes a small square room: one floor of a tower; all monsters appear at once, then the party
+  goes up to the next floor (LOTE C).
+- The class outfits are worn by the characters on the map (LOTE D).
+
+--------------------------------------------------------------------
+4. TECHNICAL RULES
+--------------------------------------------------------------------
+a) LOTE A and LOTE B: PNG, 512 × 512, TRANSPARENT background, the subject centered, nothing touching the borders,
+   no text, no letters, no numbers.
+b) LOTE A icons are shown INSIDE a small colored ring on a dark starry wheel. Draw only the symbol (no ring, no
+   frame, no background disc); it must read well at 20 px on a dark navy background. Notable points (★) and
+   bridges/hearts are a little richer and more golden.
+c) LOTE B effects are drawn alone (no character, no monster). Where it says "points RIGHT", the moving thing flies
+   to the right of the image.
+d) LOTE C maps: JPG, flat painted top-down 3/4 view like the approved farm maps (bosque_sussurrante etc.), no
+   characters, no monsters, no interface, no text.
+e) LOTE D (the most important rule): draw EXACTLY the reference pose of M_0 (same canvas size, same position, same
+   size, same head, same face, same spiky LIME-GREEN hair, same pose of arms and legs), only CHANGING THE CLOTHES
+   to the class outfit. Plain WHITE background. The game cuts the head off the outfit picture and puts the head
+   and hair of each of the 12 player characters on it, so:
+   - keep the head and hair EXACTLY like the reference, in the same place;
+   - the outfit must NOT cover the head or neck: NO hats, NO hoods up, NO helmets, NO high collars over the chin
+     (a hood DOWN on the back is fine);
+   - keep the small MAGENTA (#FF00FF) dot in the weapon hand and the small CYAN (#00FFFF) dot in the shield hand
+     wherever the reference has them (the game holds the weapon and the shield there);
+   - capes and long coats may hang behind, but must not be wider than about 1.3 × the body;
+   - *_corpo.png is the body WITHOUT the front arm and *_braco.png is that front arm ALONE (same canvas, same
+     place as in the reference): the sleeve/glove/bracer of the outfit goes on the arm;
+   - *_andar.png and *_costas_andar.png are 2048 × 512 strips with 4 walking poses side by side: keep the 4 poses
+     exactly where the reference has them;
+   - *_costas.png and *_costas_andar.png are seen from the BACK.
+
+--------------------------------------------------------------------
+5. THE TALENT POINTS (what each icon means)
+--------------------------------------------------------------------
+Lines of the wheel: Guerreiro (red), Mago (blue), Clérigo (gold), Guardião (green), Caçador (teal),
+Ladino (purple). Between two neighbor lines there is a BRIDGE that leads to a dual class (Cavaleiro Arcano =
+Guerreiro+Mago, Druida = Mago+Clérigo, Paladino = Clérigo+Guardião, Mestre das Feras = Guardião+Caçador,
+Patrulheiro = Caçador+Ladino, Duelista = Ladino+Guerreiro).
+
+--------------------------------------------------------------------
+6. THE LIST  (125 images)
+--------------------------------------------------------------------
+LOTE A — talent point icons (39)                                      folder: public/assets/talentos/
+  1  tn_origem.png               the center of the wheel: a small glowing golden seed / compass star
+  2  tn_for.png                  +Strength: a flexed arm with a little red gem
+  3  tn_int.png                  +Intelligence: an open blue book with a spark
+  4  tn_vit.png                  +Vitality: a green heart-shaped leaf
+  5  tn_des.png                  +Dexterity: a small teal target with a feather
+  6  tn_agi.png                  +Agility: a purple winged boot
+  7  tn_ataque.png               Attack %: a short sword with a red slash
+  8  tn_ataque_magico.png        Magic attack %: a blue magic orb with sparks
+  9  tn_dano_critico.png         Critical damage: a cracked star burst, orange
+ 10  tn_recarga.png              Cooldown reduction: a little hourglass with a blue arrow circling it
+ 11  tn_roubo_vida.png           Life steal: a red drop with a tiny fang / heart
+ 12  tn_vida.png                 Life %: a big red heart with a plus
+ 13  tn_defesa.png               Defense %: a round bronze shield
+ 14  tn_chance_critico.png       Critical chance: a four-leaf clover with a small star
+ 15  tn_vel_ataque.png           Attack speed: two crossed daggers with speed lines
+ 16  tn_vida_for.png             Life + Strength: heart with a flexed arm
+ 17  tn_defmag_int.png           Magic defense + Intelligence: a blue shield with a rune
+ 18  tn_vida_int.png             Life + Intelligence: heart with a golden sun spark
+ 19  tn_ataque_vit.png           Attack + Vitality: sword over a green leaf
+ 20  tn_precisao_des.png         Precision + Dexterity: an arrow in a bullseye
+ 21  tn_esquiva_agi.png          Dodge + Agility: a purple swirl of wind with a boot
+ 22  tn_furia_do_guerreiro.png   ★ Warrior notable "Fúria do Guerreiro": a flaming great sword, gold edge
+ 23  tn_mente_arcana.png         ★ Mage notable "Mente Arcana": a glowing crystal third-eye with stars
+ 24  tn_graca_divina.png         ★ Cleric notable "Graça Divina": golden wings around a sun
+ 25  tn_baluarte.png             ★ Guardian notable "Baluarte": a big tower shield with a leaf crest
+ 26  tn_olho_de_aguia.png        ★ Hunter notable "Olho de Águia": an eagle head with a target in the eye
+ 27  tn_sombra_veloz.png         ★ Rogue notable "Sombra Veloz": a purple shadow cat dashing with a dagger
+ 28  tn_trilha_cavaleiro_arcano.png   bridge to Cavaleiro Arcano: a sword wrapped in a blue rune ribbon
+ 29  tn_trilha_druida.png             bridge to Druida: a sprouting staff with a sun leaf
+ 30  tn_trilha_paladino.png           bridge to Paladino: a mace over a small shield with a sun
+ 31  tn_trilha_mestre_das_feras.png   bridge to Mestre das Feras: a paw print on a green leaf
+ 32  tn_trilha_patrulheiro.png        bridge to Patrulheiro: a bow with a purple feather
+ 33  tn_trilha_duelista.png           bridge to Duelista: two crossed rapiers, red and purple ribbons
+ 34  tn_coracao_cavaleiro_arcano.png  heart of Cavaleiro Arcano: a golden heart gem, red and blue halves
+ 35  tn_coracao_druida.png            heart of Druida: golden heart gem, blue and gold, with a sprout
+ 36  tn_coracao_paladino.png          heart of Paladino: golden heart gem, gold and green, with a sun
+ 37  tn_coracao_mestre_das_feras.png  heart of Mestre das Feras: golden heart gem, green and teal, with a paw
+ 38  tn_coracao_patrulheiro.png       heart of Patrulheiro: golden heart gem, teal and purple, with a feather
+ 39  tn_coracao_duelista.png          heart of Duelista: golden heart gem, purple and red, with crossed blades
+
+LOTE B — skill effects (12)                                           folder: public/assets/fx/
+ 40  fx_corte_giratorio.png      a full circular white-and-red sword slash ring (seen from above, a bit squashed)
+ 41  fx_investida_brutal.png     a heavy red-orange impact crescent slash with shards, points RIGHT
+ 42  fx_bola_de_fogo.png         a round fireball with a short flame tail, points RIGHT
+ 43  fx_explosao_fogo.png        a round fire explosion burst (used when the fireball lands)
+ 44  fx_lanca_de_gelo.png        a long sharp ice spear with frost sparkles, points RIGHT
+ 45  fx_luz_restauradora.png     a soft golden-green healing circle with rising sparkles and leaves
+ 46  fx_julgamento.png           a tall pillar of holy golden light coming down from the sky
+ 47  fx_golpe_de_escudo.png      a bronze shield-shaped shockwave with little stars (stun)
+ 48  fx_muralha.png              a translucent golden-green dome barrier
+ 49  fx_flecha.png               one glowing teal arrow with a light trail, points RIGHT (Tiro Certeiro and the rain)
+ 50  fx_golpe_sombrio.png        a dark purple X slash with shadow smoke
+ 51  fx_laminas_rapidas.png      three thin quick white-silver slashes stacked, points RIGHT
+
+LOTE C — maps (2)                                                      folder: public/assets/mapas/
+ 52  toca_do_berossauro.jpg      3344 × 1882. The dungeon "Toca do Berossauro": a mossy prehistoric jungle cave
+     with ferns, roots, warm glowing mushrooms and big bones. ONE clear winding dirt PATH crosses the whole map:
+     it starts at the BOTTOM-LEFT corner (a cave entrance) and ends at the TOP-RIGHT in a wide round CLEARING with
+     a giant fossil nest (the boss arena). The path is about 1/12 of the map height wide, easy to see, with 4 small
+     open spots along the way (where monster groups wait). Nothing blocks the path.
+ 53  torre_andar.jpg             2048 × 2048. ONE floor of the "Torre sem Fim": a square stone room seen from
+     above (3/4 view), warm torchlight, a magic rune circle in the middle of the floor, a stone stair going UP
+     at the top-right corner and the stair we came from at the bottom-left corner. The walk-able floor fills the
+     middle ~75% of the image; thick walls with banners and torches on the border.
+
+LOTE D — class outfits on M_0 (72)                                    folder: public/assets/classes/
+For EACH class below, 6 images (same order every time), drawn exactly like rule 4e:
+   <class>_frente.png        (reference ref/M_0.png)
+   <class>_corpo.png         (reference ref/M_0_corpo.png)
+   <class>_braco.png         (reference ref/M_0_braco.png)
+   <class>_costas.png        (reference ref/M_0_costas.png)
+   <class>_andar.png         (reference ref/M_0_andar.png)
+   <class>_costas_andar.png  (reference ref/M_0_costas_andar.png)
+Classes, in this order (design = your approved Part 10 concept F_0_roupa_<class>.png, without anything on the head):
+ 54– 59  guerreiro          light red-and-steel armor, pauldrons, belt, sturdy boots
+ 60– 65  mago               blue robe with stars, short cape, soft boots (NO wizard hat)
+ 66– 71  clerigo            white-and-gold vestment, sun pendant, hood DOWN on the back
+ 72– 77  guardiao           green-and-bronze plate with a leaf motif, thick gloves
+ 78– 83  cacador            teal leather vest, quiver strap, short green cape, gloves
+ 84– 89  ladino             purple fitted outfit, scarf LOW around the neck (not over the chin), little belts
+ 90– 95  cavaleiro_arcano   steel half-plate with blue rune trim
+ 96–101  druida             leaf-green and brown robe, vines and a wooden pendant
+102–107  paladino           white-and-gold plate with a sun crest
+108–113  mestre_das_feras   fur-trimmed green leather, bone and tooth charms
+114–119  patrulheiro        teal-and-purple ranger coat, hood DOWN
+120–125  duelista           red-and-purple fitted coat with gold buttons, light gloves
+
+TESTS — stop and ask the person to test in the game before going on (in Portuguese: "Teste no jogo e me diga se
+posso continuar."):
+   - after item #39 (end of LOTE A),
+   - after item #59 (the first outfit, guerreiro: if the head does not fit, the rest would be wrong too).

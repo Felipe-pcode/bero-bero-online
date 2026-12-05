@@ -70,6 +70,8 @@ export interface Lutador {
   buffT: number;
   atordoado: number;
   chefe?: boolean;
+  /** Equipamento que aparece no personagem do mapa (arma, mão secundária, cabeça). */
+  equip?: { arma?: string; secundaria?: string; cabeca?: string };
 }
 
 export interface QuebraChefe {
@@ -118,14 +120,20 @@ export interface EstadoArena {
   /** O chefe caiu enquanto estava quebrado. */
   morreuQuebrado: boolean;
   fim: null | 'vitoria' | 'derrota' | 'tempo';
+  /** O grupo está andando até o próximo grupo de monstros (a próxima onda espera). */
+  andando?: boolean;
+  /** Habilidades do jogador que só saem quando ele aperta. */
+  manual?: string[];
+  /** Habilidade pedida pelo jogador na barra de atalhos (sai assim que estiver pronta). */
+  fila?: string;
   acumulado: number;
   /** Vida do jogador no fim (para o mundo). */
 }
 
 export type EventoArena =
-  | { tipo: 'golpe'; de: string; alvo: string; acertou: boolean; critico: boolean; dano: number; habilidade?: string; fraqueza?: boolean }
+  | { tipo: 'golpe'; de: string; alvo: string; acertou: boolean; critico: boolean; dano: number; habilidade?: string; habId?: string; golpeN?: number; fraqueza?: boolean }
   | { tipo: 'cura'; alvo: string; valor: number; habilidade?: string }
-  | { tipo: 'habilidade'; de: string; nome: string }
+  | { tipo: 'habilidade'; de: string; nome: string; id?: string; alvo?: string }
   | { tipo: 'onda'; n: number; total: number }
   | { tipo: 'chefe'; nome: string }
   | { tipo: 'carga' }
@@ -144,10 +152,11 @@ function lutadorDe(p: Personagem, id: string, nome: string, extra: Partial<Lutad
   const s = statusDoJogador(p);
   const arma = p.equipado.arma && !p.equipado.arma.quebrado ? ITENS[p.equipado.arma.id]?.arma : undefined;
   return {
-    id, nome, lado: 'grupo', look: p.look, classe: classeDe(p).nome,
+    id, nome, lado: 'grupo', look: { ...p.look, roupa: p.roupa ?? p.look.roupa ?? null }, classe: classeDe(p).nome,
     hpMax: s.hpMax, hp: s.hpMax, ataque: ataqueBasico(s), ataqueFisico: s.ataqueFisico, ataqueMagico: s.ataqueMagico, multDano: s.multDano,
     precisao: s.precisao, esquiva: s.esquiva, defesa: s.defesa, vel: s.velAtaque, critico: s.chanceCritico, danoCritico: s.danoCritico,
     roubo: s.rouboVida, recarga: s.reducaoRecarga, fisico: arma ? FISICO_DA_ARMA[arma] : 'impacto',
+    equip: { arma: p.equipado.arma?.id, secundaria: p.equipado.secundaria?.id, cabeca: p.equipado.cabeca?.id },
     habilidades: habilidadesDe(p), recargas: {}, timer: 0.3 + Math.random() * 0.4, buffDef: 0, buffT: 0, atordoado: 0,
     ...extra,
   };
@@ -164,7 +173,7 @@ const NOMES_BOT = ['Lumi', 'Tobias', 'Nina', 'Caco', 'Bel', 'Rafa', 'Duda', 'Iag
  */
 export function criarBot(nivel: number, classeId: string, rng: Rng, base: Look, limite = G.botNivelMax): Personagem {
   const n = Math.max(1, Math.min(limite, nivel));
-  const look: Look = { ...base, sex: rng.chance(0.5) ? 'F' : 'M', hairStyle: Math.floor(rng.next() * 6), hairColor: rng.pick(CABELOS) };
+  const look: Look = { ...base, sex: rng.chance(0.5) ? 'F' : 'M', hairStyle: Math.floor(rng.next() * 6), hairColor: rng.pick(CABELOS), roupa: classeId };
   const p = novoPersonagem(rng.pick(NOMES_BOT), look);
   p.nivel = n;
   // Bots sempre têm pontos para a classe (principal: 8 pontos; dual: as duas linhas + a ponte)
@@ -248,6 +257,7 @@ export function novaArena(p: Personagem, cfg: ConfigArena, rng: Rng): EstadoAren
   const a: EstadoArena = {
     cfg, grupo, inimigos: [], onda: 0, esperaOnda: 0.8, t: 0, quebra: null, carga: 0, proximaCarga: C.cargaACada,
     orbe: 0, proximoOrbe: C.orbeACada * 0.6, inspiracao: 0, morreuQuebrado: false, fim: null, acumulado: 0,
+    manual: p.habManual ?? [],
   };
   return a;
 }
@@ -350,7 +360,7 @@ function fim(a: EstadoArena, r: 'vitoria' | 'derrota' | 'tempo', out: EventoAren
 }
 
 /** Dano num inimigo, com quebra do chefe. */
-function bater(a: EstadoArena, de: Lutador, alvo: Lutador, atk: number, h: Habilidade | null, rng: Rng, out: EventoArena[]): void {
+function bater(a: EstadoArena, de: Lutador, alvo: Lutador, atk: number, h: Habilidade | null, rng: Rng, out: EventoArena[], golpeN = 0): void {
   const q = alvo.chefe ? a.quebra : null;
   const insp = a.inspiracao > 0 ? 1 + C.inspiracao : 1;
   const g = golpe(rng, atk * insp * (q && q.quebrado > 0 ? C.danoQuebrado : 1), de.precisao + (h?.id === 'tiro_certeiro' ? 999 : 0), h?.critico ? 1 : de.critico, de.danoCritico, alvo.defesa, alvo.esquiva);
@@ -371,7 +381,7 @@ function bater(a: EstadoArena, de: Lutador, alvo: Lutador, atk: number, h: Habil
   }
   alvo.hp -= g.dano;
   if (de.roubo) de.hp = Math.min(de.hpMax, de.hp + g.dano * de.roubo);
-  out.push({ tipo: 'golpe', de: de.id, alvo: alvo.id, ...g, habilidade: h?.nome, fraqueza });
+  out.push({ tipo: 'golpe', de: de.id, alvo: alvo.id, ...g, habilidade: h?.nome, habId: h?.id, golpeN, fraqueza });
   if (alvo.hp <= 0) {
     alvo.hp = 0;
     if (alvo.chefe && q && q.quebrado > 0) a.morreuQuebrado = true;
@@ -384,11 +394,14 @@ function acaoDoGrupo(a: EstadoArena, l: Lutador, rng: Rng, out: EventoArena[]): 
   if (!alvos.length) return;
   if (l.buffT > 0) l.buffT -= TICK_ARENA;
   // Habilidades
+  const manual = l.jogador ? (a.manual ?? []) : [];
   for (const h of l.habilidades) {
-    l.recargas[h.id] = (l.recargas[h.id] ?? h.recarga * 0.5) - TICK_ARENA;
+    l.recargas[h.id] = Math.max(-1, (l.recargas[h.id] ?? h.recarga * 0.5) - TICK_ARENA);
     if (l.recargas[h.id] > 0) continue;
+    if (manual.includes(h.id) && a.fila !== h.id) continue;
+    if (l.jogador && a.fila === h.id) a.fila = undefined;
     l.recargas[h.id] = h.recarga * (1 - l.recarga);
-    out.push({ tipo: 'habilidade', de: l.id, nome: h.nome });
+    out.push({ tipo: 'habilidade', de: l.id, nome: h.nome, id: h.id, alvo: alvos[0].id });
     if (h.cura) {
       for (const x of vivos(a.grupo)) {
         const v = Math.round(x.hpMax * h.cura);
@@ -404,7 +417,7 @@ function acaoDoGrupo(a: EstadoArena, l: Lutador, rng: Rng, out: EventoArena[]): 
     }
     const atk = (h.tipo === 'magico' ? l.ataqueMagico : l.ataqueFisico) * l.multDano * h.mult;
     const lista = h.area ? alvos : [alvos[0]];
-    for (const alvo of lista) for (let k = 0; k < (h.golpes ?? 1) && alvo.hp > 0; k++) bater(a, l, alvo, atk, h, rng, out);
+    for (const alvo of lista) for (let k = 0; k < (h.golpes ?? 1) && alvo.hp > 0; k++) bater(a, l, alvo, atk, h, rng, out, k);
     if (h.atordoa && alvos[0].hp > 0) alvos[0].atordoado = Math.max(alvos[0].atordoado, h.atordoa * (alvos[0].chefe ? 0.5 : 1));
     return;
   }
@@ -501,6 +514,7 @@ export function avancarArena(a: EstadoArena, p: Personagem, dt: number, rng: Rng
       break;
     }
     if (!vivos(a.inimigos).length) {
+      if (a.andando) continue; // o grupo ainda está andando até os próximos monstros
       a.esperaOnda -= TICK_ARENA;
       if (a.esperaOnda <= 0) {
         a.esperaOnda = G.intervaloOnda;

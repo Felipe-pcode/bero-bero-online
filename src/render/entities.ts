@@ -252,6 +252,12 @@ export class Slime extends Walker {
     this.sync();
   }
 
+  /** Deixa o monstro maior (chefe da masmorra). */
+  aumentar(k: number): void {
+    this.tamanho *= k;
+    this.sombra *= k;
+  }
+
   setMonster(id: string, variant: number): void {
     this.monsterId = id;
     this.tinta = tintaDe(id);

@@ -106,10 +106,10 @@
     "raioAgressivo": 6,
     "_alcance": "Distância de ataque em quadros. Só muda ONDE o personagem para: no motor da luta, todas as armas levam o mesmo tempo para chegar e o monstro ataca igual. Assim atacar de longe NÃO rende mais farm. Nenhuma arma passa de maximo.",
     "alcance": {
-      "arco": 4,
-      "cajado": 3.6,
+      "arco": 5.4,
+      "cajado": 4.6,
       "corpoACorpo": 0.9,
-      "maximo": 4.5
+      "maximo": 6
     }
   },
   "_loot": "Drops de equipamento por monstro derrotado (chance de cair UM item daquela raridade, sorteado entre os itens da faixa do monstro). Raro ou melhor cai NÃO IDENTIFICADO. Pity: depois de 'pityInicio' monstros sem raro+, a chance de raro+ cresce até garantir um raro em 'pityGarantido'.",
