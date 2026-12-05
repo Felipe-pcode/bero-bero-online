@@ -54,11 +54,11 @@ body {
 button {
   font: inherit;
   color: var(--ink);
-  cursor: pointer;
+  cursor: var(--cur-mao, pointer);
 }
 button:disabled {
   opacity: 0.35;
-  cursor: default;
+  cursor: var(--cur-normal, default);
 }
 
 /* ---------- Ficha do personagem */
@@ -430,7 +430,7 @@ button:disabled {
   display: block;
   padding: 6px 0;
   font-size: 13px;
-  cursor: pointer;
+  cursor: var(--cur-mao, pointer);
 }
 .check input {
   accent-color: var(--accent);
@@ -845,7 +845,7 @@ button:disabled { opacity: 0.45; }
   border: 2px solid var(--edge);
   background: #fffaf2;
   box-shadow: 0 4px 0 rgba(59, 47, 92, 0.25);
-  cursor: pointer;
+  cursor: var(--cur-mao, pointer);
 }
 .tb small { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
 .tb:hover, .tb:focus-visible { background: #ffe6f0; border-color: var(--accent); outline: none; }
@@ -896,7 +896,7 @@ button:disabled { opacity: 0.45; }
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
+  cursor: var(--cur-mao, pointer);
 }
 .trilha .no span {
   width: 62px;
@@ -916,7 +916,7 @@ button:disabled { opacity: 0.45; }
 .trilha .no.sel span { box-shadow: 0 0 0 4px var(--accent), 0 0 18px var(--accent); }
 .trilha .no b { font-size: 12px; background: rgba(255, 248, 236, 0.9); padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
 .trilha .no small { font-size: 10px; font-weight: 700; color: var(--ink-soft); }
-.trilha .no.breve { cursor: default; opacity: 0.7; }
+.trilha .no.breve { cursor: var(--cur-normal, default); opacity: 0.7; }
 .trilha .no.breve span { background: #8a7a9e; }
 .trilha .voce { position: absolute; top: -12px; right: -14px; font-style: normal; font-size: 10px; font-weight: 900; color: #fff; background: #ff6f93; padding: 1px 6px; border-radius: 999px; border: 2px solid #fff; }
 .mapa-detalhe { display: flex; gap: 14px; align-items: flex-start; }
@@ -1013,8 +1013,8 @@ button:disabled { opacity: 0.45; }
 .regiao > div { flex: 1; display: flex; flex-direction: column; text-align: center; }
 .regiao b { font-size: 16px; color: var(--ink); }
 .regiao small { font-size: 11px; color: var(--ink-soft); font-weight: 700; }
-.reg-seta { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #a86f12; background: #fff3dc; color: #a86f12; font-size: 14px; cursor: pointer; }
-.reg-seta:disabled { opacity: 0.3; cursor: default; }
+.reg-seta { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #a86f12; background: #fff3dc; color: #a86f12; font-size: 14px; cursor: var(--cur-mao, pointer); }
+.reg-seta:disabled { opacity: 0.3; cursor: var(--cur-normal, default); }
 .reg-breve { margin: 0 0 8px; font-size: 12px; text-align: center; color: var(--ink-soft); }
 .trilha .no .coroa { position: absolute; top: -12px; right: -6px; font-size: 20px; font-style: normal; filter: drop-shadow(0 2px 2px rgba(42, 24, 64, 0.45)); pointer-events: none; }
 .mob.mini-boss { border-color: #ffd84a; background: linear-gradient(90deg, #fff4cf, #fffaf0); box-shadow: 0 0 0 2px #ffd84a inset; }
@@ -1031,14 +1031,14 @@ button:disabled { opacity: 0.45; }
   color: var(--ink);
   font-size: 15px;
   font-weight: 900;
-  cursor: pointer;
+  cursor: var(--cur-mao, pointer);
 }
 .creation.editar { z-index: 50; }
 
 /* chavezinha liga/desliga */
 .linha-chave { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 4px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.06); }
 .linha-chave span { font-weight: 600; }
-.chave { position: relative; display: inline-flex; align-items: center; width: 64px; height: 28px; padding: 0; border-radius: 999px; border: 1px solid rgba(0,0,0,0.25); background: #6b6470; cursor: pointer; transition: background .18s; flex: none; }
+.chave { position: relative; display: inline-flex; align-items: center; width: 64px; height: 28px; padding: 0; border-radius: 999px; border: 1px solid rgba(0,0,0,0.25); background: #6b6470; cursor: var(--cur-mao, pointer); transition: background .18s; flex: none; }
 .chave i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff8ec; box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: left .18s; }
 .chave b { width: 100%; font-size: 11px; letter-spacing: .5px; color: #fff; text-align: right; padding-right: 8px; }
 .chave.on { background: #4caf6a; }
@@ -1046,7 +1046,7 @@ button:disabled { opacity: 0.45; }
 .chave.on b { text-align: left; padding-left: 9px; padding-right: 0; }
 
 /* cadeado do item */
-.slot .cad { position: absolute; left: -4px; top: -6px; font-size: 12px; font-style: normal; line-height: 1; padding: 1px; border-radius: 6px; cursor: pointer; opacity: 0.35; filter: grayscale(1); }
+.slot .cad { position: absolute; left: -4px; top: -6px; font-size: 12px; font-style: normal; line-height: 1; padding: 1px; border-radius: 6px; cursor: var(--cur-mao, pointer); opacity: 0.35; filter: grayscale(1); }
 .slot:hover .cad, .slot.sel .cad { opacity: 0.8; }
 .slot .cad.on { opacity: 1; filter: none; background: #fff3c8; box-shadow: 0 0 0 1px #c99a2e; }
 
@@ -1158,7 +1158,7 @@ button:disabled { opacity: 0.45; }
   border: 1.5px solid var(--edge);
   border-radius: 5px;
 }
-.at-linhas button:disabled { opacity: 0.3; cursor: default; }
+.at-linhas button:disabled { opacity: 0.3; cursor: var(--cur-normal, default); }
 .at-linhas [data-dica]::after { left: auto; right: 0; transform: translateY(4px); }
 .at-linhas [data-dica]:hover::after { transform: none; }
 /* Menu da direita: pequeno e unido (os botões encostados, numa faixa só) */
@@ -1286,3 +1286,9 @@ button:disabled { opacity: 0.45; }
   .sheet { bottom: var(--barras-h, 150px); }
   .skin-painel .panel.barra { border-image-width: 16px; padding: 2px 4px; }
 }
+
+/* ---------- Cursores do jogo (desenhados em ui/cursores.ts) */
+html, body { cursor: var(--cur-normal, default); }
+:is(button, a, label, select, summary, [role='switch'], .mm-canvas, .op, .slot):not(:disabled) { cursor: var(--cur-mao, pointer); }
+input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
+#game canvas { cursor: inherit; }

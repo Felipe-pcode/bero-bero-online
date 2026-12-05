@@ -46,6 +46,7 @@ import { carregarIcones } from './ui/icones';
 import { abrirTitulo } from './ui/titulo';
 import { carregarSkin } from './ui/skin';
 import { FX_LABELS } from './ui/hud';
+import { cursorNoMapa, ligarCursores, type Cursor } from './ui/cursores';
 
 /** Depois de "Criar personagem" com save existente, a página recarrega direto na criação. */
 const IR_PARA_CRIACAO = 'idle-mmorpg:ir-para-criacao';
@@ -60,6 +61,7 @@ async function start() {
   apagarChave('sessao', VIAJANDO);
   const titulo = pularTitulo ? null : abrirTitulo(destino ? `Viajando para ${destino}…` : undefined);
   void carregarSkin(); // molduras e botões desenhados (se existirem)
+  ligarCursores();
 
   const app = new Application();
   await app.init({
@@ -520,6 +522,18 @@ async function start() {
       irPara(t.i, t.j);
     });
   }
+  // Cursor em cima do mapa: espada no monstro, balão no morador (chave no baú, quando houver)
+  const jogoEl = document.getElementById('game')!;
+  app.renderer.events.cursorStyles.default = 'inherit';
+  app.canvas.addEventListener('pointermove', (e) => {
+    const r = app.canvas.getBoundingClientRect();
+    const w = world.toLocal({ x: e.clientX - r.left, y: e.clientY - r.top });
+    let c: Cursor = 'normal';
+    if (cidade?.npcEm(w.x, w.y)) c = 'falar';
+    else if (!cidade && monstroEm(w.x, w.y)) c = 'atacar';
+    cursorNoMapa(jogoEl, c);
+  });
+  app.canvas.addEventListener('pointerleave', () => cursorNoMapa(jogoEl, 'normal'));
   const npcPerto = (): Npc | null => {
     if (!cidade) return null;
     let melhor: Npc | null = null;
