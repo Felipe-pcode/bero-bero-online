@@ -1706,3 +1706,56 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
   transition: opacity 0.12s;
 }
 .dica-flutuante.on { opacity: 1; visibility: visible; }
+
+/* Cadeado na janela de revelar: trava o item direto dali */
+.rev-card { position: relative; }
+.rev-trava { position: absolute; top: 6px; right: 26px; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border-radius: 8px; border: 2px solid #d9b27a; background: #fff8ea; font-size: 15px; cursor: pointer; }
+.revelar:not(.varios) .rev-trava { right: 6px; }
+.rev-trava .uic, .rev-trava img { width: 20px; height: 20px; }
+.rev-trava.on { background: #ffe2a8; border-color: #c88a2c; box-shadow: 0 0 0 2px rgba(200, 138, 44, 0.25); }
+.rev-topo { padding-right: 44px; }
+
+/* Atributos: pontos do personagem + bônus de itens e talentos em verde */
+.free { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.attr-legenda { margin-left: auto; padding: 2px 8px; border-radius: 999px; border: 1px solid #7cc79a; background: #e6f6ec; color: #2c7a4b; font-size: 11px; font-weight: 800; }
+.attr-val .attr-bonus { margin-left: 4px; font-size: 0.78em; font-weight: 900; color: #2c9a55; }
+.attr-val .attr-bonus.zero { color: #b9a58c; font-weight: 700; }
+
+/* ===== Mochila larga: lista à esquerda, item escolhido à direita (cada lado rola sozinho) ===== */
+.sheet.moch-larga, .sheet.op-larga { right: auto; left: 50%; transform: translateX(-50%); padding: 12px 18px 14px; }
+.sheet.moch-larga { width: min(1000px, calc(100vw - 20px)); display: flex; flex-direction: column; overflow: hidden; }
+.moch-larga .sheet-head { flex: none; }
+.moch-larga .moch-lay { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); gap: 16px; }
+.moch-larga .moch-esq { order: 1; }
+.moch-larga .moch-dir { order: 2; background: #fffaf0; border: 2px solid #e3c9a0; border-radius: 14px; padding: 8px 12px 12px; }
+.moch-larga .moch-esq, .moch-larga .moch-dir { min-height: 0; overflow-y: auto; padding-right: 8px; }
+.moch-larga .grade { grid-template-columns: repeat(auto-fill, 60px); gap: 8px; }
+.moch-larga .grade .slot, .moch-larga .equipados .slot { width: 60px; height: 60px; font-size: 30px; border-radius: 12px; }
+.moch-larga .grade .slot .icn, .moch-larga .equipados .slot .icn { width: 50px; height: 50px; }
+.moch-larga .equipados { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.moch-larga .est { padding: 6px 10px; background: #fffaf0; border: 1px solid #ecd9b8; border-radius: 10px; font-size: 14px; }
+.moch-larga .moch-dica { text-align: center; padding: 18px 8px; }
+.moch-larga .filtros { flex-wrap: wrap; }
+
+/* ===== Opções larga: seções em cartões, duas colunas ===== */
+.sheet.op-larga { width: min(860px, calc(100vw - 20px)); }
+.op-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.op-cartao { background: #fffaf0; border: 2px solid #ecd9b8; border-radius: 14px; padding: 8px 12px 10px; min-width: 0; }
+.op-cartao.op-largo { grid-column: 1 / -1; }
+.op-cartao h3 { margin-top: 0; padding-bottom: 4px; border-bottom: 2px dashed #ecd2a6; }
+.op-cartao h3 small { font-weight: 600; font-size: 0.75em; color: var(--ink-soft); }
+.op-larga .op-atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.op-larga .op-at { border: 1px solid #ecd9b8; border-radius: 10px; padding: 3px 6px; background: #fff; }
+.op-fx { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.op-fx .check { border: 1px solid #ecd9b8; border-radius: 10px; padding: 6px 10px; background: #fff; margin: 0; }
+
+@media (max-width: 720px) {
+  .sheet.moch-larga, .sheet.op-larga { left: 10px; transform: none; width: calc(100vw - 20px); }
+  .sheet.moch-larga { display: block; overflow-y: auto; }
+  .moch-larga .moch-lay { display: flex; flex-direction: column; }
+  .moch-larga .moch-dir { order: 0; }
+  .moch-larga .moch-esq, .moch-larga .moch-dir { overflow: visible; }
+  .op-grade, .op-larga .op-atalhos, .op-fx { grid-template-columns: 1fr; }
+}
+/* "Equipar" verde de verdade (antes a cor rosa do .acao.equipar ganhava e o texto sumia) */
+.acao.btn-verde:not(:disabled) { background: #3f7a5a; color: #fff7e6; border-color: #2f5e45; }

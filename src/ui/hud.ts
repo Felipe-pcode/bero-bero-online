@@ -5,13 +5,13 @@
  */
 import { ATRIBUTOS, ENCAIXES, RARIDADES, type Atributo, type Bonus, type Encaixe, type ItemInst, type Personagem, type Raridade } from '../core/types';
 import { alocarAutomatico, colocarPonto, custoResetAtributos, pontosGastos, resetarAtributos } from '../core/character';
-import { B, bonusDoItem, multItem, pontosDePoder, statusDoJogador, xpParaProximo, xpTalentoParaProximo } from '../core/formulas';
+import { B, bonusDoItem, bonusEquipado, multItem, pontosDePoder, statusDoJogador, xpParaProximo, xpTalentoParaProximo } from '../core/formulas';
 import {
   ID_REPARO, ID_SELO, ID_TREVO, acharItem, chanceDescer, chanceDespertar, chanceQuebra, chanceRefino, copiasDisponiveis, custoDespertar,
   custoRefino, despertar, materiaisDisponiveis, motivoNaoDesperta, motivoNaoRefina, refinar, reparar,
 } from '../core/refino';
 import { renderTalentos, zoomInicialDaRoda } from './talentos';
-import { HABILIDADE } from '../core/talentos';
+import { HABILIDADE, bonusTalentos } from '../core/talentos';
 import { renderAventuras, type AventurasCtx } from './aventuras';
 import {
   ID_FRAGMENTO,
@@ -883,6 +883,8 @@ export class Hud {
     if (this.open === 'aventuras') this.renderAventuras();
     this.el.sheet.classList.toggle('larga', this.open === 'talentos' || this.open === 'aventuras' || this.open === 'forja');
     this.el.sheet.classList.toggle('tal-grande', this.open === 'talentos');
+    this.el.sheet.classList.toggle('moch-larga', this.open === 'mochila');
+    this.el.sheet.classList.toggle('op-larga', this.open === 'opcoes');
   }
 
   /** Abre um painel (se já não estiver aberto). */
@@ -930,7 +932,7 @@ export class Hud {
     const p = this.ctx.personagem;
     this.el.sheet.innerHTML = `
       ${this.sheetHeader('Atributos')}
-      <div class="free">Pontos livres: <b class="free-n"></b></div>
+      <div class="free">Pontos livres: <b class="free-n"></b><span class="attr-legenda" data-dica="Número grande: seus pontos. Verde: o que vem dos equipamentos e dos talentos (já conta no status).">Verde = bônus de itens e talentos</span></div>
       <div class="attrs">
         ${ATRIBUTOS.map(
           (a) => `
@@ -982,9 +984,13 @@ export class Hud {
     const freeN = sheet.querySelector('.free-n');
     if (!freeN) return;
     freeN.textContent = String(p.pontosLivres);
+    // Bônus de equipamentos e talentos em cada atributo (aparece em verde ao lado dos pontos)
+    const eq = bonusEquipado(p);
+    const tal = bonusTalentos(p);
     sheet.querySelectorAll<HTMLElement>('.attr').forEach((row) => {
       const a = row.dataset.a as Atributo;
-      row.querySelector('.attr-val')!.textContent = `${p.atributos[a]}`;
+      const bonus = eq[a] + tal[a];
+      row.querySelector('.attr-val')!.innerHTML = `${p.atributos[a]}<small class="attr-bonus${bonus ? '' : ' zero'}">${bonus < 0 ? '' : '+'}${bonus}</small>`;
       (row.querySelector('.plus') as HTMLButtonElement).disabled = p.pontosLivres <= 0 || p.atributos[a] >= B.atributoMaximo;
     });
     const s = statusDoJogador(p);
@@ -1046,23 +1052,37 @@ export class Hud {
     const atmo = this.ctx.atmo;
     this.el.sheet.innerHTML = `
       ${this.sheetHeader('Opções')}
-      <h3>Efeitos visuais</h3>
-      ${(Object.keys(FX_LABELS) as (keyof FxToggles)[])
-        .map((k) => `<label class="check"><input type="checkbox" data-fx="${k}" ${atmo.toggles[k] ? 'checked' : ''}/> ${FX_LABELS[k]}</label>`)
-        .join('')}
-      <h3>Barra de atalhos</h3>
-      <p class="help">Clique na tecla para trocar a tecla; em "Trocar" para escolher o que fica no espaço. Na própria barra: botão direito troca.</p>
-      ${this.barra.htmlOpcoes()}
-      <h3>Tela</h3>
-      <div class="linha-chave"><span>Mostrar a vida embaixo do personagem</span>${chave(this.ctx.personagem.opcoes.mostrarBarras, 'barras')}</div>
-      <h3>Velocidade do jogo (só para testes)</h3>
-      <div class="seg speed">${[1, 5, 20, 100].map((x) => `<button data-x="${x}" class="${x === this.speed ? 'on' : ''}">${x}×</button>`).join('')}</div>
-      <p class="help">Acelera o farm para testar a evolução. Não vai existir no jogo final.</p>
-      <h3>Personagem</h3>
-      <button class="wide aparencia">Aparência do personagem</button>
-      <p class="help">Mude o sexo, o penteado e a cor do cabelo.</p>
-      <h3>Save</h3>
-      <button class="wide danger reset">Apagar save e criar outro personagem</button>
+      <div class="op-grade">
+      <section class="op-cartao op-largo">
+        <h3>Barra de atalhos <small>(${(this.ctx.personagem.atalhos ?? []).length} espaços)</small></h3>
+        <p class="help">Clique na tecla para trocar a tecla; em "Trocar" para escolher o que fica no espaço. Na própria barra: botão direito troca.</p>
+        ${this.barra.htmlOpcoes()}
+      </section>
+      <section class="op-cartao op-largo">
+        <h3>Efeitos visuais</h3>
+        <div class="op-fx">${(Object.keys(FX_LABELS) as (keyof FxToggles)[])
+          .map((k) => `<label class="check"><input type="checkbox" data-fx="${k}" ${atmo.toggles[k] ? 'checked' : ''}/> ${FX_LABELS[k]}</label>`)
+          .join('')}</div>
+      </section>
+      <section class="op-cartao">
+        <h3>Tela</h3>
+        <div class="linha-chave"><span>Mostrar a vida embaixo do personagem</span>${chave(this.ctx.personagem.opcoes.mostrarBarras, 'barras')}</div>
+      </section>
+      <section class="op-cartao">
+        <h3>Velocidade do jogo <small>(só para testes)</small></h3>
+        <div class="seg speed">${[1, 5, 20, 100].map((x) => `<button data-x="${x}" class="${x === this.speed ? 'on' : ''}">${x}×</button>`).join('')}</div>
+        <p class="help">Acelera o farm para testar a evolução. Não vai existir no jogo final.</p>
+      </section>
+      <section class="op-cartao">
+        <h3>Personagem</h3>
+        <button class="wide aparencia">Aparência do personagem</button>
+        <p class="help">Mude o sexo, o penteado e a cor do cabelo.</p>
+      </section>
+      <section class="op-cartao">
+        <h3>Save</h3>
+        <button class="wide danger reset">Apagar save e criar outro personagem</button>
+      </section>
+      </div>
     `;
     this.bindClose();
     const sheet = this.el.sheet;
@@ -1358,7 +1378,7 @@ export class Hud {
         const d = ITENS[it.id];
         const tipo = d.arma ? ARMA_NOME[d.arma] : d.encaixe === 'acessorio' ? 'Acessório' : NOME_ENCAIXE[d.encaixe as Encaixe];
         return `<div class="rev-card">
-          ${n > 1 ? `<i class="rev-n">#${k + 1}</i>` : ''}<div class="rev-topo"><span class="ic">${icone(it.id)}</span><div><b class="serifa">${nomeItem(it)}</b><small>${tipo} · <span class="r-${d.raridade} rar">${NOME_RARIDADE[d.raridade]}</span></small></div></div>
+          ${n > 1 ? `<i class="rev-n">#${k + 1}</i>` : ''}${this.botaoTravaRev(it)}<div class="rev-topo"><span class="ic">${icone(it.id)}</span><div><b class="serifa">${nomeItem(it)}</b><small>${tipo} · <span class="r-${d.raridade} rar">${NOME_RARIDADE[d.raridade]}</span></small></div></div>
           ${(it.subs ?? []).length ? `<h4 class="serifa">Sub-status</h4>${this.linhasSubs(it)}` : '<small class="help">Sem sub-status.</small>'}
         </div>`;
       })
@@ -1371,7 +1391,30 @@ export class Hud {
         <div class="rev-lista">${cartoes}</div>
         <button class="btn-verde fechar-rev">Guardar</button></div>`;
       m.querySelector('.fechar-rev')!.addEventListener('click', () => m.classList.add('hidden'));
+      // Cadeado em cada item: trava direto daqui (não vende por engano)
+      m.querySelectorAll<HTMLButtonElement>('.rev-trava').forEach((b) =>
+        b.addEventListener('click', () => {
+          const it = itens.find((i) => i.uid === Number(b.dataset.uid));
+          if (!it) return;
+          it.travado = !it.travado;
+          // Troca só o desenho do botão (o mesmo botão continua ligado)
+          const novo = document.createElement('div');
+          novo.innerHTML = this.botaoTravaRev(it);
+          const n = novo.firstElementChild as HTMLElement;
+          b.className = n.className;
+          b.innerHTML = n.innerHTML;
+          b.dataset.dica = n.dataset.dica;
+          b.setAttribute('aria-label', n.getAttribute('aria-label')!);
+          this.ctx.onChange();
+          if (this.open === 'mochila') this.renderMochila();
+        }),
+      );
     }, raro ? (melhor === 4 ? 2600 : 1900) : 700);
+  }
+
+  /** Cadeado de um item na janela de revelar. */
+  private botaoTravaRev(it: ItemInst): string {
+    return `<button class="rev-trava${it.travado ? ' on' : ''}" data-uid="${it.uid}" data-dica="${it.travado ? 'Travado: não pode ser vendido. Toque para destravar.' : 'Travar: não vende por engano'}" aria-label="${it.travado ? 'Destravar' : 'Travar'}">${it.travado ? uic('cadeado_fechado', '🔒') : uic('cadeado_aberto', '🔓')}</button>`;
   }
 
   /** Linhas de sub-status com a cor e o nome da qualidade (detalhe e revelação). */
@@ -1531,13 +1574,17 @@ export class Hud {
     const naoId = p.mochila.filter((i) => !i.identificado).length;
     const velas = p.estoque[ID_VELA] ?? 0;
     const ordem = [...p.mochila].filter((it) => filtro === 'todos' || !verEquip || grupoEquip(it.id) === filtro).sort((a, b) => rank(ITENS[b.id].raridade) - rank(ITENS[a.id].raridade) || (ITENS[b.id].nivelMin ?? 1) - (ITENS[a.id].nivelMin ?? 1));
+    const rolagemEsq = this.el.sheet.querySelector('.moch-esq')?.scrollTop ?? 0;
+    const rolagemDir = this.el.sheet.querySelector('.moch-dir')?.scrollTop ?? 0;
     this.el.sheet.innerHTML = `
       ${this.sheetHeader(`Mochila <small>${p.mochila.length}/${B.mochila.espacos}</small>`)}
+      <div class="moch-lay"><div class="moch-dir">
       <div class="equipados">
         ${ENCAIXES.map((k) => `<div class="eq"><small>${NOME_ENCAIXE[k]}</small>${p.equipado[k] ? this.iconeItem(p.equipado[k]) : `<div class="slot vazio">${uic(`silh_${k.replace(/d$/, '')}`, '')}</div>`}</div>`).join('')}
       </div>
       <div class="poder-linha">${uic('ic_poder', '⚡')} ${fmt(pontosDePoder(p))} de Poder</div>
-      ${naMochila || vestido ? this.detalhe((naMochila ?? vestido)!, vestidoSlot) : '<p class="help">Toque num item para ver, equipar ou vender.</p>'}
+      ${naMochila || vestido ? this.detalhe((naMochila ?? vestido)!, vestidoSlot) : '<p class="help moch-dica">Toque num item para ver, equipar ou vender.</p>'}
+      </div><div class="moch-esq">
       <div class="seg filtros">${FILTROS_MOCHILA.map(([k, n]) => `<button data-f="${k}" class="${k === filtro ? 'on' : ''}">${n}</button>`).join('')}</div>
       ${naoId ? `<button class="wide ident-todos" ${velas ? '' : 'disabled'}>🕯️ Identificar todos (${Math.min(naoId, velas)} de ${naoId}, você tem ${velas} vela${velas === 1 ? '' : 's'})</button>` : ''}
       ${verEquip ? `<h3>Equipamentos</h3>
@@ -1569,9 +1616,13 @@ export class Hud {
           ${[0, 0.25, 0.35, 0.5, 0.7].map((v) => `<option value="${v}">${v ? `${v * 100}%` : 'Nunca'}</option>`).join('')}
         </select></label>
       <div class="seg vender-tudo"><button data-r="comum">Vender comuns</button><button data-r="incomum">Até incomuns</button><button data-r="raro">Até raros</button></div>
+      </div></div>
     `;
     this.bindClose();
     const sheet = this.el.sheet;
+    // Redesenhar (trocar o item escolhido) não pula a lista para o topo
+    sheet.querySelector('.moch-esq')!.scrollTop = rolagemEsq;
+    sheet.querySelector('.moch-dir')!.scrollTop = rolagemDir;
     const salvar = (msg?: string, cls = 'info') => {
       if (msg) this.log(msg, cls);
       this.ctx.onChange();
