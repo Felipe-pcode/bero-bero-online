@@ -1,0 +1,49 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "costa_das_conchas",
+  "nome": "Costa das Conchas",
+  "descricao": "Uma praia dourada de conchas e corais. Os caranguejos têm a casca dura.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 24,
+  "pintado": {
+    "imagem": "assets/mapas/costa_das_conchas.png",
+    "reserva": "assets/mapas/prado_costeiro.png",
+    "matiz": 25,
+    "brilho": 0.95,
+    "escala": 0.65,
+    "centro": [
+      0.55,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "15 a 25",
+  "monstros": [
+    {
+      "id": "caranguejo_ermitao",
+      "peso": 5
+    },
+    {
+      "id": "agua_viva_bolha",
+      "peso": 3
+    },
+    {
+      "id": "slime_coral",
+      "peso": 2
+    }
+  ]
+}

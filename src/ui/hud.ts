@@ -1,0 +1,892 @@
+/**
+ * Interface em HTML por cima do jogo: ficha do personagem, alvo atual,
+ * registro de acontecimentos, barra de botões e painéis (Atributos, Emotes, Opções).
+ * Só lê o estado e chama funções do core; não tem regra de jogo aqui.
+ */
+import { ATRIBUTOS, ENCAIXES, RARIDADES, type Atributo, type Bonus, type Encaixe, type ItemInst, type Personagem, type Raridade } from '../core/types';
+import { alocarAutomatico, colocarPonto } from '../core/character';
+import { B, pontosDePoder, statusDoJogador, xpParaProximo, xpTalentoParaProximo } from '../core/formulas';
+import {
+  ID_FRAGMENTO,
+  ID_VELA,
+  ITENS,
+  NOME_ENCAIXE,
+  NOME_RARIDADE,
+  comprar,
+  desequipar,
+  equipar,
+  identificar,
+  itensDaLoja,
+  juntarFragmentos,
+  motivoNaoEquipa,
+  nomeItem,
+  precoVenda,
+  rank,
+  vender,
+  venderAte,
+  venderEstoque,
+} from '../core/items';
+import type { EventoDrop } from '../core/loot';
+import { MONSTROS } from '../core/farm';
+import { carregarIcones, icone } from './icones';
+import { retratoDoMonstro } from '../render/assets';
+import { retratoDoHeroi } from '../render/heroPack';
+import { iconesDaBarra } from './skin';
+import type { ResumoOffline } from '../core/offline';
+import type { Rng } from '../core/rng';
+import type { MapDef } from '../render/ground';
+import { MAPAS_POR_REGIAO, REGIOES, regiaoDoMapa } from '../game/maps';
+import type { EstadoFarm } from '../core/farm';
+import type { Atmosphere, FxToggles } from '../render/atmosphere';
+import { EMOTES, type EmoteId } from '../render/emotes';
+
+const ATTR_INFO: Record<Atributo, [string, string]> = {
+  FOR: ['Força', 'Ataque físico'],
+  VIT: ['Vitalidade', 'Vida e defesa'],
+  AGI: ['Agilidade', 'Velocidade de ataque e esquiva'],
+  DES: ['Destreza', 'Precisão (chance de acertar)'],
+  INT: ['Inteligência', 'Ataque mágico'],
+  SOR: ['Sorte', 'Chance e dano crítico'],
+};
+
+export const FX_LABELS: Record<keyof FxToggles, string> = {
+  raios: 'Raios de luz',
+  bloom: 'Brilho',
+  desfoque: 'Desfoque nas bordas',
+  particulas: 'Partículas',
+};
+
+export interface HudCtx {
+  personagem: Personagem;
+  farm: EstadoFarm;
+  atmo: Atmosphere;
+  mapaNome: string;
+  nivelRecomendado: string;
+  onEmote: (id: EmoteId) => void;
+  onSit: () => void;
+  onSpeed: (x: number) => void;
+  onReset: () => void;
+  /** Abre a tela de aparência (sexo, penteado, cor do cabelo). */
+  onAparencia: () => void;
+  onChange: () => void; // algo mudou no personagem (para salvar)
+  mapas: MapDef[];
+  mapaAtual: string;
+  onViajar: (id: string) => void;
+  rng: Rng;
+}
+
+type Panel = 'atributos' | 'mochila' | 'loja' | 'mapa' | 'emotes' | 'opcoes' | null;
+
+/** Botões da barra de baixo: painel, ícone provisório (emoji) e dica. */
+const DOCK: [Exclude<Panel, null> | 'sentar', string, string][] = [
+  ['atributos', '💪', 'Atributos'],
+  ['mochila', '🎒', 'Mochila'],
+  ['loja', '🏪', 'Loja'],
+  ['mapa', '🗺️', 'Mapa'],
+  ['emotes', '😊', 'Emotes'],
+  ['sentar', '💤', 'Sentar'],
+  ['opcoes', '⚙️', 'Opções'],
+];
+
+export type Canal = 'geral' | 'exp' | 'grupo' | 'guild' | 'mercado';
+const CANAIS: Canal[] = ['geral', 'exp', 'grupo', 'guild', 'mercado'];
+const NOME_CANAL: Record<Canal, string> = { geral: 'Geral', exp: 'Exp', grupo: 'Grupo', guild: 'Guild', mercado: 'Mercado' };
+const AVISO_CANAL: Record<Canal, string> = {
+  geral: '',
+  exp: '',
+  grupo: 'Você ainda não está em um grupo. Os grupos chegam com as dungeons (Etapa 6).',
+  guild: 'Você ainda não está em uma guild. As guilds chegam quando o jogo tiver servidor.',
+  mercado: 'O mercado entre jogadores chega quando o jogo tiver servidor.',
+};
+
+/** Nome e formato de cada bônus de item, na ordem em que aparecem. */
+const BONUS_INFO: [keyof Bonus, string, (v: number) => string][] = [
+  ['ataque', 'Ataque', (v) => `+${v}`],
+  ['ataqueMagico', 'Ataque mágico', (v) => `+${v}`],
+  ['defesa', 'Defesa', (v) => `+${v}`],
+  ['defesaMagica', 'Defesa mágica', (v) => `+${v}`],
+  ['hp', 'Vida', (v) => `+${v}`],
+  ['precisao', 'Precisão', (v) => `+${v}`],
+  ['esquiva', 'Esquiva', (v) => `+${v}`],
+  ['chanceCritico', 'Chance de crítico', (v) => `+${(v * 100).toFixed(1).replace('.0', '')}%`],
+  ['danoCritico', 'Dano crítico', (v) => `+${Math.round(v * 100)}%`],
+  ['FOR', 'FOR', (v) => `+${v}`],
+  ['VIT', 'VIT', (v) => `+${v}`],
+  ['AGI', 'AGI', (v) => `+${v}`],
+  ['DES', 'DES', (v) => `+${v}`],
+  ['INT', 'INT', (v) => `+${v}`],
+  ['SOR', 'SOR', (v) => `+${v}`],
+];
+
+const ARMA_NOME: Record<string, string> = {
+  espada2m: 'Espada de duas mãos',
+  machado: 'Machado (duas mãos)',
+  cajado: 'Cajado (duas mãos)',
+  maca: 'Maça',
+  espada1m: 'Espada de uma mão',
+  arco: 'Arco (duas mãos)',
+  adaga: 'Adaga',
+};
+
+const duracao = (seg: number) => {
+  const h = Math.floor(seg / 3600);
+  const m = Math.floor((seg % 3600) / 60);
+  return h > 0 ? `${h} h ${m} min` : `${m} min`;
+};
+
+const fmt = (n: number) => Math.floor(n).toLocaleString('pt-BR');
+const pct = (n: number) => `${(n * 100).toFixed(n < 0.1 ? 1 : 0)}%`;
+
+export class Hud {
+  private root: HTMLElement;
+  private open: Panel = null;
+  private speed = 1;
+  private el: Record<string, HTMLElement> = {};
+
+  constructor(private ctx: HudCtx) {
+    this.root = document.getElementById('hud')!;
+    this.root.innerHTML = `
+      <div class="panel status">
+        <div class="perfil">
+          <div class="retrato"><img alt="" src="${retratoDoHeroi(ctx.personagem.look)}"><i class="moldura"></i></div>
+          <div class="perfil-dados">
+            <div class="row1"><span class="nome"></span><span class="nv"></span></div>
+            <div class="bar hp"><i></i><span></span></div>
+          </div>
+        </div>
+        <div class="bar xp"><i></i><span></span></div>
+        <div class="bar tal"><i></i><span></span></div>
+        <div class="row2"><span class="zeny"></span><span class="poder"></span></div>
+        <div class="row2"><span class="mapa"></span></div>
+      </div>
+      <div class="panel alvo hidden">
+        <div class="alvo-nome"></div>
+        <div class="bar mhp"><i></i></div>
+      </div>
+      <div class="banner hidden"></div>
+      <div class="panel chat">
+        <div class="abas">
+          ${CANAIS.map((c) => `<button data-canal="${c}">${NOME_CANAL[c]}<i class="novo hidden"></i></button>`).join('')}
+          <button class="min" aria-label="Minimizar o chat" data-dica="Minimizar">–</button>
+        </div>
+        <div class="msgs"></div>
+        <form class="enviar"><input maxlength="80" placeholder="Escreva no chat…" aria-label="Mensagem"><button>Enviar</button></form>
+      </div>
+      <div class="dock">
+        ${DOCK.map(
+          ([p, ic, dica]) =>
+            `<button ${p === 'sentar' ? 'class="sit"' : `data-p="${p}"`} data-dica="${dica}" aria-label="${dica}"><span class="dk-ic" data-ui="btn_${p}">${ic}</span>${
+              p === 'atributos' ? '<b class="badge hidden"></b>' : p === 'mochila' ? '<b class="badge bag hidden"></b>' : ''
+            }</button>`,
+        ).join('')}
+      </div>
+      <div class="sheet hidden"></div>
+      <div class="mundo hidden"></div>
+      <div class="modal hidden"></div>
+    `;
+    const q = (s: string) => this.root.querySelector<HTMLElement>(s)!;
+    this.el = {
+      nome: q('.status .nome'),
+      nv: q('.status .nv'),
+      hp: q('.bar.hp'),
+      xp: q('.bar.xp'),
+      tal: q('.bar.tal'),
+      zeny: q('.status .zeny'),
+      poder: q('.status .poder'),
+      mapa: q('.status .mapa'),
+      alvo: q('.alvo'),
+      alvoNome: q('.alvo-nome'),
+      mhp: q('.bar.mhp'),
+      banner: q('.banner'),
+      chat: q('.chat'),
+      msgs: q('.chat .msgs'),
+      badge: q('.badge'),
+      bag: q('.badge.bag'),
+      modal: q('.modal'),
+      sit: q('.sit'),
+      sheet: q('.sheet'),
+      mundo: q('.mundo'),
+    };
+    this.el.mapa.textContent = `${ctx.mapaNome} · Nv. ${ctx.nivelRecomendado}`;
+
+    this.root.querySelectorAll<HTMLButtonElement>('.dock button[data-p]').forEach((b) =>
+      b.addEventListener('click', () => this.toggle(b.dataset.p as Panel)),
+    );
+    this.el.sit.addEventListener('click', () => ctx.onSit());
+    this.ligarChat();
+    void iconesDaBarra(this.root);
+    // Clicar fora do cartão do mapa do mundo fecha
+    this.el.mundo.addEventListener('click', (e) => e.target === this.el.mundo && this.toggle('mapa'));
+    this.update();
+  }
+
+  // ------------------------------------------------------------ Chat
+
+  private canal: Canal = 'exp';
+  private mensagens: Record<Canal, { msg: string; cls: string }[]> = { geral: [], exp: [], grupo: [], guild: [], mercado: [] };
+
+  private ligarChat(): void {
+    const chat = this.el.chat;
+    chat.querySelectorAll<HTMLButtonElement>('.abas button[data-canal]').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.canal = b.dataset.canal as Canal;
+        chat.classList.remove('mini');
+        this.desenharChat();
+      }),
+    );
+    chat.querySelector('.min')!.addEventListener('click', () => chat.classList.toggle('mini'));
+    const form = chat.querySelector('form')!;
+    const input = form.querySelector('input')!;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const t = input.value.trim();
+      input.value = '';
+      if (!t) return;
+      // Na aba Exp não se conversa: a mensagem vai para a Geral
+      const c: Canal = this.canal === 'exp' ? 'geral' : this.canal;
+      if (c === 'geral') this.chat('geral', `${this.ctx.personagem.nome}: ${t}`, 'eu');
+      else this.chat(c, AVISO_CANAL[c], 'info');
+      if (this.canal !== c) {
+        this.canal = c;
+        this.desenharChat();
+      }
+    });
+    for (const c of ['grupo', 'guild', 'mercado'] as Canal[]) this.mensagens[c].push({ msg: AVISO_CANAL[c], cls: 'info' });
+    this.desenharChat();
+  }
+
+  /** Escreve uma mensagem num canal do chat. */
+  chat(canal: Canal, msg: string, cls = ''): void {
+    const lista = this.mensagens[canal];
+    lista.push({ msg, cls });
+    if (lista.length > 60) lista.shift();
+    if (canal === this.canal) {
+      const box = this.el.msgs;
+      const noFim = box.scrollHeight - box.scrollTop - box.clientHeight < 30;
+      box.appendChild(this.linhaChat(msg, cls));
+      while (box.children.length > 60) box.firstChild!.remove();
+      if (noFim) box.scrollTop = box.scrollHeight;
+    } else this.el.chat.querySelector(`[data-canal="${canal}"] .novo`)?.classList.remove('hidden');
+  }
+
+  private linhaChat(msg: string, cls: string): HTMLElement {
+    const line = document.createElement('div');
+    line.className = cls;
+    line.textContent = msg;
+    return line;
+  }
+
+  private desenharChat(): void {
+    const chat = this.el.chat;
+    chat.querySelectorAll<HTMLButtonElement>('.abas button[data-canal]').forEach((b) => b.classList.toggle('on', b.dataset.canal === this.canal));
+    chat.querySelector(`[data-canal="${this.canal}"] .novo`)?.classList.add('hidden');
+    const box = this.el.msgs;
+    box.replaceChildren(...this.mensagens[this.canal].map((m) => this.linhaChat(m.msg, m.cls)));
+    box.scrollTop = box.scrollHeight;
+  }
+
+  /**
+   * Registro do jogo: XP e níveis vão para a aba Exp; avisos, drops e
+   * compras vão para a aba Geral. Níveis aparecem nas duas.
+   */
+  /** A aparência mudou: troca o retrato do quadro de perfil. */
+  atualizarRetrato(): void {
+    const img = this.root.querySelector<HTMLImageElement>('.retrato img');
+    if (img) img.src = retratoDoHeroi(this.ctx.personagem.look);
+  }
+
+  log(msg: string, cls = ''): void {
+    if (cls === '' || cls === 'up' || cls === 'tal') this.chat('exp', msg, cls);
+    if (cls !== '') this.chat('geral', msg, cls);
+  }
+
+  private setBar(el: HTMLElement, frac: number, label?: string): void {
+    (el.querySelector('i') as HTMLElement).style.width = `${Math.max(0, Math.min(1, frac)) * 100}%`;
+    const span = el.querySelector('span');
+    if (span && label !== undefined) span.textContent = label;
+  }
+
+  /** Atualiza números e barras (chamado várias vezes por segundo). */
+  update(): void {
+    const p = this.ctx.personagem;
+    const f = this.ctx.farm;
+    const s = statusDoJogador(p);
+    this.el.nome.textContent = p.nome;
+    this.el.nv.textContent = `Nv. ${p.nivel} · Talento ${p.nivelTalento}`;
+    this.setBar(this.el.hp, f.hp / s.hpMax, `Vida ${fmt(f.hp)} / ${fmt(s.hpMax)}`);
+    const xpMax = p.nivel >= B.nivelMaximo ? 1 : xpParaProximo(p.nivel);
+    this.setBar(this.el.xp, p.nivel >= B.nivelMaximo ? 1 : p.xp / xpMax, p.nivel >= B.nivelMaximo ? 'XP máxima' : `XP ${pct(p.xp / xpMax)}`);
+    const tMax = p.nivelTalento >= B.nivelTalentoMaximo ? 1 : xpTalentoParaProximo(p.nivelTalento);
+    this.setBar(
+      this.el.tal,
+      p.nivelTalento >= B.nivelTalentoMaximo ? 1 : p.xpTalento / tMax,
+      p.nivelTalento >= B.nivelTalentoMaximo ? 'Talento máximo' : `Talento ${pct(p.xpTalento / tMax)}`,
+    );
+    this.el.zeny.textContent = `${fmt(p.zeny)} zeny`;
+    this.el.poder.textContent = `⚡ ${fmt(pontosDePoder(p))} de Poder`;
+    const nova = p.mochila.filter((i) => !i.identificado).length;
+    this.el.bag.textContent = nova ? String(nova) : '';
+    this.el.bag.classList.toggle('hidden', !nova);
+
+    // Alvo
+    if (f.monstro) {
+      this.el.alvo.classList.remove('hidden');
+      this.el.alvoNome.textContent = `${f.monstro.def.chefe ? '👑 Mini Boss · ' : ''}${f.monstro.def.nome} · Nv. ${f.monstro.def.nivel}`;
+      this.el.alvo.classList.toggle('chefe', !!f.monstro.def.chefe);
+      this.setBar(this.el.mhp, f.monstro.hp / f.monstro.status.hpMax);
+    } else this.el.alvo.classList.add('hidden');
+
+    // Aviso de queda / sentado
+    if (f.morto > 0) {
+      this.el.banner.textContent = `Você caiu! Revivendo em ${Math.ceil(f.morto)} s…`;
+      this.el.banner.classList.remove('hidden');
+    } else if (f.sentado) {
+      this.el.banner.textContent = 'Sentado: recuperando vida (o farm está pausado)';
+      this.el.banner.classList.remove('hidden');
+    } else this.el.banner.classList.add('hidden');
+
+    const dicaSit = f.sentado ? 'Levantar' : 'Sentar';
+    if (this.el.sit.dataset.dica !== dicaSit) {
+      this.el.sit.dataset.dica = dicaSit;
+      this.el.sit.setAttribute('aria-label', dicaSit);
+      this.el.sit.classList.toggle('on', f.sentado);
+    }
+    this.el.badge.textContent = String(p.pontosLivres);
+    this.el.badge.classList.toggle('hidden', p.pontosLivres <= 0);
+
+    if (this.open === 'atributos') this.refreshAttrNumbers();
+  }
+
+  /** Redesenha o painel aberto (ex.: quando os ícones terminam de carregar). */
+  redesenhar(): void {
+    const aberto = this.open;
+    this.open = null;
+    if (aberto) this.toggle(aberto);
+  }
+
+  private toggle(panel: Panel): void {
+    this.open = this.open === panel ? null : panel;
+    this.root.querySelectorAll<HTMLButtonElement>('.dock button[data-p]').forEach((b) => b.classList.toggle('on', b.dataset.p === this.open));
+    this.el.sheet.classList.toggle('hidden', !this.open || this.open === 'mapa');
+    this.el.mundo.classList.toggle('hidden', this.open !== 'mapa');
+    if (this.open !== 'mapa') this.mapaVisto = null;
+    if (this.open === 'atributos') this.renderAtributos();
+    if (this.open === 'emotes') this.renderEmotes();
+    if (this.open === 'opcoes') this.renderOpcoes();
+    if (this.open === 'mochila') this.renderMochila();
+    if (this.open === 'loja') this.renderLoja();
+    if (this.open === 'mapa') this.renderMapa();
+  }
+
+  private sheetHeader(title: string): string {
+    return `<div class="sheet-head"><h2>${title}</h2><button class="close" aria-label="Fechar">×</button></div>`;
+  }
+
+  private bindClose(): void {
+    this.el.sheet.querySelector('.close')!.addEventListener('click', () => this.toggle(this.open));
+  }
+
+  // ------------------------------------------------------------ Atributos
+
+  private renderAtributos(): void {
+    const p = this.ctx.personagem;
+    this.el.sheet.innerHTML = `
+      ${this.sheetHeader('Atributos')}
+      <div class="free">Pontos livres: <b class="free-n"></b></div>
+      <div class="attrs">
+        ${ATRIBUTOS.map(
+          (a) => `
+          <div class="attr" data-a="${a}">
+            <div class="attr-name"><b>${a}</b> ${ATTR_INFO[a][0]}<small>${ATTR_INFO[a][1]}</small></div>
+            <div class="attr-val"></div>
+            <button class="plus" aria-label="Colocar ponto em ${a}">+</button>
+          </div>`,
+        ).join('')}
+      </div>
+      <h3>Status</h3>
+      <div class="derived"></div>
+      <h3>Alocar automático</h3>
+      <label class="check"><input type="checkbox" class="auto" ${p.autoAtributos ? 'checked' : ''}/> Alocar Automático os Atributos</label>
+      <p class="help">Ligado: ao subir de nível os pontos vão sozinhos (FOR 2 · VIT 1 · AGI 1 · DES 1; com cajado, INT no lugar de FOR). Desligado: você coloca no +.</p>
+    `;
+    this.bindClose();
+    const sheet = this.el.sheet;
+    sheet.querySelectorAll<HTMLElement>('.attr').forEach((row) => {
+      row.querySelector('.plus')!.addEventListener('click', () => {
+        if (colocarPonto(p, row.dataset.a as Atributo)) this.ctx.onChange();
+        this.refreshAttrNumbers();
+      });
+    });
+    sheet.querySelector<HTMLInputElement>('.auto')!.addEventListener('change', (e) => {
+      p.autoAtributos = (e.target as HTMLInputElement).checked;
+      if (p.autoAtributos) {
+        const n = alocarAutomatico(p);
+        if (n > 0) this.log(`Alocar automático: ${n} ponto(s) distribuídos.`, 'info');
+      }
+      this.ctx.onChange();
+      this.refreshAttrNumbers();
+    });
+    this.refreshAttrNumbers();
+  }
+
+  private refreshAttrNumbers(): void {
+    const p = this.ctx.personagem;
+    const sheet = this.el.sheet;
+    const freeN = sheet.querySelector('.free-n');
+    if (!freeN) return;
+    freeN.textContent = String(p.pontosLivres);
+    sheet.querySelectorAll<HTMLElement>('.attr').forEach((row) => {
+      const a = row.dataset.a as Atributo;
+      row.querySelector('.attr-val')!.textContent = `${p.atributos[a]}`;
+      (row.querySelector('.plus') as HTMLButtonElement).disabled = p.pontosLivres <= 0 || p.atributos[a] >= B.atributoMaximo;
+    });
+    const s = statusDoJogador(p);
+    const t = B.tetos;
+    const items: [string, string][] = [
+      ['Vida', fmt(s.hpMax)],
+      ['Ataque físico', fmt(s.ataqueFisico)],
+      ['Ataque mágico', fmt(s.ataqueMagico)],
+      ['Defesa', fmt(s.defesa)],
+      ['Defesa mágica', fmt(s.defesaMagica)],
+      ['Precisão', fmt(s.precisao)],
+      ['Esquiva', fmt(s.esquiva)],
+      ['Vel. de ataque', `${s.velAtaque.toFixed(2)}/s (teto ${t.velAtaque})`],
+      ['Chance de crítico', `${pct(s.chanceCritico)} (teto ${pct(t.chanceCritico)})`],
+      ['Dano crítico', `${pct(s.danoCritico)} (teto ${pct(t.danoCritico)})`],
+    ];
+    sheet.querySelector('.derived')!.innerHTML =
+      items.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('') +
+      `<p class="help">Sem classe, o ataque básico usa o maior entre ataque físico e mágico.</p>`;
+  }
+
+  // ------------------------------------------------------------ Emotes
+
+  private renderEmotes(): void {
+    this.el.sheet.innerHTML = `
+      ${this.sheetHeader('Emotes')}
+      <div class="emotes">${EMOTES.map((e) => `<button data-e="${e.id}" title="${e.nome}"><span style="color:${e.cor}">${e.simbolo}</span><small>${e.nome}</small></button>`).join('')}</div>
+    `;
+    this.bindClose();
+    this.el.sheet.querySelectorAll<HTMLButtonElement>('.emotes button').forEach((b) =>
+      b.addEventListener('click', () => this.ctx.onEmote(b.dataset.e as EmoteId)),
+    );
+  }
+
+  // ------------------------------------------------------------ Opções
+
+  private renderOpcoes(): void {
+    const atmo = this.ctx.atmo;
+    this.el.sheet.innerHTML = `
+      ${this.sheetHeader('Opções')}
+      <h3>Efeitos visuais</h3>
+      ${(Object.keys(FX_LABELS) as (keyof FxToggles)[])
+        .map((k) => `<label class="check"><input type="checkbox" data-fx="${k}" ${atmo.toggles[k] ? 'checked' : ''}/> ${FX_LABELS[k]}</label>`)
+        .join('')}
+      <h3>Velocidade do jogo (só para testes)</h3>
+      <div class="seg speed">${[1, 5, 20, 100].map((x) => `<button data-x="${x}" class="${x === this.speed ? 'on' : ''}">${x}×</button>`).join('')}</div>
+      <p class="help">Acelera o farm para testar a evolução. Não vai existir no jogo final.</p>
+      <h3>Personagem</h3>
+      <button class="wide aparencia">Aparência do personagem</button>
+      <p class="help">Mude o sexo, o penteado e a cor do cabelo.</p>
+      <h3>Save</h3>
+      <button class="wide danger reset">Apagar save e criar outro personagem</button>
+    `;
+    this.bindClose();
+    const sheet = this.el.sheet;
+    sheet.querySelectorAll<HTMLInputElement>('input[data-fx]').forEach((input) =>
+      input.addEventListener('change', () => {
+        atmo.toggles[input.dataset.fx as keyof FxToggles] = input.checked;
+        atmo.applyFilters();
+        this.ctx.onChange();
+      }),
+    );
+    sheet.querySelectorAll<HTMLButtonElement>('.speed button').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.speed = Number(b.dataset.x);
+        this.ctx.onSpeed(this.speed);
+        sheet.querySelectorAll('.speed button').forEach((x) => x.classList.toggle('on', x === b));
+      }),
+    );
+    sheet.querySelector('.aparencia')!.addEventListener('click', () => this.ctx.onAparencia());
+    sheet.querySelector('.reset')!.addEventListener('click', () => {
+      if (confirm('Apagar o personagem atual? Isso não pode ser desfeito.')) this.ctx.onReset();
+    });
+  }
+  // ------------------------------------------------------------ Drops e offline
+
+  /** Avisos de item que caiu (no registro e, se for raro, no banner). */
+  onDrop(ev: Extract<EventoDrop, { tipo: 'drop' }>): void {
+    const d = ITENS[ev.item.id];
+    const r = d.raridade;
+    const ic = ev.item.identificado ? d.icone : '❓'; // não entrega o que é antes da vela
+    if (!ev.guardado) {
+      if (rank(r) >= rank('incomum')) this.log(`${ic} ${nomeItem(ev.item)} vendido sozinho: +${ev.vendidoPor} zeny`, 'info');
+      return;
+    }
+    this.log(`${ic} Caiu: ${nomeItem(ev.item)}${ev.pity ? ' (garantido pela sorte acumulada)' : ''}`, `r-${r}`);
+    if (rank(r) >= rank('raro')) this.flash(`${NOME_RARIDADE[r]}! ${ic} Abra a Mochila e use uma Vela da Verdade`, r);
+    if (this.open === 'mochila') this.renderMochila();
+  }
+
+  private flashT = 0;
+  private flash(msg: string, r: Raridade): void {
+    const el = this.el.banner;
+    el.textContent = msg;
+    el.className = `banner loot r-${r}`;
+    window.clearTimeout(this.flashT);
+    this.flashT = window.setTimeout(() => (el.className = 'banner hidden'), 4000);
+  }
+
+  /** Janela "Enquanto você esteve fora". */
+  mostrarOffline(r: ResumoOffline): void {
+    const guard = RARIDADES.filter((x) => r.guardados[x]).map((x) => `<span class="r-${x}">${r.guardados[x]} ${NOME_RARIDADE[x].toLowerCase()}</span>`);
+    const est = Object.entries(r.estoque).map(([id, q]) => `${ITENS[id].icone} ${q}× ${ITENS[id].nome}`);
+    const limitado = r.ausente > r.segundos + 1;
+    this.el.modal.innerHTML = `
+      <div class="modal-card">
+        <h2>Enquanto você esteve fora</h2>
+        <p class="help">Você ficou fora por ${duracao(r.ausente)}.${limitado ? ` O farm conta até ${B.offline.horasMaximas} h.` : ''} Seu personagem farmou por ${duracao(r.segundos)}:</p>
+        <div class="derived">
+          <div><span>Monstros derrotados</span><b>${fmt(r.monstros)}</b></div>
+          <div><span>XP ganha</span><b>${fmt(r.xp)}</b></div>
+          ${r.niveis ? `<div><span>Níveis</span><b>+${r.niveis}</b></div>` : ''}
+          ${r.niveisTalento ? `<div><span>Níveis de Talento</span><b>+${r.niveisTalento}</b></div>` : ''}
+          <div><span>Zeny dos monstros</span><b>+${fmt(r.zeny)}</b></div>
+          ${r.vendidos ? `<div><span>Vendidos sozinhos</span><b>${r.vendidos} (+${fmt(r.zenyVendas)} zeny)</b></div>` : ''}
+          ${guard.length ? `<div><span>Guardados na mochila</span><b>${guard.join(', ')}</b></div>` : ''}
+          ${r.melhor ? `<div><span>Melhor drop</span><b>${r.melhor}</b></div>` : ''}
+          ${r.pocoes ? `<div><span>Poções usadas</span><b>${r.pocoes}</b></div>` : ''}
+          ${r.quedas ? `<div><span>Quedas</span><b>${r.quedas}</b></div>` : ''}
+        </div>
+        ${est.length ? `<p class="help">${est.join(' · ')}</p>` : ''}
+        <button class="wide ok">Continuar</button>
+      </div>`;
+    this.el.modal.classList.remove('hidden');
+    this.el.modal.querySelector('.ok')!.addEventListener('click', () => this.el.modal.classList.add('hidden'));
+  }
+
+  // ------------------------------------------------------------ Mochila
+
+  private selecionado: number | null = null;
+
+  private iconeItem(it: ItemInst | undefined, extra = ''): string {
+    if (!it) return `<div class="slot vazio ${extra}"></div>`;
+    const d = ITENS[it.id];
+    return `<button class="slot r-${d.raridade} ${it.identificado ? '' : 'nid'} ${this.selecionado === it.uid ? 'sel' : ''} ${extra}" data-uid="${it.uid}" title="${nomeItem(it)}">
+      <span>${it.identificado ? icone(it.id) : '❓'}</span>${it.refino ? `<i>+${it.refino}</i>` : ''}</button>`;
+  }
+
+  private linhasBonus(b: Bonus | undefined, comparar?: Bonus): string {
+    if (!b) return '';
+    const chaves = new Set([...Object.keys(b), ...Object.keys(comparar ?? {})]) as Set<keyof Bonus>;
+    return BONUS_INFO.filter(([k]) => chaves.has(k))
+      .map(([k, nome, f]) => {
+        const v = b[k] ?? 0;
+        let delta = '';
+        if (comparar) {
+          const dlt = v - (comparar[k] ?? 0);
+          if (Math.abs(dlt) > 1e-9) delta = ` <em class="${dlt > 0 ? 'up' : 'down'}">(${dlt > 0 ? '▲' : '▼'} ${f(Math.abs(dlt)).replace('+', '')})</em>`;
+        }
+        return `<div><span>${nome}</span><b>${v ? f(v) : '—'}${delta}</b></div>`;
+      })
+      .join('');
+  }
+
+  /** Painel de detalhe de um item (na mochila ou vestido). */
+  private detalhe(it: ItemInst, vestido: Encaixe | null): string {
+    const p = this.ctx.personagem;
+    const d = ITENS[it.id];
+    if (!it.identificado) {
+      const velas = p.estoque[ID_VELA] ?? 0;
+      return `<div class="detalhe r-${d.raridade}">
+        <h3>❓ ${nomeItem(it)}</h3>
+        <p class="help">Um item ${NOME_RARIDADE[d.raridade].toLowerCase()} coberto de névoa. Acenda uma <b>Vela da Verdade</b> para descobrir o que é. (Você tem ${velas}.)</p>
+        <div class="acoes">
+          <button class="acao identificar" ${velas ? '' : 'disabled'}>🕯️ Identificar</button>
+          <button class="acao vender">Vender (${precoVenda(it)} z)</button>
+        </div></div>`;
+    }
+    const slot: Encaixe | undefined = d.encaixe === 'acessorio' ? 'acessorio1' : (d.encaixe as Encaixe);
+    const atual = !vestido && slot ? p.equipado[slot] : undefined;
+    const motivo = vestido ? null : motivoNaoEquipa(p, it);
+    const tipo = d.arma ? ARMA_NOME[d.arma] : d.encaixe === 'acessorio' ? 'Acessório' : NOME_ENCAIXE[d.encaixe as Encaixe];
+    return `<div class="detalhe r-${d.raridade}">
+      <h3>${it.identificado ? icone(it.id) : '❓'} ${nomeItem(it)}</h3>
+      <div class="sub"><span class="r-${d.raridade}">${NOME_RARIDADE[d.raridade]}</span> · ${tipo} · Nível ${d.nivelMin ?? 1}</div>
+      ${d.descricao ? `<p class="help">${d.descricao}</p>` : ''}
+      <div class="derived">${this.linhasBonus(d.bonus, atual ? ITENS[atual.id].bonus : vestido ? undefined : {})}</div>
+      ${atual ? `<p class="help">Comparando com o que está vestido: ${nomeItem(atual)}.</p>` : ''}
+      ${motivo ? `<p class="aviso">${motivo}</p>` : ''}
+      <div class="acoes">
+        ${vestido ? `<button class="acao tirar">Tirar</button>` : `<button class="acao equipar" ${motivo ? 'disabled' : ''}>Equipar</button><button class="acao vender">Vender (${precoVenda(it)} z)</button>`}
+      </div></div>`;
+  }
+
+  private renderMochila(): void {
+    const p = this.ctx.personagem;
+    const sel = this.selecionado;
+    const naMochila = p.mochila.find((i) => i.uid === sel);
+    const vestidoSlot = ENCAIXES.find((k) => p.equipado[k]?.uid === sel) ?? null;
+    const vestido = vestidoSlot ? p.equipado[vestidoSlot] : undefined;
+    const frag = p.estoque[ID_FRAGMENTO] ?? 0;
+    const estoque = Object.entries(p.estoque).sort(([a], [b]) => ITENS[a].tipo.localeCompare(ITENS[b].tipo));
+    const ordem = [...p.mochila].sort((a, b) => rank(ITENS[b.id].raridade) - rank(ITENS[a.id].raridade) || (ITENS[b.id].nivelMin ?? 1) - (ITENS[a.id].nivelMin ?? 1));
+    this.el.sheet.innerHTML = `
+      ${this.sheetHeader(`Mochila <small>${p.mochila.length}/${B.mochila.espacos}</small>`)}
+      <div class="equipados">
+        ${ENCAIXES.map((k) => `<div class="eq"><small>${NOME_ENCAIXE[k]}</small>${this.iconeItem(p.equipado[k])}</div>`).join('')}
+      </div>
+      <div class="poder-linha">⚡ ${fmt(pontosDePoder(p))} de Poder</div>
+      ${naMochila || vestido ? this.detalhe((naMochila ?? vestido)!, vestidoSlot) : '<p class="help">Toque num item para ver, equipar ou vender.</p>'}
+      <h3>Equipamentos</h3>
+      <div class="grade">${ordem.map((it) => this.iconeItem(it)).join('') || '<p class="help">Vazia. Os itens caem dos monstros.</p>'}</div>
+      <h3>Consumíveis e materiais</h3>
+      <div class="estoque">${
+        estoque
+          .map(([id, q]) => {
+            const d = ITENS[id];
+            return `<div class="est r-${d.raridade}" title="${d.descricao ?? ''}"><span>${icone(id)}</span><b>${d.nome}</b><small>×${q}</small>${d.tipo === 'material' && d.venda > 0 ? `<button class="vend-est" data-id="${id}">Vender (${d.venda * q} z)</button>` : ''}</div>`;
+          })
+          .join('') || '<p class="help">Nada ainda.</p>'
+      }</div>
+      ${frag ? `<button class="wide juntar" ${frag >= B.loot.fragmentosParaMitico ? '' : 'disabled'}>✨ Juntar ${B.loot.fragmentosParaMitico} fragmentos num item mítico (${frag}/${B.loot.fragmentosParaMitico})</button>` : ''}
+      <h3>Automático</h3>
+      <label class="linha">Vender sozinho o que cair:
+        <select class="venda-auto">
+          <option value="">Nada (guarda tudo)</option>
+          <option value="comum">Comuns</option>
+          <option value="incomum">Comuns e incomuns</option>
+        </select></label>
+      <p class="help">Se a mochila encher, o que cair é vendido sozinho de qualquer jeito.</p>
+      <label class="linha">Usar poção quando a vida ficar abaixo de:
+        <select class="pocao-auto">
+          ${[0, 0.25, 0.35, 0.5, 0.7].map((v) => `<option value="${v}">${v ? `${v * 100}%` : 'Nunca'}</option>`).join('')}
+        </select></label>
+      <div class="seg vender-tudo"><button data-r="comum">Vender todos os comuns</button><button data-r="incomum">Vender comuns e incomuns</button></div>
+    `;
+    this.bindClose();
+    const sheet = this.el.sheet;
+    const salvar = (msg?: string, cls = 'info') => {
+      if (msg) this.log(msg, cls);
+      this.ctx.onChange();
+      this.renderMochila();
+    };
+    sheet.querySelectorAll<HTMLButtonElement>('.slot[data-uid]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const uid = Number(b.dataset.uid);
+        this.selecionado = this.selecionado === uid ? null : uid;
+        this.renderMochila();
+      }),
+    );
+    const it = naMochila ?? vestido;
+    sheet.querySelector('.identificar')?.addEventListener('click', () => {
+      const err = identificar(p, it!.uid);
+      salvar(err ?? `🕯️ A vela revelou: ${nomeItem(it!)}!`, err ? 'bad' : `r-${ITENS[it!.id].raridade}`);
+    });
+    sheet.querySelector('.equipar')?.addEventListener('click', () => {
+      const err = equipar(p, it!.uid);
+      salvar(err ?? `Equipou ${nomeItem(it!)}.`, err ? 'bad' : 'info');
+    });
+    sheet.querySelector('.tirar')?.addEventListener('click', () => {
+      const err = desequipar(p, vestidoSlot!);
+      salvar(err ?? undefined, 'bad');
+    });
+    sheet.querySelector('.vender')?.addEventListener('click', () => {
+      const z = vender(p, it!.uid);
+      this.selecionado = null;
+      salvar(`Vendeu ${nomeItem(it!)} por ${z} zeny.`);
+    });
+    sheet.querySelectorAll<HTMLButtonElement>('.vend-est').forEach((b) =>
+      b.addEventListener('click', () => {
+        const id = b.dataset.id!;
+        const z = venderEstoque(p, id, p.estoque[id]);
+        salvar(`Vendeu ${ITENS[id].nome}: +${z} zeny.`);
+      }),
+    );
+    sheet.querySelector('.juntar')?.addEventListener('click', () => {
+      const r = juntarFragmentos(p, this.ctx.rng);
+      if (typeof r === 'string') salvar(r, 'bad');
+      else {
+        this.selecionado = r.uid;
+        this.flash(`MÍTICO! ✨ ${nomeItem(r)}`, 'mitico');
+        salvar(`✨ Os fragmentos formaram: ${nomeItem(r)}!`, 'r-mitico');
+      }
+    });
+    const va = sheet.querySelector<HTMLSelectElement>('.venda-auto')!;
+    va.value = p.opcoes.vendaAuto ?? '';
+    va.addEventListener('change', () => {
+      p.opcoes.vendaAuto = (va.value || null) as Raridade | null;
+      this.ctx.onChange();
+    });
+    const pa = sheet.querySelector<HTMLSelectElement>('.pocao-auto')!;
+    pa.value = String(p.opcoes.pocaoAuto);
+    pa.addEventListener('change', () => {
+      p.opcoes.pocaoAuto = Number(pa.value);
+      this.ctx.onChange();
+    });
+    sheet.querySelectorAll<HTMLButtonElement>('.vender-tudo button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const ate = b.dataset.r as Raridade;
+        const qtd = p.mochila.filter((i) => rank(ITENS[i.id].raridade) <= rank(ate)).length;
+        if (!qtd) return salvar('Nada para vender.');
+        if (!confirm(`Vender ${qtd} item(ns) da mochila?`)) return;
+        const r = venderAte(p, ate);
+        this.selecionado = null;
+        salvar(`Vendeu ${r.qtd} item(ns): +${r.zeny} zeny.`);
+      }),
+    );
+  }
+
+  // ------------------------------------------------------------ Loja
+
+  private renderLoja(): void {
+    const p = this.ctx.personagem;
+    const itens = itensDaLoja();
+    const linha = (id: string) => {
+      const d = ITENS[id];
+      const q = d.tipo === 'equip' ? 1 : 10;
+      const travado = d.tipo !== 'equip' && (d.nivelMin ?? 1) > p.nivel;
+      const bonus = d.bonus ? BONUS_INFO.filter(([k]) => d.bonus![k]).map(([k, n, f]) => `${n} ${f(d.bonus![k]!)}`).join(' · ') : d.descricao ?? '';
+      const nv = d.nivelMin && d.nivelMin > 1 ? ` · Nv. ${d.nivelMin}` : '';
+      return `<div class="loja-item r-${d.raridade}">
+        <span class="ic">${icone(id)}</span>
+        <div><b>${d.nome}</b><small>${d.arma ? ARMA_NOME[d.arma] : ''}${nv}${bonus ? ` — ${bonus}` : ''}</small></div>
+        <div class="compras">
+          <button data-id="${id}" data-q="1" ${p.zeny >= d.compra! && !travado ? '' : 'disabled'}>${fmt(d.compra!)} z</button>
+          ${q > 1 ? `<button data-id="${id}" data-q="${q}" ${p.zeny >= d.compra! * q && !travado ? '' : 'disabled'}>×${q}</button>` : ''}
+        </div></div>`;
+    };
+    const cons = itens.filter((d) => d.tipo !== 'equip');
+    const equips = itens.filter((d) => d.tipo === 'equip');
+    const faixas = [...new Set(equips.map((d) => d.nivelMin ?? 1))];
+    this.el.sheet.innerHTML = `
+      ${this.sheetHeader('Loja da Tia Marta')}
+      <p class="help">Você tem <b>${fmt(p.zeny)} zeny</b>. Para vender, abra a Mochila e toque no item.</p>
+      <h3>Consumíveis</h3>
+      ${cons.map((d) => linha(d.id)).join('')}
+      ${faixas.map((nv) => `<h3>Equipamentos de nível ${nv}</h3>${equips.filter((d) => (d.nivelMin ?? 1) === nv).map((d) => linha(d.id)).join('')}`).join('')}
+    `;
+    this.bindClose();
+    this.el.sheet.querySelectorAll<HTMLButtonElement>('.compras button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const id = b.dataset.id!;
+        const q = Number(b.dataset.q);
+        const err = comprar(p, id, q);
+        this.log(err ?? `Comprou ${q > 1 ? `${q}× ` : ''}${ITENS[id].nome}.`, err ? 'bad' : 'info');
+        this.ctx.onChange();
+        const y = this.el.sheet.scrollTop;
+        this.renderLoja();
+        this.el.sheet.scrollTop = y;
+      }),
+    );
+  }
+
+  // ------------------------------------------------------------ Mapa
+
+  /** Mapa escolhido na trilha (começa no mapa atual). */
+  private mapaVisto: string | null = null;
+
+  /**
+   * MAPA DO MUNDO: uma trilha ligando os mapas, um depois do outro. Tocar
+   * num mapa mostra a pintura dele, os monstros, os drops e o nível indicado.
+   */
+  private renderMapa(): void {
+    const p = this.ctx.personagem;
+    const mapas = this.ctx.mapas;
+    this.mapaVisto ??= this.ctx.mapaAtual;
+    // A trilha mostra UMA região (5 mapas). O 5º mapa de cada região tem Mini Boss.
+    const regiao = regiaoDoMapa(this.mapaVisto);
+    const nReg = REGIOES.length;
+    const pontos = Array.from({ length: MAPAS_POR_REGIAO }, (_, k) => regiao.mapas[k]?.id ?? 'breve');
+    const pos = pontos.map((_, k) => ({ x: 10 + (80 * k) / (pontos.length - 1), y: k % 2 ? 30 : 70 }));
+    const caminho = pos.map((q, k) => (k ? `S ${q.x - (80 / (pontos.length - 1)) * 0.45} ${q.y} ${q.x} ${q.y}` : `M ${q.x} ${q.y}`)).join(' ');
+    const fundo = (mm: MapDef) => {
+      // Enquanto a pintura do mapa não chega, mostra a imagem reserva
+      const urls = [mm.pintado?.imagem, mm.pintado?.reserva].filter(Boolean).map((u) => `url('${u}')`);
+      return urls.length ? `style="background-image:${urls.join(',')}"` : '';
+    };
+    const no = (id: string, k: number) => {
+      const { x, y } = pos[k];
+      const chefe = k === MAPAS_POR_REGIAO - 1 ? '<i class="coroa" title="Mini Boss">👑</i>' : '';
+      if (id === 'breve') return `<div class="no breve" style="left:${x}%;top:${y}%"><span>?</span><b>Em breve</b>${chefe}</div>`;
+      const mm = mapas.find((q) => q.id === id)!;
+      return `<button class="no ${id === this.ctx.mapaAtual ? 'aqui' : ''} ${id === this.mapaVisto ? 'sel' : ''}" data-id="${id}" style="left:${x}%;top:${y}%">
+          <span ${fundo(mm)}></span><b>${mm.nome}</b><small>Nv. ${mm.nivelRecomendado}</small>
+          ${id === this.ctx.mapaAtual ? '<i class="voce">Você</i>' : ''}${chefe}
+        </button>`;
+    };
+    const cabecalhoRegiao = `
+      <div class="regiao">
+        <button class="reg-seta" data-r="${regiao.numero - 2}" ${regiao.numero > 1 ? '' : 'disabled'} aria-label="Região anterior">◀</button>
+        <div><b>Região ${regiao.numero} · ${regiao.nome}</b><small>Mapas ${(regiao.numero - 1) * MAPAS_POR_REGIAO + 1} a ${regiao.numero * MAPAS_POR_REGIAO} · Mini Boss no 5º mapa</small></div>
+        <button class="reg-seta" data-r="${regiao.numero}" ${regiao.numero < nReg ? '' : 'disabled'} aria-label="Próxima região">▶</button>
+      </div>
+      ${regiao.numero === nReg ? `<p class="reg-breve">Depois daqui: <b>Região ${nReg + 1}</b> — em breve, com mapas de Boss para farmar em grupo.</p>` : ''}`;
+    const m = mapas.find((mm) => mm.id === this.mapaVisto) ?? mapas[0];
+    const aqui = m.id === this.ctx.mapaAtual;
+    const total = m.monstros.reduce((s, x) => s + x.peso, 0);
+    const pct = (c: number) => (c >= 0.01 ? `${Math.round(c * 100)}%` : `${(c * 100).toFixed(2).replace('.', ',')}%`);
+    const faixas = [...new Set(m.monstros.map((x) => MONSTROS[x.id].faixa))];
+    const nivelFaixa = faixas.map((f) => B.loot.faixas[f - 1]).join(' e ');
+    const linhaMob = (id: string, sub: string, cls = '') => {
+      const d = MONSTROS[id];
+      const img = retratoDoMonstro(id);
+      const drops = d.drops
+        .map((dr) => `<span class="dr r-${ITENS[dr.item].raridade}" title="${ITENS[dr.item].nome}">${icone(dr.item)}<small>${pct(dr.chance)}</small></span>`)
+        .join('');
+      return `<div class="mob ${cls}">
+          <div class="mob-img">${img ? `<img src="${img}" alt="">` : ''}</div>
+          <div><b>${d.nome}</b><small>Nv. ${d.nivel} · ${sub}</small>
+          <div class="drops">${drops}</div></div>
+        </div>`;
+    };
+    const chefe = m.miniBoss && MONSTROS[m.miniBoss.id];
+    const blocoChefe = chefe
+      ? `<h4>👑 Mini Boss</h4>
+         ${linhaMob(chefe.id, `aparece de vez em quando (cerca de 1 a cada ${Math.round(1 / m.miniBoss!.chance)} monstros)`, 'mini-boss')}
+         <p class="help">${chefe.fala ? `Na luta ele grita <b>"${chefe.fala}"</b>. ` : ''}É bem mais forte que os outros: vá bem equipado e com poções. Se você cair, ele vai embora e volta outra hora.</p>`
+      : '';
+
+    this.el.mundo.innerHTML = `
+      <div class="mundo-card">
+        <div class="sheet-head"><h2>Mapa do mundo</h2><button class="close" aria-label="Fechar">×</button></div>
+        ${cabecalhoRegiao}
+        <div class="trilha">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${caminho}"/></svg>
+          ${pontos.map(no).join('')}
+        </div>
+        <div class="mapa-detalhe">
+          <div class="pintura" ${fundo(m)}>
+            <span class="nivel">Nível ${m.nivelRecomendado}</span>
+          </div>
+          <div class="info">
+            <h3>${m.nome}</h3>
+            <p class="help">${m.descricao ?? ''} Você está no nível ${p.nivel}.</p>
+            <h4>Monstros</h4>
+            <div class="mobs">
+              ${m.monstros.map((x) => linhaMob(x.id, `aparece ${Math.round((x.peso / total) * 100)}% das vezes`)).join('')}
+            </div>
+            ${blocoChefe}
+            <p class="help">Todos os monstros daqui também derrubam <b>equipamentos de nível ${nivelFaixa}</b> (comuns a épicos), Fragmentos Míticos, Velas da Verdade e Poções.</p>
+            ${aqui ? '<div class="tag">Você está aqui</div>' : `<button class="viajar" data-id="${m.id}">Viajar para ${m.nome}</button>`}
+          </div>
+        </div>
+      </div>`;
+    this.el.mundo.querySelector('.close')!.addEventListener('click', () => this.toggle('mapa'));
+    this.el.mundo.querySelectorAll<HTMLButtonElement>('.no[data-id]').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.mapaVisto = b.dataset.id!;
+        this.renderMapa();
+      }),
+    );
+    this.el.mundo.querySelectorAll<HTMLButtonElement>('.reg-seta').forEach((b) =>
+      b.addEventListener('click', () => {
+        const r = REGIOES[Number(b.dataset.r)];
+        if (!r) return;
+        this.mapaVisto = (r.mapas.find((q) => q.id === this.ctx.mapaAtual) ?? r.mapas[0]).id;
+        this.renderMapa();
+      }),
+    );
+    this.el.mundo.querySelector<HTMLButtonElement>('.viajar')?.addEventListener('click', (e) => this.ctx.onViajar((e.currentTarget as HTMLElement).dataset.id!));
+  }
+}

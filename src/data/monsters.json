@@ -1,0 +1,438 @@
+{
+  "_leia": "Monstros. Status = nível (ver monstroBase em balance.json) × 'mult'. 'arte' e 'variante' escolhem a imagem; 'tinta' (opcional) pinta a imagem com uma cor, até a arte própria do monstro chegar. 'faixa' = de qual faixa de equipamentos ele derruba (1: nível 1, 2: nível 8, 3: nível 15). 'drops' = itens próprios dele e a chance de cada um (0.35 = 35%). 'alturaArte' = altura da arte própria (public/assets/monstros/<id>.png); quando esse arquivo existir, ele substitui o slime pintado. 'chefe' = 'mini' (Mini Boss) ou 'boss'; 'fala' = o que ele grita na luta; 'escala' = tamanho do slime provisório.",
+  "lista": [
+    {
+      "id": "slime_agua",
+      "nome": "Slime d'Água",
+      "nivel": 1,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 1,
+      "mult": {
+        "hp": 1,
+        "ataque": 0.9,
+        "defesa": 1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "gosma_azul",
+          "chance": 0.35
+        }
+      ]
+    },
+    {
+      "id": "slime_rosa",
+      "nome": "Slime Rosa",
+      "nivel": 3,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 1,
+      "faixa": 1,
+      "mult": {
+        "hp": 1,
+        "ataque": 1,
+        "defesa": 1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "gosma_rosa",
+          "chance": 0.35
+        }
+      ]
+    },
+    {
+      "id": "slime_mel",
+      "nome": "Slime de Mel",
+      "nivel": 5,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 2,
+      "faixa": 1,
+      "mult": {
+        "hp": 1.3,
+        "ataque": 1,
+        "defesa": 1.2,
+        "xp": 1.3,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "mel_cristalizado",
+          "chance": 0.3
+        },
+        {
+          "item": "gema_de_mel",
+          "chance": 0.0015
+        }
+      ]
+    },
+    {
+      "id": "cogumelo_saltitante",
+      "nome": "Cogumelo Saltitante",
+      "nivel": 9,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 2,
+      "tinta": "#c98a6a",
+      "faixa": 2,
+      "mult": {
+        "hp": 1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "esporo_brilhante",
+          "chance": 0.3
+        },
+        {
+          "item": "chapeu_de_cogumelo",
+          "chance": 0.004
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "raposa_do_musgo",
+      "nome": "Raposa do Musgo",
+      "nivel": 12,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "tinta": "#a8d08a",
+      "faixa": 2,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.15,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "pelo_de_musgo",
+          "chance": 0.3
+        },
+        {
+          "item": "manto_da_raposa",
+          "chance": 0.001
+        }
+      ],
+      "alturaArte": 34
+    },
+    {
+      "id": "slime_musgo",
+      "nome": "Slime do Musgo",
+      "nivel": 14,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "tinta": "#7fb070",
+      "faixa": 2,
+      "mult": {
+        "hp": 1.3,
+        "ataque": 1,
+        "defesa": 1.2,
+        "xp": 1.3,
+        "zeny": 1.4
+      },
+      "drops": [
+        {
+          "item": "gel_de_musgo",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 30
+    },
+    {
+      "id": "caranguejo_ermitao",
+      "nome": "Caranguejo Ermitão",
+      "nivel": 17,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 1,
+      "tinta": "#ff9a7a",
+      "faixa": 3,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.4,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "garra_de_caranguejo",
+          "chance": 0.3
+        },
+        {
+          "item": "elmo_caranguejo",
+          "chance": 0.004
+        }
+      ],
+      "alturaArte": 28
+    },
+    {
+      "id": "agua_viva_bolha",
+      "nome": "Água-viva Bolha",
+      "nivel": 20,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "tinta": "#c4a8ff",
+      "faixa": 3,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.8,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "gel_de_agua_viva",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 36
+    },
+    {
+      "id": "slime_coral",
+      "nome": "Slime Coral",
+      "nivel": 23,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 1,
+      "tinta": "#ff8a70",
+      "faixa": 3,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "coral_vivo",
+          "chance": 0.3
+        },
+        {
+          "item": "armadura_de_concha_real",
+          "chance": 0.0008
+        }
+      ],
+      "alturaArte": 30
+    },
+    {
+      "id": "sapo_ninfeia",
+      "nome": "Sapo Ninfeia",
+      "nivel": 26,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "tinta": "#7fc48a",
+      "faixa": 4,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "folha_de_ninfeia",
+          "chance": 0.3
+        },
+        {
+          "item": "escudo_casco_de_sapo",
+          "chance": 0.0008
+        }
+      ],
+      "alturaArte": 30
+    },
+    {
+      "id": "libelula_vitral",
+      "nome": "Libélula Vitral",
+      "nivel": 29,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "tinta": "#8fd8f0",
+      "faixa": 4,
+      "mult": {
+        "hp": 0.85,
+        "ataque": 1.2,
+        "defesa": 0.85,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "asa_de_vitral",
+          "chance": 0.3
+        },
+        {
+          "item": "adaga_ferrao_de_libelula",
+          "chance": 0.001
+        }
+      ],
+      "alturaArte": 34
+    },
+    {
+      "id": "slime_lodo",
+      "nome": "Slime de Lodo",
+      "nivel": 32,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 2,
+      "tinta": "#8a9a5a",
+      "faixa": 4,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "lodo_brilhante",
+          "chance": 0.3
+        },
+        {
+          "item": "botas_de_ninfeia",
+          "chance": 0.004
+        }
+      ],
+      "alturaArte": 30
+    },
+    {
+      "id": "carneiro_algodao",
+      "nome": "Carneirinho de Algodão",
+      "nivel": 36,
+      "elemento": "neutro",
+      "arte": "mob.slime",
+      "variante": 1,
+      "tinta": "#fff0f4",
+      "faixa": 5,
+      "mult": {
+        "hp": 1.2,
+        "ataque": 1,
+        "defesa": 1.2,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "la_de_algodao",
+          "chance": 0.3
+        },
+        {
+          "item": "capa_de_la_de_carneiro",
+          "chance": 0.004
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "abelha_pelucia",
+      "nome": "Abelha de Pelúcia",
+      "nivel": 39,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 2,
+      "tinta": "#ffd86a",
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "favo_de_pelucia",
+          "chance": 0.3
+        },
+        {
+          "item": "anel_do_favo",
+          "chance": 0.001
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "slime_nuvem",
+      "nome": "Slime Nuvem",
+      "nivel": 42,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "tinta": "#dfe8ff",
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "gota_de_nuvem",
+          "chance": 0.3
+        },
+        {
+          "item": "montante_arco_iris",
+          "chance": 0.0004
+        }
+      ],
+      "alturaArte": 30
+    },
+    {
+      "id": "berossauro",
+      "nome": "Berossauro",
+      "nivel": 45,
+      "elemento": "neutro",
+      "arte": "mob.slime",
+      "variante": 0,
+      "tinta": "#6fb8a0",
+      "faixa": 5,
+      "mult": {
+        "hp": 8,
+        "ataque": 3,
+        "defesa": 1.3,
+        "xp": 15,
+        "zeny": 20
+      },
+      "drops": [
+        {
+          "item": "retalho_de_pelucia",
+          "chance": 1
+        },
+        {
+          "item": "cauda_de_pelucia",
+          "chance": 0.12
+        },
+        {
+          "item": "capuz_do_berossauro",
+          "chance": 0.04
+        }
+      ],
+      "alturaArte": 84,
+      "chefe": "mini",
+      "fala": "Bero Bero!",
+      "escala": 2.3
+    }
+  ]
+}

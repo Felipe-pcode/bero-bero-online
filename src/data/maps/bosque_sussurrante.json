@@ -1,0 +1,49 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "bosque_sussurrante",
+  "nome": "Bosque Sussurrante",
+  "descricao": "Um bosque antigo de cerejeiras e cogumelos que brilham. As raposas do musgo são rápidas.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 25,
+  "pintado": {
+    "imagem": "assets/mapas/bosque_sussurrante.png",
+    "reserva": "assets/mapas/prado_costeiro.png",
+    "matiz": -25,
+    "brilho": 1,
+    "escala": 0.65,
+    "centro": [
+      0.55,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "8 a 15",
+  "monstros": [
+    {
+      "id": "cogumelo_saltitante",
+      "peso": 5
+    },
+    {
+      "id": "raposa_do_musgo",
+      "peso": 3
+    },
+    {
+      "id": "slime_musgo",
+      "peso": 2
+    }
+  ]
+}

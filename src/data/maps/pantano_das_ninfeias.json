@@ -1,0 +1,49 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "pantano_das_ninfeias",
+  "nome": "Pântano das Ninfeias",
+  "descricao": "Águas calmas cobertas de ninfeias e libélulas de vitral. Os sapos pulam de folha em folha.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 26,
+  "pintado": {
+    "imagem": "assets/mapas/pantano_das_ninfeias.png",
+    "reserva": "assets/mapas/bosque_sussurrante.png",
+    "matiz": 55,
+    "brilho": 0.92,
+    "escala": 0.65,
+    "centro": [
+      0.55,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "25 a 35",
+  "monstros": [
+    {
+      "id": "sapo_ninfeia",
+      "peso": 5
+    },
+    {
+      "id": "libelula_vitral",
+      "peso": 3
+    },
+    {
+      "id": "slime_lodo",
+      "peso": 2
+    }
+  ]
+}

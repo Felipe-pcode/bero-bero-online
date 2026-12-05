@@ -1,0 +1,389 @@
+/**
+ * BattleView: transforma os EVENTOS do motor de luta (core/farm.ts) em animação.
+ * Não decide nada de regra: só escolhe qual slime da tela representa o
+ * monstro da vez, anda até ele e mostra golpes, números e efeitos.
+ */
+import { Container, Graphics, Text, TextStyle } from 'pixi.js';
+import type { EventoFarm } from '../core/farm';
+import { MONSTROS } from '../core/farm';
+import { Rng } from '../core/rng';
+import type { Slime } from './entities';
+import { separarCorpos, type Corpo } from './entities';
+import type { Hero } from './hero';
+import type { Effects } from './fx';
+import type { Emotes } from './emotes';
+import type { MapDef } from './ground';
+import { isOnPath } from './ground';
+import { ITENS, nomeItem } from '../core/items';
+
+/** Raio do corpo do personagem (em tiles). */
+const RAIO_HEROI = 0.32;
+
+export class BattleView {
+  target: Slime | null = null;
+  private respawns: { slime: Slime; t: number }[] = [];
+  private bars = new Graphics();
+  private nameTag: Text;
+  private rng = new Rng(4242);
+  private wanderT = 3;
+  /** Onde o último monstro caiu (os itens aparecem ali). */
+  private ultimaMorte = { x: 0, y: 0 };
+  private pilhaItens = 0;
+  /**
+   * Golpe do jogador ainda no ar (espada descendo, flecha voando). Enquanto
+   * isso, a morte do monstro e os drops esperam o golpe chegar.
+   */
+  private golpesNoAr = 0;
+  private esperando: (() => void)[] = [];
+  private esperaT = 0;
+  private projeteis: { g: Graphics; de: { x: number; y: number }; para: () => { x: number; y: number }; t: number; dur: number; tipo: 'flecha' | 'magia'; chega: () => void }[] = [];
+  private air: Container;
+  /** Monstros já derrotados pelo motor, esperando o golpe chegar para sumir. */
+  private condenados = new Set<Slime>();
+
+  constructor(
+    private hero: Hero,
+    private slimes: Slime[],
+    private fx: Effects,
+    private emotes: Emotes,
+    private map: MapDef,
+    airLayer: Container,
+    screenLayer: Container,
+    private world: Container,
+    nome: string,
+  ) {
+    this.air = airLayer;
+    airLayer.addChild(this.bars);
+    this.nameTag = new Text({
+      text: nome,
+      style: new TextStyle({
+        fontFamily: '"Trebuchet MS", Verdana, sans-serif',
+        fontWeight: '900',
+        fontSize: 13,
+        fill: '#ffffff',
+        stroke: { color: '#3b2f5c', width: 4, join: 'round' },
+      }),
+    });
+    this.nameTag.anchor.set(0.5, 0);
+    screenLayer.addChild(this.nameTag);
+  }
+
+  setName(nome: string): void {
+    this.nameTag.text = nome;
+  }
+
+  /** Posição da cabeça do personagem na TELA (para emotes). */
+  heroHead = () => {
+    const p = this.hero.screenPos;
+    const g = this.world.toGlobal({ x: p.x, y: p.y - 66 });
+    return { x: g.x, y: g.y };
+  };
+
+  /** Posição acima da cabeça de um monstro, na TELA (balão de fala). */
+  private cabecaDe(s: Slime) {
+    return () => {
+      const p = s.screenPos;
+      const g = this.world.toGlobal({ x: p.x, y: p.y - s.altura - 4 });
+      return { x: g.x, y: g.y };
+    };
+  }
+
+  /** Chefe grita a fala dele (ex.: "Bero Bero!"). */
+  private gritar(s: Slime, frase?: string): void {
+    const f = frase ?? MONSTROS[s.monsterId]?.fala;
+    if (f) this.emotes.falar(`chefe`, f, this.cabecaDe(s), '#2f7a5e');
+  }
+
+  private randomSpot(): { i: number; j: number } {
+    for (let k = 0; k < 30; k++) {
+      const i = this.rng.range(1.2, this.map.largura - 1.2);
+      const j = this.rng.range(1.2, this.map.altura - 1.2);
+      if (!isOnPath(this.map, i, j, -0.3)) return { i, j };
+    }
+    return { i: this.map.largura / 2, j: this.map.altura / 2 };
+  }
+
+  /** Escolhe qual slime representa o monstro que o motor chamou. */
+  private pickSlime(monsterId: string): Slime | null {
+    const alive = this.slimes.filter((s) => s.alive && !this.condenados.has(s));
+    if (!alive.length) return null;
+    const dist = (s: Slime) => Math.hypot(s.i - this.hero.i, s.j - this.hero.j);
+    const same = alive.filter((s) => s.monsterId === monsterId).sort((a, b) => dist(a) - dist(b));
+    const chosen = same[0] ?? alive.sort((a, b) => dist(a) - dist(b))[0];
+    if (chosen.monsterId !== monsterId) chosen.setMonster(monsterId, MONSTROS[monsterId].variante);
+    return chosen;
+  }
+
+  /** Um golpe do jogador chegou: libera o que estava esperando (morte, drops). */
+  private golpeChegou(): void {
+    this.golpesNoAr = Math.max(0, this.golpesNoAr - 1);
+    if (this.golpesNoAr === 0) {
+      const lista = this.esperando;
+      this.esperando = [];
+      lista.forEach((f) => f());
+    }
+  }
+
+  onEvent(ev: EventoFarm): void {
+    if (this.golpesNoAr > 0 && (ev.tipo === 'derrotou' || ev.tipo === 'drop' || ev.tipo === 'estoque')) {
+      // Guarda QUAL monstro morreu: o próximo pode surgir antes do golpe chegar
+      const alvo = this.target;
+      if (ev.tipo === 'derrotou') {
+        this.target = null;
+        if (alvo) this.condenados.add(alvo);
+      }
+      this.esperando.push(() => this.tratar(ev, alvo));
+      return;
+    }
+    this.tratar(ev, this.target);
+  }
+
+  private tratar(ev: EventoFarm, alvo: Slime | null): void {
+    const hero = this.hero;
+    switch (ev.tipo) {
+      case 'surgiu': {
+        const s = this.pickSlime(ev.monstro.def.id);
+        this.target = s;
+        if (!s) return;
+        s.frozen = true;
+        // Vira para o personagem (a arte dos monstros olha para a esquerda)
+        s.sprite.scale.x = (hero.screenPos.x > s.screenPos.x ? -1 : 1) * Math.abs(s.sprite.scale.x);
+        if (ev.monstro.def.chefe) {
+          const sp = s.screenPos;
+          this.fx.ring(sp.x, sp.y);
+          this.fx.burst(sp.x, sp.y - s.altura / 2, 0xffd84a, 24, 1.6);
+          this.gritar(s);
+          this.emotes.show('jogador', 'exclamacao', this.heroHead);
+        }
+        // Para perto do monstro (de longe, com arco ou cajado), do lado em que o personagem está
+        const di = hero.i - s.i;
+        const dj = hero.j - s.j;
+        const d = Math.hypot(di, dj) || 1;
+        // Monstro grande (chefe): para um pouco mais longe, para não ficar um em cima do outro
+        const chefe = !!ev.monstro.def.chefe;
+        // Para encostado no corpo do monstro (nunca dentro dele), ou mais longe com arco/cajado
+        const encosta = s.raio + RAIO_HEROI + 0.05;
+        const perto = Math.min(Math.max(hero.alcance + (chefe ? 0.7 : 0), encosta), Math.max(d, encosta));
+        let ti = s.i + (di / d) * perto;
+        let tj = s.j + (dj / d) * perto;
+        if (chefe) {
+          // Chefe alto: o personagem para AO LADO dele na tela (não na frente nem atrás)
+          const lado = hero.screenPos.x >= s.screenPos.x ? 1 : -1;
+          const k = Math.max(perto, 1.2) / Math.SQRT2;
+          ti = Math.min(this.map.largura - 0.8, Math.max(0.8, s.i + lado * k));
+          tj = Math.min(this.map.altura - 0.8, Math.max(0.8, s.j - lado * k));
+          s.sprite.scale.x = -lado * Math.abs(s.sprite.scale.x);
+        }
+        const far = Math.hypot(ti - hero.i, tj - hero.j);
+        hero.walkTo(ti, tj, Math.max(2.4, far / 1.0)); // chega dentro do tempo de aproximação
+        break;
+      }
+      case 'golpe': {
+        const s = this.target;
+        if (!s) return;
+        const sp = s.screenPos;
+        const hp = hero.screenPos;
+        if (ev.de === 'jogador') {
+          // O efeito do acerto acontece quando o golpe chega (não na hora do clique do motor)
+          const acerto = () => {
+            const p = s.screenPos;
+            if (ev.acertou) {
+              s.hit(hero.i, hero.j);
+              if (!hero.aDistancia) this.fx.slash(p.x, p.y - 8, p.x >= hp.x ? 1 : -1, ev.critico);
+              this.fx.damage(p.x, p.y - 12, ev.dano, ev.critico ? 'critico' : 'normal');
+              this.fx.burst(p.x, p.y - 8, ev.critico ? 0xffd84a : hero.tipoArma === 'cajado' ? 0xc9a8ff : 0xfff1a0, ev.critico ? 16 : 6);
+            } else {
+              this.fx.damage(p.x, p.y - 12, 'Errou', 'errou');
+            }
+            this.golpeChegou();
+          };
+          this.golpesNoAr++;
+          this.esperaT = 1.2;
+          hero.atacar(s.i, s.j, () => {
+            if (!hero.aDistancia) return acerto();
+            const tipo = hero.tipoArma === 'arco' ? 'flecha' : 'magia';
+            const g = new Graphics();
+            if (tipo === 'flecha') {
+              g.moveTo(-6, 0).lineTo(5, 0).stroke({ color: 0x6a4a2a, width: 1.2 });
+              g.poly([5, -1.6, 8, 0, 5, 1.6]).fill(0xd8d8e8);
+              g.poly([-6, 0, -8, -1.8, -5, 0, -8, 1.8]).fill(0xff8fb8);
+            } else {
+              g.circle(0, 0, 4.5).fill({ color: 0xb48be8, alpha: 0.35 });
+              g.circle(0, 0, 2.6).fill(0xe9dcff);
+            }
+            this.air.addChild(g);
+            const de = hero.pontaDaArma();
+            const dist = Math.hypot(sp.x - de.x, sp.y - de.y);
+            this.projeteis.push({ g, de, para: () => ({ x: s.screenPos.x, y: s.screenPos.y - 10 }), t: 0, dur: Math.max(0.12, dist / (tipo === 'flecha' ? 420 : 260)), tipo, chega: acerto });
+          });
+        } else {
+          s.lunge(hero.i, hero.j);
+          if (MONSTROS[s.monsterId]?.chefe && this.rng.chance(0.3)) this.gritar(s);
+          if (ev.acertou) {
+            hero.flash();
+            this.fx.damage(hp.x, hp.y - 20, ev.dano, 'recebido');
+          } else {
+            this.fx.damage(hp.x, hp.y - 20, 'Esquivou', 'errou');
+          }
+        }
+        break;
+      }
+      case 'derrotou': {
+        const s = alvo;
+        if (this.target === alvo) this.target = null;
+        if (s) this.condenados.delete(s);
+        if (!s) return;
+        const sp = s.screenPos;
+        s.die();
+        if (ev.monstro.def.chefe) this.gritar(s, 'Bero… bero…');
+        this.ultimaMorte = { x: sp.x, y: sp.y };
+        this.pilhaItens = 0;
+        this.fx.burst(sp.x, sp.y - 6, 0xfff6d0, 14, 1.2);
+        this.fx.damage(sp.x, sp.y - 4, ev.xp, 'xp');
+        this.respawns.push({ slime: s, t: 2.5 });
+        if (this.rng.chance(0.06)) this.emotes.show('jogador', this.rng.pick(['musica', 'riso', 'estrela'] as const), this.heroHead);
+        break;
+      }
+      case 'nivel': {
+        const p = hero.screenPos;
+        this.fx.levelUp(p.x, p.y, `NÍVEL ${ev.nivel}!`, '#ffd84a');
+        this.emotes.show('jogador', 'estrela', this.heroHead);
+        break;
+      }
+      case 'nivelTalento': {
+        const p = hero.screenPos;
+        this.fx.levelUp(p.x, p.y - 26, `Talento ${ev.nivel}`, '#d9b8ff', 0xd9c2ff);
+        break;
+      }
+      case 'chefeFugiu': {
+        const s = this.target;
+        if (s) {
+          this.gritar(s, 'Bero bero bero!');
+          s.die();
+          this.respawns.push({ slime: s, t: 2.5 });
+        }
+        this.target = null;
+        break;
+      }
+      case 'caiu': {
+        hero.down = true;
+        if (this.target) this.target.frozen = false;
+        this.target = null;
+        this.emotes.show('jogador', 'reticencias', this.heroHead);
+        break;
+      }
+      case 'drop': {
+        const r = ITENS[ev.item.id].raridade;
+        const u = this.ultimaMorte;
+        const y = u.y - 26 - this.pilhaItens++ * 9;
+        this.fx.damage(u.x, y, `${ITENS[ev.item.id].icone} ${nomeItem(ev.item)}${ev.guardado ? '' : ' (vendido)'}`, `item_${r}`);
+        if (r === 'raro' || r === 'epico' || r === 'mitico') {
+          this.fx.burst(u.x, u.y - 10, r === 'raro' ? 0x7cc4ff : r === 'epico' ? 0xd39bff : 0xffb84a, 26, 1.6);
+          this.fx.ring(u.x, u.y);
+          this.emotes.show('jogador', 'exclamacao', this.heroHead);
+        }
+        break;
+      }
+      case 'estoque': {
+        const d = ITENS[ev.id];
+        const u = this.ultimaMorte;
+        this.fx.damage(u.x, u.y - 26 - this.pilhaItens++ * 9, `${d.icone} ${d.nome}`, `item_${d.raridade}`);
+        break;
+      }
+      case 'pocao': {
+        const p = hero.screenPos;
+        this.fx.damage(p.x, p.y - 40, ev.cura, 'cura');
+        this.fx.burst(p.x, p.y - 20, 0x9dffb0, 10);
+        break;
+      }
+      case 'reviveu': {
+        hero.down = false;
+        const p = hero.screenPos;
+        this.fx.burst(p.x, p.y - 14, 0x9dffb0, 18);
+        this.fx.damage(p.x, p.y - 30, 'Reviveu!', 'cura');
+        break;
+      }
+    }
+  }
+
+  /** hpFrac: vida do jogador (0..1). monsterFrac: vida do alvo (ou null). */
+  update(dt: number, hpFrac: number, monsterFrac: number | null): void {
+    // Flechas e magias voando
+    for (let k = this.projeteis.length - 1; k >= 0; k--) {
+      const pr = this.projeteis[k];
+      pr.t += dt / pr.dur;
+      const alvo = pr.para();
+      const t = Math.min(1, pr.t);
+      const arco = pr.tipo === 'flecha' ? Math.sin(t * Math.PI) * 10 : Math.sin(t * Math.PI * 3) * 2;
+      const x = pr.de.x + (alvo.x - pr.de.x) * t;
+      const y = pr.de.y + (alvo.y - pr.de.y) * t - arco;
+      if (pr.tipo === 'flecha') pr.g.rotation = Math.atan2(alvo.y - pr.de.y - Math.cos(t * Math.PI) * 10 * Math.PI, alvo.x - pr.de.x);
+      else if (Math.random() < 0.5) this.fx.burst(x, y, 0xd9c2ff, 1, 0.4);
+      pr.g.position.set(x, y);
+      if (pr.t >= 1) {
+        pr.g.destroy();
+        this.projeteis.splice(k, 1);
+        pr.chega();
+      }
+    }
+    // Segurança: se algo travar (ex.: o personagem caiu), não deixa a morte do monstro presa
+    if (this.golpesNoAr > 0) {
+      this.esperaT -= dt;
+      if (this.esperaT <= 0 || this.hero.down) {
+        this.golpesNoAr = 1;
+        this.golpeChegou();
+      }
+    }
+
+    for (let k = this.respawns.length - 1; k >= 0; k--) {
+      const r = this.respawns[k];
+      r.t -= dt;
+      if (r.t <= 0) {
+        const spot = this.randomSpot();
+        const id = this.rng.pick(this.map.monstros.flatMap((m) => Array(m.peso).fill(m.id) as string[]));
+        r.slime.respawn(spot.i, spot.j, id, MONSTROS[id].variante);
+        this.respawns.splice(k, 1);
+      }
+    }
+
+    // Sem alvo e sem andar: dá uns passinhos pelo mapa de vez em quando
+    if (!this.target && !this.hero.down && !this.hero.sitting && !this.hero.moving) {
+      this.wanderT -= dt;
+      if (this.wanderT <= 0) {
+        this.wanderT = this.rng.range(3, 6);
+        const ni = Math.min(this.map.largura - 1.5, Math.max(1.5, this.hero.i + this.rng.range(-1.5, 1.5)));
+        const nj = Math.min(this.map.altura - 1.5, Math.max(1.5, this.hero.j + this.rng.range(-1.5, 1.5)));
+        this.hero.walkTo(ni, nj);
+      }
+    }
+
+    // Ninguém ocupa o mesmo espaço: personagem e monstros vivos se empurram
+    const corpos: Corpo[] = [];
+    if (!this.hero.down) corpos.push({ w: this.hero, raio: RAIO_HEROI, cede: this.hero.moving ? 0.6 : 0.25 });
+    for (const s of this.slimes) {
+      if (!s.alive) continue;
+      corpos.push({ w: s, raio: s.raio, cede: s === this.target ? 0.4 : 1 });
+    }
+    separarCorpos(corpos, this.map.largura, this.map.altura);
+
+    // Barrinhas de vida (no mundo, acima das cabeças)
+    const g = this.bars;
+    g.clear();
+    const bar = (x: number, y: number, w: number, frac: number, color: number) => {
+      g.rect(Math.round(x - w / 2) - 1, Math.round(y) - 1, w + 2, 4).fill(0x3b2f5c);
+      g.rect(Math.round(x - w / 2), Math.round(y), w, 2).fill(0x6a5a80);
+      g.rect(Math.round(x - w / 2), Math.round(y), Math.max(0, Math.round(w * frac)), 2).fill(color);
+    };
+    const hp = this.hero.screenPos;
+    if (!this.hero.down && (hpFrac < 0.999 || this.target)) bar(hp.x, hp.y - 66, 22, hpFrac, hpFrac > 0.3 ? 0x7be08a : 0xff7b7b);
+    if (this.target && monsterFrac !== null) {
+      const sp = this.target.screenPos;
+      const alto = this.target.altura;
+      bar(sp.x, sp.y - alto - 5, Math.max(18, alto * 0.9), monsterFrac, 0xff8a7a);
+    }
+
+    // Nome embaixo dos pés
+    const feet = this.world.toGlobal({ x: hp.x, y: hp.y + 2 });
+    this.nameTag.position.set(Math.round(feet.x), Math.round(feet.y));
+  }
+}

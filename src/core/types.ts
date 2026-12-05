@@ -1,0 +1,168 @@
+/**
+ * Tipos compartilhados da lógica do jogo (core). Nada aqui sabe desenhar.
+ */
+
+export const ATRIBUTOS = ['FOR', 'VIT', 'AGI', 'DES', 'INT', 'SOR'] as const;
+export type Atributo = (typeof ATRIBUTOS)[number];
+export type Atributos = Record<Atributo, number>;
+
+/** Aparência escolhida na criação. */
+export interface Look {
+  sex: 'M' | 'F';
+  hairStyle: number; // 0 curto, 1 longo, 2 espetado
+  hairColor: string;
+  eyeColor: string;
+  skin: string;
+  outfit: string; // cor da roupa (no jogo virá da classe)
+}
+
+export interface Personagem {
+  nome: string;
+  look: Look;
+  nivel: number;
+  xp: number;
+  nivelTalento: number;
+  xpTalento: number;
+  atributos: Atributos;
+  pontosLivres: number;
+  pontosTalento: number;
+  /** Liga: os pontos de atributo são colocados sozinhos ao subir de nível. Começa desligado. */
+  autoAtributos: boolean;
+  zeny: number;
+  // ---- Etapa 2: itens
+  /** Equipamentos guardados (até B.mochila.espacos). */
+  mochila: ItemInst[];
+  /** O que está vestido, por encaixe. */
+  equipado: Partial<Record<Encaixe, ItemInst>>;
+  /** Poções, velas e materiais: empilhados, sem limite. id → quantidade. */
+  estoque: Record<string, number>;
+  /** Monstros derrotados desde o último drop raro ou melhor (contador de azar). */
+  pity: number;
+  proximoUid: number;
+  opcoes: {
+    /** Vende sozinho o que cair com esta raridade ou menor (null = não vende nada). */
+    vendaAuto: Raridade | null;
+    /** Usa poção quando a vida cai abaixo desta fração (0 = nunca). */
+    pocaoAuto: number;
+  };
+}
+
+// ------------------------------------------------------------------ Itens
+
+export const RARIDADES = ['comum', 'incomum', 'raro', 'epico', 'mitico'] as const;
+export type Raridade = (typeof RARIDADES)[number];
+
+/** Encaixes de equipamento. Acessório tem dois espaços. */
+export const ENCAIXES = ['arma', 'secundaria', 'cabeca', 'corpo', 'capa', 'botas', 'acessorio1', 'acessorio2'] as const;
+export type Encaixe = (typeof ENCAIXES)[number];
+
+export type TipoArma = 'espada2m' | 'machado' | 'cajado' | 'maca' | 'espada1m' | 'arco' | 'adaga';
+
+/** Bônus que um item soma no personagem. */
+export interface Bonus {
+  ataque?: number;
+  ataqueMagico?: number;
+  defesa?: number;
+  defesaMagica?: number;
+  hp?: number;
+  precisao?: number;
+  esquiva?: number;
+  chanceCritico?: number;
+  danoCritico?: number;
+  FOR?: number;
+  VIT?: number;
+  AGI?: number;
+  DES?: number;
+  INT?: number;
+  SOR?: number;
+}
+
+/** Modelo de item (vem de src/data/items.json). */
+export interface ItemDef {
+  id: string;
+  nome: string;
+  tipo: 'equip' | 'consumivel' | 'material';
+  raridade: Raridade;
+  icone: string;
+  encaixe?: 'arma' | 'secundaria' | 'cabeca' | 'corpo' | 'capa' | 'botas' | 'acessorio';
+  arma?: TipoArma;
+  duasMaos?: boolean;
+  nivelMin?: number;
+  bonus?: Bonus;
+  efeito?: { curaPct?: number };
+  venda: number;
+  compra?: number;
+  descricao?: string;
+  /** Só cai do monstro que o lista (fica fora do sorteio da faixa). */
+  exclusivo?: boolean;
+  /** Como aparece na cabeça: chapéu (em cima, padrão) ou capuz (por trás da cabeça, o rosto aparece na abertura). */
+  visual?: 'chapeu' | 'capuz';
+}
+
+/** Um item de verdade, na mochila ou vestido. */
+export interface ItemInst {
+  uid: number;
+  id: string;
+  identificado: boolean;
+  refino: number; // Etapa 3
+  despertar: number; // Etapa 3
+  quebrado: boolean; // Etapa 3
+}
+
+/** Status calculados a partir de nível, atributos (e, no futuro, equipamentos e talentos). */
+export interface Status {
+  hpMax: number;
+  ataqueFisico: number;
+  ataqueMagico: number;
+  defesa: number;
+  defesaMagica: number;
+  precisao: number;
+  esquiva: number;
+  velAtaque: number; // ataques por segundo
+  chanceCritico: number; // 0..1
+  danoCritico: number; // multiplicador (1.5 = +50%)
+  reducaoRecarga: number; // 0..1
+}
+
+export type Elemento = 'neutro' | 'fogo' | 'agua' | 'terra' | 'vento' | 'sagrado' | 'sombrio';
+
+export interface MonstroDef {
+  id: string;
+  nome: string;
+  nivel: number;
+  elemento: Elemento;
+  arte: string;
+  variante: number;
+  tinta?: string;
+  /** Altura da arte própria (public/assets/monstros/<id>.png), se houver. */
+  alturaArte?: number;
+  /** Mini Boss ("mini") ou Boss de verdade ("boss"). */
+  chefe?: 'mini' | 'boss';
+  /** O que ele grita durante a luta (ex.: "Bero Bero!"). */
+  fala?: string;
+  /** Tamanho do slime provisório (até a arte própria chegar). */
+  escala?: number;
+  /** Faixa de equipamentos que derruba (1, 2, 3...). */
+  faixa: number;
+  drops: { item: string; chance: number }[];
+  mult: { hp: number; ataque: number; defesa: number; xp: number; zeny: number };
+}
+
+export interface MonstroStatus {
+  hpMax: number;
+  ataque: number;
+  defesa: number;
+  precisao: number;
+  esquiva: number;
+  velAtaque: number;
+  xp: number;
+  zeny: number;
+}
+
+/** Quais monstros aparecem num mapa e com que frequência. */
+export interface MapaFarm {
+  id: string;
+  monstros: { id: string; peso: number }[];
+  /** Mini Boss do mapa: aparece de vez em quando no lugar de um monstro comum. */
+  miniBoss?: { id: string; chance: number };
+}

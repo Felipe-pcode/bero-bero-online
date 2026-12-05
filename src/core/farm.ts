@@ -1,0 +1,189 @@
+/**
+ * FARM AUTOMÁTICO: o "motor" da luta, sem nada de desenho.
+ *
+ * Funciona em passos fixos de 0,1 s (TICK). A cada passo:
+ *  1. se o jogador caiu, espera para reviver;
+ *  2. se não há monstro, recupera vida e depois chama o próximo;
+ *  3. durante a aproximação, ninguém ataca (é o tempo de andar até o monstro);
+ *  4. jogador e monstro atacam conforme a velocidade de ataque de cada um.
+ *
+ * Cada coisa que acontece vira um EVENTO (golpe, derrota, nível...). A tela só
+ * lê os eventos e anima. No futuro, o servidor roda isto e manda os eventos.
+ */
+import { B, ataqueBasico, golpe, statusDoJogador, statusDoMonstro } from './formulas.ts';
+import { ganharXp, type EventoNivel } from './character.ts';
+import { rolarDrops, type EventoDrop } from './loot.ts';
+import { melhorPocao, tirarEstoque } from './items.ts';
+import type { MapaFarm, MonstroDef, MonstroStatus, Personagem } from './types.ts';
+import type { Rng } from './rng.ts';
+import monstersData from '../data/monsters.json' with { type: 'json' };
+
+export const TICK = 0.1;
+
+export const MONSTROS: Record<string, MonstroDef> = Object.fromEntries(
+  (monstersData.lista as MonstroDef[]).map((m) => [m.id, m]),
+);
+
+export interface MonstroVivo {
+  def: MonstroDef;
+  status: MonstroStatus;
+  hp: number;
+}
+
+export interface EstadoFarm {
+  mapa: MapaFarm;
+  monstro: MonstroVivo | null;
+  hp: number;
+  aproximar: number; // segundos até começar a luta
+  proximo: number; // segundos até chamar o próximo monstro
+  timerJogador: number;
+  timerMonstro: number;
+  morto: number; // segundos até reviver (0 = vivo)
+  sentado: boolean;
+  acumulado: number; // tempo ainda não processado (< 1 TICK)
+  pocaoEspera: number; // segundos até poder usar outra poção
+}
+
+export type EventoFarm =
+  | { tipo: 'surgiu'; monstro: MonstroVivo }
+  | { tipo: 'golpe'; de: 'jogador' | 'monstro'; acertou: boolean; critico: boolean; dano: number }
+  | { tipo: 'derrotou'; monstro: MonstroVivo; xp: number; zeny: number }
+  | { tipo: 'caiu' }
+  /** O jogador caiu lutando com um chefe: ele vai embora (volta a aparecer depois). */
+  | { tipo: 'chefeFugiu'; monstro: MonstroVivo }
+  | { tipo: 'reviveu' }
+  | { tipo: 'pocao'; id: string; cura: number }
+  | EventoDrop
+  | EventoNivel;
+
+export function novoFarm(mapa: MapaFarm, p: Personagem): EstadoFarm {
+  return {
+    mapa,
+    monstro: null,
+    hp: statusDoJogador(p).hpMax,
+    aproximar: 0,
+    proximo: 0.5,
+    timerJogador: 0,
+    timerMonstro: 0,
+    morto: 0,
+    sentado: false,
+    acumulado: 0,
+    pocaoEspera: 0,
+  };
+}
+
+function sortearMonstro(mapa: MapaFarm, rng: Rng): MonstroDef {
+  // Mini Boss: de vez em quando ele aparece no lugar de um monstro comum
+  if (mapa.miniBoss && MONSTROS[mapa.miniBoss.id] && rng.chance(mapa.miniBoss.chance)) return MONSTROS[mapa.miniBoss.id];
+  const total = mapa.monstros.reduce((s, m) => s + m.peso, 0);
+  let r = rng.next() * total;
+  for (const m of mapa.monstros) {
+    r -= m.peso;
+    if (r <= 0) return MONSTROS[m.id];
+  }
+  return MONSTROS[mapa.monstros[0].id];
+}
+
+/** Avança o farm em dt segundos e devolve tudo que aconteceu. */
+export function avancarFarm(e: EstadoFarm, p: Personagem, dt: number, rng: Rng): EventoFarm[] {
+  const eventos: EventoFarm[] = [];
+  e.acumulado += dt;
+  while (e.acumulado >= TICK) {
+    e.acumulado -= TICK;
+    tick(e, p, rng, eventos);
+  }
+  return eventos;
+}
+
+function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
+  const s = statusDoJogador(p);
+  const j = B.jogador;
+
+  // 1. Caído: espera e revive com vida cheia
+  if (e.morto > 0) {
+    e.morto -= TICK;
+    if (e.morto <= 0) {
+      e.morto = 0;
+      e.hp = s.hpMax;
+      out.push({ tipo: 'reviveu' });
+    }
+    return;
+  }
+
+  // Sentado: não luta, recupera vida mais rápido
+  if (e.sentado) {
+    e.hp = Math.min(s.hpMax, e.hp + s.hpMax * j.regenSentado * TICK);
+    return;
+  }
+
+  // 2. Sem monstro: recupera vida e chama o próximo
+  if (!e.monstro) {
+    e.hp = Math.min(s.hpMax, e.hp + s.hpMax * j.regenForaDeCombate * TICK);
+    e.proximo -= TICK;
+    if (e.proximo <= 0) {
+      const def = sortearMonstro(e.mapa, rng);
+      const status = statusDoMonstro(def);
+      e.monstro = { def, status, hp: status.hpMax };
+      e.aproximar = B.combate.tempoAproximar;
+      e.timerJogador = 0;
+      e.timerMonstro = 1 / status.velAtaque; // o monstro reage um pouco depois
+      out.push({ tipo: 'surgiu', monstro: e.monstro });
+    }
+    return;
+  }
+
+  // 3. Andando até o monstro
+  if (e.aproximar > 0) {
+    e.aproximar -= TICK;
+    return;
+  }
+
+  const m = e.monstro;
+
+  // Poção automática: vida abaixo do limite escolhido
+  e.pocaoEspera = Math.max(0, e.pocaoEspera - TICK);
+  if (e.pocaoEspera <= 0 && p.opcoes.pocaoAuto > 0 && e.hp < s.hpMax * p.opcoes.pocaoAuto) {
+    const pot = melhorPocao(p);
+    if (pot && tirarEstoque(p, pot.id)) {
+      const cura = Math.round(s.hpMax * pot.efeito!.curaPct!);
+      e.hp = Math.min(s.hpMax, e.hp + cura);
+      e.pocaoEspera = B.pocao.intervalo;
+      out.push({ tipo: 'pocao', id: pot.id, cura });
+    }
+  }
+
+  // 4a. Jogador ataca
+  e.timerJogador -= TICK;
+  if (e.timerJogador <= 0) {
+    e.timerJogador += 1 / s.velAtaque;
+    const g = golpe(rng, ataqueBasico(s), s.precisao, s.chanceCritico, s.danoCritico, m.status.defesa, m.status.esquiva);
+    m.hp -= g.dano;
+    out.push({ tipo: 'golpe', de: 'jogador', ...g });
+    if (m.hp <= 0) {
+      p.zeny += m.status.zeny;
+      out.push({ tipo: 'derrotou', monstro: m, xp: m.status.xp, zeny: m.status.zeny });
+      out.push(...ganharXp(p, m.status.xp));
+      out.push(...rolarDrops(p, m.def, rng));
+      e.monstro = null;
+      e.proximo = B.combate.tempoProximoMonstro;
+      return;
+    }
+  }
+
+  // 4b. Monstro ataca (monstros não dão crítico por enquanto)
+  e.timerMonstro -= TICK;
+  if (e.timerMonstro <= 0) {
+    e.timerMonstro += 1 / m.status.velAtaque;
+    const g = golpe(rng, m.status.ataque, m.status.precisao, 0, 1, s.defesa, s.esquiva);
+    e.hp -= g.dano;
+    out.push({ tipo: 'golpe', de: 'monstro', ...g });
+    if (e.hp <= 0) {
+      e.hp = 0;
+      e.morto = j.tempoReviver;
+      if (m.def.chefe) out.push({ tipo: 'chefeFugiu', monstro: m });
+      e.monstro = null;
+      e.proximo = B.combate.tempoProximoMonstro;
+      out.push({ tipo: 'caiu' });
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_leia": "Cada nome aponta para \"procedural\" (arte provisória gerada por código) ou para uma lista de PNGs dentro de public/assets/. Exemplo para trocar as árvores: \"deco.tree\": [\"assets/arvore1.png\", \"assets/arvore2.png\"]. Para o personagem, use 5 quadros (4 da caminhada + 1 sentado): \"char.hero\": [\"assets/heroi_0.png\", \"assets/heroi_1.png\", \"assets/heroi_2.png\", \"assets/heroi_3.png\", \"assets/heroi_sentado.png\"]. As imagens devem ter fundo transparente e o 'pé' do objeto no meio da borda de baixo.",
+  "ground.prado": "procedural",
+  "deco.tree": "procedural",
+  "deco.bush": "procedural",
+  "deco.flower": "procedural",
+  "deco.tuft": "procedural",
+  "deco.rock": "procedural",
+  "deco.mushroom": "procedural",
+  "mob.slime": "procedural",
+  "char.hero": "procedural",
+  "fx.petal": "procedural"
+}

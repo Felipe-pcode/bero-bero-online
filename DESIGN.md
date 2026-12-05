@@ -1,0 +1,235 @@
+# DESIGN.md — Regras e números do jogo
+
+Documento vivo: toda regra decidida entra aqui. Itens marcados com **[A DEFINIR]** ainda precisam de decisão. Itens marcados com **[PROPOSTA]** são sugestões que valem até alguém mudar.
+
+Nomes como *zeny*, *runa* e *Vela da Verdade* são **provisórios** e ficam nos arquivos de dados, para trocar fácil.
+
+---
+
+## 1. Visão geral
+
+- **Bero Bero Online**: idle MMORPG de navegador, single player, com bots no lugar de outros jogadores.
+- O jogo farma sozinho (inclusive offline); o jogador decide build, mapa, talentos e equipamentos.
+- **Sem redução de ganho diário.** O ritmo vem da curva de XP: cada nível pede bem mais XP que o anterior, e **chegar ao nível final é demorado**.
+- **Progresso offline: limite de 12 horas.**
+
+## 2. Personagem
+
+- Criação: sexo, cabelo (curto, longo, espetado), cor do cabelo (8 opções), nome (3 a 16 letras). Não escolhe classe nem atributos.
+- **Nível de Base: 1 a 99.** Cada nível dá **5 pontos de atributo** [PROPOSTA].
+- **Nível de Talento: 1 a 50** [PROPOSTA] (parecido com o "nível de classe" do Ragnarok). Ganha a **mesma XP** do nível de base, com uma curva própria. Cada nível dá **1 ponto de talento**. Assim os pontos de talento acabam e o jogador não consegue pegar várias ascensões.
+- Atributos: FOR, VIT, AGI, DES, INT, SOR. Começam em **1**, máximo **99** [PROPOSTA].
+  | Atributo | Efeito |
+  |---|---|
+  | FOR | Ataque físico (+2 por ponto) |
+  | VIT | Vida (+14 por ponto) e defesa (+0,6) |
+  | AGI | Velocidade de ataque (+1,2%) e esquiva (+1) |
+  | DES | Precisão (+1) e um pouco de velocidade de ataque (+0,3%) |
+  | INT | Ataque mágico (+2) e defesa mágica |
+  | SOR | Chance de crítico (+0,4%) e dano crítico (+0,6%) |
+- Cada nível também dá: +18 de vida, +1,5 de ataque, +0,4 de defesa, +1 de precisão e esquiva.
+- **Tetos:** chance de crítico 60%, dano crítico 300%, velocidade de ataque 3/s, redução de recarga 40%, resistência elemental 60%.
+- **Sem classe, o ataque básico usa o maior entre ataque físico e mágico** [PROVISÓRIO até a Etapa 4].
+- **Alocar automático (liga/desliga, começa desligado):** na aba Atributos. Ligado, os pontos vão sozinhos ao subir de nível na proporção FOR 2 / VIT 1 / AGI 1 / DES 1 (com cajado, INT no lugar de FOR). Desligado, o jogador coloca cada ponto no +. Personagem novo começa com 5 pontos livres. (O antigo preset de atributos saiu: não haverá renascer/ascensão no início.)
+- Só arma e equipamento de cabeça aparecem no visual. A roupa vem da classe (sem classe: roupa azul de aprendiz).
+
+## 2.1 Curva de XP e ritmo (Etapa 1)
+
+- XP do nível N para o N+1 = **17,9 × N^2,3 × 1,044^N**. Nível de Talento: **30 × N^2,3 × 1,115^N**.
+- Metas usadas para calcular a curva (farm sem parar, sem equipamento, contra monstros do mesmo nível):
+
+  | Nível | Tempo total de farm |
+  |---|---|
+  | 10 | ~25 min |
+  | 20 | ~2,5 h |
+  | 30 | ~8 h |
+  | 50 | ~2 dias |
+  | 70 | ~9 dias |
+  | 90 | ~34 dias |
+  | 99 | ~64 dias de farm sem parar ≈ **110 dias de jogo** (12 h offline + 2 h online por dia) |
+
+- Nível de Talento 50 sai por volta do **nível de base 89**.
+- Para recalcular: `npm run sim:xp` (mostra a tabela) e `npm run ajustar:xp` (acha a curva a partir das metas).
+- Quando houver equipamentos (Etapa 2), o farm fica mais rápido; a curva será revista na Etapa 5.
+
+## 2.2 Combate (Etapa 1)
+
+- Automático, em passos de 0,1 s. Ciclo: **chamar monstro → 1,2 s andando até ele → luta → 1 s até o próximo**.
+- **Acerto:** 85% + 1% por ponto de (precisão − esquiva), entre 55% e 98%. **Crítico sempre acerta.**
+- **Dano:** ataque × (variação de ±10%) × (dano crítico, se for crítico) × **100 / (100 + defesa)**.
+- Fora de luta recupera **6% da vida por segundo**; **sentado, 12%/s** e o farm pausa.
+- Ao cair: **5 s** e revive com vida cheia, **sem perder nada** [PROPOSTA].
+- Monstros: status saem do nível (`a + b × nível^c`) × multiplicadores de cada monstro (`src/data/monsters.json`). Contra um monstro do mesmo nível, sem equipamento, uma luta dura ~4 a 8 s e o personagem cai ~10 a 30 vezes por hora (é o limite: o ideal é farmar um pouco abaixo).
+- Prado das Flores (Nv. 1 a 8): Slime d'Água Nv. 1, Slime Rosa Nv. 3, Slime de Mel Nv. 5.
+- Moeda provisória: **zeny**, cai de todo monstro.
+
+## 2.3 Emotes e sentar
+
+- 8 emotes em balão: Coração, Surpresa, Dúvida, Feliz, Estrela, Risada, Hmm, Sono. O personagem também usa alguns sozinho (ao subir de nível, ao cair e às vezes ao vencer).
+- Sentar: pausa o farm e recupera vida mais rápido.
+
+## 2.4 Visual do personagem, armas e interface (Etapa 3,5)
+
+- **O que aparece no personagem:** só a arma principal, a arma secundária (escudo) e o equipamento de cabeça. Armaduras, botas, anéis etc. não mudam o visual.
+- **A roupa só muda por visual:** comprado (cash) ou o visual exclusivo da classe, ganho ao pegar a classe pelos talentos.
+- **Golpes por tipo de arma:**
+
+| Arma | Golpe | Distância |
+|---|---|---|
+| Espada de uma mão | corte | corpo a corpo |
+| Espada de duas mãos, machado | corte largo e mais lento | corpo a corpo |
+| Adaga, maça | estocada / pancada rápida | corpo a corpo |
+| Arco | flecha | longe (2,8 quadros) |
+| Cajado | magia | média (2,3 quadros) |
+| Sem arma | soco | corpo a corpo |
+
+- O dano aparece quando o golpe, a flecha ou a magia acerta.
+- **Caminhada:** com a imagem `<nome>_andar.png` (4 poses) o personagem anda de verdade; sem ela, balança de leve.
+- **Interface:** tela de abertura (Continuar, Criar personagem, Opções); barra de ícones com dica; chat com abas Exp, Geral, Grupo, Guild, Mercado; mapa do mundo em trilha com detalhes de cada mapa. Por enquanto existe **um save só**: criar outro personagem apaga o atual (o jogo pede confirmação).
+- Nome do jogo: **Bero Bero Online**.
+- **Ataque de longe:** só **arco** (4 quadros) e **cajado** (magia, 3,6 quadros) atacam de longe. Nenhuma arma passa de **4,5 quadros** (`balance.json → combate.alcance`). A distância é **só visual**: no motor da luta, todas as armas levam o mesmo tempo para chegar ao monstro e o monstro ataca igual. Assim, quem ataca de longe **não farma mais** do que quem bate colado. Um **livro** (magia) pode virar um tipo de arma novo no futuro, com as mesmas regras do cajado.
+
+- **Cada um no seu espaço:** personagem, monstros e (no futuro) outros jogadores têm um "corpo" no chão. Ninguém fica dentro do corpo de outro; quem esbarra é empurrado para o lado. O personagem para encostado no monstro, nunca em cima dele.
+- **Aparência:** em Opções → "Aparência do personagem" dá para mudar sexo, penteado e cor do cabelo a qualquer momento (o nome não muda).
+- **Capuz:** itens de cabeça com `visual: "capuz"` ficam por trás da cabeça, com o rosto na abertura (ex.: Capuz do Berossauro). Os outros ficam por cima, como chapéu.
+- **Trocar de mapa:** mostra só a tela de carregamento ("Viajando para…") e entra direto no mapa, sem o menu de abertura.
+
+## 2.5 Regiões, Mini Boss e Boss (Etapa 3,5)
+
+- O mundo é dividido em **regiões de 5 mapas**. O **5º mapa de cada região tem um Mini Boss**.
+- **Região 1 · Terras do Amanhecer:** Prado das Flores (1–8), Bosque Sussurrante (8–15), Costa das Conchas (15–25), Pântano das Ninfeias (25–35), Colinas de Algodão (35–45, Mini Boss).
+- **Mini Boss:** aparece de vez em quando no lugar de um monstro comum (`miniBoss.chance` no JSON do mapa; hoje 0,5%, cerca de 1 a cada 200 monstros, umas 2 vezes por hora). É bem mais forte, grita a fala dele na luta e, se o jogador cair, vai embora. Dropa um item um pouco mais raro, **sem ser quebrado**, com chance baixa. Itens com `exclusivo` só caem do chefe.
+- **1º Mini Boss: Berossauro** (Nv. 45), um dino de pelúcia que grita **"Bero Bero!"**. Drops: Retalho de Pelúcia (100%), Cauda de Pelúcia (incomum, 12%), Capuz do Berossauro (raro, cabeça, 4%). Teste com `npm run sim:chefe`: sem equipamento você perde; com equipamento comum de nível 35 vence em ~40–50 s.
+- O **Berossauro é o mascote do jogo** e o elemento principal do logo (no lugar do slime).
+- **Boss de verdade (futuro):** alguns mapas mais à frente terão Boss de verdade, para **farmar em grupo** e tentar o drop dele. Entra quando houver grupo/bots.
+- Equipamentos comuns novos: faixa 25 (Mitrilo) e faixa 35 (Rúnico), e especiais de cada mapa.
+
+## 3. Árvore de talentos e classes
+
+- Árvore única em forma de roda. Ordem: Guerreiro → Mago → Clérigo → Guardião → Caçador → Ladino → (volta).
+- Duais: Cavaleiro Arcano, Druida, Paladino, Mestre das Feras, Patrulheiro, Duelista.
+- [PROPOSTA] **Reconhecimento de classe:** principal com **12 pontos** numa região; dual com **8 + 8** em duas regiões vizinhas.
+- **Quem espalha os pontos fica sem classe e sem ascensão, e isso tem que ficar visível.** A tela da árvore mostra a todo momento "Rumo a: Guerreiro (9/12)" ou "Sem classe: pontos espalhados, a ascensão não será liberada".
+- Qualquer personagem pode usar **qualquer arma**. A arma da linha da classe só ganha bônus.
+- Todas as classes são DPS. Duais nunca mais fortes que as principais.
+- Item que devolve 1 ponto; reset completo custa zeny.
+- Classe reconhecida → pequena árvore de ascensão + libera uma roupa.
+
+## 4. Equipamento
+
+- Espaços: **arma, mão secundária/escudo, cabeça, corpo, capa, botas, acessório 1, acessório 2.** Arma de duas mãos tira o escudo (e vice-versa).
+- Raridades: **comum, incomum, raro, épico, mítico.**
+- **Itens fixos (estilo Ragnarok):** cada item tem sempre os mesmos status. Não há status aleatório. Os dados estão em `src/data/items.json`.
+- Itens **raro ou melhor** caem **não identificados**: não dá para equipar até acender uma **Vela da Verdade** (loja: 120 z). A vela só revela *qual* item é. Não identificado vende por 60% do preço.
+- Faixas de equipamento: nível **1, 8 e 15** (uma por mapa). Monstros dropam itens da sua faixa.
+- **Mochila:** 60 espaços, só para equipamentos. Poções, velas, fragmentos e materiais ficam no **estoque** (sem limite).
+- **Venda automática:** opção "nada / comuns / comuns e incomuns". Com a mochila cheia, o que cai é vendido sozinho de qualquer jeito.
+- **Poder (⚡):** soma ponderada dos status (pesos em `balance.json → poder`). Serve só para comparar rapidamente.
+
+### Drops (balance.json → loot)
+- Por monstro, um equipamento da faixa: comum 2%, incomum 0,6%, raro 0,06%, épico 0,005%.
+- **Pity:** cada monstro sem raro+ soma 1. Após 400, a chance de raro/épico sobe até ×6; aos 1.500, cai um raro garantido.
+- **Fragmento Mítico:** 0,05% por monstro; 50 fragmentos = 1 item mítico aleatório (já identificado).
+- Extras: Vela da Verdade 0,08%, Poção Pequena 1%. Cada monstro tem materiais próprios (30–35%), usados no refino (Etapa 3).
+- Simulação (`npm run sim:loot`, 24 h no Prado): ~1 raro a cada 45 min, ~2 épicos por dia, mítico em ~3 dias.
+
+### Poções
+- Pequena 25% da vida (15 z), Média 45% (Nv. 8, 60 z), Grande 70% (Nv. 15, 200 z). A loja só vende poções a partir do nível delas.
+- Poção automática: usa a melhor poção quando a vida fica abaixo do limite escolhido (padrão 35%), no máximo a cada 3 s.
+
+### Mapas
+- Prado das Flores (Nv. 1–8), Bosque Sussurrante (Nv. 8–15), Costa das Conchas (Nv. 15–25). Viagem livre pelo botão Mapa.
+
+### Progresso offline
+- Ao abrir, o jogo roda **o mesmo motor de luta** pelo tempo fora (mínimo 1 min, máximo **12 h**, eficiência 100%) e mostra um resumo. Tudo vale: XP, drops, pity, poções, venda automática e quedas.
+
+## 5. Refino (até +20)
+
+- Chance de sucesso cai exponencialmente a cada nível.
+- Cada falha aumenta a chance da próxima tentativa.
+- **Ao falhar (sem quebrar), há dois resultados possíveis:**
+  - uma % em que **nada acontece** (mantém o nível);
+  - uma % em que o item **baixa 1 nível**.
+  - [A DEFINIR] as porcentagens por nível (vão para a tabela de refino, Etapa 3).
+- A partir do +4: chance fixa e baixa de **quebrar**. Item quebrado fica vermelho, é desequipado, e não pode ser equipado, refinado, despertado, vendido ou negociado até ser reparado com um item caro do NPC. Mantém refino e despertar.
+- Item de sorte: + alguns % de chance.
+- Custa zeny e materiais.
+
+## 6. Despertar (até +10)
+
+- Consome cópias do mesmo item; quantidade e dificuldade sobem a cada nível.
+- **Falha sem proteção:** perde as cópias e o item **mantém o nível**.
+- Item de proteção salva as cópias em caso de falha.
+- [PROPOSTA] Cada nível de despertar dá **+X% em todos os status do item**. Valor de X na Etapa 3.
+
+## 7. Runas (no lugar de cartas)
+
+- Monstros específicos dropam **runas** próprias (ex.: o Slime dropa a "Runa do Slime").
+- A runa é **engatada num item** e dá um status ou uma habilidade a ele.
+- [A DEFINIR] quantos encaixes de runa cada item tem, se dá para remover a runa e em qual etapa entra no protótipo.
+
+## 8. Combate, dungeons, loot, economia
+
+Conforme o documento original do projeto (detalhes entram aqui conforme as etapas avançam):
+
+- Combate automático; bosses com mecânicas simples de toque e **barra de quebra** (2 fraquezas: 1 física e 1 elemental).
+- Dungeon de 3 vagas (jogador + 2 bots), Fácil/Normal/Difícil, com pré-requisitos.
+- Loot: farm comum aleatório; dungeons puxam para a classe atual; pity + fragmentos míticos.
+- Moeda provisória: **zeny**. Sem desgaste de itens.
+
+## 9. Direção de arte
+
+- Pixel art "HD" isométrica (2,5D), chibi, monstros fofos e arredondados, paleta quente e pastel.
+- Iluminação moderna por cima do pixel: raios de luz, brilho (bloom), partículas, sombras suaves e um leve desfoque nas bordas da tela (tilt-shift).
+- A arte é **provisória e gerada por código**. Cada imagem tem um nome (ex.: `char.body`, `deco.tree`) no arquivo `src/data/assets.json`. Para trocar por uma imagem de verdade, basta colocar o PNG em `public/assets/` e apontar o nome para ele (ver README).
+
+### Personagem (estilo da referência, desenho próprio)
+
+- **Arte final vem de imagens geradas por IA** (guia em `PACOTE-ARTE-IA.md`): 3/4 (2,5D), chibi, pixel HD, roupa de **aventureiro iniciante** (capa de viagem, couro, cinto com bolsas, botas). Uma imagem por sexo + penteado; o cabelo vem verde-limão e o jogo troca pela cor escolhida. O desenho por código abaixo é só o substituto enquanto a imagem não existe.
+
+- Segue o **estilo** do Piparune Online (pixel HD chibi). **Não** copia os personagens, roupas ou penteados deles: o desenho é nosso.
+- Pixel HD: o pixel do personagem tem **metade do tamanho** do pixel do cenário (~120 px de altura na imagem, ~62 no mundo).
+- Proporção chibi: cabeça e cabelo ~40% da altura, pernas curtas, olhos grandes com brilho, bochecha corada, contorno escuro na cor do material (não preto).
+- **Feminino:** cintura fina, quadril e busto marcados, ombros estreitos, queixo suave, cílios. Roupa: blusa com mangas bufantes, corpete com cordão, saia rodada com babado e anágua, meia até a coxa e bota curta.
+- **Masculino:** ombros largos, laterais retas, maxilar marcado, sobrancelha grossa. Roupa: camisa de manga longa, colete de couro com lapela, lenço no pescoço, cinto largo, calça e bota alta.
+- **Penteados exclusivos por sexo (6 cada):**
+  - Feminino: Longo liso, Rabo de cavalo, Chanel, Maria-chiquinha, Coque, Ondulado.
+  - Masculino: Curto, Espetado, Franja lateral, Médio, Rabo no ombro, Topete.
+- Código: `src/render/heroArt.ts` (desenho em curvas → reduzido para a grade de pixels). A roupa é provisória: na Etapa 4 ela passa a vir da classe.
+
+### Paleta base (provisória)
+
+| Uso | Cor |
+|---|---|
+| Grama | `#8fcf6b` / clara `#b4e384` / escura `#6bb25a` |
+| Caminho de terra | `#e8c896` |
+| Flores | rosa `#ff9ec7`, amarelo `#ffe07a`, branco `#fff6e8`, lilás `#c7a7ff` |
+| Sombras | roxo escuro `#3b2f5c`, transparente |
+| Luz | creme quente `#fff1c9` |
+
+---
+
+## Histórico de decisões
+
+- **2026-12-04 (Parte 6 piloto no jogo):** personagem com **braço móvel**: corpo sem o braço da frente + braço que gira no ombro, com a arma presa no punho. O corte sobe por trás da cabeça e desce na frente; a estocada vai reta; o arco fica em pé na mão; o cajado sobe e aponta. Por enquanto só a F_0, e só parada ou atacando: andando, usa os quadros de caminhada. **Itens de cabeça vestidos** (`public/assets/vestir/`): a frente vai na frente da cabeça e a parte de trás (`_tras`) atrás. Desenhados na F_0, ajustados à largura de cada cabeça e acompanhando a cabeça em cada passo. Sem a arte vestida, usa o ícone como antes. **Derrota:** cai (`_caindo`), fica no chão (`_caido`) com a arma ao lado, e ao reviver levanta (`_levantando`, 0,75 s). Por enquanto F_0 e M_0; os outros ainda deitam girando.
+- **2026-12-04 (Parte 7 instalada):** os 12 personagens têm braço móvel e as poses de queda e de levantar. Os 9 itens de cabeça têm arte vestida. Corpo + braço refazem o desenho original sem diferença nenhuma.
+- **2026-12-04 (Parte 7 pedida):** braço, queda e itens vestidos para todos. O braço agora vem recortado **no lugar** e o jogo acha sozinho o ombro (meio do topo do braço) e o punho (ponta mais longe do ombro), além do ângulo do braço na imagem. Só a F_0 usa pontos medidos à mão (`PIVOS` em heroPack.ts).
+
+- **2026-12-04 (atributos e arte):** saiu o preset de atributos (era para renascer/ascensão, que não está nos planos agora). No lugar, a opção liga/desliga **Alocar automático**, que começa desligada. Instalada a Parte 4 completa: caminhada dos 12 personagens. O logo e a abertura desse zip eram os antigos, por isso continuam os da Parte 5. Pedido de arte da Parte 6 (piloto): braço do ataque, itens de cabeça vestidos, e poses de derrota e de levantar.
+
+- **2026-12-04 (regiões e Mini Boss):** mundo em regiões de 5 mapas, com Mini Boss no 5º. Criados os mapas 4 (Pântano das Ninfeias) e 5 (Colinas de Algodão), 6 monstros, equipamentos de nível 25 e 35 e o Mini Boss Berossauro ("Bero Bero!"), que também vira o mascote e o centro do logo. Alcance de arco e cajado limitado a 3 quadros e sem vantagem no farm. Chegou a arte da Parte 4 (interface, logo, abertura e caminhada da F_0).
+
+- **2026-12-04 (Etapa 3,5):** nome do jogo **Bero Bero Online**. Só arma, arma secundária e cabeça aparecem no personagem; a roupa muda só por visual (cash ou classe). Cada tipo de arma tem golpe próprio; arco e cajado atacam de longe. Chat com abas, barra de ícones, mapa do mundo em trilha, tela de abertura, câmera mais afastada. A interface desenhada (molduras, ícones, logo) e a caminhada vêm da IA de imagem (Parte 4). Chegaram as artes da Parte 3 (mapas do Bosque e da Costa, 6 monstros, ícones, M_4/M_5 sentados).
+
+- **2026-12-04 (Etapa 2):** itens fixos estilo Ragnarok (sem status aleatório); mochila de 60 com venda automática; estoque separado para consumíveis e materiais; Vela da Verdade; pity e Fragmentos Míticos; poção automática; loja; 3 mapas; progresso offline de até 12 h; Poder. **Aviso para a Etapa 5:** com equipamento, o personagem sobe de nível mais rápido do que a curva previa (ex.: 2 h offline levaram do Nv. 4 ao 13). A curva será reajustada no balanceamento.
+
+- **2026-12-04 (artes da IA, 2ª leva):** chegaram os 12 personagens (6 femininos e 6 masculinos), 10 poses sentadas e os 3 slimes. Todos no jogo. Slimes com ~metade da altura do personagem. Faltam só M_4_sentado e M_5_sentado (usam versão provisória).
+
+- **2026-12-04 (artes da IA, 1ª leva):** chegaram a `F_0` (aventureira) e o mapa pintado `prado_costeiro`. O Prado das Flores passou a usar o **mapa pintado** (imagem inteira cobrindo a tela, câmera presa às bordas, personagem com ~15% da altura da tela). A ilha por código fica como reserva se a imagem faltar.
+
+- **2026-12-04 (personagem, 2):** desenho por código reprovado (não parecia 2,5D nem aventureiro). Decidido: personagem vem de **imagens geradas por IA**; o jogo prepara as imagens sozinho.
+
+- **2026-12-04 (personagem):** o boneco pixel simples foi trocado por um personagem chibi em pixel HD no estilo da referência (Piparune Online), com corpos, roupas e penteados diferentes para feminino e masculino.
+
+- **2026-12-04 (Etapa 1):** aceitas as propostas: nível 99 em ~3–4 meses, atributo máximo 99, 5 pontos por nível, Nível de Talento até 50. Curvas de XP calculadas por simulação. Monstros rebalanceados após a simulação mostrar quedas demais.
+- **2026-12-04:** removida a redução de ganho diário; offline 12 h; espaços e raridades aceitos; item de identificação próprio (não lupa); qualquer classe usa qualquer arma; refino com falha neutra e falha com -1; despertar mantém o nível ao falhar; reconhecimento de classe 12 / 8+8 com aviso visível; Nível de Base 1–99 e Nível de Talento separado e menor; **runas no lugar de cartas**.

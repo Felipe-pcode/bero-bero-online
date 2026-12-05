@@ -1,0 +1,67 @@
+# Bero Bero Online — Protótipo
+
+## Como rodar
+
+1. Abra o PowerShell na pasta do projeto.
+2. Só na primeira vez: `npm install`
+3. Para jogar: `npm run dev`
+4. Abra no navegador o endereço que aparecer (normalmente http://localhost:5173).
+5. Para parar: aperte `Ctrl + C` no PowerShell.
+
+Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece sozinha no navegador.
+
+## Simulações de balanceamento
+
+- `npm run sim:xp` mostra quanto tempo leva cada nível usando o motor de luta real.
+- `npm run ajustar:xp` calcula a curva de XP que bate com as metas de tempo (as metas ficam no topo de `scripts/ajustar-xp.ts`).
+- `npm run sim:loot` farma 24 h em cada mapa e mostra quantos itens de cada raridade caíram.
+- `npm run sim:chefe` coloca personagens de vários níveis para lutar contra o Mini Boss e mostra quantas vezes venceram.
+
+## O que tem no jogo (Etapa 3,5)
+
+- **Tela de abertura:** Continuar, Criar personagem e Opções. Quem abre o jogo vê essa tela antes do mapa.
+- **Barra de ícones** (embaixo, à direita): passe o mouse em cima para ver o nome de cada botão.
+- **Chat** (embaixo, à esquerda): abas Exp, Geral, Grupo, Guild e Mercado. Grupo, Guild e Mercado ainda são só a aba; funcionam quando o jogo for online.
+- **Regiões e Mini Boss:** 5 mapas na Região 1. No 5º mapa (Colinas de Algodão) aparece, de vez em quando, o Mini Boss **Berossauro**.
+- **Mapa do mundo:** trilha de mapa a mapa, uma região por vez. Clique num mapa para ver a pintura, o nível recomendado, os monstros e o que eles dropam. Botão **Viajar**.
+- **Itens de cabeça vestidos** (elmo de caranguejo, chapéu de cogumelo, coroa do Slime Rei, capuz do Berossauro) e, na F_0, **braço que se mexe com a arma**. Ao cair, o personagem fica no chão e depois se levanta (F_0 e M_0).
+- **Arma, escudo e chapéu aparecem no personagem.** Cada tipo de arma tem seu golpe: espadas e machados cortam, adaga e maça batem rápido, o arco atira flecha de longe e o cajado solta magia.
+- **Mochila:** equipar, comparar (setas ▲▼), identificar com Vela da Verdade, vender, venda automática, poção automática, juntar Fragmentos Míticos.
+- **Loja:** poções, velas e equipamentos comuns.
+- **Offline:** ao voltar, o jogo mostra o que o personagem farmou enquanto o jogo esteve fechado (até 12 h).
+
+## Começar de novo
+
+No jogo: **Opções → Apagar save e criar outro personagem**. Em Opções também tem a **velocidade de teste** (1×, 5×, 20×, 100×) para ver a evolução mais rápido.
+
+## Onde fica cada coisa
+
+| Pasta | O que tem |
+|---|---|
+| `src/core/` | **Lógica do jogo**, sem nada de desenho. No futuro vai rodar no servidor. As fórmulas ficam em `src/core/formulas.ts`. |
+| `src/data/balance.json` | **Números de balanceamento** (XP, atributos, tetos, força dos monstros). |
+| `src/data/monsters.json` | Lista de monstros e o que cada um dropa. |
+| `src/data/items.json` | Todos os itens (equipamentos, poções, materiais). |
+| `src/data/maps/` | Os mapas. |
+| `scripts/` | Simulações de balanceamento. |
+| `src/game/` | Save no navegador. |
+| `src/data/` | **Dados em JSON**: mapas, lista de imagens e, nas próximas etapas, monstros, itens, talentos etc. Mude os números aqui. |
+| `src/render/` | Tudo que é visual: mapa, personagem, luz, partículas, números de dano. |
+| `src/ui/` | Os painéis em HTML por cima do jogo. |
+| `DESIGN.md` | Regras e números do jogo. |
+
+## Arte com IA (personagem, monstros e cenário)
+
+Envie **BRIEFING-PARA-A-IA.txt** para uma IA de imagem e diga "comece". Como salvar o que ela gerar: **[PACOTE-ARTE-IA.md](PACOTE-ARTE-IA.md)**. O jogo acha as imagens pelo nome, tira o fundo, reduz o tamanho e troca a cor do cabelo sozinho.
+
+A arte é pedida em partes (`ARTE-PARTE-3.zip`, `ARTE-PARTE-4.zip`…). Cada parte tem seu briefing e as imagens de referência. Pastas usadas: `public/assets/personagem/` (inclui as caminhadas `<nome>_andar.png`), `mapas/`, `monstros/`, `icones/` e `ui/` (tela de abertura, logo, molduras e ícones da barra). Tudo é opcional: sem a imagem, o jogo usa o visual provisório.
+
+## Como trocar a arte provisória por imagens de verdade
+
+1. Coloque o PNG (fundo transparente) na pasta `public/assets/` (crie a pasta se não existir).
+2. Em `src/data/assets.json`, troque `"procedural"` pelo caminho da imagem. Exemplo:
+   `"deco.tree": ["assets/arvore1.png", "assets/arvore2.png"]`
+3. Recarregue o jogo. Nada mais precisa mudar.
+
+O ponto de apoio de cada imagem é o **meio da borda de baixo** (onde o objeto "pisa" no chão).
+**Mapa pintado:** em `src/data/maps/<mapa>.json`, o campo `pintado` aponta para uma imagem inteira (ex.: `assets/mapas/prado_costeiro.png`). `escala` muda o tamanho do mapa em relação ao personagem; `centro` diz qual ponto da imagem (0 a 1) fica no meio da área de luta. Sem a imagem, o jogo volta para a ilha desenhada por código.

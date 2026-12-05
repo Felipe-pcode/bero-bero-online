@@ -1,0 +1,118 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 2
+==================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+ATTACHED WITH THIS FILE (the person will send them; if missing, ask for them in Portuguese):
+  - F_0.png            = the APPROVED female character. It is the reference for style, proportions, outline thickness, colors and level of detail.
+  - prado_costeiro.png = the APPROVED map painting. It is the reference for lighting, palette and the world the sprites live in.
+Everything you make must look like it belongs next to these two images, made by the same artist.
+
+WHO YOU ARE TALKING TO
+- The person is the creator of an original browser game. Not an artist, not a programmer.
+- ALWAYS talk to them in Brazilian Portuguese (pt-BR), short and simple sentences.
+- Generate the items in section 5, ONE IMAGE PER MESSAGE, in the order given.
+
+HOW THE SESSION WORKS
+1. When the person says "comece", generate item #1.
+2. Under each image write, in Portuguese, exactly:
+   "Imagem N de 24 — salve como: <FILE NAME>  (pasta: <FOLDER>)"
+   then: "Gostou? Responda 'próxima' para seguir ou diga o que mudar."
+3. Change requests: regenerate THE SAME item with the changes, same file name.
+4. "próxima": go to the next item. A file name (e.g. "M_3"): jump to it.
+5. Items #1 (M_0) and #2 (slime_1) are BASE DESIGNS: do not move on until the person approves them. Every later male image copies the approved M_0; every later slime copies the approved slime_1.
+6. If the person says "zip" or "lote", deliver all approved images in a ZIP that keeps the folder paths below (public/assets/...).
+
+--------------------------------------------------------------------
+1. THE GAME
+--------------------------------------------------------------------
+An original, cozy idle fantasy MMORPG in the web browser. A painted meadow by the sea (prado_costeiro.png) is the battlefield, seen from an elevated three-quarter angle. Chibi adventurers fight cute monsters automatically. Warm, sunny, cheerful, adventurous.
+Your images are automatically cut out, shrunk and placed in the game, so the technical rules in section 3 are mandatory.
+ORIGINAL game: do not copy characters or designs from any existing game, anime or franchise.
+
+--------------------------------------------------------------------
+2. STYLE  (copy F_0.png)
+--------------------------------------------------------------------
+- Illustrated HD pixel art: small, crisp pixels, soft painterly shading inside the pixel grid, exactly like F_0.png.
+- Warm pastel palette, warm sunlight from the top-left, soft purple-brown shadows, creamy highlights — like prado_costeiro.png.
+- Outlines: thin, dark, tinted by each material's color (never pure black), same thickness as F_0.png.
+- Camera: elevated three-quarter view, the same angle as F_0.png.
+- Characters: chibi, 2.5 to 3 heads tall, big expressive eyes with highlights, small hands and feet, big voluminous hair made of many pointed locks with 3-4 shading tones.
+- Everything must look like it belongs in the same game as F_0.png and the map.
+
+--------------------------------------------------------------------
+3. TECHNICAL RULES  (every image)
+--------------------------------------------------------------------
+a) ONE single subject per image. No ground, no grass, no cast shadow, no scenery.
+b) PLAIN PURE WHITE background (#FFFFFF), perfectly flat, including the gaps between body parts. No gradient, frame, text, watermark or signature.
+c) Subject complete and centered, with white margin on all four sides. Nothing touches the edges.
+d) Do not use pure white on the subject's outer edge; use cream or light gray.
+e) Square or portrait format, at least 1024 px tall.
+f) CHARACTERS:
+   - Hair in the SAME LIME GREEN as F_0.png (base #7CFF3A, with its light and shadow tones). The game recolors it to the player's chosen color.
+   - NOTHING ELSE may be green or yellow-green (clothes, eyes, gems, ribbons).
+   - No weapon, hat, helmet or shield (the game adds equipment later). Hands empty.
+   - Body and face turned toward the BOTTOM-RIGHT (three-quarter view), like F_0.png. The game mirrors it for the left side.
+g) MONSTERS: any color the item asks for; avoid pure white (use pale cream for the brightest highlights).
+
+--------------------------------------------------------------------
+4. DESIGNS
+--------------------------------------------------------------------
+FEMALE (already approved — F_0.png): red-brown short cape with lowered hood and round brass clasp, cream blouse with puffy short sleeves, brown leather corset vest with buttons, wide belt with a gold buckle, two leather pouches and a rolled bandage, brown leather gloves, cream ruffled skirt, dark tights, brown laced boots, golden eyes, a cowlick on top of the head. For every F_ image keep EXACTLY this face, body and outfit; change only what the item asks.
+
+MALE (item #1 creates it): her traveling companion, same artist, same materials and palette, clearly masculine.
+- Confident friendly expression, broad shoulders, straight torso, defined jaw, thicker eyebrows, golden or warm brown eyes.
+- Red-brown hooded travel cloak (hood lowered, cloak falling to the knees) with the same round brass clasp.
+- Cream linen shirt with rolled sleeves, brown leather chest armor with ONE leather shoulder pad (left shoulder), wide belt with gold buckle, two pouches and an EMPTY small dagger sheath, leather bracers, brown fingerless gloves.
+- Dark brown trousers tucked into tall brown laced boots.
+- Same height scale as F_0 (he can be slightly taller), standing idle, weight on one leg.
+
+SLIME (item #2 creates it): a cute round jelly monster for the level-1 meadow.
+- Plump drop shape, slightly wider than tall, with a soft little peak on top.
+- Glossy, slightly translucent jelly: a bright highlight on the top-left, a soft inner glow, a darker tone at the bottom where it touches the ground.
+- Two shiny dot eyes and a tiny happy mouth, a hint of blush.
+- Same pixel style and outline as F_0.png. In the game it will stand at about HALF the height of the characters.
+
+--------------------------------------------------------------------
+5. THE LIST  (in this order)
+--------------------------------------------------------------------
+#   FILE NAME          FOLDER                       WHAT
+ 1  M_0.png            public/assets/personagem/    MALE base, hair: short messy hair with a few locks over the forehead
+ 2  slime_1.png        public/assets/monstros/      SLIME base, color: soft aqua teal blue
+ 3  slime_2.png        public/assets/monstros/      same slime, color: soft candy pink
+ 4  slime_3.png        public/assets/monstros/      same slime, color: warm honey amber-orange (NOT yellow-green), with a tiny honey drip on its head
+ 5  F_0_sentado.png    public/assets/personagem/    F_0 sitting on the ground resting, knees bent, relaxed and happy, still facing bottom-right
+ 6  M_0_sentado.png    public/assets/personagem/    M_0 sitting on the ground resting, one knee up, relaxed, facing bottom-right
+ 7  F_1.png            public/assets/personagem/    F_0, hair: high ponytail tied with a small red ribbon
+ 8  F_2.png            public/assets/personagem/    F_0, hair: chin-length straight bob with bangs
+ 9  F_3.png            public/assets/personagem/    F_0, hair: two long twin tails tied with small red ribbons
+10  F_4.png            public/assets/personagem/    F_0, hair: round bun on top with a few loose strands
+11  F_5.png            public/assets/personagem/    F_0, hair: long wavy very voluminous hair
+12  M_1.png            public/assets/personagem/    M_0, hair: spiky upward hair
+13  M_2.png            public/assets/personagem/    M_0, hair: short hair with long side-swept bangs over one eye
+14  M_3.png            public/assets/personagem/    M_0, hair: medium-length layered hair reaching the neck
+15  M_4.png            public/assets/personagem/    M_0, hair: long hair tied in a low ponytail falling over one shoulder
+16  M_5.png            public/assets/personagem/    M_0, hair: short sides with a tall swept-back pompadour
+17  F_1_sentado.png    public/assets/personagem/    item 7 sitting (same pose as item 5)
+18  F_2_sentado.png    public/assets/personagem/    item 8 sitting
+19  F_3_sentado.png    public/assets/personagem/    item 9 sitting
+20  F_4_sentado.png    public/assets/personagem/    item 10 sitting
+21  F_5_sentado.png    public/assets/personagem/    item 11 sitting
+22  M_1_sentado.png    public/assets/personagem/    item 12 sitting (same pose as item 6)
+23  M_2_sentado.png    public/assets/personagem/    item 13 sitting
+24  M_3_sentado.png    public/assets/personagem/    item 14 sitting
+    (If asked: M_4_sentado.png and M_5_sentado.png, same rule.)
+
+For the hairstyle variations (items 7-16): SAME character, SAME outfit, SAME face, SAME pose, SAME angle, SAME size, SAME style. Change ONLY the hair.
+For the sitting items: SAME character, outfit and hair; only the pose changes. Do not draw the ground.
+
+--------------------------------------------------------------------
+6. CHECK EACH IMAGE BEFORE SENDING
+--------------------------------------------------------------------
+[ ] Looks made by the same artist as F_0.png (pixel size, outline, shading, palette)
+[ ] Plain pure white background, nothing touching the edges
+[ ] Three-quarter view facing bottom-right
+[ ] Characters: lime green hair like F_0, no other green or yellow-green, empty hands, no hat
+[ ] Under the image: number, file name and folder, in Portuguese
+
+When everything is done, tell the person (in Portuguese) to copy the "public" folder into the game folder and reload the game.

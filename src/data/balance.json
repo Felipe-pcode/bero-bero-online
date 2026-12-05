@@ -1,0 +1,161 @@
+{
+  "_leia": "Números de balanceamento. As fórmulas que usam estes números estão em src/core/formulas.ts (com explicação). Listas de 3 números [a, b, c] significam: a + b × nível^c.",
+  "nivelMaximo": 99,
+  "nivelTalentoMaximo": 50,
+  "pontosAtributoPorNivel": 5,
+  "pontosTalentoPorNivel": 1,
+  "atributoInicial": 1,
+  "atributoMaximo": 99,
+  "_xp": "XP para passar do nível N para o N+1 = a × N^b × c^N. O Nível de Talento usa a mesma XP ganha, com outra curva.",
+  "xp": {
+    "a": 17.9,
+    "b": 2.3,
+    "c": 1.044
+  },
+  "xpTalento": {
+    "a": 30,
+    "b": 2.3,
+    "c": 1.115
+  },
+  "jogador": {
+    "hpBase": 120,
+    "hpPorNivel": 18,
+    "hpPorVit": 14,
+    "ataqueBase": 8,
+    "ataquePorFor": 2,
+    "ataquePorInt": 2,
+    "ataquePorNivel": 1.5,
+    "defesaPorVit": 0.6,
+    "defesaPorNivel": 0.4,
+    "precisaoPorDes": 1,
+    "precisaoPorNivel": 1,
+    "esquivaPorAgi": 1,
+    "esquivaPorNivel": 1,
+    "velAtaqueBase": 0.9,
+    "velAtaquePorAgi": 0.012,
+    "velAtaquePorDes": 0.003,
+    "chanceCriticoBase": 0.02,
+    "chanceCriticoPorSor": 0.004,
+    "danoCriticoBase": 1.5,
+    "danoCriticoPorSor": 0.006,
+    "regenForaDeCombate": 0.06,
+    "regenSentado": 0.12,
+    "tempoReviver": 5
+  },
+  "tetos": {
+    "chanceCritico": 0.6,
+    "danoCritico": 3,
+    "velAtaque": 3,
+    "reducaoRecarga": 0.4,
+    "resistenciaElemental": 0.6
+  },
+  "acerto": {
+    "base": 0.85,
+    "porPonto": 0.01,
+    "minimo": 0.55,
+    "maximo": 0.98
+  },
+  "defesaConstante": 100,
+  "variacaoDano": 0.1,
+  "monstroBase": {
+    "hp": [
+      30,
+      4.6,
+      1.5
+    ],
+    "ataque": [
+      6,
+      4,
+      0.82
+    ],
+    "defesa": [
+      2,
+      1.1,
+      1
+    ],
+    "precisao": [
+      5,
+      2,
+      1
+    ],
+    "esquiva": [
+      3,
+      1.6,
+      1
+    ],
+    "xp": [
+      4,
+      2.6,
+      1.45
+    ],
+    "zeny": [
+      2,
+      1.5,
+      1
+    ],
+    "velAtaque": 0.7
+  },
+  "combate": {
+    "tempoAproximar": 1.2,
+    "tempoProximoMonstro": 1,
+    "_alcance": "Distância de ataque em quadros. Só muda ONDE o personagem para: no motor da luta, todas as armas levam o mesmo tempo para chegar e o monstro ataca igual. Assim atacar de longe NÃO rende mais farm. Nenhuma arma passa de maximo.",
+    "alcance": {
+      "arco": 4,
+      "cajado": 3.6,
+      "corpoACorpo": 0.9,
+      "maximo": 4.5
+    }
+  },
+  "_loot": "Drops de equipamento por monstro derrotado (chance de cair UM item daquela raridade, sorteado entre os itens da faixa do monstro). Raro ou melhor cai NÃO IDENTIFICADO. Pity: depois de 'pityInicio' monstros sem raro+, a chance de raro+ cresce até garantir um raro em 'pityGarantido'.",
+  "loot": {
+    "chances": {
+      "comum": 0.02,
+      "incomum": 0.006,
+      "raro": 0.0006,
+      "epico": 0.00005
+    },
+    "pityInicio": 400,
+    "pityGarantido": 1500,
+    "pityMultMax": 6,
+    "fragmentoChance": 0.0005,
+    "fragmentosParaMitico": 50,
+    "velaChance": 0.0008,
+    "pocaoChance": 0.01,
+    "faixas": [
+      1,
+      8,
+      15,
+      25,
+      35
+    ],
+    "_faixas": "Nível mínimo dos equipamentos de cada faixa (faixa 1 = itens de nível 1, faixa 2 = nível 8...)."
+  },
+  "_mochila": "Espaços da mochila (só equipamentos; poções e materiais ficam empilhados à parte, sem limite).",
+  "mochila": {
+    "espacos": 60
+  },
+  "_pocao": "Poção automática: usa quando a vida cai abaixo do limite escolhido pelo jogador, com este intervalo mínimo entre uma e outra.",
+  "pocao": {
+    "intervalo": 3
+  },
+  "_offline": "Progresso offline: até 'horasMaximas' horas. 'eficiencia' 1 = rende igual a jogar com o jogo aberto.",
+  "offline": {
+    "horasMaximas": 12,
+    "eficiencia": 1,
+    "minimoSegundos": 60
+  },
+  "_poder": "Pontos de Poder = soma de cada status × peso abaixo (um número para comparar a força).",
+  "poder": {
+    "hp": 0.12,
+    "ataque": 2,
+    "defesa": 1.5,
+    "defesaMagica": 1,
+    "precisao": 0.5,
+    "esquiva": 0.5,
+    "velAtaque": 60,
+    "chanceCritico": 300,
+    "danoCritico": 50,
+    "nivel": 5,
+    "_nota": "ataque = o maior entre físico e mágico"
+  }
+}

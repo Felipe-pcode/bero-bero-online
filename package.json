@@ -1,0 +1,23 @@
+{
+  "name": "idle-mmorpg-prototipo",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "sim:xp": "node scripts/sim-xp.ts",
+    "ajustar:xp": "node scripts/ajustar-xp.ts",
+    "sim:loot": "node scripts/sim-loot.ts",
+    "sim:chefe": "node scripts/sim-chefe.ts"
+  },
+  "dependencies": {
+    "pixi-filters": "^6.1.5",
+    "pixi.js": "^8.23.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

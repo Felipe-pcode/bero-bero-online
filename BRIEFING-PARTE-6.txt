@@ -1,0 +1,177 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 6  (PILOT TEST: attack arm, worn head items, defeat and wake-up poses)
+=======================================================================================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+THE GAME IS CALLED:  Bero Bero Online
+
+THIS IS A SMALL PILOT TEST. Only the female character F_0 (and M_0 for the defeat poses) and 4 head items.
+If the game creator approves the result inside the game, a later part will repeat it for all characters and all head items.
+
+ATTACHED WITH THIS FILE (the person will send them; if any is missing, ask for it in Portuguese):
+  - F_0.png                    = the APPROVED female character. EVERYTHING in this part is built on her.
+  - F_0_andar.png              = her APPROVED walking strip (4 frames). Shows how her body moves.
+  - M_0.png                    = the APPROVED male character (used in the defeat poses).
+  - tipo_espada2m.png          = an APPROVED weapon icon (the game puts weapons in the character's hand).
+  - elmo_caranguejo.png, chapeu_de_cogumelo.png, coroa_do_slime_rei.png, capuz_do_berossauro.png
+                               = the APPROVED icons of the 4 head items of this test.
+  - (optional) a screenshot from the game showing the PROBLEM: today the helmet and the sword
+                                 look pasted on top of the character.
+Everything must look like it was made by the same artist as the approved images.
+
+WHO YOU ARE TALKING TO
+- The person is the creator of an original browser game. Not an artist, not a programmer.
+- ALWAYS talk to them in Brazilian Portuguese (pt-BR), in short and simple sentences.
+- Generate the items in section 7, ONE IMAGE PER MESSAGE, in the order given.
+
+HOW THE SESSION WORKS
+1. When the person says "comece", generate item #1.
+2. Under each image write, in Portuguese, exactly:
+   "Imagem N de 16 — salve como: <FILE NAME>  (pasta: <FOLDER>)"
+   then: "Gostou? Responda 'próxima' para seguir ou diga o que mudar."
+3. Change requests: regenerate THE SAME item with the changes, same file name.
+4. "próxima": go to the next item. A file name (e.g. "F_0_caido"): jump to it.
+5. The list has 3 batches (LOTE A, B, C). At the end of each batch say in Portuguese:
+   "Fim do lote X. Se quiser, diga 'zip' para baixar as imagens deste lote."
+6. "zip" or "lote": deliver all approved images in a ZIP that keeps the folder paths below (public/assets/...).
+
+--------------------------------------------------------------------
+1. WHY THIS PART EXISTS
+--------------------------------------------------------------------
+Bero Bero Online is an original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute
+monsters automatically on painted maps.
+Today the game draws the weapon and the hat as separate pictures on top of the character, so they look pasted on,
+and when attacking only the weapon swings. The creator wants:
+  - the character to really HOLD the weapon and swing it with the ARM, fluid and believable;
+  - head items that look really WORN (sitting on the head, covering the hair), so they become an attraction;
+  - a DEFEAT animation (falling to the ground and staying there) when HP reaches 0;
+  - a WAKE-UP animation (getting up) when the character comes back to keep farming.
+The game is made of cut-out pieces that the code moves (like a paper puppet). So you draw PIECES and POSES,
+and the code animates them. That is why the alignment rules below matter so much.
+ORIGINAL game: do not copy any character or design from any existing game, anime or franchise.
+
+--------------------------------------------------------------------
+2. STYLE
+--------------------------------------------------------------------
+- Same illustrated HD pixel art as the attached images: small crisp pixels, soft painterly shading, thin dark
+  outlines tinted by color (never pure black).
+- Same chibi proportions, same face, same clothes, same colors as F_0.png / M_0.png. Do NOT redesign them.
+- Hair color does not matter much: the game recolors the hair. Keep F_0's original hair color.
+
+--------------------------------------------------------------------
+3. TECHNICAL RULES
+--------------------------------------------------------------------
+a) Background PLAIN PURE WHITE (#FFFFFF), perfectly flat.
+b) Do not use pure white on the outer edge of the subject; use cream or light gray.
+c) No text, no ground shadow, no scenery.
+d) SAME CANVAS SIZE as F_0.png (1184 x 1328) for every image of LOTE A and LOTE C.
+e) SAME SCALE: the character must be EXACTLY the same size as in F_0.png. The head must be the same size.
+   For LOTE A, the body must also be in the EXACT same place on the canvas as in F_0.png, so the images
+   can be laid one over the other.
+f) Same three-quarter view as F_0.png, facing BOTTOM-LEFT (unless a pose says otherwise).
+
+--------------------------------------------------------------------
+4. LOTE A — THE ATTACK ARM  (F_0 only)
+--------------------------------------------------------------------
+The code will rotate the front arm from the shoulder, with the weapon in the fist, to make real swings.
+For that it needs the body and the front arm as two separate pieces.
+- The FRONT arm is the arm closest to the viewer (the one that would hold the weapon).
+- F_0_corpo.png: F_0 exactly as in F_0.png, in the same place, but WITHOUT the front arm.
+  Paint the clothes/body where the arm used to cover them, so there is no hole. The shoulder stays round and
+  finished (the arm will be attached there).
+- F_0_braco.png: ONLY the front arm, sleeve included, hanging STRAIGHT DOWN, the shoulder at the top.
+  The hand is a CLOSED FIST, ready to grip a weapon handle (the hole of the fist points at the viewer).
+  Put the arm in the middle of the canvas, same scale as F_0.png.
+- F_0_teste_ataque.png: a PREVIEW (the game does not use it): F_0 swinging the sword of tipo_espada2m.png
+  over her head with both hands, body leaning forward. This shows the creator the intended feel.
+
+--------------------------------------------------------------------
+5. LOTE B — DEFEAT AND WAKE-UP POSES  (F_0 and M_0)
+--------------------------------------------------------------------
+When HP reaches 0 the character falls and stays on the ground for some seconds, then wakes up and gets up.
+The code plays:  standing -> _caindo -> _caido (stays) -> _levantando -> standing.
+Draw them WITHOUT weapon and WITHOUT hat (the game drops the weapon on the ground by itself).
+Keep it cute and funny, never violent: no blood, no injuries. Defeated = dizzy, with small swirls or stars.
+The feet/body must touch the same ground line as in F_0.png (the bottom of the standing character).
+
+FEMALE (F_0) — soft and dramatic:
+- F_0_caindo.png: losing balance, knees bending, falling sideways to sit on the ground, one hand going down
+  to the floor, eyes squeezed shut.
+- F_0_caido.png: lying on her side on the ground, curled a little, head resting on one arm, swirly dizzy eyes,
+  two or three tiny stars above her head.
+- F_0_levantando.png: sitting up on the ground, one hand rubbing her eye/head, sleepy face, about to stand.
+
+MALE (M_0) — clumsy and heroic:
+- M_0_caindo.png: hit backwards, arms flying up, falling on his back, mouth open in surprise.
+- M_0_caido.png: lying flat on his back, arms and legs spread like a starfish, swirly dizzy eyes,
+  tiny stars above his head.
+- M_0_levantando.png: pushing himself up on ONE KNEE with a fist on the ground, determined face, ready again.
+
+Lying poses are wider than tall: keep the canvas 1184 x 1328, the body lying across the lower half.
+
+--------------------------------------------------------------------
+6. LOTE C — WORN HEAD ITEMS  (F_0 only, 4 items)
+--------------------------------------------------------------------
+For each head item there are TWO images:
+- previa_<item>.png: a PREVIEW of F_0 (exactly as F_0.png, same place and size) WEARING the item.
+  The item sits on the head with weight, follows the shape of the head, and COVERS the top of the hair:
+  no hair may poke through the top of a helmet or hat. Hair may come out naturally below it
+  (bangs, sides, back, ponytail). The face always stays visible and cute.
+- <item>_vestido.png: ONLY the item, cut out, in EXACTLY the same size, angle and position on the canvas as in
+  the preview, so the code can lay it over the character. If part of the item is BEHIND the head
+  (the back of a hood, the back rim of a crown), draw that part in a SEPARATE image named
+  <item>_vestido_tras.png (same canvas and position); otherwise skip that image.
+The item design must match its approved icon (same shapes, colors, details), only seen from the character's angle.
+
+The 4 items:
+- elmo_caranguejo: helmet made from a crab shell, claws as decoration on the sides.
+- chapeu_de_cogumelo: soft mushroom cap hat, wide brim, spotted.
+- coroa_do_slime_rei: crown of the Slime King, jelly gems, a bit wobbly, sits on top of the hair.
+- capuz_do_berossauro: plush dinosaur hood (the Mini Boss Berossauro). The face shows through the opening
+  (the dino's mouth); the back of the hood and its spikes go behind the head -> needs _vestido_tras.
+
+--------------------------------------------------------------------
+7. THE LIST  (in this order)
+--------------------------------------------------------------------
+LOTE A — attack arm                                   folder: public/assets/personagem/
+  1  F_0_corpo.png
+  2  F_0_braco.png
+  3  F_0_teste_ataque.png                             folder: public/assets/previas/
+LOTE B — defeat and wake-up                           folder: public/assets/personagem/
+  4  F_0_caindo.png
+  5  F_0_caido.png
+  6  F_0_levantando.png
+  7  M_0_caindo.png
+  8  M_0_caido.png
+  9  M_0_levantando.png
+LOTE C — worn head items                              previews: public/assets/previas/
+                                                      items:    public/assets/vestir/
+  10 previa_elmo_caranguejo.png
+  11 elmo_caranguejo_vestido.png
+  12 previa_chapeu_de_cogumelo.png
+  13 chapeu_de_cogumelo_vestido.png
+  14 previa_coroa_do_slime_rei.png
+  15 coroa_do_slime_rei_vestido.png
+  16 previa_capuz_do_berossauro.png
+     then capuz_do_berossauro_vestido.png AND capuz_do_berossauro_vestido_tras.png
+     (two images; count them together as image 16)
+
+--------------------------------------------------------------------
+8. CHECK EACH IMAGE BEFORE SENDING
+--------------------------------------------------------------------
+- Same artist, same style as the approved images?
+- Canvas 1184 x 1328, white background, character at the same size (and, for LOTE A and C, the same place)
+  as F_0.png?
+- F_0_corpo: no front arm, no hole left? F_0_braco: straight down, closed fist, shoulder at the top?
+- Defeat poses: cute and funny, no weapon, no hat, no blood, touching the ground line?
+- Worn items: no hair poking through the top? Face visible? Matches the icon?
+- No text, no shadow, no scenery?
+
+--------------------------------------------------------------------
+9. FUTURE (do NOT generate now — only so you know what is coming)
+--------------------------------------------------------------------
+If the pilot is approved, a later part will ask for the same pieces for the other 11 characters
+(F_1..F_5, M_0..M_5) and the worn version of all 9 head items:
+gorro_de_la, elmo_de_ferro, elmo_de_aco, chapeu_de_cogumelo, elmo_caranguejo, coroa_do_slime_rei,
+elmo_de_mitrilo, elmo_runico, capuz_do_berossauro.
+Weapons (57) and shields (8) do NOT need new pictures: the game puts their icons in the fist of the arm.

@@ -1,0 +1,613 @@
+/**
+ * O PERSONAGEM na tela: anda, senta, cai e ataca.
+ *
+ * O que aparece por cima da roupa são só ARMA, MÃO SECUNDÁRIA e CABEÇA. A
+ * roupa não muda com equipamento: ela vem do visual (loja/cash ou o visual
+ * exclusivo da classe).
+ *
+ * As armas usam o mesmo desenho do ícone do item (diagonal: cabo embaixo à
+ * esquerda, ponta em cima à direita). Cada tipo de arma tem o seu golpe:
+ *   espadas, machado, maça → corte (levanta e desce)
+ *   adaga                  → estocada rápida
+ *   arco                   → puxa e solta uma flecha (de longe)
+ *   cajado                 → ergue e lança uma esfera mágica (de longe)
+ *   sem arma               → empurrão (como antes)
+ *
+ * Quem decide QUANDO atacar é o motor (core). Aqui só tem o "como".
+ */
+import { Container, Sprite, Texture } from 'pixi.js';
+import { heroFrames, texturaDoEquip, texturaVestido, type CabecaMedida, type TexturasHeroi, type VestidoTex } from './assets';
+import { ART_H, FEET_Y } from './heroArt';
+import { Walker } from './entities';
+import { ITENS } from '../core/items';
+import { B } from '../core/formulas';
+import type { Look, TipoArma } from '../core/types';
+
+/** Lado maior de cada arma, em unidades do mundo (o personagem tem ~59). */
+const TAMANHO_ARMA: Record<TipoArma, number> = {
+  espada2m: 30,
+  machado: 26,
+  maca: 21,
+  espada1m: 22,
+  adaga: 13,
+  cajado: 34,
+  arco: 26,
+};
+const TAMANHO_ESCUDO = 17;
+
+/** Onde fica a mão da frente e a de trás (a partir dos pés, olhando para a direita). */
+const MAO_FRENTE = { x: 9, y: -21 };
+const MAO_TRAS = { x: -9, y: -22 };
+
+/** Ângulo do braço móvel parado (0 = pendurado reto; positivo = para a frente). */
+const BRACO_PARADO = 0.3;
+
+/**
+ * Giro da arma (ícone na diagonal ↗) com o braço móvel parado: lâmina para a
+ * frente e um pouco para baixo. No golpe ela gira junto com o braço.
+ */
+const ARMA_NO_PUNHO: Record<TipoArma, number> = {
+  espada2m: 1.25,
+  espada1m: 1.3,
+  machado: 1.1,
+  maca: 1.1,
+  adaga: 1.75,
+  cajado: -0.45,
+  arco: 0,
+};
+
+type Golpe = 'corte' | 'corte2m' | 'estocada' | 'arco' | 'cajado' | 'soco';
+
+function golpeDe(tipo: TipoArma | null): Golpe {
+  switch (tipo) {
+    case 'espada2m':
+    case 'machado':
+      return 'corte2m';
+    case 'espada1m':
+    case 'maca':
+      return 'corte';
+    case 'adaga':
+      return 'estocada';
+    case 'arco':
+      return 'arco';
+    case 'cajado':
+      return 'cajado';
+    default:
+      return 'soco';
+  }
+}
+
+/** Duração do golpe e em que ponto dele o golpe "sai" (0..1). */
+const TEMPO: Record<Golpe, { dur: number; sai: number }> = {
+  corte: { dur: 0.5, sai: 0.5 },
+  corte2m: { dur: 0.65, sai: 0.52 },
+  estocada: { dur: 0.38, sai: 0.45 },
+  arco: { dur: 0.6, sai: 0.6 },
+  cajado: { dur: 0.62, sai: 0.6 },
+  soco: { dur: 0.3, sai: 0.5 },
+};
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const suave = (t: number) => t * t * (3 - 2 * t);
+
+export interface EquipVisual {
+  arma?: string;
+  secundaria?: string;
+  cabeca?: string;
+}
+
+export class Hero extends Walker {
+  private q: TexturasHeroi;
+  private animTime = 0;
+  private idleTime = 0;
+  private speed = 2.4;
+  private flashT = 0;
+  sitting = false;
+  down = false;
+  /** Tempo caído (para a pose "caindo" → "caido") e tempo que falta para terminar de levantar. */
+  private quedaT = 0;
+  private levantarT = 0;
+  /** Cabeça no quadro atual (o chapéu acompanha). */
+  private cabAtual: CabecaMedida;
+
+  // Equipamentos visíveis
+  private arma: Sprite;
+  private escudo: Sprite;
+  private chapeu: Sprite;
+  /** Parte de trás do item de cabeça vestido (atrás da cabeça). */
+  private chapeuTras: Sprite;
+  /** Braço da frente (só quem tem a arte do corpo sem o braço). */
+  private braco: Sprite;
+  /** Arte vestida do item de cabeça atual (null: usa o ícone). */
+  private vestido: VestidoTex | null = null;
+  private texChapeu: Texture | null = null;
+  /** O item de cabeça é um capuz (vai por trás da cabeça). */
+  private capuz = false;
+  private equip: EquipVisual = {};
+  tipoArma: TipoArma | null = null;
+
+  // Golpe em andamento
+  private golpe: { tipo: Golpe; t: number; sai: () => void; saiu: boolean; dur: number } | null = null;
+
+  constructor(i: number, j: number, look: Look, shadows: Container, entities: Container) {
+    const q = heroFrames(look);
+    super(i, j, q.parado, shadows, entities, 30);
+    this.q = q;
+    this.cabAtual = q.cabeca;
+    // O pé do desenho fica um pouco acima da borda de baixo da imagem
+    this.sprite.anchor.set(0.5, FEET_Y / ART_H);
+    const novo = () => {
+      const s = new Sprite(Texture.EMPTY);
+      s.visible = false;
+      entities.addChild(s);
+      return s;
+    };
+    this.escudo = novo();
+    this.arma = novo();
+    this.chapeu = novo();
+    this.chapeuTras = novo();
+    this.braco = novo();
+  }
+
+  /** Troca a aparência (ex.: depois da criação de personagem). */
+  setLook(look: Look): void {
+    this.q = heroFrames(look);
+    this.cabAtual = this.q.cabeca;
+    this.setEquip(this.equip, true);
+  }
+
+  /** Mostra no personagem a arma, a mão secundária e o equipamento de cabeça. */
+  setEquip(eq: EquipVisual, forcar = false): void {
+    const antes = this.equip;
+    this.equip = { ...eq };
+    const armaDef = eq.arma ? ITENS[eq.arma] : undefined;
+    this.tipoArma = armaDef?.arma ?? null;
+    const capuz = !!eq.cabeca && ITENS[eq.cabeca]?.visual === 'capuz';
+    this.capuz = capuz;
+    const carregar = (s: Sprite, id: string | undefined, idAntes: string | undefined, tam: () => number, porLargura = false, semTeto = false) => {
+      if (!forcar && id === idAntes) return;
+      if (!id) {
+        s.visible = false;
+        s.texture = Texture.EMPTY;
+        return;
+      }
+      void texturaDoEquip(id, tam(), porLargura, semTeto).then((t) => {
+        if (this.equip.arma !== id && this.equip.secundaria !== id && this.equip.cabeca !== id) return; // já trocou
+        s.texture = t ?? Texture.EMPTY;
+      });
+    };
+    carregar(this.arma, eq.arma, antes.arma, () => TAMANHO_ARMA[armaDef?.arma ?? 'espada1m']);
+    carregar(this.escudo, eq.secundaria, antes.secundaria, () => TAMANHO_ESCUDO);
+    // Capuz: maior que a cabeça e por trás dela (o rosto aparece na abertura)
+    if (forcar || eq.cabeca !== antes.cabeca) {
+      this.vestido = null;
+      this.texChapeu = null;
+      const id = eq.cabeca;
+      if (id) {
+        void texturaVestido(id).then((v) => {
+          if (this.equip.cabeca === id) this.vestido = v;
+        });
+        void texturaDoEquip(id, this.q.cabeca.largura * (capuz ? 1.55 : 1.02), true, capuz).then((t) => {
+          if (this.equip.cabeca === id) this.texChapeu = t;
+        });
+      }
+    }
+    // Ponto de apoio: cabo (armas na diagonal), meio (arco, escudo), base (chapéu)
+    if (this.tipoArma === 'arco') this.arma.anchor.set(0.5, 0.5);
+    else if (this.tipoArma === 'cajado') this.arma.anchor.set(0.22, 0.78);
+    else this.arma.anchor.set(0.16, 0.84);
+    this.escudo.anchor.set(0.5, 0.5);
+  }
+
+  /** Distância (em tiles) em que o personagem para para atacar. */
+  get alcance(): number {
+    // Números em balance.json → combate.alcance (atacar de longe não rende mais farm)
+    const a = B.combate.alcance;
+    const d = this.tipoArma === 'arco' ? a.arco : this.tipoArma === 'cajado' ? a.cajado : a.corpoACorpo;
+    return Math.min(a.maximo, d);
+  }
+
+  get aDistancia(): boolean {
+    return this.tipoArma === 'arco' || this.tipoArma === 'cajado';
+  }
+
+  walkTo(i: number, j: number, speed = 2.4): void {
+    this.targetI = i;
+    this.targetJ = j;
+    this.speed = speed;
+    this.idleTime = 0;
+  }
+
+  /** Pisca vermelho ao levar dano. */
+  flash(): void {
+    this.flashT = 0.2;
+  }
+
+  /**
+   * Começa um golpe contra (toI, toJ). "sai" é chamado no momento em que o
+   * golpe acerta (corpo a corpo) ou em que a flecha/magia é solta (à distância).
+   */
+  atacar(toI: number, toJ: number, sai: () => void): void {
+    if (this.golpe && !this.golpe.saiu) this.golpe.sai(); // golpe anterior não terminou: resolve já
+    const tipo = golpeDe(this.tipoArma);
+    // O golpe nunca dura mais que ~85% do intervalo entre ataques (com ataque rápido, ele encurta)
+    const agora = performance.now() / 1000;
+    const intervalo = this.ultimoAtaque ? agora - this.ultimoAtaque : 9;
+    this.ultimoAtaque = agora;
+    const dur = Math.max(0.18, Math.min(TEMPO[tipo].dur, intervalo * 0.85));
+    this.golpe = { tipo, t: 0, sai, saiu: false, dur };
+    // Vira para o alvo
+    const dx = toI - toJ - (this.i - this.j);
+    if (Math.abs(dx) > 0.01) this.sprite.scale.x = Math.sign(dx) * Math.abs(this.sprite.scale.x);
+    // Corpo a corpo: um passo macio na direção do alvo (sem o tranco de antes)
+    if (!this.aDistancia) {
+      const a = this.screenPos;
+      const b = { x: (toI - toJ) * 16, y: (toI + toJ) * 8 };
+      const d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      this.passo = { x: (b.x - a.x) / d, y: (b.y - a.y) / d };
+    } else this.passo = null;
+  }
+
+  /** Ponta da arma no mundo (de onde sai a flecha ou a magia). */
+  pontaDaArma(): { x: number; y: number } {
+    const s = this.arma;
+    if (!s.visible || !s.texture.width) return { x: this.sprite.x + 10 * this.lado, y: this.sprite.y - 26 };
+    // Canto de cima à direita da imagem, girado junto com a arma
+    const lx = (1 - s.anchor.x) * s.texture.width * this.lado * 0.9;
+    const ly = -s.anchor.y * s.texture.height * 0.9;
+    const r = s.rotation;
+    return { x: s.x + lx * Math.cos(r) - ly * Math.sin(r), y: s.y + lx * Math.sin(r) + ly * Math.cos(r) };
+  }
+
+  /** Direção do passo do golpe (na tela), ou null. */
+  private passo: { x: number; y: number } | null = null;
+  private ultimoAtaque = 0;
+
+  /**
+   * Movimento do CORPO no golpe: recua um pouco (preparo), avança junto com a
+   * arma e volta macio. Devolve o deslocamento e a inclinação do corpo.
+   */
+  private corpoNoGolpe(): { ox: number; oy: number; incl: number } {
+    const g = this.golpe;
+    if (!g) return { ox: 0, oy: 0, incl: 0 };
+    const t = Math.min(1, g.t);
+    const T = TEMPO[g.tipo];
+    // Preparo até um pouco antes do acerto, avanço até o acerto, volta depois
+    const prep = T.sai * 0.7;
+    let k: number;
+    if (t < prep) k = -0.35 * suave(t / prep);
+    else if (t < T.sai) k = lerp(-0.35, 1, suave((t - prep) / (T.sai - prep)));
+    else k = 1 - suave((t - T.sai) / (1 - T.sai));
+    const dist = this.aDistancia ? 0 : g.tipo === 'corte2m' ? 4.5 : 3.5;
+    const p = this.passo ?? { x: 0, y: 0 };
+    // Inclina para a frente no golpe e para trás no preparo (arco e cajado também)
+    const incl = k * (this.aDistancia ? 0.04 : 0.07) * this.lado;
+    return { ox: p.x * dist * k, oy: p.y * dist * k, incl };
+  }
+
+  private get lado(): number {
+    return Math.sign(this.sprite.scale.x || 1);
+  }
+
+  update(dt: number): void {
+    this.flashT = Math.max(0, this.flashT - dt);
+    const tinta = this.flashT > 0 ? 0xff9a9a : 0xffffff;
+    this.sprite.tint = tinta;
+    const queda = this.q.queda;
+
+    // Caído: cai (pose "caindo"), fica no chão ("caido"). Sem a arte: deitado e meio transparente.
+    if (this.down) {
+      this.golpe = null;
+      this.quedaT += dt;
+      this.levantarT = 0;
+      if (queda) {
+        this.sprite.texture = this.quedaT < 0.3 ? queda.caindo : queda.caido;
+        this.sprite.rotation = 0;
+        this.sprite.alpha = 1;
+      } else {
+        this.sprite.texture = this.q.parado;
+        this.sprite.rotation += (-1.45 * this.lado - this.sprite.rotation) * Math.min(1, dt * 10);
+        this.sprite.alpha = 0.7;
+      }
+      this.sprite.scale.y = 1;
+      this.cabAtual = this.q.cabeca;
+      this.sync(0, dt);
+      this.posicionarEquip(0, false, tinta, dt);
+      return;
+    }
+    // Acabou de reviver: levanta antes de voltar a andar
+    if (this.quedaT > 0) {
+      this.quedaT = 0;
+      if (queda) this.levantarT = 0.75;
+    }
+    if (this.levantarT > 0 && queda) {
+      this.levantarT -= dt;
+      this.sprite.texture = queda.levantando;
+      this.sprite.rotation = 0;
+      this.sprite.alpha = 1;
+      this.sprite.scale.y = 1;
+      this.sync(0, dt);
+      this.posicionarEquip(0, false, tinta, dt);
+      return;
+    }
+    this.sprite.alpha = 1;
+
+    let lift = 0;
+    let giro = 0;
+    let escalaY = 1;
+    const walking = this.step(dt, this.speed);
+    this.cabAtual = this.q.cabeca;
+    if (walking) {
+      this.animTime += dt;
+      if (this.q.andar.length) {
+        // Quadros de caminhada de verdade (o chapéu acompanha a cabeça de cada quadro)
+        const f = Math.floor(this.animTime * 8) % this.q.andar.length;
+        this.sprite.texture = this.q.andar[f];
+        this.cabAtual = this.q.cabecaAndar[f] ?? this.q.cabeca;
+        lift = Math.abs(Math.sin(this.animTime * Math.PI * 4)) * 0.6;
+      } else {
+        // Só a figura parada: balanço de passo (sobe e desce macio, inclina de leve)
+        const fase = this.animTime * Math.PI * 4; // 2 passos por segundo de cada pé
+        this.sprite.texture = this.q.parado;
+        lift = Math.abs(Math.sin(fase)) * 1.4;
+        giro = Math.sin(fase) * 0.045;
+        escalaY = 1 - Math.abs(Math.cos(fase)) * 0.025;
+      }
+    } else {
+      this.idleTime += dt;
+      if (this.sitting) {
+        this.sprite.texture = this.q.sentado;
+        this.cabAtual = this.q.cabecaSentado;
+      } else this.sprite.texture = this.q.rig ? this.q.rig.corpo : this.q.parado;
+      // "Respirar" parado
+      escalaY = 1 + Math.sin(this.idleTime * 3) * (this.sitting ? 0.015 : 0.025);
+    }
+    const cg = this.corpoNoGolpe();
+    this.sprite.rotation = giro + cg.incl;
+    this.sprite.scale.y = escalaY;
+    this.sync(lift, dt);
+    this.sprite.x += Math.round(cg.ox);
+    this.sprite.y += Math.round(cg.oy);
+    this.posicionarEquip(lift, true, tinta, dt);
+  }
+
+  /** Ponto do corpo (x para a frente, y a partir do pé) no mundo, girando junto com o corpo. */
+  private noMundo(lx: number, ly: number): { x: number; y: number } {
+    const r = this.sprite.rotation;
+    const x = lx * this.lado;
+    const y = ly * this.sprite.scale.y;
+    return { x: this.sprite.x + x * Math.cos(r) - y * Math.sin(r), y: this.sprite.y + x * Math.sin(r) + y * Math.cos(r) };
+  }
+
+  /**
+   * Ângulo do braço no golpe (0 = pendurado, positivo = para a frente; π = para cima).
+   * Preparo → golpe rápido → volta macia.
+   */
+  private anguloBraco(t: number, tipo: Golpe): number {
+    const r = BRACO_PARADO;
+    const fase = (pts: [number, number][]) => {
+      // pts: [tempo, ângulo]; entre os pontos, curva suave
+      let a = pts[0][1];
+      for (let k = 1; k < pts.length; k++) {
+        const [t0, a0] = pts[k - 1];
+        const [t1, a1] = pts[k];
+        if (t <= t1) return lerp(a0, a1, suave((t - t0) / Math.max(0.001, t1 - t0)));
+        a = a1;
+      }
+      return a;
+    };
+    switch (tipo) {
+      case 'corte':
+        return fase([[0, r], [0.4, 2.7], [0.5, 2.75], [0.6, 0.45], [1, r]]);
+      case 'corte2m':
+        return fase([[0, r], [0.42, 3.05], [0.5, 3.1], [0.62, 0.35], [1, r]]);
+      case 'estocada':
+        return fase([[0, r], [0.3, -0.35], [0.45, 1.5], [0.65, 1.45], [1, r]]);
+      case 'arco':
+        return fase([[0, r], [0.25, 1.5], [0.85, 1.55], [1, r]]);
+      case 'cajado':
+        return fase([[0, r], [0.45, 2.3], [0.6, 1.35], [0.8, 1.3], [1, r]]);
+      case 'soco':
+        return fase([[0, r], [0.3, -0.3], [0.5, 1.4], [1, r]]);
+    }
+  }
+
+  /** Coloca arma, escudo e chapéu no lugar (e anima o golpe). */
+  private posicionarEquip(lift: number, vivo: boolean, tinta: number, dt: number): void {
+    const L = this.lado;
+    const bx = this.sprite.x;
+    const by = this.sprite.y;
+    const z = this.sprite.zIndex;
+    const rot = this.sprite.rotation;
+    const sentado = this.sitting && !this.moving;
+    const mostrarArmas = vivo && !sentado;
+
+    // ---- Cabeça: arte VESTIDA (encaixada na cabeça) ou, sem ela, o ícone no topo
+    const c = this.cabAtual;
+    const ch = this.chapeu;
+    const tr = this.chapeuTras;
+    const v = this.vestido;
+    const temCabeca = vivo && !!this.equip.cabeca;
+    tr.visible = false;
+    if (temCabeca && v) {
+      // Ajusta ao tamanho desta cabeça (a arte foi feita na cabeça da F_0)
+      const k = (sentado ? this.q.cabecaSentado.largura : this.q.cabeca.largura) / v.larguraRef;
+      const p = this.noMundo(c.centro + v.dx * k, c.topo + v.dy * k);
+      ch.texture = v.frente;
+      ch.anchor.set(0, 0);
+      ch.position.set(p.x, p.y);
+      ch.scale.set(L * k, k);
+      ch.rotation = rot;
+      ch.zIndex = z + 0.03;
+      ch.tint = tinta;
+      ch.visible = true;
+      if (v.tras) {
+        tr.texture = v.tras;
+        tr.anchor.set(0, 0);
+        tr.position.set(p.x, p.y);
+        tr.scale.set(L * k, k);
+        tr.rotation = rot;
+        tr.zIndex = z - 0.01;
+        tr.tint = tinta;
+        tr.visible = true;
+      }
+    } else {
+      ch.visible = temCabeca && !!this.texChapeu;
+      if (ch.visible) {
+        ch.texture = this.texChapeu!;
+        ch.anchor.set(0.5, this.capuz ? 0.6 : 0.7);
+        // Chapéu: apoiado no topo. Capuz: a abertura centrada no rosto.
+        const p = this.noMundo(c.centro, this.capuz ? c.topo + c.largura * 0.55 : c.topo + c.largura * 0.3);
+        ch.position.set(p.x, p.y);
+        ch.scale.set(L, 1);
+        ch.rotation = rot;
+        ch.zIndex = this.capuz ? z - 0.01 : z + 0.03;
+        ch.tint = tinta;
+      }
+    }
+
+    // ---- Escudo: na mão de trás
+    const es = this.escudo;
+    es.visible = mostrarArmas && !!this.equip.secundaria && es.texture !== Texture.EMPTY;
+    if (es.visible) {
+      es.position.set(bx + MAO_TRAS.x * L, by + MAO_TRAS.y);
+      es.scale.x = L;
+      es.zIndex = z + 0.01;
+      es.tint = tinta;
+    }
+
+    // ---- Golpe em andamento
+    const g = this.golpe;
+    let t = -1;
+    if (g) {
+      const T = TEMPO[g.tipo];
+      g.t += dt / g.dur;
+      t = Math.min(1, g.t);
+      if (!g.saiu && t >= T.sai) {
+        g.saiu = true;
+        g.sai();
+      }
+    }
+
+    const ar = this.arma;
+    const temArma = !!this.equip.arma && ar.texture !== Texture.EMPTY;
+    const espelho = this.tipoArma === 'arco' ? -1 : 1; // arco: madeira para o alvo, corda para o corpo
+    const base = this.tipoArma === 'arco' ? -0.78 : this.tipoArma === 'cajado' ? 0.05 : this.tipoArma === 'adaga' ? 0.15 : -0.3;
+
+    // ---- Braço móvel (quem tem a arte do corpo sem o braço): a arma vai presa no punho
+    const rig = this.q.rig;
+    const br = this.braco;
+    const usaRig = !!rig && vivo && this.sprite.texture === rig.corpo;
+    br.visible = usaRig;
+    if (usaRig && rig) {
+      const a = g ? this.anguloBraco(t, g.tipo) : BRACO_PARADO;
+      const phi = -a * L; // positivo = para a frente, nos dois lados
+      const ombro = this.noMundo(rig.ombro.x, rig.ombro.y);
+      br.texture = rig.braco;
+      br.anchor.set(rig.ancora.x, rig.ancora.y);
+      br.position.set(ombro.x, ombro.y);
+      br.scale.set(L, 1);
+      // O braço da imagem pode não estar pendurado reto: desconta o ângulo dele
+      const ang = rot + phi + rig.incl * L;
+      br.rotation = ang;
+      br.zIndex = z + 0.02;
+      br.tint = tinta;
+      // Pega da arma: o punho, girando com o braço
+      const gx = rig.pega.x * L;
+      const gy = rig.pega.y;
+      const px = ombro.x + gx * Math.cos(ang) - gy * Math.sin(ang);
+      const py = ombro.y + gx * Math.sin(ang) + gy * Math.cos(ang);
+      ar.visible = mostrarArmas && temArma;
+      if (ar.visible) {
+        ar.position.set(px, py);
+        if (this.tipoArma === 'arco') {
+          // O arco fica em pé na mão; ao puxar, "achata" a madeira
+          const k = g && g.tipo === 'arco' ? Math.sin(Math.min(1, t / 0.85) * Math.PI) : 0;
+          ar.rotation = base * L * espelho + rot + (phi + BRACO_PARADO * L) * 0.15;
+          ar.scale.set((1 - 0.14 * k) * L * espelho, 1);
+        } else {
+          // A arma acompanha o giro do braço (no preparo do corte ela passa por trás da cabeça)
+          const r0 = this.tipoArma ? ARMA_NO_PUNHO[this.tipoArma] : 0;
+          ar.rotation = r0 * L + rot + phi + BRACO_PARADO * L;
+          ar.scale.set(L, 1);
+        }
+        ar.zIndex = a > 2.3 ? z - 0.015 : z + 0.015;
+        ar.tint = tinta;
+      }
+      if (g && t >= 1) this.golpe = null;
+      return;
+    }
+
+    // ---- Caído: a arma fica no chão, ao lado
+    if (!vivo && (this.down || this.levantarT > 0) && this.q.queda) {
+      ar.visible = temArma;
+      if (ar.visible) {
+        ar.position.set(bx + 17 * L, by - 2);
+        ar.rotation = (this.tipoArma === 'arco' ? 0 : 0.78) * L;
+        ar.scale.set(L * espelho, 1);
+        ar.zIndex = z - 0.005;
+        ar.tint = tinta;
+      }
+      return;
+    }
+
+    // ---- Sem braço móvel (caminhada, outros personagens): arma na mão do desenho
+    ar.visible = mostrarArmas && temArma;
+    let ox = 0;
+    let oy = 0;
+    let rotA = base;
+    let sx = 1;
+    if (g) {
+      switch (g.tipo) {
+        case 'corte':
+        case 'corte2m': {
+          // Levanta para trás e desce num arco rápido para a frente
+          const alto = g.tipo === 'corte2m' ? -1.6 : -1.3;
+          const baixo = g.tipo === 'corte2m' ? 1.5 : 1.3;
+          rotA = t < 0.4 ? lerp(rotA, alto, suave(t / 0.4)) : t < 0.6 ? lerp(alto, baixo, suave((t - 0.4) / 0.2)) : lerp(baixo, rotA, suave((t - 0.6) / 0.4));
+          oy = t < 0.4 ? -3 * suave(t / 0.4) : t < 0.6 ? lerp(-3, 2, (t - 0.4) / 0.2) : lerp(2, 0, (t - 0.6) / 0.4);
+          break;
+        }
+        case 'estocada': {
+          // Aponta para a frente e espeta
+          const k = t < 0.45 ? suave(t / 0.45) : 1 - suave((t - 0.45) / 0.55);
+          rotA = lerp(rotA, 0.75, Math.min(1, t * 4));
+          if (t > 0.8) rotA = lerp(0.75, 0.15, (t - 0.8) / 0.2);
+          ox = 9 * k;
+          oy = 3 * k;
+          break;
+        }
+        case 'arco': {
+          // Ergue o arco à frente, "puxa" (achata) e solta
+          const k = t < 0.6 ? suave(t / 0.6) : 1 - suave((t - 0.6) / 0.4);
+          ox = 4 * Math.min(1, t * 3);
+          oy = -4 * Math.min(1, t * 3);
+          sx = 1 - 0.14 * k;
+          if (t > 0.85) {
+            ox *= (1 - t) / 0.15;
+            oy *= (1 - t) / 0.15;
+          }
+          break;
+        }
+        case 'cajado': {
+          // Ergue o cajado e aponta para o alvo
+          const sobe = t < 0.5 ? suave(t / 0.5) : 1 - suave((t - 0.5) / 0.5);
+          oy = -8 * sobe;
+          rotA = t < 0.5 ? lerp(rotA, -0.45, suave(t / 0.5)) : t < 0.7 ? lerp(-0.45, 0.55, suave((t - 0.5) / 0.2)) : lerp(0.55, 0.05, suave((t - 0.7) / 0.3));
+          break;
+        }
+        case 'soco':
+          break;
+      }
+      if (t >= 1) this.golpe = null;
+    }
+    if (ar.visible) {
+      ar.position.set(bx + (MAO_FRENTE.x + ox) * L, by + MAO_FRENTE.y + oy - lift * 0.5);
+      ar.rotation = rotA * L * espelho;
+      ar.scale.set(sx * L * espelho, 1);
+      // Na hora do golpe a arma passa na frente do corpo
+      ar.zIndex = z + 0.02;
+      ar.tint = tinta;
+    }
+  }
+}

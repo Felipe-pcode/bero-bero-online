@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# Pacotes para a IA de imagem (as artes já estão em public/assets)
+*.zip
+# Configuração local do Claude
+.claude/

@@ -1,0 +1,169 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 7  (all characters: attack arm, defeat poses, the other 5 head items)
+====================================================================================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+THE GAME IS CALLED:  Bero Bero Online
+
+Part 6 was a pilot with F_0 and M_0. It is APPROVED and working in the game. This part repeats it for the
+other characters and finishes the head items.
+
+ATTACHED WITH THIS FILE (the person will send them; if any is missing, ask for it in Portuguese):
+  - F_0.png … F_5.png, M_0.png … M_5.png     = the 12 APPROVED characters (standing). Everything here is built on them.
+  - F_0_corpo.png                            = APPROVED example of a body without the front arm.
+  - F_0_caindo.png, F_0_caido.png, F_0_levantando.png = APPROVED female defeat poses (the model for F_1…F_5).
+  - M_0_caindo.png, M_0_caido.png, M_0_levantando.png = APPROVED male defeat poses (the model for M_1…M_5).
+  - elmo_caranguejo_vestido.png + previa_elmo_caranguejo.png = APPROVED example of a worn head item and its preview.
+  - chapeu_de_cogumelo_vestido_tras.png      = APPROVED example of the BACK part of a worn head item.
+  - tipo_espada2m.png, tipo_cabeca.png       = APPROVED icons (style for the 5 new icons).
+Everything must look like it was made by the same artist as the approved images.
+
+WHO YOU ARE TALKING TO
+- The person is the creator of an original browser game. Not an artist, not a programmer.
+- ALWAYS talk to them in Brazilian Portuguese (pt-BR), in short and simple sentences.
+- Generate the items in section 7, ONE IMAGE PER MESSAGE, in the order given.
+
+HOW THE SESSION WORKS
+1. When the person says "comece", generate item #1.
+2. Under each image write, in Portuguese, exactly:
+   "Imagem N de 67 — salve como: <FILE NAME>  (pasta: <FOLDER>)"
+   then: "Gostou? Responda 'próxima' para seguir ou diga o que mudar."
+3. Change requests: regenerate THE SAME item with the changes, same file name.
+4. "próxima": go to the next item. A file name (e.g. "M_3_caido"): jump to it.
+5. The list has 4 batches (LOTE A, B, C, D). At the end of each batch say in Portuguese:
+   "Fim do lote X. Se quiser, diga 'zip' para baixar as imagens deste lote."
+6. "zip" or "lote": deliver all approved images in a ZIP that keeps the folder paths below (public/assets/...).
+
+--------------------------------------------------------------------
+1. HOW THE GAME USES THESE IMAGES
+--------------------------------------------------------------------
+Bero Bero Online is an original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute
+monsters automatically on painted maps.
+The game is made of cut-out pieces that the code moves (like a paper puppet):
+  - BODY without the front arm + the FRONT ARM alone: the code rotates the arm at the shoulder with the weapon
+    in the fist, to make real swings.
+  - DEFEAT poses: when HP reaches 0 the character falls (_caindo), stays on the ground (_caido) and, when it
+    comes back, gets up (_levantando).
+  - WORN head items: drawn on F_0's head; the code fits them on every character's head.
+The code finds the pieces by their POSITION ON THE CANVAS. That is why the alignment rules matter so much.
+ORIGINAL game: do not copy any character or design from any existing game, anime or franchise.
+
+--------------------------------------------------------------------
+2. STYLE
+--------------------------------------------------------------------
+- Same illustrated HD pixel art as the attached images: small crisp pixels, soft painterly shading, thin dark
+  outlines tinted by color (never pure black).
+- Each character keeps EXACTLY its face, hairstyle, clothes and colors from its standing image. Do NOT redesign.
+- The hair stays LIME GREEN as in the standing images (the game recolors the hair).
+
+--------------------------------------------------------------------
+3. TECHNICAL RULES
+--------------------------------------------------------------------
+a) Background PLAIN PURE WHITE (#FFFFFF), perfectly flat.
+b) Do not use pure white on the outer edge of the subject; use cream or light gray.
+c) No text, no ground shadow, no scenery.
+d) SAME CANVAS SIZE as the standing images (1184 x 1328) for every image.
+e) SAME SCALE: the character exactly the same size as in its standing image. Same head size.
+f) For LOTE A and the worn items of LOTE D: the figure in the EXACT same place on the canvas as in the
+   standing image (the pieces are laid one over the other).
+g) For LOTE B and C: feet/body touch the same ground line as the standing image (the bottom of the figure).
+
+--------------------------------------------------------------------
+4. LOTE A — BODY + FRONT ARM  (11 characters: F_1…F_5, M_0…M_5)
+--------------------------------------------------------------------
+IMPORTANT — DIFFERENT FROM THE PILOT: cut the arm out IN PLACE. Do not move or straighten it.
+- The FRONT arm is the arm closest to the viewer (same arm that is missing in F_0_corpo.png).
+- <nome>_corpo.png: the character exactly as in <nome>.png, same place, WITHOUT the front arm.
+  Paint the clothes/body where the arm used to cover them, so there is no hole. The shoulder stays round and
+  finished (the arm is attached there).
+- <nome>_braco.png: ONLY that front arm (sleeve included), in EXACTLY the same position, angle and size as in
+  <nome>.png. Nothing else on the canvas. The hand is a CLOSED FIST that can grip a weapon handle.
+  If the hand in the standing image is open, close it into a fist, without moving the arm.
+- Laying <nome>_braco.png over <nome>_corpo.png must give back <nome>.png.
+
+--------------------------------------------------------------------
+5. LOTE B and C — DEFEAT AND WAKE-UP POSES  (F_1…F_5 and M_1…M_5)
+--------------------------------------------------------------------
+Copy the APPROVED poses of F_0 (girls) and M_0 (boys) for each character, with its own hair and clothes.
+Small personality touches are welcome, but the pose and the reading must stay the same.
+Draw them WITHOUT weapon and WITHOUT hat. Cute and funny, never violent: no blood, no injuries.
+
+GIRLS (like F_0) — soft and dramatic:
+- <nome>_caindo: losing balance, knees bending, falling sideways to sit, one hand going down, eyes squeezed shut.
+- <nome>_caido: lying on her side, curled a little, head on one arm, swirly dizzy eyes, 2 or 3 tiny stars.
+- <nome>_levantando: sitting up on the ground, one hand rubbing her eye/head, sleepy face.
+
+BOYS (like M_0) — clumsy and heroic:
+- <nome>_caindo: hit backwards, arms flying up, falling on his back, mouth open in surprise.
+- <nome>_caido: flat on his back, arms and legs spread like a starfish, swirly dizzy eyes, tiny stars.
+- <nome>_levantando: pushing up on ONE KNEE with a fist on the ground, determined face.
+
+Lying poses are wider than tall: keep the canvas 1184 x 1328, the body lying across the lower half.
+
+--------------------------------------------------------------------
+6. LOTE D — THE OTHER 5 HEAD ITEMS  (icon + worn version)
+--------------------------------------------------------------------
+These 5 items have no art yet. For each one:
+- <item>.png: the ICON, same style as tipo_cabeca.png / tipo_espada2m.png (square, centered, white background).
+- previa_<item>.png: a PREVIEW of F_0 (exactly as F_0.png, same place and size) WEARING the item.
+  The item sits on the head with weight, follows the shape of the head, and COVERS the top of the hair:
+  no hair may poke through the top. Hair may come out naturally below it. The face always stays visible.
+- <item>_vestido.png: ONLY the item, cut out, in EXACTLY the same size, angle and place as in the preview.
+- <item>_vestido_tras.png: ONLY if part of the item is BEHIND the head (back rim, back of a hood, a tail);
+  same canvas and place. Otherwise skip it.
+Keep them a little SMALLER and simpler than the crab helmet: these are common items for levels 1 to 35.
+
+The 5 items (from weak to strong):
+- gorro_de_la (Gorro de Lã, level 1): cozy knitted wool beanie, cream and soft blue stripes, a fluffy pompom.
+- elmo_de_ferro (Elmo de Ferro, level 8): simple round iron helmet, dull gray, riveted band, open face.
+- elmo_de_aco (Elmo de Aço, level 15): polished steel helmet, cheek guards, a small red plume, open face.
+- elmo_de_mitrilo (Elmo de Mitrilo, level 25): elegant silver-blue mithril helmet with a soft shine and two small
+  wing-shaped side pieces, open face.
+- elmo_runico (Elmo Rúnico, level 35): dark steel helmet with carved runes that glow soft teal, a small crest,
+  open face.
+
+--------------------------------------------------------------------
+7. THE LIST  (in this order)
+--------------------------------------------------------------------
+LOTE A — body + front arm, in place                   folder: public/assets/personagem/
+  1  F_1_corpo.png        2  F_1_braco.png
+  3  F_2_corpo.png        4  F_2_braco.png
+  5  F_3_corpo.png        6  F_3_braco.png
+  7  F_4_corpo.png        8  F_4_braco.png
+  9  F_5_corpo.png       10  F_5_braco.png
+ 11  M_0_corpo.png       12  M_0_braco.png
+ 13  M_1_corpo.png       14  M_1_braco.png
+ 15  M_2_corpo.png       16  M_2_braco.png
+ 17  M_3_corpo.png       18  M_3_braco.png
+ 19  M_4_corpo.png       20  M_4_braco.png
+ 21  M_5_corpo.png       22  M_5_braco.png
+LOTE B — girls fall and get up                        folder: public/assets/personagem/
+ 23  F_1_caindo   24  F_1_caido   25  F_1_levantando
+ 26  F_2_caindo   27  F_2_caido   28  F_2_levantando
+ 29  F_3_caindo   30  F_3_caido   31  F_3_levantando
+ 32  F_4_caindo   33  F_4_caido   34  F_4_levantando
+ 35  F_5_caindo   36  F_5_caido   37  F_5_levantando        (all .png)
+LOTE C — boys fall and get up                         folder: public/assets/personagem/
+ 38  M_1_caindo   39  M_1_caido   40  M_1_levantando
+ 41  M_2_caindo   42  M_2_caido   43  M_2_levantando
+ 44  M_3_caindo   45  M_3_caido   46  M_3_levantando
+ 47  M_4_caindo   48  M_4_caido   49  M_4_levantando
+ 50  M_5_caindo   51  M_5_caido   52  M_5_levantando        (all .png)
+LOTE D — head items              icons: public/assets/icones/   previews: public/assets/previas/
+                                 worn items: public/assets/vestir/
+ 53  gorro_de_la.png          54  previa_gorro_de_la.png          55  gorro_de_la_vestido.png
+ 56  elmo_de_ferro.png        57  previa_elmo_de_ferro.png        58  elmo_de_ferro_vestido.png
+ 59  elmo_de_aco.png          60  previa_elmo_de_aco.png          61  elmo_de_aco_vestido.png
+ 62  elmo_de_mitrilo.png      63  previa_elmo_de_mitrilo.png      64  elmo_de_mitrilo_vestido.png
+ 65  elmo_runico.png          66  previa_elmo_runico.png          67  elmo_runico_vestido.png
+ (when an item needs a back part, deliver <item>_vestido_tras.png right after its _vestido, counted with it)
+
+--------------------------------------------------------------------
+8. CHECK EACH IMAGE BEFORE SENDING
+--------------------------------------------------------------------
+- Same artist, same style as the approved images? Same character (face, hair, clothes)? Hair lime green?
+- Canvas 1184 x 1328, white background, same size as the standing image?
+- LOTE A: arm IN PLACE (not moved, not straightened)? Closed fist? Body without hole? Arm over body = standing image?
+- LOTE B/C: same pose as the approved F_0/M_0 example? No weapon, no hat, no blood? Touching the ground line?
+- LOTE D: no hair through the top? Face visible? Worn item in the same place as in the preview? Icon like the others?
+- No text, no shadow, no scenery?

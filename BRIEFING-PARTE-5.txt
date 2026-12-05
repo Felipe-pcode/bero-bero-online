@@ -1,0 +1,154 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 5  (two new maps, their monsters, the first Mini Boss, icons)
+==========================================================================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+THE GAME IS CALLED:  Bero Bero Online
+
+ATTACHED WITH THIS FILE (the person will send them; if any is missing, ask for it in Portuguese):
+  - F_0.png                  = an APPROVED character (style, outline, size reference).
+  - prado_costeiro.png       = an APPROVED map painting (lighting, palette, camera angle, world).
+  - slime_1.png              = an APPROVED monster (style and cuteness level for monsters).
+  - tipo_espada2m.png        = an APPROVED item icon (style for all icons).
+  - chapeu_de_cogumelo.png   = an APPROVED head-item icon (head items are also drawn ON the character's head, see section 5).
+  - logo.png and abertura.png = the CURRENT logo and title-screen painting (to be redone in LOTE B, section 4b).
+  - referencia_berossauro.png = a PHOTO the creator chose as the base idea for the Mini Boss "Berossauro" (section 4).
+Everything must look like it was made by the same artist as the approved images.
+
+WHO YOU ARE TALKING TO
+- The person is the creator of an original browser game. Not an artist, not a programmer.
+- ALWAYS talk to them in Brazilian Portuguese (pt-BR), in short and simple sentences.
+- Generate the items in section 6, ONE IMAGE PER MESSAGE, in the order given.
+
+HOW THE SESSION WORKS
+1. When the person says "comece", generate item #1.
+2. Under each image write, in Portuguese, exactly:
+   "Imagem N de 30 — salve como: <FILE NAME>  (pasta: <FOLDER>)"
+   then: "Gostou? Responda 'próxima' para seguir ou diga o que mudar."
+3. Change requests: regenerate THE SAME item with the changes, same file name.
+4. "próxima": go to the next item. A file name (e.g. "slime_nuvem"): jump to it.
+5. BASE DESIGN — do not move on until the person approves it:
+   - item #9 (berossauro) is the Mini Boss. Stop after it and say in Portuguese:
+     "Este é o Mini Boss. Quer mudar alguma coisa nele antes de seguirmos para o novo logo?"
+6. The list has 3 batches (LOTE A, B, C). At the end of each batch say in Portuguese:
+   "Fim do lote X. Se quiser, diga 'zip' para baixar as imagens deste lote."
+7. "zip" or "lote": deliver all approved images in a ZIP that keeps the folder paths below (public/assets/...).
+
+--------------------------------------------------------------------
+1. THE GAME
+--------------------------------------------------------------------
+Bero Bero Online is an original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute monsters automatically on painted maps. Warm, sunny, cheerful, adventurous.
+The world is split into REGIONS of 5 maps. The 5th map of each region has a MINI BOSS that appears from time to time.
+This part covers maps 4 and 5 of the first region ("Terras do Amanhecer"), their monsters, and the first Mini Boss.
+ORIGINAL game: do not copy any logo, character or design from any existing game, anime, toy or franchise.
+
+--------------------------------------------------------------------
+2. STYLE
+--------------------------------------------------------------------
+- Same illustrated HD pixel art as the attached images: small crisp pixels, soft painterly shading, thin dark outlines tinted by color (never pure black).
+- Monsters: round, chubby, cute, big shiny eyes, friendly even when angry. Seen from the same three-quarter angle as slime_1.png, facing BOTTOM-LEFT.
+
+--------------------------------------------------------------------
+3. TECHNICAL RULES
+--------------------------------------------------------------------
+a) ONE subject per image, centered, with margin on all four sides. Nothing touches the edges.
+b) Background PLAIN PURE WHITE (#FFFFFF), perfectly flat, EXCEPT the two map paintings (full paintings).
+c) Do not use pure white on the outer edge of the subject; use cream or light gray.
+d) No text anywhere.
+e) Square format at least 1024 x 1024, except the maps.
+f) Monsters and the Mini Boss: full body, standing on the ground, NO ground shadow, NO scenery.
+
+MAPS (#1 and #2):
+- Landscape 1672 x 941 (or bigger with the same proportion), SAME camera angle, scale and lighting as prado_costeiro.png.
+- A big open walkable clearing in the middle (where the fights happen), decorations around the borders.
+- No characters, no monsters, no text, no interface.
+
+--------------------------------------------------------------------
+4. THE MINI BOSS: BEROSSAURO
+--------------------------------------------------------------------
+Use referencia_berossauro.png as the IDEA, then redraw it as an original monster in our pixel-art style (do not copy any brand, label or logo; it must look like it belongs to our world).
+What to keep from the photo:
+- A chubby, plush-toy-like little dinosaur/dragon standing on two legs, long neck, big round head, happy open smile with small teeth.
+- Body color: soft TEAL GREEN fabric look; CREAM belly from the chin down to the tail.
+- A cute ZIPPER running down the cream belly (like a plush costume) — this is its signature detail.
+- Two small RED antler-like horns on the head, small RED spots/dots along the back and tail, RED spikes along the tail.
+- Short little arms, chunky feet, soft stitched seams.
+Personality: a silly, proud, loud plush dino. In the game it shouts "Bero Bero!" while fighting.
+Pose: standing, slightly leaning forward, one little arm raised like it is shouting a battle cry, mouth open. Facing BOTTOM-LEFT like the other monsters.
+Size: it is a Mini Boss, about 10% taller than the character F_0 (the game sets the size; just fill ~85% of the image height).
+
+--------------------------------------------------------------------
+4b. NEW LOGO AND TITLE SCREEN (LOTE B)
+--------------------------------------------------------------------
+The creator decided: the Berossauro (the APPROVED design from item #9) is the MASCOT of the game and the MAIN element of the logo. The current logo uses a pink slime: REMOVE the slime completely.
+#10 logo.png
+- Keep everything else from the current logo.png: the text EXACTLY "Bero Bero Online", the same round bouncy cream-to-pink letters with the thick dark plum outline and soft 3D bottom edge, and the red ribbon banner with "Online".
+- The Berossauro is the star: big and clearly visible (about as tall as the letters "Bero Bero"), happily popping up from behind / hugging the letters, mouth open as if shouting "Bero Bero!", one little arm raised. Exactly the same character as #9 (teal plush body, cream belly with zipper, red horns, red dots and tail spikes).
+- Optional: a small cartoon speech-burst or motion lines near its mouth, WITHOUT any extra text.
+- Plain pure white background; dark outline all around (no white touching the background). Wide format (e.g. 1536 x 1024).
+#11 abertura.png
+- Same painting as the current abertura.png (same landscape, same two adventurers seen from behind on the hill, same light), with ONE change: add the Berossauro small in the distance on a hill or meadow, waving or shouting cheerfully, so the scene matches the new logo.
+- The CENTER of the image must stay calm (the logo and the menu sit there). Landscape 1920 x 1080. No text.
+
+--------------------------------------------------------------------
+5. ICONS
+--------------------------------------------------------------------
+Like the attached item icons: ONE object, big (about 80% of the square), clear silhouette, readable at 36 px. No circle or frame behind it.
+- WEAPONS are drawn DIAGONALLY: handle at the BOTTOM-LEFT, tip at the TOP-RIGHT (the game also uses the icon as the weapon in the character's hand). Bows: drawn diagonally too, string on the left side.
+- SHIELDS: seen from the front.
+- HEAD ITEMS (capuz_do_berossauro): seen from the front, like chapeu_de_cogumelo.png, with the opening at the bottom, because the game places this same image ON the character's head.
+
+--------------------------------------------------------------------
+6. THE LIST  (in this order)
+--------------------------------------------------------------------
+#   FILE NAME                       FOLDER                     WHAT
+
+=== LOTE A: maps, monsters and the Mini Boss ===
+ 1  pantano_das_ninfeias.png        public/assets/mapas/       MAP 4 "Water-lily Marsh" (levels 25-35): calm shallow marsh with giant pink and white water lilies, lily pads, reeds, small wooden boardwalks, fireflies, soft green-blue water at the borders; the middle is a wide grassy island with a muddy dirt path
+ 2  colinas_de_algodao.png          public/assets/mapas/       MAP 5 "Cotton Hills" (levels 35-45): soft rolling hills covered in fluffy cotton-like white and pastel-pink bushes, little cloud puffs resting on the ground, giant dandelions, beehive trees, a few stitched-fabric-looking rocks (a playful "plush world" feeling); the middle is a wide soft meadow
+ 3  sapo_ninfeia.png                public/assets/monstros/    "Water-lily Frog": round chubby green frog with a pink water-lily flower on its head, a small lily-pad on its back
+ 4  libelula_vitral.png             public/assets/monstros/    "Stained-glass Dragonfly": cute chubby dragonfly with big round eyes, wings like colorful stained glass (light blue, pink, yellow), hovering
+ 5  slime_lodo.png                  public/assets/monstros/    "Mud Slime": same body shape as slime_1, olive-brown muddy color, a tiny sprout and a little pebble on top, a few mud drips
+ 6  carneiro_algodao.png            public/assets/monstros/    "Cotton Lamb": tiny round lamb made of fluffy white-pink cotton candy wool, small curly horns, stubby legs
+ 7  abelha_pelucia.png              public/assets/monstros/    "Plush Bee": round plush-toy bee, yellow and brown stripes with visible stitches, tiny felt wings, a little honey drop on its stinger
+ 8  slime_nuvem.png                 public/assets/monstros/    "Cloud Slime": same body shape as slime_1, made of a soft white-lavender cloud, a tiny rainbow arching over its head
+ 9  berossauro.png                  public/assets/monstros/    THE MINI BOSS (section 4). STOP AFTER THIS ONE (rule 5).
+
+=== LOTE B: new logo and title screen (section 4b) ===
+10  logo.png                        public/assets/ui/          NEW logo: Berossauro as the main element, NO slime (replaces the current file)
+11  abertura.png                    public/assets/ui/          title screen painting with the Berossauro added in the distance (replaces the current file)
+
+=== LOTE C: icons ===
+12  botas_de_ninfeia.png            public/assets/icones/      green boots shaped like lily pads, a small pink flower on each
+13  cajado_de_junco.png             public/assets/icones/      staff made of bundled reeds, a glowing water drop at the top
+14  escudo_casco_de_sapo.png        public/assets/icones/      round shield made from a green frog-back shell with spots, front view
+15  adaga_ferrao_de_libelula.png    public/assets/icones/      slim dagger whose blade is a blue stained-glass dragonfly stinger
+16  arco_orvalho_eterno.png         public/assets/icones/      elegant pale-blue bow decorated with sparkling dew drops (epic, softly glowing)
+17  maca_nuvem.png                  public/assets/icones/      mace with a fluffy cloud-shaped head, golden handle
+18  capa_de_la_de_carneiro.png      public/assets/icones/      cozy cape of fluffy pink-white lamb wool, folded
+19  espada_brisa_doce.png           public/assets/icones/      light one-handed sword, mint-green blade with a candy-swirl hilt
+20  anel_do_favo.png                public/assets/icones/      golden ring with a small honeycomb-shaped amber gem
+21  montante_arco_iris.png          public/assets/icones/      big two-handed sword with a rainbow-gradient blade and a cloud guard (epic, softly glowing)
+22  capuz_do_berossauro.png         public/assets/icones/      Mini Boss drop: a teal plush HOOD shaped like the Berossauro's head, two little red horns, cream inner trim, tiny zipper detail — front view, opening at the bottom (section 5)
+23  cauda_de_pelucia.png            public/assets/icones/      Mini Boss drop: a small teal plush dino tail with red fabric spikes and red dots, like a keychain charm
+24  folha_de_ninfeia.png            public/assets/icones/      material: a round lily pad with a drop of water
+25  asa_de_vitral.png               public/assets/icones/      material: one stained-glass dragonfly wing
+26  lodo_brilhante.png              public/assets/icones/      material: a small blob of glowing olive mud in a tiny glass jar
+27  la_de_algodao.png               public/assets/icones/      material: a fluffy ball of white-pink wool
+28  favo_de_pelucia.png             public/assets/icones/      material: a plush honeycomb piece with stitched hexagons
+29  gota_de_nuvem.png               public/assets/icones/      material: a little cloud-shaped drop with a tiny rainbow sparkle
+30  retalho_de_pelucia.png          public/assets/icones/      Mini Boss material: a teal fabric patch with red dots and a small piece of zipper
+
+--------------------------------------------------------------------
+7. CHECK EACH IMAGE BEFORE SENDING
+--------------------------------------------------------------------
+[ ] Same artist as the attached images (pixel size, outline, shading, palette)
+[ ] White background (except the maps), nothing touching the edges, no shadow under monsters
+[ ] Maps: same camera angle as prado_costeiro, open middle area, no text
+[ ] Monsters: cute, chubby, facing bottom-left, full body
+[ ] Berossauro: teal plush dino, cream belly with zipper, red horns, red spots and tail spikes, original (no brand)
+[ ] Logo: exactly "Bero Bero Online", Berossauro as the star, no slime
+[ ] Icons: one object, big, weapons diagonal (handle bottom-left), head items front view
+[ ] Under the image: number, file name and folder, in Portuguese
+
+When everything is done, tell the person (in Portuguese) to copy the "public" folder into the game folder and reload the game.

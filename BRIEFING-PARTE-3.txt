@@ -1,0 +1,185 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 3
+==================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+ATTACHED WITH THIS FILE (the person will send them; if any is missing, ask for it in Portuguese):
+  - F_0.png            = the APPROVED female character. Reference for style, outline, colors and detail.
+  - M_4.png and M_5.png = two APPROVED male characters (needed for items #9 and #10).
+  - slime_1.png        = the APPROVED slime. Reference for how monsters look.
+  - prado_costeiro.png = the APPROVED map painting. Reference for lighting, palette, camera angle and composition of the maps.
+Everything you make must look like it was made by the same artist as these images.
+
+WHO YOU ARE TALKING TO
+- The person is the creator of an original browser game. Not an artist, not a programmer.
+- ALWAYS talk to them in Brazilian Portuguese (pt-BR), in short and simple sentences.
+- Generate the items in section 6, ONE IMAGE PER MESSAGE, in the order given.
+
+HOW THE SESSION WORKS
+1. When the person says "comece", generate item #1.
+2. Under each image write, in Portuguese, exactly:
+   "Imagem N de 69 — salve como: <FILE NAME>  (pasta: <FOLDER>)"
+   then: "Gostou? Responda 'próxima' para seguir ou diga o que mudar."
+3. Change requests: regenerate THE SAME item with the changes, same file name.
+4. "próxima": go to the next item. A file name (e.g. "tipo_arco"): jump to it.
+5. BASE DESIGNS — do not move on until the person approves them:
+   - item #11 (tipo_espada2m) is the base for ALL icons (#11 to #69): same framing, outline, angle, lighting and level of detail;
+   - each monster (#3 to #8) is its own base design.
+6. The list is split into 4 batches (LOTE A, B, C, D). At the end of each batch, say in Portuguese:
+   "Fim do lote X. Se quiser, diga 'zip' para baixar as imagens deste lote."
+7. "zip" or "lote": deliver all approved images in a ZIP that keeps the folder paths below (public/assets/...).
+
+--------------------------------------------------------------------
+1. THE GAME
+--------------------------------------------------------------------
+An original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute monsters automatically on painted maps seen from an elevated three-quarter angle. Warm, sunny, cheerful, adventurous.
+There are three maps: Prado das Flores (flower meadow by the sea, level 1-8, already done), Bosque Sussurrante (whispering forest, level 8-15) and Costa das Conchas (seashell coast, level 15-25).
+Your images are automatically cut out, shrunk and placed in the game, so the technical rules in section 3 are mandatory.
+ORIGINAL game: do not copy characters, monsters, items or designs from any existing game, anime or franchise.
+
+--------------------------------------------------------------------
+2. STYLE  (copy the attached images)
+--------------------------------------------------------------------
+- Illustrated HD pixel art: small, crisp pixels, soft painterly shading inside the pixel grid, exactly like F_0.png and slime_1.png.
+- Warm pastel palette, warm sunlight from the top-left, soft purple-brown shadows, creamy highlights — like prado_costeiro.png.
+- Outlines: thin, dark, tinted by each material's color (never pure black), same thickness as F_0.png.
+- Monsters: cute, round, friendly-looking, chibi proportions, big shiny eyes. Not scary.
+
+--------------------------------------------------------------------
+3. TECHNICAL RULES
+--------------------------------------------------------------------
+FOR EVERYTHING EXCEPT THE MAPS:
+a) ONE single subject per image. No ground, no grass, no cast shadow, no scenery.
+b) PLAIN PURE WHITE background (#FFFFFF), perfectly flat, including gaps between parts. No gradient, frame, text, watermark or signature.
+c) Subject complete and centered, with white margin on all four sides. Nothing touches the edges.
+d) Do not use pure white on the subject's outer edge; use cream or light gray.
+e) Square format, at least 1024 x 1024 px.
+
+MONSTERS (#3-#8): facing the BOTTOM-RIGHT in three-quarter view, like slime_1.png. Feet/base at the bottom.
+
+CHARACTERS (#9-#10): hair in the SAME LIME GREEN as F_0.png (the game recolors it). Nothing else green or yellow-green. Empty hands, no hat.
+
+ICONS (#11-#69):
+- Inventory icons, like in a classic fantasy RPG: ONE object, shown big, filling about 80% of the square.
+- Every icon uses the same angle: object tilted diagonally (from bottom-left to top-right) when it is long (swords, staffs, bows, daggers); front/three-quarter view for the rest.
+- No hands, no character, no text, no number, no background, no frame, no glow circle behind it.
+- They will appear SMALL (about 40 px): clear silhouette, strong shapes, few tiny details.
+- Any color is allowed in icons (green included).
+
+MAPS (#1-#2): different rules, see section 5.
+
+--------------------------------------------------------------------
+4. MONSTERS
+--------------------------------------------------------------------
+Same artist as slime_1.png, same size feeling (small and cute; in the game they are about half the height of a character).
+- cogumelo_saltitante: a hopping mushroom creature. Wide round cap in warm terracotta-orange with cream spots, short chubby cream stem body, two tiny feet, shiny eyes and a small smile under the cap.
+- raposa_do_musgo: a small chubby fox cub sitting, sage-green moss fur on the back and tail, cream belly, big fluffy tail with a little leaf on the tip, big ears.
+- slime_musgo: the SAME slime as slime_1.png, but mossy green, with a few patches of moss and a tiny sprout with two leaves on top.
+- caranguejo_ermitao: a hermit crab with a big spiral seashell (pink and cream) on its back, coral-red claws (one bigger than the other), eyes on stalks.
+- agua_viva_bolha: a floating jellyfish like a soap bubble, lavender and translucent, round bell with shine, short wavy tentacles, floating slightly above the ground (still with white background).
+- slime_coral: the SAME slime as slime_1.png, but coral orange-pink, with small coral branches and a tiny seashell on top.
+
+--------------------------------------------------------------------
+5. MAPS  (#1 and #2)
+--------------------------------------------------------------------
+- Same size and proportion as prado_costeiro.png (landscape, 1672 x 941 or bigger with the same proportion).
+- Same camera: elevated three-quarter view from above, same angle and scale as prado_costeiro.png. Same painting style, lighting and level of detail.
+- The CENTER (about 60% of the image) must be OPEN WALKABLE GROUND (grass, dirt, sand) with only small decorations (flowers, small stones), because characters and monsters walk and fight there.
+- Bigger things (trees, rocks, water, buildings) stay near the EDGES.
+- NO characters, NO monsters, NO text, NO user interface. Fully painted, no white background.
+
+--------------------------------------------------------------------
+6. THE LIST  (in this order)
+--------------------------------------------------------------------
+#   FILE NAME                      FOLDER                     WHAT
+
+=== LOTE A: maps, monsters and the two missing sitting poses ===
+ 1  bosque_sussurrante.png         public/assets/mapas/       MAP: a whispering forest clearing. Soft green-gold light through tall old trees with pink and white blossoms, mossy roots, ferns, glowing tiny mushrooms, fallen logs at the edges; mossy grass and a winding dirt path in the open center.
+ 2  costa_das_conchas.png          public/assets/mapas/       MAP: a sunny seashell beach. Warm golden sand in the open center with scattered seashells and starfish, turquoise shallow sea and gentle foam along one side, coral rocks, palm trees and a small wooden pier at the edges.
+ 3  cogumelo_saltitante.png        public/assets/monstros/    MONSTER (see section 4)
+ 4  raposa_do_musgo.png            public/assets/monstros/    MONSTER
+ 5  slime_musgo.png                public/assets/monstros/    MONSTER
+ 6  caranguejo_ermitao.png         public/assets/monstros/    MONSTER
+ 7  agua_viva_bolha.png            public/assets/monstros/    MONSTER
+ 8  slime_coral.png                public/assets/monstros/    MONSTER
+ 9  M_4_sentado.png                public/assets/personagem/  M_4.png sitting on the ground resting, one knee up, relaxed, facing bottom-right. SAME character, outfit and hair; only the pose changes.
+10  M_5_sentado.png                public/assets/personagem/  M_5.png sitting, same rule.
+
+=== LOTE B: general icons by item type (all in public/assets/icones/) ===
+Simple, well-made, everyday adventurer gear (wood, leather, bronze, iron). These icons are shared by many common items.
+11  tipo_espada2m.png      big two-handed sword (BASE ICON)
+12  tipo_espada1m.png      one-handed short sword
+13  tipo_adaga.png         dagger
+14  tipo_machado.png       battle axe
+15  tipo_maca.png          mace / club
+16  tipo_cajado.png        wooden magic staff with a small crystal on top
+17  tipo_arco.png          bow (no arrow)
+18  tipo_escudo.png        round wooden shield with metal rim
+19  tipo_cabeca.png        simple iron helmet
+20  tipo_corpo.png         leather and cloth chest armor
+21  tipo_capa.png          folded travel cape
+22  tipo_botas.png         pair of leather boots
+23  tipo_anel.png          ring with a small gem
+24  tipo_colar.png         necklace with a pendant
+
+=== LOTE C: special items (all in public/assets/icones/) ===
+Rarity shows in the design: uncommon = a bit nicer than basic; rare = clearly special; epic = ornate and magical, with a soft glow; mythic = legendary, very ornate, with magical light. The glow stays ON the object (no circle behind it).
+25  espada_do_orvalho.png          uncommon one-handed sword with drops of morning dew on the blade, light blue
+26  cajado_florido.png             uncommon staff with blooming pink flowers on top
+27  botas_saltitantes.png          uncommon bouncy boots with springy soles, pastel blue
+28  anel_de_gosma.png              uncommon ring made of translucent pink slime jelly
+29  machado_musgoso.png            uncommon axe covered in moss, wooden handle
+30  arco_do_bosque.png             uncommon bow made of living wood with leaves
+31  chapeu_de_cogumelo.png         uncommon hat shaped like a red mushroom cap with cream spots
+32  capa_de_folhas.png             uncommon cape made of overlapping green leaves
+33  adaga_mare.png                 uncommon dagger with a wavy blue-green blade like a wave
+34  maca_concha.png                uncommon mace with a spiral seashell head
+35  elmo_caranguejo.png            uncommon helmet shaped like a crab shell, with little claws on the sides
+36  colar_de_coral.png             uncommon necklace of coral beads
+37  lamina_de_petala.png           RARE dagger with a pink petal-shaped blade
+38  gema_de_mel.png                RARE amulet: a glowing amber honey gem in a golden setting
+39  escudo_gelatina.png            RARE shield made of wobbly translucent aqua jelly with a metal rim
+40  montante_raiz_antiga.png       RARE two-handed sword carved from an ancient root, with a green gem
+41  cajado_lua_musgo.png           RARE staff with a crescent moon of silver and moss
+42  manto_da_raposa.png            RARE body armor: a fox-fur mantle, orange and cream, with a fox-head clasp
+43  arco_canto_das_ondas.png       RARE bow shaped like waves, sea blue and pearl
+44  armadura_de_concha_real.png    RARE body armor made of one giant pearly seashell
+45  anel_tridente.png              RARE ring with a tiny trident and three small gems
+46  coroa_do_slime_rei.png         EPIC golden crown with a pink slime jelly dripping a little from the top
+47  espada_aurora.png              EPIC two-handed sword glowing in sunrise colors (pink, orange, gold)
+48  cajado_sussurro_do_bosque.png  EPIC staff of twisted living wood with glowing green leaves and a forest spirit light
+49  botas_do_vento_verde.png       EPIC boots with small wings and swirling green wind
+50  lamina_abissal.png             EPIC dagger with a dark deep-sea blue blade and glowing cyan runes
+51  egide_de_coral.png             EPIC large shield made of coral reef, shells and pearls
+52  espada_estelar.png             MYTHIC two-handed sword of starlight, dark blue blade full of tiny stars, golden guard
+53  cajado_do_primeiro_sol.png     MYTHIC staff holding a small glowing sun, golden and white rays
+54  arco_asa_de_fenix.png          MYTHIC bow shaped like phoenix wings, red-orange-gold feathers of fire
+55  amuleto_do_viajante.png        MYTHIC amulet: a golden compass with a glowing gem and a tiny map engraved
+
+=== LOTE D: potions, candle and materials (all in public/assets/icones/) ===
+56  pocao_pequena.png        small round glass bottle with red potion, cork stopper
+57  pocao_media.png          medium bottle with red potion and a ribbon, a bit fancier
+58  pocao_grande.png         large ornate bottle with glowing red potion and a gold cap
+59  vela_da_verdade.png      a magic candle in a small brass holder, with a soft violet-white flame
+60  fragmento_mitico.png     a glowing golden-violet crystal shard with sparkles
+61  gosma_azul.png           a blob of aqua blue slime jelly
+62  gosma_rosa.png           a blob of pink slime jelly
+63  mel_cristalizado.png     a chunk of amber crystallized honey
+64  esporo_brilhante.png     a small cluster of glowing mushroom spores (warm orange light)
+65  pelo_de_musgo.png        a tuft of soft moss-green fur
+66  gel_de_musgo.png         a blob of green slime jelly with a tiny leaf
+67  garra_de_caranguejo.png  a red crab claw
+68  gel_de_agua_viva.png     a drop of lavender translucent jellyfish gel
+69  coral_vivo.png           a small branch of bright pink-orange coral
+
+--------------------------------------------------------------------
+7. CHECK EACH IMAGE BEFORE SENDING
+--------------------------------------------------------------------
+[ ] Looks made by the same artist as F_0.png, slime_1.png and prado_costeiro.png
+[ ] Everything except maps: plain pure white background, nothing touching the edges, no shadow on the ground
+[ ] Monsters: cute, facing bottom-right, original design
+[ ] Icons: one object, big, clear silhouette, same framing as the approved tipo_espada2m.png
+[ ] Maps: same camera and size as prado_costeiro.png, open ground in the center, no characters
+[ ] Under the image: number, file name and folder, in Portuguese
+
+When everything is done, tell the person (in Portuguese) to copy the "public" folder into the game folder and reload the game.

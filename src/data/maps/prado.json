@@ -1,0 +1,46 @@
+{
+  "_leia": "Mapa de teste da Etapa 0. Tamanho em 'quadradinhos' (tiles). Mude a semente para sortear outra disposição de árvores e flores. 'pintado' troca a ilha desenhada por código por uma imagem inteira (se o arquivo existir em public/). escala = tamanho da imagem no mundo; centro = ponto da imagem (0 a 1) no meio da área de luta.",
+  "id": "prado",
+  "nome": "Prado das Flores",
+  "descricao": "Um prado florido à beira-mar, cheio de slimes tranquilos. Ótimo para começar.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 7,
+  "pintado": {
+    "imagem": "assets/mapas/prado_costeiro.png",
+    "escala": 0.65,
+    "centro": [
+      0.55,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "1 a 8",
+  "monstros": [
+    {
+      "id": "slime_agua",
+      "peso": 5
+    },
+    {
+      "id": "slime_rosa",
+      "peso": 3
+    },
+    {
+      "id": "slime_mel",
+      "peso": 2
+    }
+  ]
+}

@@ -1,0 +1,2026 @@
+{
+  "_leia": "Itens do jogo. Cada item tem status FIXOS (estilo Ragnarok). 'bonus' soma no personagem: ataque, ataqueMagico, defesa, defesaMagica, hp, precisao, esquiva, chanceCritico (0.03 = +3%), danoCritico (0.2 = +20%) e atributos (FOR, VIT, AGI, DES, INT, SOR). 'nivelMin' = nível para equipar. 'venda' = zeny ao vender ao NPC; 'compra' = preço na loja (só itens que a loja vende). 'duasMaos' ocupa também a mão secundária. Raro, épico e mítico caem NÃO IDENTIFICADOS. O 'icone' é provisório (vira imagem na arte final). 'exclusivo' = só cai do monstro que o lista (não entra no sorteio da faixa).",
+  "lista": [
+    {
+      "id": "espada_longa_de_madeira",
+      "nome": "Espada Longa de Madeira",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🗡️",
+      "encaixe": "arma",
+      "arma": "espada2m",
+      "duasMaos": true,
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 11
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "machado_de_lenhador",
+      "nome": "Machado de Lenhador",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⛏️",
+      "encaixe": "arma",
+      "arma": "machado",
+      "duasMaos": true,
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 11,
+        "danoCritico": 0.065
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "cajado_de_galho",
+      "nome": "Cajado de Galho",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔮",
+      "encaixe": "arma",
+      "arma": "cajado",
+      "duasMaos": true,
+      "nivelMin": 1,
+      "bonus": {
+        "ataqueMagico": 11
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "maca_de_madeira",
+      "nome": "Maça de Madeira",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔨",
+      "encaixe": "arma",
+      "arma": "maca",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 6,
+        "ataqueMagico": 5
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "espada_curta_de_bronze",
+      "nome": "Espada Curta de Bronze",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⚔️",
+      "encaixe": "arma",
+      "arma": "espada1m",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 8
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "arco_simples",
+      "nome": "Arco Simples",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🏹",
+      "encaixe": "arma",
+      "arma": "arco",
+      "duasMaos": true,
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 11,
+        "precisao": 2
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "adaga_de_bronze",
+      "nome": "Adaga de Bronze",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔪",
+      "encaixe": "arma",
+      "arma": "adaga",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 8,
+        "chanceCritico": 0.025
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "escudo_de_tabua",
+      "nome": "Escudo de Tábua",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🛡️",
+      "encaixe": "secundaria",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 5,
+        "hp": 15
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "gorro_de_la",
+      "nome": "Gorro de Lã",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⛑️",
+      "encaixe": "cabeca",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 3,
+        "defesaMagica": 2
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "tunica_acolchoada",
+      "nome": "Túnica Acolchoada",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "👕",
+      "encaixe": "corpo",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 6,
+        "hp": 20
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "capa_de_viagem",
+      "nome": "Capa de Viagem",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧣",
+      "encaixe": "capa",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 2,
+        "esquiva": 2
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "botas_de_couro",
+      "nome": "Botas de Couro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "👢",
+      "encaixe": "botas",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 2,
+        "esquiva": 1,
+        "AGI": 1
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "anel_de_cobre",
+      "nome": "Anel de Cobre",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "💍",
+      "encaixe": "acessorio",
+      "nivelMin": 1,
+      "bonus": {
+        "FOR": 1,
+        "INT": 1
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "colar_de_conchas",
+      "nome": "Colar de Conchas",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "📿",
+      "encaixe": "acessorio",
+      "nivelMin": 1,
+      "bonus": {
+        "hp": 25,
+        "SOR": 1
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "montante_de_ferro",
+      "nome": "Montante de Ferro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🗡️",
+      "encaixe": "arma",
+      "arma": "espada2m",
+      "duasMaos": true,
+      "nivelMin": 8,
+      "bonus": {
+        "ataque": 22
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "machado_de_ferro",
+      "nome": "Machado de Ferro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⛏️",
+      "encaixe": "arma",
+      "arma": "machado",
+      "duasMaos": true,
+      "nivelMin": 8,
+      "bonus": {
+        "ataque": 22,
+        "danoCritico": 0.086
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "cajado_de_carvalho",
+      "nome": "Cajado de Carvalho",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔮",
+      "encaixe": "arma",
+      "arma": "cajado",
+      "duasMaos": true,
+      "nivelMin": 8,
+      "bonus": {
+        "ataqueMagico": 22
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "maca_de_ferro",
+      "nome": "Maça de Ferro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔨",
+      "encaixe": "arma",
+      "arma": "maca",
+      "nivelMin": 8,
+      "bonus": {
+        "ataque": 13,
+        "ataqueMagico": 10
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "espada_de_ferro",
+      "nome": "Espada de Ferro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⚔️",
+      "encaixe": "arma",
+      "arma": "espada1m",
+      "nivelMin": 8,
+      "bonus": {
+        "ataque": 16
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "arco_de_caca",
+      "nome": "Arco de Caça",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🏹",
+      "encaixe": "arma",
+      "arma": "arco",
+      "duasMaos": true,
+      "nivelMin": 8,
+      "bonus": {
+        "ataque": 22,
+        "precisao": 5
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "adaga_de_ferro",
+      "nome": "Adaga de Ferro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔪",
+      "encaixe": "arma",
+      "arma": "adaga",
+      "nivelMin": 8,
+      "bonus": {
+        "ataque": 16,
+        "chanceCritico": 0.032
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "escudo_de_ferro",
+      "nome": "Escudo de Ferro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🛡️",
+      "encaixe": "secundaria",
+      "nivelMin": 8,
+      "bonus": {
+        "defesa": 11,
+        "hp": 36
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "elmo_de_ferro",
+      "nome": "Elmo de Ferro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⛑️",
+      "encaixe": "cabeca",
+      "nivelMin": 8,
+      "bonus": {
+        "defesa": 6,
+        "defesaMagica": 5
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "cota_de_malha",
+      "nome": "Cota de Malha",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "👕",
+      "encaixe": "corpo",
+      "nivelMin": 8,
+      "bonus": {
+        "defesa": 13,
+        "hp": 48
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "capa_de_la_grossa",
+      "nome": "Capa de Lã Grossa",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧣",
+      "encaixe": "capa",
+      "nivelMin": 8,
+      "bonus": {
+        "defesa": 5,
+        "esquiva": 4
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "botas_de_ferro",
+      "nome": "Botas de Ferro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "👢",
+      "encaixe": "botas",
+      "nivelMin": 8,
+      "bonus": {
+        "defesa": 5,
+        "esquiva": 2,
+        "AGI": 1
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "anel_de_prata",
+      "nome": "Anel de Prata",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "💍",
+      "encaixe": "acessorio",
+      "nivelMin": 8,
+      "bonus": {
+        "FOR": 2,
+        "INT": 2
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "colar_de_prata",
+      "nome": "Colar de Prata",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "📿",
+      "encaixe": "acessorio",
+      "nivelMin": 8,
+      "bonus": {
+        "hp": 60,
+        "SOR": 1
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "montante_de_aco",
+      "nome": "Montante de Aço",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🗡️",
+      "encaixe": "arma",
+      "arma": "espada2m",
+      "duasMaos": true,
+      "nivelMin": 15,
+      "bonus": {
+        "ataque": 33
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "machado_de_guerra",
+      "nome": "Machado de Guerra",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⛏️",
+      "encaixe": "arma",
+      "arma": "machado",
+      "duasMaos": true,
+      "nivelMin": 15,
+      "bonus": {
+        "ataque": 33,
+        "danoCritico": 0.107
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "cajado_de_cristal",
+      "nome": "Cajado de Cristal",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔮",
+      "encaixe": "arma",
+      "arma": "cajado",
+      "duasMaos": true,
+      "nivelMin": 15,
+      "bonus": {
+        "ataqueMagico": 33
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "cetro_de_coral",
+      "nome": "Cetro de Coral",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔨",
+      "encaixe": "arma",
+      "arma": "maca",
+      "nivelMin": 15,
+      "bonus": {
+        "ataque": 20,
+        "ataqueMagico": 15
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "sabre_de_aco",
+      "nome": "Sabre de Aço",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⚔️",
+      "encaixe": "arma",
+      "arma": "espada1m",
+      "nivelMin": 15,
+      "bonus": {
+        "ataque": 25
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "arco_longo",
+      "nome": "Arco Longo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🏹",
+      "encaixe": "arma",
+      "arma": "arco",
+      "duasMaos": true,
+      "nivelMin": 15,
+      "bonus": {
+        "ataque": 33,
+        "precisao": 8
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "punhal_de_aco",
+      "nome": "Punhal de Aço",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔪",
+      "encaixe": "arma",
+      "arma": "adaga",
+      "nivelMin": 15,
+      "bonus": {
+        "ataque": 25,
+        "chanceCritico": 0.039
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "escudo_de_coral",
+      "nome": "Escudo de Coral",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🛡️",
+      "encaixe": "secundaria",
+      "nivelMin": 15,
+      "bonus": {
+        "defesa": 17,
+        "hp": 57
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "elmo_de_aco",
+      "nome": "Elmo de Aço",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⛑️",
+      "encaixe": "cabeca",
+      "nivelMin": 15,
+      "bonus": {
+        "defesa": 10,
+        "defesaMagica": 8
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "armadura_de_aco",
+      "nome": "Armadura de Aço",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "👕",
+      "encaixe": "corpo",
+      "nivelMin": 15,
+      "bonus": {
+        "defesa": 21,
+        "hp": 76
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "capa_de_marinheiro",
+      "nome": "Capa de Marinheiro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧣",
+      "encaixe": "capa",
+      "nivelMin": 15,
+      "bonus": {
+        "defesa": 8,
+        "esquiva": 6
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "botas_de_aco",
+      "nome": "Botas de Aço",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "👢",
+      "encaixe": "botas",
+      "nivelMin": 15,
+      "bonus": {
+        "defesa": 8,
+        "esquiva": 4,
+        "AGI": 2
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "anel_de_ouro",
+      "nome": "Anel de Ouro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "💍",
+      "encaixe": "acessorio",
+      "nivelMin": 15,
+      "bonus": {
+        "FOR": 3,
+        "INT": 3
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "colar_de_perolas",
+      "nome": "Colar de Pérolas",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "📿",
+      "encaixe": "acessorio",
+      "nivelMin": 15,
+      "bonus": {
+        "hp": 95,
+        "SOR": 2
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "espada_do_orvalho",
+      "nome": "Espada do Orvalho",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "⚔️",
+      "encaixe": "arma",
+      "arma": "espada1m",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 10,
+        "DES": 2
+      },
+      "venda": 22
+    },
+    {
+      "id": "cajado_florido",
+      "nome": "Cajado Florido",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "encaixe": "arma",
+      "arma": "cajado",
+      "duasMaos": true,
+      "nivelMin": 1,
+      "bonus": {
+        "ataqueMagico": 13,
+        "INT": 2
+      },
+      "venda": 22
+    },
+    {
+      "id": "botas_saltitantes",
+      "nome": "Botas Saltitantes",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "👢",
+      "encaixe": "botas",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 3,
+        "esquiva": 1,
+        "AGI": 3
+      },
+      "venda": 22
+    },
+    {
+      "id": "anel_de_gosma",
+      "nome": "Anel de Gosma",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "💍",
+      "encaixe": "acessorio",
+      "nivelMin": 1,
+      "bonus": {
+        "FOR": 1,
+        "INT": 1,
+        "VIT": 2
+      },
+      "venda": 22
+    },
+    {
+      "id": "machado_musgoso",
+      "nome": "Machado Musgoso",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "⛏️",
+      "encaixe": "arma",
+      "arma": "machado",
+      "duasMaos": true,
+      "nivelMin": 8,
+      "bonus": {
+        "ataque": 27,
+        "danoCritico": 0.095,
+        "FOR": 3
+      },
+      "venda": 67
+    },
+    {
+      "id": "arco_do_bosque",
+      "nome": "Arco do Bosque",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🏹",
+      "encaixe": "arma",
+      "arma": "arco",
+      "duasMaos": true,
+      "nivelMin": 8,
+      "bonus": {
+        "ataque": 27,
+        "precisao": 6,
+        "DES": 3
+      },
+      "venda": 67
+    },
+    {
+      "id": "chapeu_de_cogumelo",
+      "nome": "Chapéu de Cogumelo",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "⛑️",
+      "encaixe": "cabeca",
+      "nivelMin": 8,
+      "bonus": {
+        "defesa": 8,
+        "defesaMagica": 6,
+        "INT": 3
+      },
+      "venda": 67
+    },
+    {
+      "id": "capa_de_folhas",
+      "nome": "Capa de Folhas",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🧣",
+      "encaixe": "capa",
+      "nivelMin": 8,
+      "bonus": {
+        "defesa": 6,
+        "esquiva": 11
+      },
+      "venda": 67
+    },
+    {
+      "id": "adaga_mare",
+      "nome": "Adaga Maré",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🔪",
+      "encaixe": "arma",
+      "arma": "adaga",
+      "nivelMin": 15,
+      "bonus": {
+        "ataque": 31,
+        "chanceCritico": 0.044,
+        "AGI": 4
+      },
+      "venda": 119
+    },
+    {
+      "id": "maca_concha",
+      "nome": "Maça Concha",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🔨",
+      "encaixe": "arma",
+      "arma": "maca",
+      "nivelMin": 15,
+      "bonus": {
+        "ataque": 24,
+        "ataqueMagico": 18,
+        "VIT": 4
+      },
+      "venda": 119
+    },
+    {
+      "id": "elmo_caranguejo",
+      "nome": "Elmo Caranguejo",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "⛑️",
+      "encaixe": "cabeca",
+      "nivelMin": 15,
+      "bonus": {
+        "defesa": 18,
+        "defesaMagica": 10
+      },
+      "venda": 119
+    },
+    {
+      "id": "colar_de_coral",
+      "nome": "Colar de Coral",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "📿",
+      "encaixe": "acessorio",
+      "nivelMin": 15,
+      "bonus": {
+        "hp": 199,
+        "SOR": 3
+      },
+      "venda": 119
+    },
+    {
+      "id": "lamina_de_petala",
+      "nome": "Lâmina de Pétala",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "🔪",
+      "encaixe": "arma",
+      "arma": "adaga",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 12,
+        "chanceCritico": 0.058,
+        "SOR": 3
+      },
+      "venda": 75,
+      "descricao": "Leve como uma pétala, corta como o vento."
+    },
+    {
+      "id": "gema_de_mel",
+      "nome": "Gema de Mel",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "📿",
+      "encaixe": "acessorio",
+      "nivelMin": 1,
+      "bonus": {
+        "hp": 40,
+        "SOR": 4,
+        "chanceCritico": 0.02
+      },
+      "venda": 75,
+      "descricao": "Mel cristalizado que brilha ao sol."
+    },
+    {
+      "id": "escudo_gelatina",
+      "nome": "Escudo Gelatina",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "🛡️",
+      "encaixe": "secundaria",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 7,
+        "hp": 84,
+        "VIT": 3
+      },
+      "venda": 75,
+      "descricao": "Os golpes afundam e voltam."
+    },
+    {
+      "id": "montante_raiz_antiga",
+      "nome": "Montante Raiz-Antiga",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "🗡️",
+      "encaixe": "arma",
+      "arma": "espada2m",
+      "duasMaos": true,
+      "nivelMin": 8,
+      "bonus": {
+        "ataque": 34,
+        "FOR": 5,
+        "VIT": 3
+      },
+      "venda": 223,
+      "descricao": "Esculpido numa raiz mais velha que o bosque."
+    },
+    {
+      "id": "cajado_lua_musgo",
+      "nome": "Cajado Lua-Musgo",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "🔮",
+      "encaixe": "arma",
+      "arma": "cajado",
+      "duasMaos": true,
+      "nivelMin": 8,
+      "bonus": {
+        "ataqueMagico": 34,
+        "INT": 5,
+        "defesaMagica": 6
+      },
+      "venda": 223,
+      "descricao": "Brilha de leve nas noites sem lua."
+    },
+    {
+      "id": "manto_da_raposa",
+      "nome": "Manto da Raposa",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "👕",
+      "encaixe": "corpo",
+      "nivelMin": 8,
+      "bonus": {
+        "defesa": 21,
+        "hp": 77,
+        "AGI": 5,
+        "esquiva": 8
+      },
+      "venda": 223,
+      "descricao": "Quem veste fica difícil de alcançar."
+    },
+    {
+      "id": "arco_canto_das_ondas",
+      "nome": "Arco Canto-das-Ondas",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "🏹",
+      "encaixe": "arma",
+      "arma": "arco",
+      "duasMaos": true,
+      "nivelMin": 15,
+      "bonus": {
+        "ataque": 52,
+        "precisao": 12,
+        "DES": 6,
+        "chanceCritico": 0.03
+      },
+      "venda": 397,
+      "descricao": "A corda soa como o mar."
+    },
+    {
+      "id": "armadura_de_concha_real",
+      "nome": "Armadura de Concha Real",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "👕",
+      "encaixe": "corpo",
+      "nivelMin": 15,
+      "bonus": {
+        "defesa": 33,
+        "hp": 122,
+        "VIT": 6,
+        "defesaMagica": 10
+      },
+      "venda": 397,
+      "descricao": "Feita de uma só concha gigante."
+    },
+    {
+      "id": "anel_tridente",
+      "nome": "Anel Tridente",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "💍",
+      "encaixe": "acessorio",
+      "nivelMin": 15,
+      "bonus": {
+        "FOR": 8,
+        "INT": 8,
+        "DES": 3
+      },
+      "venda": 397,
+      "descricao": "Três pontas, três forças."
+    },
+    {
+      "id": "coroa_do_slime_rei",
+      "nome": "Coroa do Slime Rei",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "⛑️",
+      "encaixe": "cabeca",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 5,
+        "defesaMagica": 4,
+        "FOR": 3,
+        "VIT": 3,
+        "AGI": 3,
+        "DES": 3,
+        "INT": 3,
+        "SOR": 3
+      },
+      "venda": 299,
+      "descricao": "Ainda está um pouco grudenta."
+    },
+    {
+      "id": "espada_aurora",
+      "nome": "Espada Aurora",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "🗡️",
+      "encaixe": "arma",
+      "arma": "espada2m",
+      "duasMaos": true,
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 20,
+        "FOR": 4,
+        "chanceCritico": 0.04
+      },
+      "venda": 299,
+      "descricao": "Forjada com a primeira luz da manhã."
+    },
+    {
+      "id": "cajado_sussurro_do_bosque",
+      "nome": "Cajado Sussurro do Bosque",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "🔮",
+      "encaixe": "arma",
+      "arma": "cajado",
+      "duasMaos": true,
+      "nivelMin": 8,
+      "bonus": {
+        "ataqueMagico": 44,
+        "INT": 8,
+        "hp": 80
+      },
+      "venda": 893,
+      "descricao": "As folhas contam segredos a quem o segura."
+    },
+    {
+      "id": "botas_do_vento_verde",
+      "nome": "Botas do Vento Verde",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "👢",
+      "encaixe": "botas",
+      "nivelMin": 8,
+      "bonus": {
+        "defesa": 10,
+        "esquiva": 15,
+        "AGI": 11
+      },
+      "venda": 893,
+      "descricao": "Cada passo leva um pouco mais longe."
+    },
+    {
+      "id": "lamina_abissal",
+      "nome": "Lâmina Abissal",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "🔪",
+      "encaixe": "arma",
+      "arma": "adaga",
+      "nivelMin": 15,
+      "bonus": {
+        "ataque": 50,
+        "chanceCritico": 0.11,
+        "AGI": 6,
+        "SOR": 6
+      },
+      "venda": 1587,
+      "descricao": "Veio do fundo, onde a luz não chega."
+    },
+    {
+      "id": "egide_de_coral",
+      "nome": "Égide de Coral",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "🛡️",
+      "encaixe": "secundaria",
+      "nivelMin": 15,
+      "bonus": {
+        "defesa": 36,
+        "hp": 120,
+        "VIT": 8,
+        "defesaMagica": 12
+      },
+      "venda": 1587,
+      "descricao": "O recife inteiro protege quem a carrega."
+    },
+    {
+      "id": "espada_estelar",
+      "nome": "Espada Estelar",
+      "tipo": "equip",
+      "raridade": "mitico",
+      "icone": "🗡️",
+      "encaixe": "arma",
+      "arma": "espada2m",
+      "duasMaos": true,
+      "nivelMin": 10,
+      "bonus": {
+        "ataque": 66,
+        "FOR": 8,
+        "chanceCritico": 0.05,
+        "danoCritico": 0.2
+      },
+      "venda": 4062,
+      "descricao": "Caiu do céu numa noite sem nuvens."
+    },
+    {
+      "id": "cajado_do_primeiro_sol",
+      "nome": "Cajado do Primeiro Sol",
+      "tipo": "equip",
+      "raridade": "mitico",
+      "icone": "🔮",
+      "encaixe": "arma",
+      "arma": "cajado",
+      "duasMaos": true,
+      "nivelMin": 10,
+      "bonus": {
+        "ataqueMagico": 66,
+        "INT": 10,
+        "hp": 150
+      },
+      "venda": 4062,
+      "descricao": "Guarda o calor do primeiro amanhecer."
+    },
+    {
+      "id": "arco_asa_de_fenix",
+      "nome": "Arco Asa de Fênix",
+      "tipo": "equip",
+      "raridade": "mitico",
+      "icone": "🏹",
+      "encaixe": "arma",
+      "arma": "arco",
+      "duasMaos": true,
+      "nivelMin": 10,
+      "bonus": {
+        "ataque": 66,
+        "precisao": 16,
+        "DES": 10,
+        "AGI": 5
+      },
+      "venda": 4062,
+      "descricao": "As flechas deixam um rastro de brasa."
+    },
+    {
+      "id": "amuleto_do_viajante",
+      "nome": "Amuleto do Viajante",
+      "tipo": "equip",
+      "raridade": "mitico",
+      "icone": "📿",
+      "encaixe": "acessorio",
+      "nivelMin": 1,
+      "bonus": {
+        "hp": 70,
+        "SOR": 7,
+        "FOR": 5,
+        "VIT": 5,
+        "AGI": 5,
+        "DES": 5,
+        "INT": 5
+      },
+      "venda": 1122,
+      "descricao": "Quem o usa sempre acha o caminho de casa."
+    },
+    {
+      "id": "montante_de_mitrilo",
+      "nome": "Montante de Mitrilo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🗡️",
+      "encaixe": "arma",
+      "arma": "espada2m",
+      "duasMaos": true,
+      "nivelMin": 25,
+      "bonus": {
+        "ataque": 49
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "machado_de_mitrilo",
+      "nome": "Machado de Mitrilo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⛏️",
+      "encaixe": "arma",
+      "arma": "machado",
+      "duasMaos": true,
+      "nivelMin": 25,
+      "bonus": {
+        "ataque": 49,
+        "danoCritico": 0.137
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "cajado_de_ambar",
+      "nome": "Cajado de Âmbar",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔮",
+      "encaixe": "arma",
+      "arma": "cajado",
+      "duasMaos": true,
+      "nivelMin": 25,
+      "bonus": {
+        "ataqueMagico": 49
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "maca_de_mitrilo",
+      "nome": "Maça de Mitrilo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔨",
+      "encaixe": "arma",
+      "arma": "maca",
+      "nivelMin": 25,
+      "bonus": {
+        "ataque": 30,
+        "ataqueMagico": 22
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "espada_de_mitrilo",
+      "nome": "Espada de Mitrilo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⚔️",
+      "encaixe": "arma",
+      "arma": "espada1m",
+      "nivelMin": 25,
+      "bonus": {
+        "ataque": 38
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "arco_de_teixo",
+      "nome": "Arco de Teixo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🏹",
+      "encaixe": "arma",
+      "arma": "arco",
+      "duasMaos": true,
+      "nivelMin": 25,
+      "bonus": {
+        "ataque": 49,
+        "precisao": 12
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "adaga_de_mitrilo",
+      "nome": "Adaga de Mitrilo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔪",
+      "encaixe": "arma",
+      "arma": "adaga",
+      "nivelMin": 25,
+      "bonus": {
+        "ataque": 38,
+        "chanceCritico": 0.049
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "escudo_de_mitrilo",
+      "nome": "Escudo de Mitrilo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🛡️",
+      "encaixe": "secundaria",
+      "nivelMin": 25,
+      "bonus": {
+        "defesa": 26,
+        "hp": 87
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "elmo_de_mitrilo",
+      "nome": "Elmo de Mitrilo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⛑️",
+      "encaixe": "cabeca",
+      "nivelMin": 25,
+      "bonus": {
+        "defesa": 16,
+        "defesaMagica": 12
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "armadura_de_mitrilo",
+      "nome": "Armadura de Mitrilo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "👕",
+      "encaixe": "corpo",
+      "nivelMin": 25,
+      "bonus": {
+        "defesa": 32,
+        "hp": 116
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "capa_de_juncos",
+      "nome": "Capa de Juncos",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧣",
+      "encaixe": "capa",
+      "nivelMin": 25,
+      "bonus": {
+        "defesa": 12,
+        "esquiva": 9
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "botas_de_mitrilo",
+      "nome": "Botas de Mitrilo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "👢",
+      "encaixe": "botas",
+      "nivelMin": 25,
+      "bonus": {
+        "defesa": 12,
+        "esquiva": 7,
+        "AGI": 3
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "anel_de_jade",
+      "nome": "Anel de Jade",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "💍",
+      "encaixe": "acessorio",
+      "nivelMin": 25,
+      "bonus": {
+        "FOR": 4,
+        "INT": 4
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "colar_de_jade",
+      "nome": "Colar de Jade",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "📿",
+      "encaixe": "acessorio",
+      "nivelMin": 25,
+      "bonus": {
+        "hp": 145,
+        "SOR": 3
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "montante_runico",
+      "nome": "Montante Rúnico",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🗡️",
+      "encaixe": "arma",
+      "arma": "espada2m",
+      "duasMaos": true,
+      "nivelMin": 35,
+      "bonus": {
+        "ataque": 64
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "machado_runico",
+      "nome": "Machado Rúnico",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⛏️",
+      "encaixe": "arma",
+      "arma": "machado",
+      "duasMaos": true,
+      "nivelMin": 35,
+      "bonus": {
+        "ataque": 64,
+        "danoCritico": 0.167
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "cajado_de_nuvem",
+      "nome": "Cajado de Nuvem",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔮",
+      "encaixe": "arma",
+      "arma": "cajado",
+      "duasMaos": true,
+      "nivelMin": 35,
+      "bonus": {
+        "ataqueMagico": 64
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "maca_runica",
+      "nome": "Maça Rúnica",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔨",
+      "encaixe": "arma",
+      "arma": "maca",
+      "nivelMin": 35,
+      "bonus": {
+        "ataque": 40,
+        "ataqueMagico": 29
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "espada_runica",
+      "nome": "Espada Rúnica",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⚔️",
+      "encaixe": "arma",
+      "arma": "espada1m",
+      "nivelMin": 35,
+      "bonus": {
+        "ataque": 51
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "arco_de_salgueiro",
+      "nome": "Arco de Salgueiro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🏹",
+      "encaixe": "arma",
+      "arma": "arco",
+      "duasMaos": true,
+      "nivelMin": 35,
+      "bonus": {
+        "ataque": 64,
+        "precisao": 17
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "adaga_runica",
+      "nome": "Adaga Rúnica",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🔪",
+      "encaixe": "arma",
+      "arma": "adaga",
+      "nivelMin": 35,
+      "bonus": {
+        "ataque": 51,
+        "chanceCritico": 0.059
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "escudo_runico",
+      "nome": "Escudo Rúnico",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🛡️",
+      "encaixe": "secundaria",
+      "nivelMin": 35,
+      "bonus": {
+        "defesa": 34,
+        "hp": 117
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "elmo_runico",
+      "nome": "Elmo Rúnico",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "⛑️",
+      "encaixe": "cabeca",
+      "nivelMin": 35,
+      "bonus": {
+        "defesa": 21,
+        "defesaMagica": 17
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "armadura_runica",
+      "nome": "Armadura Rúnica",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "👕",
+      "encaixe": "corpo",
+      "nivelMin": 35,
+      "bonus": {
+        "defesa": 44,
+        "hp": 156
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "capa_de_algodao",
+      "nome": "Capa de Algodão",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧣",
+      "encaixe": "capa",
+      "nivelMin": 35,
+      "bonus": {
+        "defesa": 17,
+        "esquiva": 12
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "botas_runicas",
+      "nome": "Botas Rúnicas",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "👢",
+      "encaixe": "botas",
+      "nivelMin": 35,
+      "bonus": {
+        "defesa": 17,
+        "esquiva": 10,
+        "AGI": 5
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "anel_de_safira",
+      "nome": "Anel de Safira",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "💍",
+      "encaixe": "acessorio",
+      "nivelMin": 35,
+      "bonus": {
+        "FOR": 6,
+        "INT": 6
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "colar_de_safira",
+      "nome": "Colar de Safira",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "📿",
+      "encaixe": "acessorio",
+      "nivelMin": 35,
+      "bonus": {
+        "hp": 195,
+        "SOR": 5
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "botas_de_ninfeia",
+      "nome": "Botas de Ninfeia",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "👢",
+      "encaixe": "botas",
+      "nivelMin": 25,
+      "bonus": {
+        "defesa": 13,
+        "esquiva": 9,
+        "AGI": 5
+      },
+      "venda": 198
+    },
+    {
+      "id": "cajado_de_junco",
+      "nome": "Cajado de Junco",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "encaixe": "arma",
+      "arma": "cajado",
+      "duasMaos": true,
+      "nivelMin": 25,
+      "bonus": {
+        "ataqueMagico": 58,
+        "INT": 5
+      },
+      "venda": 198
+    },
+    {
+      "id": "escudo_casco_de_sapo",
+      "nome": "Escudo Casco de Sapo",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "🛡️",
+      "encaixe": "secundaria",
+      "nivelMin": 25,
+      "bonus": {
+        "defesa": 34,
+        "hp": 160,
+        "VIT": 6,
+        "defesaMagica": 10
+      },
+      "venda": 660
+    },
+    {
+      "id": "adaga_ferrao_de_libelula",
+      "nome": "Adaga Ferrão de Libélula",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "🗡️",
+      "encaixe": "arma",
+      "arma": "adaga",
+      "nivelMin": 25,
+      "bonus": {
+        "ataque": 58,
+        "chanceCritico": 0.07,
+        "AGI": 6,
+        "DES": 4
+      },
+      "venda": 660
+    },
+    {
+      "id": "arco_orvalho_eterno",
+      "nome": "Arco Orvalho Eterno",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "🏹",
+      "encaixe": "arma",
+      "arma": "arco",
+      "duasMaos": true,
+      "nivelMin": 25,
+      "bonus": {
+        "ataque": 78,
+        "precisao": 18,
+        "DES": 10,
+        "chanceCritico": 0.05
+      },
+      "venda": 2640
+    },
+    {
+      "id": "maca_nuvem",
+      "nome": "Maça Nuvem",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🔨",
+      "encaixe": "arma",
+      "arma": "maca",
+      "nivelMin": 35,
+      "bonus": {
+        "ataque": 46,
+        "ataqueMagico": 34,
+        "VIT": 5
+      },
+      "venda": 273
+    },
+    {
+      "id": "capa_de_la_de_carneiro",
+      "nome": "Capa de Lã de Carneiro",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🧣",
+      "encaixe": "capa",
+      "nivelMin": 35,
+      "bonus": {
+        "defesa": 19,
+        "esquiva": 18,
+        "hp": 80
+      },
+      "venda": 273
+    },
+    {
+      "id": "espada_brisa_doce",
+      "nome": "Espada Brisa Doce",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "⚔️",
+      "encaixe": "arma",
+      "arma": "espada1m",
+      "nivelMin": 35,
+      "bonus": {
+        "ataque": 70,
+        "DES": 6,
+        "AGI": 6,
+        "precisao": 8
+      },
+      "venda": 910
+    },
+    {
+      "id": "anel_do_favo",
+      "nome": "Anel do Favo",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "💍",
+      "encaixe": "acessorio",
+      "nivelMin": 35,
+      "bonus": {
+        "FOR": 10,
+        "INT": 10,
+        "SOR": 5
+      },
+      "venda": 910
+    },
+    {
+      "id": "montante_arco_iris",
+      "nome": "Montante Arco-íris",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "🗡️",
+      "encaixe": "arma",
+      "arma": "espada2m",
+      "duasMaos": true,
+      "nivelMin": 35,
+      "bonus": {
+        "ataque": 100,
+        "FOR": 10,
+        "chanceCritico": 0.06,
+        "hp": 100
+      },
+      "venda": 3640
+    },
+    {
+      "id": "capuz_do_berossauro",
+      "nome": "Capuz do Berossauro",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "🦖",
+      "encaixe": "cabeca",
+      "nivelMin": 35,
+      "bonus": {
+        "defesa": 28,
+        "defesaMagica": 22,
+        "VIT": 4,
+        "AGI": 4,
+        "SOR": 4
+      },
+      "venda": 910,
+      "descricao": "Um capuz de pelúcia com chifrinhos vermelhos. Só cai do Berossauro.",
+      "exclusivo": true,
+      "visual": "capuz"
+    },
+    {
+      "id": "cauda_de_pelucia",
+      "nome": "Cauda de Pelúcia",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🦕",
+      "encaixe": "acessorio",
+      "nivelMin": 35,
+      "bonus": {
+        "hp": 200,
+        "AGI": 3,
+        "SOR": 4
+      },
+      "venda": 273,
+      "descricao": "Uma caudinha fofa com espinhos de pano. Só cai do Berossauro.",
+      "exclusivo": true
+    },
+    {
+      "id": "pocao_pequena",
+      "nome": "Poção Pequena",
+      "tipo": "consumivel",
+      "raridade": "comum",
+      "icone": "🧪",
+      "efeito": {
+        "curaPct": 0.25
+      },
+      "compra": 15,
+      "venda": 3,
+      "descricao": "Recupera 25% da vida."
+    },
+    {
+      "id": "pocao_media",
+      "nome": "Poção Média",
+      "tipo": "consumivel",
+      "raridade": "incomum",
+      "icone": "🧪",
+      "efeito": {
+        "curaPct": 0.45
+      },
+      "compra": 60,
+      "venda": 12,
+      "nivelMin": 8,
+      "descricao": "Recupera 45% da vida."
+    },
+    {
+      "id": "pocao_grande",
+      "nome": "Poção Grande",
+      "tipo": "consumivel",
+      "raridade": "raro",
+      "icone": "🧪",
+      "efeito": {
+        "curaPct": 0.7
+      },
+      "compra": 200,
+      "venda": 40,
+      "nivelMin": 15,
+      "descricao": "Recupera 70% da vida."
+    },
+    {
+      "id": "vela_da_verdade",
+      "nome": "Vela da Verdade",
+      "tipo": "consumivel",
+      "raridade": "incomum",
+      "icone": "🕯️",
+      "compra": 120,
+      "venda": 30,
+      "descricao": "Sua chama revela um item não identificado."
+    },
+    {
+      "id": "fragmento_mitico",
+      "nome": "Fragmento Mítico",
+      "tipo": "material",
+      "raridade": "mitico",
+      "icone": "✨",
+      "venda": 0,
+      "descricao": "Junte 50 para formar um item mítico aleatório."
+    },
+    {
+      "id": "gosma_azul",
+      "nome": "Gosma Azul",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "💧",
+      "venda": 2,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "gosma_rosa",
+      "nome": "Gosma Rosa",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌸",
+      "venda": 3,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "mel_cristalizado",
+      "nome": "Mel Cristalizado",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🍯",
+      "venda": 5,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "esporo_brilhante",
+      "nome": "Esporo Brilhante",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🍄",
+      "venda": 8,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "pelo_de_musgo",
+      "nome": "Pelo de Musgo",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌿",
+      "venda": 10,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "gel_de_musgo",
+      "nome": "Gel de Musgo",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🟢",
+      "venda": 12,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "garra_de_caranguejo",
+      "nome": "Garra de Caranguejo",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🦀",
+      "venda": 16,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "gel_de_agua_viva",
+      "nome": "Gel de Água-viva",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🔵",
+      "venda": 19,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "coral_vivo",
+      "nome": "Coral Vivo",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🐚",
+      "venda": 23,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "folha_de_ninfeia",
+      "nome": "Folha de Ninfeia",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🍃",
+      "venda": 27,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "asa_de_vitral",
+      "nome": "Asa de Vitral",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🪽",
+      "venda": 31,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "lodo_brilhante",
+      "nome": "Lodo Brilhante",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🟤",
+      "venda": 35,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "la_de_algodao",
+      "nome": "Lã de Algodão",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "☁️",
+      "venda": 40,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "favo_de_pelucia",
+      "nome": "Favo de Pelúcia",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🍯",
+      "venda": 44,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "gota_de_nuvem",
+      "nome": "Gota de Nuvem",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "💧",
+      "venda": 48,
+      "descricao": "Material de refino (Etapa 3)."
+    },
+    {
+      "id": "retalho_de_pelucia",
+      "nome": "Retalho de Pelúcia",
+      "tipo": "material",
+      "raridade": "incomum",
+      "icone": "🧵",
+      "venda": 200,
+      "descricao": "Um pedaço de pano verde com bolinhas vermelhas. Lembrança do Berossauro."
+    }
+  ]
+}
