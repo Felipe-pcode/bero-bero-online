@@ -24,7 +24,8 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 ## O que tem no jogo (Etapa 3,5)
 
 - **Mapas grandes:** a câmera segue o personagem pelo mapa. O **minimapa** (canto de cima, à direita) mostra você, os monstros, os outros aventureiros e onde nasce o Mini Boss (com contagem). Outros 4 aventureiros caçam no mesmo mapa e disputam os monstros com você.
-- **Vila do Amanhecer:** na cidade o farm para. Ande **clicando no chão** ou com **WASD / setas** e clique num morador para conversar (loja, armas, pousada, cocheiro que leva aos mapas).
+- **Vila do Amanhecer:** na cidade o farm para. Ande **clicando no chão** (o personagem desvia sozinho da fonte, dos postes e das pessoas) ou com **WASD / setas**, e clique num morador para conversar (loja, armas, pousada, cocheiro que leva aos mapas). Prédios, fonte, portão e moradores são sólidos e dá para passar atrás deles. O **portão** leva ao Prado das Flores.
+- **F_0 e M_0** (piloto): andam e ficam parados **de costas**, e atacam com **poses desenhadas** com espada grande, machado e arco.
 - **Emotes do Berossauro:** 16 expressões (botão 😊).
 - **Tela de abertura:** Continuar, Criar personagem e Opções. Quem abre o jogo vê essa tela antes do mapa.
 - **Barra de ícones** (embaixo, à direita): passe o mouse em cima para ver o nome de cada botão.
@@ -39,6 +40,12 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - **Mochila:** equipar, comparar (setas ▲▼), identificar com Vela da Verdade, vender, venda automática, poção automática, juntar Fragmentos Míticos.
 - **Loja:** poções, velas e equipamentos comuns.
 - **Offline:** ao voltar, o jogo mostra o que o personagem farmou enquanto o jogo esteve fechado (até 12 h).
+
+## Testar um mapa ou visual sem mexer no save (só no `npm run dev`)
+
+- `http://localhost:5174/?mapa=vila_do_amanhecer` abre direto a cidade (troque pelo id de outro mapa).
+- `&visual=F_0` usa outro visual só nesta sessão (ex.: `M_0`).
+- `&grade=1` (na cidade) pinta de verde onde se anda e de vermelho o que é obstáculo.
 
 ## Começar de novo
 

@@ -16,7 +16,7 @@
  * Quem decide QUANDO atacar é o motor (core). Aqui só tem o "como".
  */
 import { Container, Sprite, Texture } from 'pixi.js';
-import { heroFrames, texturaDoEquip, texturaVestido, type CabecaMedida, type TexturasHeroi, type VestidoTex } from './assets';
+import { heroFrames, texturaDoEquip, texturaVestido, type CabecaMedida, type PoseTex, type TexturasHeroi, type VestidoTex } from './assets';
 import { ART_H, FEET_Y } from './heroArt';
 import { Walker } from './entities';
 import { ITENS } from '../core/items';
@@ -145,6 +145,11 @@ export class Hero extends Walker {
   private equip: EquipVisual = {};
   tipoArma: TipoArma | null = null;
 
+  /** Virado de costas (andou para cima e parou): usa a pose de costas. */
+  private deCostas = false;
+  /** O desenho atual é de costas (a arma e o escudo vão por trás do corpo). */
+  private mostrandoCostas = false;
+
   // Golpe em andamento
   private golpe: { tipo: Golpe; t: number; sai: () => void; saiu: boolean; dur: number } | null = null;
 
@@ -255,6 +260,7 @@ export class Hero extends Walker {
     this.ultimoAtaque = agora;
     const dur = Math.max(0.18, Math.min(TEMPO[tipo].dur, intervalo * 0.85));
     this.golpe = { tipo, t: 0, sai, saiu: false, dur };
+    this.deCostas = false;
     // Vira para o alvo
     const dx = toI - toJ - (this.i - this.j);
     if (Math.abs(dx) > 0.01) this.sprite.scale.x = Math.sign(dx) * Math.abs(this.sprite.scale.x);
@@ -362,6 +368,7 @@ export class Hero extends Walker {
     this.cabAtual = this.q.cabeca;
     if (walking) {
       this.animTime += dt;
+      this.deCostas = subindo && this.q.costas.length > 0;
       if (subindo && this.q.costas.length) {
         const f = Math.floor(this.animTime * 8) % this.q.costas.length;
         this.sprite.texture = this.q.costas[f];
@@ -386,17 +393,51 @@ export class Hero extends Walker {
       if (this.sitting) {
         this.sprite.texture = this.q.sentado;
         this.cabAtual = this.q.cabecaSentado;
-      } else this.sprite.texture = this.q.rig ? this.q.rig.corpo : this.q.parado;
+      } else if (this.deCostas && this.q.costasParado) this.sprite.texture = this.q.costasParado;
+      else this.sprite.texture = this.q.rig ? this.q.rig.corpo : this.q.parado;
       // "Respirar" parado
       escalaY = 1 + Math.sin(this.idleTime * 3) * (this.sitting ? 0.015 : 0.025);
     }
+    // Golpe com pose desenhada (punho vazio): o corpo inteiro faz o movimento
+    const pose = this.poseDoGolpe();
+    if (pose) {
+      this.sprite.texture = pose.p.tex;
+      this.cabAtual = pose.p.cabeca;
+    }
+    const tex = this.sprite.texture;
+    this.mostrandoCostas = tex === this.q.costasParado || this.q.costas.includes(tex);
     const cg = this.corpoNoGolpe();
-    this.sprite.rotation = giro + cg.incl;
+    this.sprite.rotation = giro + cg.incl * (pose ? 0.4 : 1);
     this.sprite.scale.y = escalaY * (1 - cg.esmaga);
     this.sync(lift, dt);
     this.sprite.x += Math.round(cg.ox);
     this.sprite.y += Math.round(cg.oy);
     this.posicionarEquip(lift, true, tinta, dt);
+  }
+
+  /**
+   * Pose desenhada do golpe em andamento (se o personagem tem a arte):
+   * duas mãos (espada grande, machado) → preparo, golpe, fim; arco → puxada, soltura.
+   * ang = giro da arma (0 = como no ícone, na diagonal ↗); k = quanto o arco está puxado.
+   */
+  private poseDoGolpe(): { p: PoseTex; ang: number; k: number } | null {
+    const g = this.golpe;
+    if (!g) return null;
+    const t = Math.min(1, Math.max(0, g.t));
+    if (g.tipo === 'corte2m' && this.q.poseGolpe) {
+      const P = this.q.poseGolpe;
+      if (t < 0.42) return { p: P[0], ang: lerp(-2.0, -2.6, ease.sai(t / 0.42)), k: 0 };
+      if (t < 0.72) return { p: P[1], ang: lerp(-0.95, -0.2, suave((t - 0.42) / 0.3)), k: 0 };
+      if (t < 0.95) return { p: P[2], ang: lerp(1.0, 1.35, ease.sai((t - 0.72) / 0.23)), k: 0 };
+      return null;
+    }
+    if (g.tipo === 'arco' && this.q.poseArco) {
+      const P = this.q.poseArco;
+      if (t < 0.6) return { p: P[0], ang: 0, k: suave(Math.min(1, t / 0.45)) };
+      if (t < 0.92) return { p: P[1], ang: 0, k: 0 };
+      return null;
+    }
+    return null;
   }
 
   /** Ponto do corpo (x para a frente, y a partir do pé) no mundo, girando junto com o corpo. */
@@ -485,7 +526,7 @@ export class Hero extends Walker {
     if (es.visible) {
       es.position.set(bx + MAO_TRAS.x * L, by + MAO_TRAS.y);
       es.scale.x = L;
-      es.zIndex = z + 0.01;
+      es.zIndex = this.mostrandoCostas ? z - 0.02 : z + 0.01;
       es.tint = tinta;
     }
 
@@ -508,6 +549,28 @@ export class Hero extends Walker {
     const temArma = !!this.equip.arma && ar.texture !== Texture.EMPTY;
     const espelho = this.tipoArma === 'arco' ? -1 : 1; // arco: madeira para o alvo, corda para o corpo
     const base = this.tipoArma === 'arco' ? -0.78 : this.tipoArma === 'cajado' ? 0.05 : this.tipoArma === 'adaga' ? 0.15 : -0.3;
+
+    // ---- Pose desenhada do golpe: a arma vai na pega da pose, por trás dos punhos
+    const pose = vivo ? this.poseDoGolpe() : null;
+    if (pose) {
+      this.braco.visible = false;
+      ar.visible = mostrarArmas && temArma;
+      if (ar.visible) {
+        const p = this.noMundo(pose.p.pega.x, pose.p.pega.y);
+        ar.position.set(p.x, p.y);
+        if (this.tipoArma === 'arco') {
+          ar.rotation = base * L * espelho + rot;
+          ar.scale.set((1 - 0.14 * pose.k) * L * espelho, 1);
+        } else {
+          ar.rotation = pose.ang * L + rot;
+          ar.scale.set(L, 1);
+        }
+        ar.zIndex = z - 0.015;
+        ar.tint = tinta;
+      }
+      if (g && t >= 1) this.golpe = null;
+      return;
+    }
 
     // ---- Braço móvel (quem tem a arte do corpo sem o braço): a arma vai presa no punho
     const rig = this.q.rig;
@@ -626,8 +689,8 @@ export class Hero extends Walker {
       ar.position.set(bx + (MAO_FRENTE.x + ox) * L, by + MAO_FRENTE.y + oy - lift * 0.5);
       ar.rotation = rotA * L * espelho;
       ar.scale.set(sx * L * espelho, 1);
-      // Na hora do golpe a arma passa na frente do corpo
-      ar.zIndex = z + 0.02;
+      // Na hora do golpe a arma passa na frente do corpo; de costas, fica por trás
+      ar.zIndex = this.mostrandoCostas ? z - 0.02 : z + 0.02;
       ar.tint = tinta;
     }
   }

@@ -8,6 +8,7 @@ import { hash2, smoothNoise } from '../core/rng';
 import { hex, pixelTexture } from './pixel';
 import { TILE_H, TILE_W, toTile } from './iso';
 import { fileOverride } from './assets';
+import type { CenarioDef } from './cenario';
 
 export interface MapDef {
   id: string;
@@ -59,6 +60,8 @@ export interface MapDef {
   cidade?: boolean;
   /** Onde o jogador aparece ao chegar (fração da área). */
   entrada?: [number, number];
+  /** Cidade de verdade: chão, obstáculos, frentes e saídas (frações da pintura). */
+  cenario?: CenarioDef;
   npcs?: NpcDef[];
   /** Calculado pelo jogo (ver render/area.ts). */
   area?: import("./area").Area;

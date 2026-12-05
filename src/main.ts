@@ -36,6 +36,7 @@ import { TODOS, mapaPorId } from './game/maps';
 import { lugarDeNascer, limitar, pontoDaArea, prepararArea } from './render/area';
 import { buildGroundGrande } from './render/groundGrande';
 import { Cidade, type Npc } from './render/cidade';
+import { Cenario } from './render/cenario';
 import { Aventureiros } from './render/bots';
 import { toTile } from './render/iso';
 import { simularOffline, tempoOffline } from './core/offline';
@@ -107,6 +108,7 @@ async function start() {
     recolorir = !!pintura;
   }
   let limites: { x: number; y: number; w: number; h: number } | null = null;
+  let cenario: Cenario | null = null;
   let sway: ReturnType<typeof scatterDecor> = [];
   if (pintura && map.area && map.cidade && !recolorir) {
     // Cidade com arte própria: a pintura inteira é o mapa (prédios, fonte, portão)
@@ -118,6 +120,11 @@ async function start() {
     sp.position.set((a.x0 + a.x1) / 2, (a.y0 + a.y1) / 2);
     ground.addChild(sp);
     limites = { x: sp.x - sp.width / 2, y: sp.y - sp.height / 2, w: sp.width, h: sp.height };
+    // Cidade de verdade: chão onde se anda, obstáculos e pedaços que ficam na frente
+    if (map.cenario) {
+      cenario = new Cenario(map.cenario, limites);
+      cenario.montarFrentes(pintura, entities);
+    }
   } else if (pintura && map.area) {
     map.semCaminho = true;
     const g = buildGroundGrande(map, pintura);
@@ -280,7 +287,7 @@ async function start() {
 
   // --- Personagem, motor de luta e visual da luta
   // Mapa grande: entra pela esquerda (vindo do mapa anterior); na cidade, perto do portão
-  const entrada = map.area ? (map.cidade ? pontoDaArea(map, map.entrada?.[0] ?? 0.82, map.entrada?.[1] ?? 0.5) : pontoDaArea(map, 0.07, 0.5)) : { i: map.largura / 2, j: map.altura / 2 };
+  const entrada = cenario && map.entrada ? cenario.tileDe(map.entrada[0], map.entrada[1]) : map.area ? (map.cidade ? pontoDaArea(map, map.entrada?.[0] ?? 0.82, map.entrada?.[1] ?? 0.5) : pontoDaArea(map, 0.07, 0.5)) : { i: map.largura / 2, j: map.altura / 2 };
   const visualTeste = teste?.get('visual')?.split('_');
   const lookHeroi = visualTeste ? { ...p.look, sex: visualTeste[0] as 'F' | 'M', hairStyle: Number(visualTeste[1]) } : p.look;
   hero = new Hero(entrada.i, entrada.j, lookHeroi, shadows, entities);
@@ -295,7 +302,8 @@ async function start() {
   if (map.area && !map.cidade) farm.escolher = battle.escolher; // caça o monstro mais perto de verdade
   if (chefe) battle.configurarChefe(chefe, (map.grande?.intervaloChefe ?? 4) * 60, 90);
   if (map.cidade) await Cidade.carregarArte(map);
-  const cidade = map.cidade ? new Cidade(map, ground, shadows, entities, numbers, world, !!pintura && !recolorir) : null;
+  const cidade = map.cidade ? new Cidade(map, ground, shadows, entities, numbers, world, !!pintura && !recolorir, cenario) : null;
+  if (cenario && teste?.get('grade')) ground.addChild(cenario.desenhoDaGrade()); // só para testes: mostra onde se anda
   const bots = map.area && !map.cidade ? new Aventureiros(map, 4, shadows, entities, numbers, world, battle, slimes, fx) : null;
 
   // Minimapa: um retrato pequeno do chão + pontos (você, monstros, Mini Boss, aventureiros, moradores)
@@ -370,13 +378,7 @@ async function start() {
       farm.hp = statusDoJogador(p).hpMax;
     },
     mapaAtual: map.id,
-    onViajar: (id) => {
-      S.mapa = id;
-      gravar('sessao', VIAJANDO, mapaPorId(id).nome);
-      persist();
-      window.removeEventListener('beforeunload', persist);
-      location.reload();
-    },
+    onViajar: (id) => viajarPara(id),
     rng: farmRng,
   });
   hud.log(map.cidade ? `Você está na ${map.nome}. Clique no chão ou use WASD para andar; clique num morador para conversar.` : `Bem-vindo(a), ${p.nome}! O farm é automático.`, 'info');
@@ -399,9 +401,18 @@ async function start() {
   }
 
   let hudT = 0;
+  function viajarPara(id: string): void {
+    S.mapa = id;
+    gravar('sessao', VIAJANDO, mapaPorId(id).nome);
+    persist();
+    window.removeEventListener('beforeunload', persist);
+    location.reload();
+  }
   // --- Cidade: o jogador anda com clique ou WASD e conversa com os moradores
   const teclas = new Set<string>();
   let falarCom: Npc | null = null;
+  let rota: { i: number; j: number }[] = [];
+  let saindo = false;
   if (cidade) {
     const digitando = () => {
       const el = document.activeElement;
@@ -423,17 +434,32 @@ async function start() {
       const npc = cidade.npcEm(w.x, w.y);
       if (npc) {
         falarCom = npc;
-        const lado = h.screenPos.x < npc.hero.screenPos.x ? -1 : 1;
-        const alvo = limitar(map, npc.hero.i + lado * 0.9, npc.hero.j - lado * 0.9, 0.6);
-        h.walkTo(alvo.i, alvo.j, 3.2);
+        // Para do lado do NPC que fica virado para o jogador (sem passar por cima dele)
+        const a = npc.hero.screenPos;
+        const b = h.screenPos;
+        const d = Math.hypot(b.x - a.x, (b.y - a.y) * 2) || 1;
+        const t = toTile(a.x + ((b.x - a.x) / d) * 24, a.y + ((b.y - a.y) * 2 / d) * 12);
+        irPara(t.i, t.j);
         return;
       }
       falarCom = null;
       const t = toTile(w.x, w.y);
-      const alvo = limitar(map, t.i, t.j, 0.6);
-      h.walkTo(alvo.i, alvo.j, 3.2);
-      fx.ring(toScreen(alvo.i, alvo.j).x, toScreen(alvo.i, alvo.j).y);
+      const fim = irPara(t.i, t.j);
+      if (fim) fx.ring(toScreen(fim.i, fim.j).x, toScreen(fim.i, fim.j).y);
     });
+  }
+  /** Vai até (i, j): na cidade de verdade, por um caminho que desvia de tudo. Devolve o ponto de chegada. */
+  function irPara(i: number, j: number): { i: number; j: number } | null {
+    if (cenario) {
+      rota = cenario.caminho(h.i, h.j, i, j);
+      const fim = rota[rota.length - 1] ?? null;
+      const prox = rota.shift();
+      if (prox) h.walkTo(prox.i, prox.j, 3.2);
+      return fim;
+    }
+    const alvo = limitar(map, i, j, 0.6);
+    h.walkTo(alvo.i, alvo.j, 3.2);
+    return alvo;
   }
   const npcPerto = (): Npc | null => {
     if (!cidade) return null;
@@ -460,11 +486,15 @@ async function start() {
       if (teclas.has('a') || teclas.has('arrowleft')) dx -= 1;
       if (teclas.has('d') || teclas.has('arrowright')) dx += 1;
       if (dx || dy) {
+        rota = [];
         const d = Math.hypot(dx, dy);
         const q = h.screenPos;
         const t = toTile(q.x + (dx / d) * 40, q.y + (dy / d) * 40);
-        const alvo = limitar(map, t.i, t.j, 0.6);
+        const alvo = cenario ? t : limitar(map, t.i, t.j, 0.6);
         h.walkTo(alvo.i, alvo.j, 3.2);
+      } else if (rota.length && !h.moving) {
+        const prox = rota.shift()!;
+        h.walkTo(prox.i, prox.j, 3.2);
       }
       const perto = npcPerto();
       if (falarCom && !h.moving && perto === falarCom) {
@@ -474,7 +504,30 @@ async function start() {
         hud.abrirNpc(n.def, n.look);
       }
       cidade.update(dt, perto);
+      const antes = h.screenPos;
       h.update(dt);
+      if (cenario && !cenario.livreTile(h.i, h.j)) {
+        // Bateu: escorrega ao longo da parede (só o x ou só o y), ou para
+        const agora = h.screenPos;
+        const tentativas = [
+          { x: agora.x, y: antes.y },
+          { x: antes.x, y: agora.y },
+        ];
+        const ok = tentativas.find((q) => cenario!.livre(q.x, q.y)) ?? antes;
+        const t = toTile(ok.x, ok.y);
+        h.i = t.i;
+        h.j = t.j;
+        if (ok === antes && !(dx || dy)) {
+          rota = [];
+          h.walkTo(h.i, h.j);
+        }
+      }
+      const saida = cenario?.saidaEm(h.i, h.j);
+      if (saida && !saindo) {
+        saindo = true;
+        hud.log(`Saindo pelo portão rumo a ${mapaPorId(saida).nome}…`, 'info');
+        viajarPara(saida);
+      }
       fx.update(dt);
       emotes.update(dt);
       battle.mostrarBarras = p.opcoes.mostrarBarras;

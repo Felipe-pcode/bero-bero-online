@@ -10,6 +10,7 @@ import { Rng } from '../core/rng';
 import { Hero } from './hero';
 import type { MapDef, NpcDef } from './ground';
 import { pontoDaArea } from './area';
+import type { Cenario } from './cenario';
 import { toScreen } from './iso';
 
 /** O que o resto do jogo precisa saber do corpo do NPC (o Hero também serve). */
@@ -95,6 +96,8 @@ export class Cidade {
     private telaLayer: Container,
     private world: Container,
     arteReal = false,
+    /** Cidade de verdade: NPCs em frações da pintura e viram obstáculos. */
+    private cenario: Cenario | null = null,
   ) {
     this.montar(map, chao, shadows, entities, telaLayer, arteReal);
     this.balao.anchor.set(0.5, 1);
@@ -145,7 +148,8 @@ export class Cidade {
 
     // Casinhas e NPCs
     for (const def of map.npcs ?? []) {
-      const p = pontoDaArea(map, def.pos[0], def.pos[1]);
+      const p = this.cenario ? this.cenario.tileDe(def.pos[0], def.pos[1]) : pontoDaArea(map, def.pos[0], def.pos[1]);
+      this.cenario?.bloquear(p.i, p.j);
       const sp = toScreen(p.i, p.j);
       if (def.casa && !arteReal) entities.addChild(this.casa(sp.x, sp.y - 30, def.casa.icone, parseInt(def.casa.cor.slice(1), 16)));
       const look: Look = { sex: def.look.sex, hairStyle: def.look.hairStyle, hairColor: def.look.hairColor, eyeColor: '#6a4a9a', skin: '#ffd9bf', outfit: '#7fa8dc' };

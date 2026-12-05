@@ -249,12 +249,22 @@ export interface CabecaMedida {
   largura: number;
 }
 
+export interface PoseTex {
+  tex: Texture;
+  pega: { x: number; y: number };
+  cabeca: CabecaMedida;
+}
+
 export interface TexturasHeroi {
   parado: Texture;
   andar: Texture[];
   /** Caminhada de costas (vazia se não houver arte). */
   costas: Texture[];
   cabecaCostas: CabecaMedida[];
+  costasParado?: Texture;
+  /** Poses de ataque (punho vazio) e a pega da arma em cada uma (unidades do mundo, a partir dos pés). */
+  poseGolpe?: PoseTex[];
+  poseArco?: PoseTex[];
   sentado: Texture;
   /** Cabeça na figura parada, em unidades do mundo a partir dos pés. */
   cabeca: CabecaMedida;
@@ -289,6 +299,9 @@ export function heroFrames(look: Look): TexturasHeroi {
     andar: q.andar.map(texturaHD),
     costas: q.costas.map(texturaHD),
     cabecaCostas: q.costas.map(cabecaEmMundo),
+    costasParado: q.costasParado ? texturaHD(q.costasParado) : undefined,
+    poseGolpe: q.golpe?.map((p) => ({ tex: texturaHD(p.img), pega: { x: p.pega.x * HERO_PIXEL, y: p.pega.y * HERO_PIXEL }, cabeca: cabecaEmMundo(p.img) })),
+    poseArco: q.arco?.map((p) => ({ tex: texturaHD(p.img), pega: { x: p.pega.x * HERO_PIXEL, y: p.pega.y * HERO_PIXEL }, cabeca: cabecaEmMundo(p.img) })),
     sentado: texturaHD(q.sentado),
     cabeca: cabecaEmMundo(q.parado),
     cabecaAndar: q.andar.map(cabecaEmMundo),

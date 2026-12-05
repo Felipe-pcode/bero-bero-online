@@ -67,7 +67,27 @@ interface Entrada {
   andar: HTMLCanvasElement[];
   /** Caminhada de costas (subindo na tela): <nome>_costas_andar.png, 4 poses lado a lado */
   costas: HTMLCanvasElement[];
+  /** Parado de costas (<nome>_costas.png). */
+  costasParado?: HTMLCanvasElement;
+  /** Poses de golpe com o punho vazio (o jogo põe a arma na pega). */
+  golpe?: PoseComPega[];
+  arco?: PoseComPega[];
 }
+
+/** Pose com o punho vazio e onde fica a pega da arma (pixels do jogo, a partir dos pés). */
+export interface PoseComPega {
+  img: HTMLCanvasElement;
+  pega: { x: number; y: number };
+}
+
+/**
+ * Pega da arma em cada pose, medida na imagem original (tela 1184 × 1328).
+ * golpe: preparo, golpe, fim (duas mãos). arco: puxada, soltura (mão da frente).
+ */
+const PEGAS: Record<string, { golpe: [number, number][]; arco: [number, number][] }> = {
+  F_0: { golpe: [[392, 410], [917, 551], [880, 870]], arco: [[902, 566], [902, 566]] },
+  M_0: { golpe: [[405, 345], [880, 632], [780, 862]], arco: [[896, 540], [820, 540]] },
+};
 const pack = new Map<string, Entrada>();
 
 export function carregarImagem(url: string): Promise<HTMLImageElement | null> {
@@ -151,6 +171,14 @@ export async function carregarPacoteHeroi(): Promise<void> {
           }
           if (caindo && caido && levantando)
             e.queda = { caindo: noPalco(caindo, mapa), caido: noPalco(caido, mapa), levantando: noPalco(levantando, mapa) };
+          // Parado de costas e poses de ataque com o punho vazio (opcionais)
+          const nomesPose = ['costas', 'golpe1', 'golpe2', 'golpe3', 'arco1', 'arco2'];
+          const [costasP, g1, g2, g3, a1, a2] = await Promise.all(nomesPose.map((p) => carregarImagem(`${PASTA}${nome}_${p}.png`)));
+          if (costasP) e.costasParado = noPalco(costasP, mapa);
+          const pg = PEGAS[nome];
+          const pega = (p: [number, number]) => ({ x: (p[0] - mapa.cx) * mapa.s, y: (p[1] - mapa.chao) * mapa.s });
+          if (g1 && g2 && g3 && pg) e.golpe = [g1, g2, g3].map((img, k) => ({ img: noPalco(img, mapa), pega: pega(pg.golpe[k]) }));
+          if (a1 && a2 && pg) e.arco = [a1, a2].map((img, k) => ({ img: noPalco(img, mapa), pega: pega(pg.arco[k]) }));
           pack.set(nome, e);
         })(),
       );
@@ -517,6 +545,9 @@ export interface QuadrosHeroi {
   andar: HTMLCanvasElement[];
   /** Caminhada de costas (vazia se não houver arte). */
   costas: HTMLCanvasElement[];
+  costasParado?: HTMLCanvasElement;
+  golpe?: PoseComPega[];
+  arco?: PoseComPega[];
   sentado: HTMLCanvasElement;
   /** Corpo sem o braço da frente + o braço (só quem tem a arte). */
   corpo?: HTMLCanvasElement;
@@ -535,6 +566,9 @@ export function quadrosDaImagem(look: Look): QuadrosHeroi | null {
     parado: pe,
     andar: e.andar.map(cor),
     costas: e.costas.map(cor),
+    costasParado: e.costasParado ? cor(e.costasParado) : undefined,
+    golpe: e.golpe?.map((p) => ({ img: cor(p.img), pega: p.pega })),
+    arco: e.arco?.map((p) => ({ img: cor(p.img), pega: p.pega })),
     sentado,
     corpo: e.corpo ? cor(e.corpo) : undefined,
     braco: e.braco ? { ...e.braco, img: cor(e.braco.img) } : undefined,
