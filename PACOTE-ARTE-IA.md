@@ -194,3 +194,23 @@ Abra uma conversa nova, envie tudo junto e escreva **comece**. São 67 imagens e
 **Diferença do piloto:** agora o braço é recortado **no lugar**, sem mover e sem endireitar. Assim o jogo acha sozinho o ombro e o punho de cada personagem, e o braço parado fica igual ao desenho original. A `F_0` continua como está.
 
 **Situação:** Parte 7 **completa e instalada** (67 imagens), testada no jogo.
+
+## Parte 8: interface, emotes, mapas refeitos, a cidade e o piloto do personagem
+
+Use o pacote **`ARTE-PARTE-8.zip`**. Ele tem o **`BRIEFING-PARTE-8.txt`**, as **fotos de cada painel do jogo** (`fotos-ui/`), os 5 mapas atuais, a trilha do mapa do mundo, a moldura e o botão aprovados, a F_0 e o M_0 com as peças, alguns ícones e o Berossauro.
+
+Abra uma conversa nova, envie tudo junto e escreva **comece**. Primeiro ela escreve a **revisão da interface** (o que melhorar em cada painel) e depois faz 70 imagens em 5 lotes:
+
+| Lote | O que tem | Imagens |
+|---|---|---|
+| A | moldura do painel de mapa, mini ícones (XP, ping, relógio), coroas prata e ouro, cadeado, chave ON/OFF e 7 propostas de tela | 1–17 |
+| B | 16 emotes novos com a cara do jogo | 18–33 |
+| C | a cidade Vila do Amanhecer, os 5 mapas da Região 1 refeitos (bem diferentes entre si, maiores para não embaçar) e a trilha nova | 34–40 |
+| D | 8 NPCs da cidade e 4 retratos para a caixa de diálogo | 41–52 |
+| E | piloto do personagem (F_0 e M_0): de costas andando, golpe de duas mãos em 3 poses e arco em 2 poses, com o punho vazio | 53–70 |
+
+**Testes no meio:** a imagem 53 (F_0 de costas andando) e a 61 (prévia do golpe) param para você testar no jogo antes de seguir.
+
+**Por que "punho vazio":** desenhar cada personagem com cada arma, cada chapéu, cada direção e cada ação daria uns 20 mil desenhos. Com a pose de punho vazio, o jogo coloca a arma e o chapéu certos em cada pose: um conjunto de poses serve para as 57 armas e os 9 chapéus.
+
+**Situação:** pedida (aguardando a arte).

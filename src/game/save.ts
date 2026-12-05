@@ -13,7 +13,8 @@ export interface Save {
   versao: 1;
   personagem: Personagem;
   mapa: string;
-  opcoes: { efeitos: FxToggles };
+  /** desfoqueRevisto: o desfoque nas bordas passou a vir desligado (saves antigos são ajustados uma vez). */
+  opcoes: { efeitos: FxToggles; desfoqueRevisto?: boolean };
   ultimoAcesso: number; // data/hora em milissegundos
 }
 

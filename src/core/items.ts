@@ -9,7 +9,7 @@
  *   acender uma Vela da Verdade.
  */
 import itemsData from '../data/items.json' with { type: 'json' };
-import { B } from './formulas.ts';
+import { B, pontosDePoder } from './formulas.ts';
 import type { Rng } from './rng.ts';
 import { ENCAIXES, RARIDADES, type Encaixe, type ItemDef, type ItemInst, type Personagem, type Raridade } from './types.ts';
 
@@ -56,7 +56,9 @@ export function garantirCampos(p: Personagem): void {
   p.estoque ??= { pocao_pequena: 10, vela_da_verdade: 1 }; // kit inicial para saves antigos
   p.pity ??= 0;
   p.proximoUid ??= 1;
-  p.opcoes ??= { vendaAuto: null, pocaoAuto: 0.35 };
+  p.opcoes ??= { vendaAuto: null, pocaoAuto: 0.35, autoEquipar: false, mostrarBarras: true };
+  p.opcoes.autoEquipar ??= false;
+  p.opcoes.mostrarBarras ??= true;
   // O preset de atributos saiu do jogo; o automático começa desligado.
   const velho = p as Personagem & { preset?: unknown };
   if (velho.preset !== undefined || p.autoAtributos === undefined) {
@@ -168,6 +170,31 @@ export function equipar(p: Personagem, uid: number): string | null {
   return null;
 }
 
+/**
+ * Auto-equipar: troca o que estiver vestido pelos itens da mochila que deixam o
+ * personagem com MAIS Poder. Testa cada item numa cópia e fica com a melhor troca,
+ * repetindo até não melhorar mais. Devolve os itens que foram vestidos.
+ */
+export function autoEquipar(p: Personagem): ItemInst[] {
+  const vestidos: ItemInst[] = [];
+  for (let volta = 0; volta < 12; volta++) {
+    const base = pontosDePoder(p);
+    let melhor: { uid: number; ganho: number } | null = null;
+    for (const it of p.mochila) {
+      if (motivoNaoEquipa(p, it)) continue;
+      const teste = structuredClone(p);
+      if (equipar(teste, it.uid)) continue;
+      const ganho = pontosDePoder(teste) - base;
+      if (ganho > 0 && (!melhor || ganho > melhor.ganho)) melhor = { uid: it.uid, ganho };
+    }
+    if (!melhor) break;
+    const it = p.mochila.find((i) => i.uid === melhor!.uid)!;
+    if (equipar(p, melhor.uid)) break;
+    vestidos.push(it);
+  }
+  return vestidos;
+}
+
 export function desequipar(p: Personagem, slot: Encaixe): string | null {
   const it = p.equipado[slot];
   if (!it) return null;
@@ -191,7 +218,7 @@ export function identificar(p: Personagem, uid: number): string | null {
 
 export function vender(p: Personagem, uid: number): number {
   const idx = p.mochila.findIndex((i) => i.uid === uid);
-  if (idx < 0) return 0;
+  if (idx < 0 || p.mochila[idx].travado) return 0;
   const z = precoVenda(p.mochila[idx]);
   p.mochila.splice(idx, 1);
   p.zeny += z;
@@ -203,7 +230,7 @@ export function venderAte(p: Personagem, ate: Raridade): { qtd: number; zeny: nu
   let qtd = 0;
   let zeny = 0;
   p.mochila = p.mochila.filter((it) => {
-    if (rank(ITENS[it.id].raridade) > rank(ate)) return true;
+    if (it.travado || rank(ITENS[it.id].raridade) > rank(ate)) return true;
     zeny += precoVenda(it);
     qtd++;
     return false;

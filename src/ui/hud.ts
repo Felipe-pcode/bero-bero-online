@@ -15,6 +15,7 @@ import {
   comprar,
   desequipar,
   equipar,
+  autoEquipar,
   identificar,
   itensDaLoja,
   juntarFragmentos,
@@ -137,6 +138,43 @@ const duracao = (seg: number) => {
 const fmt = (n: number) => Math.floor(n).toLocaleString('pt-BR');
 const pct = (n: number) => `${(n * 100).toFixed(n < 0.1 ? 1 : 0)}%`;
 
+/** Coroa: PRATA = Mini Boss, OURO = Boss (no futuro). */
+export function coroa(tipo: 'prata' | 'ouro', titulo = tipo === 'prata' ? 'Mini Boss' : 'Boss'): string {
+  const [a, b, c] = tipo === 'prata' ? ['#ffffff', '#c9d2e0', '#7d879a'] : ['#fff6b0', '#ffd84a', '#b07a12'];
+  const g = `cg-${tipo}`;
+  return `<svg class="coroa-svg ${tipo}" viewBox="0 0 24 18" role="img" aria-label="${titulo}"><title>${titulo}</title><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><path d="M2 6 L7 10 L12 2 L17 10 L22 6 L20 15 H4 Z" fill="url(#${g})" stroke="#3b2f5c" stroke-width="1.3" stroke-linejoin="round"/><rect x="4" y="14" width="16" height="3" rx="1" fill="url(#${g})" stroke="#3b2f5c" stroke-width="1.2"/><circle cx="12" cy="10" r="1.6" fill="${tipo === 'prata' ? '#8fd0ff' : '#ff6f8f'}"/></svg>`;
+}
+
+/** "15 a 25" → [15, 25] */
+function faixaNivel(txt: string): [number, number] {
+  const n = txt.match(/\d+/g)?.map(Number) ?? [1, 1];
+  return [n[0], n[1] ?? n[0]];
+}
+
+/** Fácil / Recomendado / Difícil para o nível do jogador. */
+export function dificuldade(nivel: number, txt: string): { cls: string; nome: string } {
+  const [min, max] = faixaNivel(txt);
+  if (nivel < min - 1) return { cls: 'dificil', nome: 'Difícil' };
+  if (nivel > max + 2) return { cls: 'facil', nome: 'Fácil' };
+  return { cls: 'ok', nome: 'Recomendado' };
+}
+
+const HORA_SERVIDOR = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+/** Chavezinha liga/desliga (clicar muda). */
+function chave(on: boolean, cls = ''): string {
+  return `<button class="chave ${cls}${on ? ' on' : ''}" role="switch" aria-checked="${on}"><i></i><b>${on ? 'ON' : 'OFF'}</b></button>`;
+}
+function ligarChave(b: HTMLButtonElement, cb: (on: boolean) => void): void {
+  b.addEventListener('click', () => {
+    const on = !b.classList.contains('on');
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-checked', String(on));
+    b.querySelector('b')!.textContent = on ? 'ON' : 'OFF';
+    cb(on);
+  });
+}
+
 export class Hud {
   private root: HTMLElement;
   private open: Panel = null;
@@ -159,6 +197,7 @@ export class Hud {
         <div class="row2"><span class="zeny"></span><span class="poder"></span></div>
         <div class="row2"><span class="mapa"></span></div>
       </div>
+      <div class="panel minimapa"></div>
       <div class="panel alvo hidden">
         <div class="alvo-nome"></div>
         <div class="bar mhp"><i></i></div>
@@ -206,7 +245,9 @@ export class Hud {
       sit: q('.sit'),
       sheet: q('.sheet'),
       mundo: q('.mundo'),
+      mini: q('.minimapa'),
     };
+    this.montarMiniMapa();
     this.el.mapa.textContent = `${ctx.mapaNome} · Nv. ${ctx.nivelRecomendado}`;
 
     this.root.querySelectorAll<HTMLButtonElement>('.dock button[data-p]').forEach((b) =>
@@ -218,6 +259,116 @@ export class Hud {
     // Clicar fora do cartão do mapa do mundo fecha
     this.el.mundo.addEventListener('click', (e) => e.target === this.el.mundo && this.toggle('mapa'));
     this.update();
+  }
+
+  // ------------------------------------------------------------ Mini mapa (canto de cima, à direita)
+
+  private xpAnalise = { xp: 0, tempo: 0, abertos: false };
+  private ping: number | null = null;
+
+  /** XP ganho no mapa atual (para o analisador). */
+  registrarXp(xp: number): void {
+    this.xpAnalise.xp += xp;
+  }
+
+  /** Tempo de jogo passando (para o XP por hora). */
+  tickXp(dt: number): void {
+    this.xpAnalise.tempo += dt;
+  }
+
+  private montarMiniMapa(): void {
+    const ctx = this.ctx;
+    const lista = ctx.mapas;
+    const k = Math.max(0, lista.findIndex((m) => m.id === ctx.mapaAtual));
+    const m = lista[k];
+    const reg = regiaoDoMapa(m.id);
+    const nReg = reg.mapas.findIndex((x) => x.id === m.id) + 1;
+    const ant = lista[k - 1];
+    const prox = lista[k + 1];
+    const img = m.pintado?.imagem ?? m.pintado?.reserva;
+    this.el.mini.innerHTML = `
+      <div class="mm-topo">
+        <button class="mm-seta" data-ir="${ant?.id ?? ''}" ${ant ? '' : 'disabled'} data-dica="${ant ? `Voltar: ${ant.nome}` : 'Primeiro mapa'}" aria-label="Mapa anterior">◀</button>
+        <button class="mm-centro" data-dica="Abrir o mapa do mundo" aria-label="Abrir o mapa do mundo">
+          <span class="mm-thumb" ${img ? `style="background-image:url('${img}')"` : ''}>${m.miniBoss ? `<i class="mm-coroa">${coroa('prata')}</i>` : ''}</span>
+          <span class="mm-txt"><b>${m.nome}</b><small>Região ${reg.numero} · Mapa ${nReg}/${MAPAS_POR_REGIAO}</small><small>Nv. ${m.nivelRecomendado}</small><em class="dif"></em></span>
+        </button>
+        <button class="mm-seta" data-ir="${prox?.id ?? ''}" ${prox ? '' : 'disabled'} data-dica="${prox ? `Ir para: ${prox.nome}` : 'Em breve'}" aria-label="Próximo mapa">▶</button>
+      </div>
+      <div class="mm-icones">
+        <button class="mm-ic mm-xp" data-dica="Analisador de XP (toque para ver)" aria-label="Analisador de XP"><span>📈</span><b class="xph">0/h</b></button>
+        <span class="mm-ic" data-dica="Ping (tempo de resposta do servidor)"><span>📶</span><b class="ping">… ms</b></span>
+        <span class="mm-ic" data-dica="Hora do servidor (Brasília): os eventos seguem este relógio"><span>🕒</span><b class="hora"></b></span>
+      </div>
+      <div class="mm-xp-card hidden">
+        <div><span>XP neste mapa</span><b class="xp-total">0</b></div>
+        <div><span>Tempo</span><b class="xp-tempo">0:00</b></div>
+        <div><span>XP por hora</span><b class="xp-hora">—</b></div>
+        <div><span>Próximo nível em</span><b class="xp-up">—</b></div>
+        <button class="wide xp-reset">↺ Resetar</button>
+        <p class="help">Zera sozinho quando você troca de mapa.</p>
+      </div>`;
+    const mini = this.el.mini;
+    mini.querySelectorAll<HTMLButtonElement>('.mm-seta').forEach((b) =>
+      b.addEventListener('click', () => {
+        if (b.dataset.ir) ctx.onViajar(b.dataset.ir);
+      }),
+    );
+    mini.querySelector('.mm-centro')!.addEventListener('click', () => this.toggle('mapa'));
+    mini.querySelector('.mm-xp')!.addEventListener('click', () => {
+      this.xpAnalise.abertos = !this.xpAnalise.abertos;
+      mini.querySelector('.mm-xp-card')!.classList.toggle('hidden', !this.xpAnalise.abertos);
+      mini.querySelector('.mm-xp')!.classList.toggle('on', this.xpAnalise.abertos);
+    });
+    mini.querySelector('.xp-reset')!.addEventListener('click', () => {
+      this.xpAnalise.xp = 0;
+      this.xpAnalise.tempo = 0;
+      this.atualizarMiniMapa();
+    });
+    // Ping: mede quanto o servidor do jogo demora para responder
+    const medir = async () => {
+      const t0 = performance.now();
+      try {
+        await fetch(`${location.pathname}?ping=${Date.now()}`, { method: 'HEAD', cache: 'no-store' });
+        this.ping = Math.round(performance.now() - t0);
+      } catch {
+        this.ping = null;
+      }
+    };
+    void medir();
+    setInterval(() => void medir(), 10000);
+  }
+
+  private atualizarMiniMapa(): void {
+    const mini = this.el.mini;
+    const p = this.ctx.personagem;
+    const m = this.ctx.mapas.find((x) => x.id === this.ctx.mapaAtual) ?? this.ctx.mapas[0];
+    const d = dificuldade(p.nivel, m.nivelRecomendado);
+    const dif = mini.querySelector<HTMLElement>('.dif')!;
+    if (dif.textContent !== d.nome) {
+      dif.textContent = d.nome;
+      dif.className = `dif ${d.cls}`;
+    }
+    const { xp, tempo } = this.xpAnalise;
+    const porHora = tempo > 5 ? (xp / tempo) * 3600 : 0;
+    const curto = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', ',')}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1).replace('.', ',')}k` : String(Math.round(n)));
+    const relogio = (s: number) => {
+      const h = Math.floor(s / 3600);
+      const mm = Math.floor((s % 3600) / 60);
+      const ss = Math.floor(s % 60);
+      return h ? `${h}h${String(mm).padStart(2, '0')}` : `${mm}:${String(ss).padStart(2, '0')}`;
+    };
+    mini.querySelector('.xph')!.textContent = porHora ? `${curto(porHora)}/h` : '—/h';
+    mini.querySelector('.ping')!.textContent = this.ping === null ? '— ms' : `${this.ping} ms`;
+    mini.querySelector('.ping')!.className = `ping ${this.ping === null ? '' : this.ping < 120 ? 'bom' : this.ping < 300 ? 'medio' : 'ruim'}`;
+    mini.querySelector('.hora')!.textContent = HORA_SERVIDOR.format(new Date());
+    if (this.xpAnalise.abertos) {
+      mini.querySelector('.xp-total')!.textContent = fmt(xp);
+      mini.querySelector('.xp-tempo')!.textContent = relogio(tempo);
+      mini.querySelector('.xp-hora')!.textContent = porHora ? fmt(Math.round(porHora)) : '—';
+      const falta = p.nivel >= B.nivelMaximo ? 0 : xpParaProximo(p.nivel) - p.xp;
+      mini.querySelector('.xp-up')!.textContent = porHora && falta > 0 ? relogio((falta / porHora) * 3600) : '—';
+    }
   }
 
   // ------------------------------------------------------------ Chat
@@ -328,10 +479,16 @@ export class Hud {
     this.el.bag.textContent = nova ? String(nova) : '';
     this.el.bag.classList.toggle('hidden', !nova);
 
+    this.atualizarMiniMapa();
+
     // Alvo
     if (f.monstro) {
       this.el.alvo.classList.remove('hidden');
-      this.el.alvoNome.textContent = `${f.monstro.def.chefe ? '👑 Mini Boss · ' : ''}${f.monstro.def.nome} · Nv. ${f.monstro.def.nivel}`;
+      const nomeAlvo = `${f.monstro.def.chefe ? `${coroa('prata')} Mini Boss · ` : ''}${f.monstro.def.nome} · Nv. ${f.monstro.def.nivel}`;
+      if (this.el.alvoNome.dataset.t !== nomeAlvo) {
+        this.el.alvoNome.dataset.t = nomeAlvo;
+        this.el.alvoNome.innerHTML = nomeAlvo;
+      }
       this.el.alvo.classList.toggle('chefe', !!f.monstro.def.chefe);
       this.setBar(this.el.mhp, f.monstro.hp / f.monstro.status.hpMax);
     } else this.el.alvo.classList.add('hidden');
@@ -403,11 +560,11 @@ export class Hud {
           </div>`,
         ).join('')}
       </div>
+      <div class="linha-chave" title="Ligado: ao subir de nível os pontos vão sozinhos (FOR 2 · VIT 1 · AGI 1 · DES 1; com cajado, INT no lugar de FOR). Desligado: você coloca no +.">
+        <span>Alocar automático</span>${chave(p.autoAtributos, 'auto')}
+      </div>
       <h3>Status</h3>
       <div class="derived"></div>
-      <h3>Alocar automático</h3>
-      <label class="check"><input type="checkbox" class="auto" ${p.autoAtributos ? 'checked' : ''}/> Alocar Automático os Atributos</label>
-      <p class="help">Ligado: ao subir de nível os pontos vão sozinhos (FOR 2 · VIT 1 · AGI 1 · DES 1; com cajado, INT no lugar de FOR). Desligado: você coloca no +.</p>
     `;
     this.bindClose();
     const sheet = this.el.sheet;
@@ -417,8 +574,8 @@ export class Hud {
         this.refreshAttrNumbers();
       });
     });
-    sheet.querySelector<HTMLInputElement>('.auto')!.addEventListener('change', (e) => {
-      p.autoAtributos = (e.target as HTMLInputElement).checked;
+    ligarChave(sheet.querySelector<HTMLButtonElement>('.chave.auto')!, (on) => {
+      p.autoAtributos = on;
       if (p.autoAtributos) {
         const n = alocarAutomatico(p);
         if (n > 0) this.log(`Alocar automático: ${n} ponto(s) distribuídos.`, 'info');
@@ -482,6 +639,8 @@ export class Hud {
       ${(Object.keys(FX_LABELS) as (keyof FxToggles)[])
         .map((k) => `<label class="check"><input type="checkbox" data-fx="${k}" ${atmo.toggles[k] ? 'checked' : ''}/> ${FX_LABELS[k]}</label>`)
         .join('')}
+      <h3>Tela</h3>
+      <div class="linha-chave"><span>Mostrar a vida embaixo do personagem</span>${chave(this.ctx.personagem.opcoes.mostrarBarras, 'barras')}</div>
       <h3>Velocidade do jogo (só para testes)</h3>
       <div class="seg speed">${[1, 5, 20, 100].map((x) => `<button data-x="${x}" class="${x === this.speed ? 'on' : ''}">${x}×</button>`).join('')}</div>
       <p class="help">Acelera o farm para testar a evolução. Não vai existir no jogo final.</p>
@@ -507,6 +666,10 @@ export class Hud {
         sheet.querySelectorAll('.speed button').forEach((x) => x.classList.toggle('on', x === b));
       }),
     );
+    ligarChave(sheet.querySelector<HTMLButtonElement>('.chave.barras')!, (on) => {
+      this.ctx.personagem.opcoes.mostrarBarras = on;
+      this.ctx.onChange();
+    });
     sheet.querySelector('.aparencia')!.addEventListener('click', () => this.ctx.onAparencia());
     sheet.querySelector('.reset')!.addEventListener('click', () => {
       if (confirm('Apagar o personagem atual? Isso não pode ser desfeito.')) this.ctx.onReset();
@@ -573,7 +736,7 @@ export class Hud {
     if (!it) return `<div class="slot vazio ${extra}"></div>`;
     const d = ITENS[it.id];
     return `<button class="slot r-${d.raridade} ${it.identificado ? '' : 'nid'} ${this.selecionado === it.uid ? 'sel' : ''} ${extra}" data-uid="${it.uid}" title="${nomeItem(it)}">
-      <span>${it.identificado ? icone(it.id) : '❓'}</span>${it.refino ? `<i>+${it.refino}</i>` : ''}</button>`;
+      <span>${it.identificado ? icone(it.id) : '❓'}</span>${it.refino ? `<i>+${it.refino}</i>` : ''}<em class="cad${it.travado ? ' on' : ''}" data-lock="${it.uid}" title="${it.travado ? 'Travado: não pode ser vendido. Toque para destravar.' : 'Toque para travar (não vende por engano)'}">${it.travado ? '🔒' : '🔓'}</em></button>`;
   }
 
   private linhasBonus(b: Bonus | undefined, comparar?: Bonus): string {
@@ -603,7 +766,7 @@ export class Hud {
         <p class="help">Um item ${NOME_RARIDADE[d.raridade].toLowerCase()} coberto de névoa. Acenda uma <b>Vela da Verdade</b> para descobrir o que é. (Você tem ${velas}.)</p>
         <div class="acoes">
           <button class="acao identificar" ${velas ? '' : 'disabled'}>🕯️ Identificar</button>
-          <button class="acao vender">Vender (${precoVenda(it)} z)</button>
+          ${this.botaoVender(it)}
         </div></div>`;
     }
     const slot: Encaixe | undefined = d.encaixe === 'acessorio' ? 'acessorio1' : (d.encaixe as Encaixe);
@@ -618,8 +781,24 @@ export class Hud {
       ${atual ? `<p class="help">Comparando com o que está vestido: ${nomeItem(atual)}.</p>` : ''}
       ${motivo ? `<p class="aviso">${motivo}</p>` : ''}
       <div class="acoes">
-        ${vestido ? `<button class="acao tirar">Tirar</button>` : `<button class="acao equipar" ${motivo ? 'disabled' : ''}>Equipar</button><button class="acao vender">Vender (${precoVenda(it)} z)</button>`}
+        ${vestido ? `<button class="acao tirar">Tirar</button>` : `<button class="acao equipar" ${motivo ? 'disabled' : ''}>Equipar</button>${this.botaoVender(it)}`}
+        <button class="acao travar">${it.travado ? '🔓 Destravar' : '🔒 Travar'}</button>
       </div></div>`;
+  }
+
+  /** Veste o que dá mais Poder (usado pela chave e quando cai item / sobe de nível). */
+  autoEquiparAgora(): void {
+    const p = this.ctx.personagem;
+    const antes = pontosDePoder(p);
+    const vestiu = autoEquipar(p);
+    if (!vestiu.length) return;
+    this.log(`⚡ Auto-equipar vestiu ${vestiu.map((i) => nomeItem(i)).join(', ')} (Poder ${fmt(antes)} → ${fmt(pontosDePoder(p))}).`, 'info');
+    this.ctx.onChange();
+    if (this.open === 'mochila') this.renderMochila();
+  }
+
+  private botaoVender(it: ItemInst): string {
+    return it.travado ? `<button class="acao vender" disabled>🔒 Travado</button>` : `<button class="acao vender">Vender (${precoVenda(it)} z)</button>`;
   }
 
   private renderMochila(): void {
@@ -651,13 +830,16 @@ export class Hud {
       }</div>
       ${frag ? `<button class="wide juntar" ${frag >= B.loot.fragmentosParaMitico ? '' : 'disabled'}>✨ Juntar ${B.loot.fragmentosParaMitico} fragmentos num item mítico (${frag}/${B.loot.fragmentosParaMitico})</button>` : ''}
       <h3>Automático</h3>
+      <div class="linha-chave" title="Ligado: sempre veste os itens que dão MAIS Poder (quando cai item novo ou você sobe de nível). Desligado: você escolhe o que vestir.">
+        <span>Auto-equipar (mais ⚡ Poder)</span>${chave(p.opcoes.autoEquipar, 'auto-eq')}
+      </div>
       <label class="linha">Vender sozinho o que cair:
         <select class="venda-auto">
           <option value="">Nada (guarda tudo)</option>
           <option value="comum">Comuns</option>
           <option value="incomum">Comuns e incomuns</option>
         </select></label>
-      <p class="help">Se a mochila encher, o que cair é vendido sozinho de qualquer jeito.</p>
+      <p class="help">Se a mochila encher, o que cair é vendido sozinho de qualquer jeito. Itens com 🔒 nunca são vendidos.</p>
       <label class="linha">Usar poção quando a vida ficar abaixo de:
         <select class="pocao-auto">
           ${[0, 0.25, 0.35, 0.5, 0.7].map((v) => `<option value="${v}">${v ? `${v * 100}%` : 'Nunca'}</option>`).join('')}
@@ -678,7 +860,25 @@ export class Hud {
         this.renderMochila();
       }),
     );
+    sheet.querySelectorAll<HTMLElement>('.cad[data-lock]').forEach((c) =>
+      c.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const uid = Number(c.dataset.lock);
+        const alvo = [...p.mochila, ...Object.values(p.equipado)].find((i) => i?.uid === uid);
+        if (alvo) alvo.travado = !alvo.travado;
+        salvar();
+      }),
+    );
+    ligarChave(sheet.querySelector<HTMLButtonElement>('.chave.auto-eq')!, (on) => {
+      p.opcoes.autoEquipar = on;
+      if (on) this.autoEquiparAgora();
+      salvar();
+    });
     const it = naMochila ?? vestido;
+    sheet.querySelector('.travar')?.addEventListener('click', () => {
+      it!.travado = !it!.travado;
+      salvar();
+    });
     sheet.querySelector('.identificar')?.addEventListener('click', () => {
       const err = identificar(p, it!.uid);
       salvar(err ?? `🕯️ A vela revelou: ${nomeItem(it!)}!`, err ? 'bad' : `r-${ITENS[it!.id].raridade}`);
@@ -727,7 +927,7 @@ export class Hud {
     sheet.querySelectorAll<HTMLButtonElement>('.vender-tudo button').forEach((b) =>
       b.addEventListener('click', () => {
         const ate = b.dataset.r as Raridade;
-        const qtd = p.mochila.filter((i) => rank(ITENS[i.id].raridade) <= rank(ate)).length;
+        const qtd = p.mochila.filter((i) => !i.travado && rank(ITENS[i.id].raridade) <= rank(ate)).length;
         if (!qtd) return salvar('Nada para vender.');
         if (!confirm(`Vender ${qtd} item(ns) da mochila?`)) return;
         const r = venderAte(p, ate);
@@ -807,11 +1007,11 @@ export class Hud {
     };
     const no = (id: string, k: number) => {
       const { x, y } = pos[k];
-      const chefe = k === MAPAS_POR_REGIAO - 1 ? '<i class="coroa" title="Mini Boss">👑</i>' : '';
+      const chefe = k === MAPAS_POR_REGIAO - 1 ? `<i class="coroa">${coroa('prata')}</i>` : '';
       if (id === 'breve') return `<div class="no breve" style="left:${x}%;top:${y}%"><span>?</span><b>Em breve</b>${chefe}</div>`;
       const mm = mapas.find((q) => q.id === id)!;
       return `<button class="no ${id === this.ctx.mapaAtual ? 'aqui' : ''} ${id === this.mapaVisto ? 'sel' : ''}" data-id="${id}" style="left:${x}%;top:${y}%">
-          <span ${fundo(mm)}></span><b>${mm.nome}</b><small>Nv. ${mm.nivelRecomendado}</small>
+          <span ${fundo(mm)}></span><b>${mm.nome}</b><small>Nv. ${mm.nivelRecomendado}</small><em class="dif ${dificuldade(p.nivel, mm.nivelRecomendado).cls}">${dificuldade(p.nivel, mm.nivelRecomendado).nome}</em>
           ${id === this.ctx.mapaAtual ? '<i class="voce">Você</i>' : ''}${chefe}
         </button>`;
     };
@@ -842,7 +1042,7 @@ export class Hud {
     };
     const chefe = m.miniBoss && MONSTROS[m.miniBoss.id];
     const blocoChefe = chefe
-      ? `<h4>👑 Mini Boss</h4>
+      ? `<h4>${coroa('prata')} Mini Boss</h4>
          ${linhaMob(chefe.id, `aparece de vez em quando (cerca de 1 a cada ${Math.round(1 / m.miniBoss!.chance)} monstros)`, 'mini-boss')}
          <p class="help">${chefe.fala ? `Na luta ele grita <b>"${chefe.fala}"</b>. ` : ''}É bem mais forte que os outros: vá bem equipado e com poções. Se você cair, ele vai embora e volta outra hora.</p>`
       : '';

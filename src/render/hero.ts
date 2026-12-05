@@ -79,13 +79,32 @@ function golpeDe(tipo: TipoArma | null): Golpe {
 
 /** Duração do golpe e em que ponto dele o golpe "sai" (0..1). */
 const TEMPO: Record<Golpe, { dur: number; sai: number }> = {
-  corte: { dur: 0.5, sai: 0.5 },
-  corte2m: { dur: 0.65, sai: 0.52 },
-  estocada: { dur: 0.38, sai: 0.45 },
-  arco: { dur: 0.6, sai: 0.6 },
-  cajado: { dur: 0.62, sai: 0.6 },
-  soco: { dur: 0.3, sai: 0.5 },
+  corte: { dur: 0.52, sai: 0.54 },
+  corte2m: { dur: 0.72, sai: 0.6 },
+  estocada: { dur: 0.36, sai: 0.4 },
+  arco: { dur: 0.62, sai: 0.6 },
+  cajado: { dur: 0.64, sai: 0.55 },
+  soco: { dur: 0.3, sai: 0.45 },
 };
+
+/** Golpes de impacto (corpo a corpo): ganham a "travadinha" no acerto e o tranco no corpo. */
+const IMPACTO: Record<Golpe, number> = { corte: 1, corte2m: 1.4, estocada: 0.6, arco: 0, cajado: 0.3, soco: 0.7 };
+
+/**
+ * Curvas do braço por arma: [tempo 0..1, ângulo, jeito de chegar lá].
+ * 'sai' = desacelera (preparo, volta), 'entra' = acelera (o golpe em si), 'suave' = os dois.
+ * Ideia: preparo pesado → segura um instante → golpe rápido que PASSA do alvo → quica e volta.
+ */
+type Curva = [number, number, 'sai' | 'entra' | 'suave'][];
+const CURVAS: Record<Golpe, (r: number) => Curva> = {
+  corte: (r) => [[0, r, 'suave'], [0.36, 2.6, 'sai'], [0.45, 2.78, 'suave'], [0.55, 0.12, 'entra'], [0.7, 0.4, 'sai'], [1, r, 'suave']],
+  corte2m: (r) => [[0, r, 'suave'], [0.4, 2.95, 'sai'], [0.5, 3.15, 'suave'], [0.61, 0.0, 'entra'], [0.8, 0.32, 'sai'], [1, r, 'suave']],
+  estocada: (r) => [[0, r, 'suave'], [0.26, -0.5, 'sai'], [0.4, 1.7, 'entra'], [0.52, 1.45, 'sai'], [0.64, 1.55, 'suave'], [1, r, 'suave']],
+  arco: (r) => [[0, r, 'suave'], [0.24, 1.48, 'sai'], [0.6, 1.55, 'suave'], [0.68, 1.85, 'sai'], [1, r, 'suave']],
+  cajado: (r) => [[0, r, 'suave'], [0.4, 2.5, 'sai'], [0.47, 2.6, 'suave'], [0.56, 1.15, 'entra'], [0.76, 1.32, 'sai'], [1, r, 'suave']],
+  soco: (r) => [[0, r, 'suave'], [0.28, -0.35, 'sai'], [0.45, 1.5, 'entra'], [0.6, 1.3, 'sai'], [1, r, 'suave']],
+};
+const ease = { sai: (t: number) => 1 - (1 - t) * (1 - t), entra: (t: number) => t * t * t, suave: (t: number) => t * t * (3 - 2 * t) };
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const suave = (t: number) => t * t * (3 - 2 * t);
@@ -267,9 +286,9 @@ export class Hero extends Walker {
    * Movimento do CORPO no golpe: recua um pouco (preparo), avança junto com a
    * arma e volta macio. Devolve o deslocamento e a inclinação do corpo.
    */
-  private corpoNoGolpe(): { ox: number; oy: number; incl: number } {
+  private corpoNoGolpe(): { ox: number; oy: number; incl: number; esmaga: number } {
     const g = this.golpe;
-    if (!g) return { ox: 0, oy: 0, incl: 0 };
+    if (!g) return { ox: 0, oy: 0, incl: 0, esmaga: 0 };
     const t = Math.min(1, g.t);
     const T = TEMPO[g.tipo];
     // Preparo até um pouco antes do acerto, avanço até o acerto, volta depois
@@ -278,11 +297,13 @@ export class Hero extends Walker {
     if (t < prep) k = -0.35 * suave(t / prep);
     else if (t < T.sai) k = lerp(-0.35, 1, suave((t - prep) / (T.sai - prep)));
     else k = 1 - suave((t - T.sai) / (1 - T.sai));
-    const dist = this.aDistancia ? 0 : g.tipo === 'corte2m' ? 4.5 : 3.5;
+    const dist = this.aDistancia ? 0 : g.tipo === 'corte2m' ? 5 : g.tipo === 'estocada' ? 4 : 3.5;
     const p = this.passo ?? { x: 0, y: 0 };
-    // Inclina para a frente no golpe e para trás no preparo (arco e cajado também)
-    const incl = k * (this.aDistancia ? 0.04 : 0.07) * this.lado;
-    return { ox: p.x * dist * k, oy: p.y * dist * k, incl };
+    // Inclina para a frente no golpe e para trás no preparo (arco: recua no disparo)
+    const incl = (g.tipo === 'arco' ? -Math.max(0, k) * 0.05 : k * (this.aDistancia ? 0.04 : g.tipo === 'corte2m' ? 0.1 : 0.07)) * this.lado;
+    // Tranco do impacto: o corpo "afunda" um pouquinho no acerto
+    const esmaga = IMPACTO[g.tipo] * Math.exp(-(((t - T.sai) / 0.07) ** 2)) * 0.045;
+    return { ox: p.x * dist * k, oy: p.y * dist * k, incl, esmaga };
   }
 
   private get lado(): number {
@@ -364,7 +385,7 @@ export class Hero extends Walker {
     }
     const cg = this.corpoNoGolpe();
     this.sprite.rotation = giro + cg.incl;
-    this.sprite.scale.y = escalaY;
+    this.sprite.scale.y = escalaY * (1 - cg.esmaga);
     this.sync(lift, dt);
     this.sprite.x += Math.round(cg.ox);
     this.sprite.y += Math.round(cg.oy);
@@ -384,33 +405,18 @@ export class Hero extends Walker {
    * Preparo → golpe rápido → volta macia.
    */
   private anguloBraco(t: number, tipo: Golpe): number {
-    const r = BRACO_PARADO;
-    const fase = (pts: [number, number][]) => {
-      // pts: [tempo, ângulo]; entre os pontos, curva suave
-      let a = pts[0][1];
-      for (let k = 1; k < pts.length; k++) {
-        const [t0, a0] = pts[k - 1];
-        const [t1, a1] = pts[k];
-        if (t <= t1) return lerp(a0, a1, suave((t - t0) / Math.max(0.001, t1 - t0)));
-        a = a1;
-      }
-      return a;
-    };
-    switch (tipo) {
-      case 'corte':
-        return fase([[0, r], [0.4, 2.7], [0.5, 2.75], [0.6, 0.45], [1, r]]);
-      case 'corte2m':
-        return fase([[0, r], [0.42, 3.05], [0.5, 3.1], [0.62, 0.35], [1, r]]);
-      case 'estocada':
-        return fase([[0, r], [0.3, -0.35], [0.45, 1.5], [0.65, 1.45], [1, r]]);
-      case 'arco':
-        return fase([[0, r], [0.25, 1.5], [0.85, 1.55], [1, r]]);
-      case 'cajado':
-        return fase([[0, r], [0.45, 2.3], [0.6, 1.35], [0.8, 1.3], [1, r]]);
-      case 'soco':
-        return fase([[0, r], [0.3, -0.3], [0.5, 1.4], [1, r]]);
+    const pts = CURVAS[tipo](BRACO_PARADO);
+    for (let k = 1; k < pts.length; k++) {
+      const [t0, a0] = pts[k - 1];
+      const [t1, a1, jeito] = pts[k];
+      if (t <= t1) return lerp(a0, a1, ease[jeito]((t - t0) / Math.max(0.001, t1 - t0)));
     }
+    return pts[pts.length - 1][1];
   }
+
+  /** Velocidade do braço (para a arma "atrasar" no golpe e chicotear no fim). */
+  private bracoAnt = BRACO_PARADO;
+  private atrasoArma = 0;
 
   /** Coloca arma, escudo e chapéu no lugar (e anima o golpe). */
   private posicionarEquip(lift: number, vivo: boolean, tinta: number, dt: number): void {
@@ -481,7 +487,9 @@ export class Hero extends Walker {
     let t = -1;
     if (g) {
       const T = TEMPO[g.tipo];
-      g.t += dt / g.dur;
+      // "Travadinha" no acerto: logo depois do impacto o tempo anda devagar (sensação de peso)
+      const trava = IMPACTO[g.tipo] > 0 && g.saiu && g.t < T.sai + 0.05 * IMPACTO[g.tipo] ? 0.3 : 1;
+      g.t += (dt / g.dur) * trava;
       t = Math.min(1, g.t);
       if (!g.saiu && t >= T.sai) {
         g.saiu = true;
@@ -501,6 +509,12 @@ export class Hero extends Walker {
     br.visible = usaRig;
     if (usaRig && rig) {
       const a = g ? this.anguloBraco(t, g.tipo) : BRACO_PARADO;
+      // A arma tem peso: atrasa um pouco quando o braço acelera e chicoteia quando ele para
+      const vel = dt > 0 ? (a - this.bracoAnt) / dt : 0;
+      this.bracoAnt = a;
+      const pesado = this.tipoArma === 'espada2m' || this.tipoArma === 'machado' ? 1.4 : this.tipoArma === 'adaga' ? 0.5 : 1;
+      const alvoAtraso = Math.max(-0.5, Math.min(0.5, -vel * 0.006 * pesado));
+      this.atrasoArma += (alvoAtraso - this.atrasoArma) * Math.min(1, dt * 22);
       const phi = -a * L; // positivo = para a frente, nos dois lados
       const ombro = this.noMundo(rig.ombro.x, rig.ombro.y);
       br.texture = rig.braco;
@@ -528,7 +542,7 @@ export class Hero extends Walker {
         } else {
           // A arma acompanha o giro do braço (no preparo do corte ela passa por trás da cabeça)
           const r0 = this.tipoArma ? ARMA_NO_PUNHO[this.tipoArma] : 0;
-          ar.rotation = r0 * L + rot + phi + BRACO_PARADO * L;
+          ar.rotation = r0 * L + rot + phi + BRACO_PARADO * L - this.atrasoArma * L;
           ar.scale.set(L, 1);
         }
         ar.zIndex = a > 2.3 ? z - 0.015 : z + 0.015;

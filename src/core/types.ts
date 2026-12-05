@@ -44,6 +44,10 @@ export interface Personagem {
     vendaAuto: Raridade | null;
     /** Usa poção quando a vida cai abaixo desta fração (0 = nunca). */
     pocaoAuto: number;
+    /** Veste sozinho o que der mais Poder quando cai item novo ou sobe de nível. */
+    autoEquipar: boolean;
+    /** Mostra a vida e a mana embaixo do personagem. */
+    mostrarBarras: boolean;
   };
 }
 
@@ -107,6 +111,8 @@ export interface ItemInst {
   refino: number; // Etapa 3
   despertar: number; // Etapa 3
   quebrado: boolean; // Etapa 3
+  /** Travado com o cadeado: não pode ser vendido (nem pelo vender tudo). */
+  travado?: boolean;
 }
 
 /** Status calculados a partir de nível, atributos (e, no futuro, equipamentos e talentos). */

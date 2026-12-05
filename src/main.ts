@@ -181,6 +181,11 @@ async function start() {
   onFrame = idleSlimes;
 
   // --- Tela de abertura: Continuar, Criar personagem ou Opções
+  if (save && !save.opcoes.desfoqueRevisto) {
+    // O desfoque nas bordas deixava o mapa embaçado: agora começa desligado
+    save.opcoes.efeitos.desfoque = false;
+    save.opcoes.desfoqueRevisto = true;
+  }
   if (save) {
     Object.assign(atmo.toggles, save.opcoes.efeitos);
     atmo.applyFilters();
@@ -219,7 +224,7 @@ async function start() {
       versao: 1,
       personagem: novoPersonagem(nome, look),
       mapa: map.id,
-      opcoes: { efeitos: { ...atmo.toggles } },
+      opcoes: { efeitos: { ...atmo.toggles }, desfoqueRevisto: true },
       ultimoAcesso: Date.now(),
     };
     salvar(save);
@@ -311,6 +316,7 @@ async function start() {
     const gdt = dt * speed;
     for (const ev of avancarFarm(farm, p, gdt, farmRng)) {
       battle.onEvent(ev);
+      if (ev.tipo === 'derrotou') hud.registrarXp(ev.xp);
       if (ev.tipo === 'derrotou') hud.log(`${ev.monstro.def.nome} derrotado: +${ev.xp} XP, +${ev.zeny} zeny`);
       if (ev.tipo === 'nivel') hud.log(`Subiu para o nível ${ev.nivel}! +${B.pontosAtributoPorNivel} pontos de atributo`, 'up');
       if (ev.tipo === 'nivelTalento') hud.log(`Nível de Talento ${ev.nivel}! +${B.pontosTalentoPorNivel} ponto de talento`, 'tal');
@@ -322,13 +328,16 @@ async function start() {
       if (ev.tipo === 'chefeFugiu') hud.log(`${ev.monstro.def.nome} foi embora rindo. Ele volta outra hora…`, 'bad');
       if (ev.tipo === 'caiu') hud.log('Você caiu! Revivendo em instantes…', 'bad');
       if (ev.tipo === 'drop') hud.onDrop(ev);
+      if (p.opcoes.autoEquipar && ((ev.tipo === 'drop' && ev.guardado) || ev.tipo === 'nivel')) hud.autoEquiparAgora();
       if (ev.tipo === 'estoque' && ev.id === 'fragmento_mitico') hud.log('✨ Fragmento Mítico!', 'tal');
     }
     h.setEquip({ arma: p.equipado.arma?.id, secundaria: p.equipado.secundaria?.id, cabeca: p.equipado.cabeca?.id });
+    hud.tickXp(gdt);
     h.update(gdt);
     slimes.forEach((s) => s.update(gdt));
     const s = statusDoJogador(p);
     const m = farm.monstro;
+    battle.mostrarBarras = p.opcoes.mostrarBarras;
     battle.update(gdt, farm.hp / s.hpMax, m ? Math.max(0, m.hp / m.status.hpMax) : null);
     fx.update(dt);
     emotes.update(dt);

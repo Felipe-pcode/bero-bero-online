@@ -39,7 +39,7 @@ interface Particle {
 }
 
 export class Atmosphere {
-  readonly toggles: FxToggles = { bloom: true, raios: true, desfoque: true, particulas: true };
+  readonly toggles: FxToggles = { bloom: true, raios: true, desfoque: false, particulas: true };
 
   private rng = new Rng(1234);
   private sky: Sprite;
@@ -54,7 +54,7 @@ export class Atmosphere {
   // Intensidade dos efeitos (ajuste aqui se ficar forte ou fraco demais)
   private bloom = new AdvancedBloomFilter({ threshold: 0.92, bloomScale: 0.22, brightness: 1.0, blur: 4, quality: 5 });
   private godray = new GodrayFilter({ angle: 28, parallel: true, gain: 0.3, lacunarity: 2.6, alpha: 0.1 });
-  private tilt = new TiltShiftFilter({ blur: 7, gradientBlur: 420 });
+  private tilt = new TiltShiftFilter({ blur: 3, gradientBlur: 600 });
 
   private time = 0;
   private w = 1;
@@ -180,7 +180,7 @@ export class Atmosphere {
     // Faixa nítida no meio da tela; topo e base ficam levemente desfocados
     this.tilt.start = { x: 0, y: h * 0.52 };
     this.tilt.end = { x: w, y: h * 0.52 };
-    this.tilt.gradientBlur = h * 0.55;
+    this.tilt.gradientBlur = h * 0.9; // bem suave: só um toque de profundidade
   }
 
   /** camX/camY: deslocamento da câmera (para o parallax das nuvens). zoom: escala da arte. */

@@ -28,7 +28,7 @@ export function novoPersonagem(nome: string, look: Look): Personagem {
     estoque: { pocao_pequena: 10, vela_da_verdade: 1 },
     pity: 0,
     proximoUid: 1,
-    opcoes: { vendaAuto: null, pocaoAuto: 0.35 },
+    opcoes: { vendaAuto: null, pocaoAuto: 0.35, autoEquipar: false, mostrarBarras: true },
   };
 }
 

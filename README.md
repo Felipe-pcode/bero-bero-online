@@ -30,6 +30,9 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - **Mapa do mundo:** trilha de mapa a mapa, uma região por vez. Clique num mapa para ver a pintura, o nível recomendado, os monstros e o que eles dropam. Botão **Viajar**.
 - **Itens de cabeça vestidos** (elmo de caranguejo, chapéu de cogumelo, coroa do Slime Rei, capuz do Berossauro) e, na F_0, **braço que se mexe com a arma**. Ao cair, o personagem fica no chão e depois se levanta (F_0 e M_0).
 - **Arma, escudo e chapéu aparecem no personagem.** Cada tipo de arma tem seu golpe: espadas e machados cortam, adaga e maça batem rápido, o arco atira flecha de longe e o cajado solta magia.
+- **Painel de mapa** (canto de cima, à direita): mapa atual, setas para ir ao anterior ou ao próximo, dificuldade para o seu nível, analisador de XP (toque no 📈; tem Resetar), ping e hora do servidor.
+- **Chaves ON/OFF:** Alocar automático (Atributos, abaixo de SOR) e Auto-equipar pelo Poder (Mochila). **Cadeado** em cada item para não vender por engano.
+- **Vida embaixo do personagem** (dá para esconder em Opções).
 - **Mochila:** equipar, comparar (setas ▲▼), identificar com Vela da Verdade, vender, venda automática, poção automática, juntar Fragmentos Míticos.
 - **Loja:** poções, velas e equipamentos comuns.
 - **Offline:** ao voltar, o jogo mostra o que o personagem farmou enquanto o jogo esteve fechado (até 12 h).

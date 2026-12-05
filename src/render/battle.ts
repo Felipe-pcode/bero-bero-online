@@ -24,6 +24,8 @@ export class BattleView {
   private respawns: { slime: Slime; t: number }[] = [];
   private bars = new Graphics();
   private nameTag: Text;
+  /** Opção do jogador: mostrar a vida embaixo do personagem. */
+  mostrarBarras = true;
   private rng = new Rng(4242);
   private wanderT = 3;
   /** Onde o último monstro caiu (os itens aparecem ali). */
@@ -375,7 +377,9 @@ export class BattleView {
       g.rect(Math.round(x - w / 2), Math.round(y), Math.max(0, Math.round(w * frac)), 2).fill(color);
     };
     const hp = this.hero.screenPos;
-    if (!this.hero.down && (hpFrac < 0.999 || this.target)) bar(hp.x, hp.y - 66, 22, hpFrac, hpFrac > 0.3 ? 0x7be08a : 0xff7b7b);
+    // A vida do personagem fica EMBAIXO dele (a mana entra aqui quando existir)
+    const comBarra = this.mostrarBarras && !this.hero.down;
+    if (comBarra) bar(hp.x, hp.y + 3, 24, hpFrac, hpFrac > 0.3 ? 0x7be08a : 0xff7b7b);
     if (this.target && monsterFrac !== null) {
       const sp = this.target.screenPos;
       const alto = this.target.altura;
@@ -383,7 +387,7 @@ export class BattleView {
     }
 
     // Nome embaixo dos pés
-    const feet = this.world.toGlobal({ x: hp.x, y: hp.y + 2 });
+    const feet = this.world.toGlobal({ x: hp.x, y: hp.y + (comBarra ? 7 : 2) });
     this.nameTag.position.set(Math.round(feet.x), Math.round(feet.y));
   }
 }

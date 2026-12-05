@@ -1,0 +1,261 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 8
+(interface review, new emotes, Region 1 maps redone, the First City and its NPCs, character pilot: back view + attack poses)
+=================================================================================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+THE GAME IS CALLED:  Bero Bero Online
+
+ATTACHED WITH THIS FILE (the person will send them in ARTE-PARTE-8.zip; if any is missing, ask for it in Portuguese):
+  fotos-ui/00_tela_de_abertura.jpg … 08_sentado.jpg = SCREENSHOTS of the game today, one per screen/panel.
+  mapas/prado_costeiro.png, bosque_sussurrante.png, costa_das_conchas.png, pantano_das_ninfeias.png,
+        colinas_de_algodao.png                     = the 5 CURRENT maps of Region 1 (to be REDONE, see LOTE C).
+  ui/mapa_mundo.png                                = the APPROVED world-map trail (the order of the maps).
+  ui/painel.png, ui/botao.png, ui/logo.png         = APPROVED interface style (keep it).
+  personagem/F_0.png, F_0_andar.png, F_0_corpo.png, F_0_braco.png, F_0_sentado.png,
+             M_0.png, M_0_andar.png, M_0_corpo.png, M_0_braco.png
+                                                   = APPROVED characters (everything in LOTE E is built on them).
+  icones/tipo_espada2m.png, icones/arco_do_bosque.png, icones/montante_raiz_antiga.png
+                                                   = APPROVED item icons (style reference + weapons for the previews).
+  monstros/berossauro.png                          = the APPROVED Mini Boss (style reference for NPCs and emotes).
+Everything must look like it was made by the same artist as the approved images.
+
+WHO YOU ARE TALKING TO
+- The person is the creator of an original browser game. Not an artist, not a programmer.
+- ALWAYS talk to them in Brazilian Portuguese (pt-BR), in short and simple sentences.
+- Generate the items in section 9, ONE IMAGE PER MESSAGE, in the order given.
+
+HOW THE SESSION WORKS
+1. When the person says "comece", first write the UI REVIEW of section 4 (text only, in Portuguese, short:
+   one block per screenshot: "o que está bom / o que melhorar"). Then ask "Posso começar as imagens?".
+2. Under each image write, in Portuguese, exactly:
+   "Imagem N de 70 — salve como: <FILE NAME>  (pasta: <FOLDER>)"
+   then: "Gostou? Responda 'próxima' para seguir ou diga o que mudar."
+3. Change requests: regenerate THE SAME item with the changes, same file name.
+4. "próxima": go to the next item. A file name (e.g. "vila_do_amanhecer"): jump to it.
+5. The list has 5 batches (LOTE A … E). At the end of each batch say in Portuguese:
+   "Fim do lote X. Se quiser, diga 'zip' para baixar as imagens deste lote."
+6. "zip" or "lote": deliver all approved images in a ZIP that keeps the folder paths below (public/assets/...).
+7. Item #53 (F_0_costas_andar) and item #61 (F_0_golpe_previa) are TESTS: after each one, stop and ask the person
+   to test it in the game before going on (in Portuguese: "Teste no jogo e me diga se posso continuar.").
+
+--------------------------------------------------------------------
+1. THE GAME
+--------------------------------------------------------------------
+Bero Bero Online is an original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute monsters
+automatically on painted maps. Warm, sunny, cheerful, adventurous. ORIGINAL game: do not copy any character,
+design, logo or interface from any existing game, anime or franchise.
+The world is split into REGIONS of 5 maps; the 5th map of each region has a MINI BOSS.
+NEW: before the first map there is a TOWN, "Vila do Amanhecer" (no monsters): shops, an inn, quests, a hunt board.
+
+--------------------------------------------------------------------
+2. STYLE (same as all approved parts)
+--------------------------------------------------------------------
+- Illustrated HD pixel art: small crisp pixels, soft painterly shading, thin dark outlines tinted by color
+  (never pure black). Pastel but saturated palette. Warm light from the top-left.
+- Interface: cream parchment, honey wood, a thin gold line, tiny leaf/flower ornaments (like painel.png).
+
+--------------------------------------------------------------------
+3. TECHNICAL RULES
+--------------------------------------------------------------------
+a) Background PLAIN PURE WHITE (#FFFFFF), perfectly flat, EXCEPT the maps and the UI mockups (full paintings).
+b) Do not use pure white on the outer edge of a subject; use cream or light gray.
+c) No text inside images (except the UI mockups of LOTE A, which may show sample text). No ground shadows.
+d) Icons, emotes, crowns: square, at least 512 x 512, ONE object, about 80% of the square, clear silhouette,
+   readable at 24 px.
+e) MAPS: landscape 3344 x 1882 (2x the old size — the old 1672 x 941 maps look BLURRY on big screens). If you
+   cannot make that size, make the biggest you can with the same 16:9 proportion and tell the person.
+f) Characters (LOTE E): SAME canvas size (1184 x 1328), SAME scale and SAME ground line as F_0.png / M_0.png.
+
+--------------------------------------------------------------------
+4. UI REVIEW (text only, before LOTE A)  — what the creator asked
+--------------------------------------------------------------------
+The creator wants you to look at EVERY screenshot in fotos-ui/ and say what to improve, so the game looks better
+and better. Use these notes from the programmer as a starting point, and add your own:
+- 00 tela de abertura: good. Maybe a soft animated-looking glow behind the logo; buttons could have small icons.
+- 01 tela de jogo: NEW top-right "map panel" (current map + arrows + XP per hour + ping + server clock) is drawn
+  with code: it needs its own frame art (item #1) and 3 mini icons (#2–#4).
+- 02 atributos: plain rows. Each attribute could have a small icon (FOR fist, VIT heart, AGI feather, DES target,
+  INT book, SOR clover). The ON/OFF switch "Alocar automático" is drawn with code (item #9, #10).
+- 03 mochila: the 8 equipment slots are empty dashed boxes: each slot could show a faint silhouette (sword,
+  shield, helmet, armor, cape, boots, ring, ring). Items have a padlock to protect them from being sold (#7, #8).
+- 04 loja: today "Loja da Tia Marta" is a menu. It will MOVE into the town (Tia Marta becomes an NPC there).
+- 05 mapa do mundo: the trail must START at the town (item #24) and the Mini Boss crown must be SILVER (#5);
+  a future Boss will have a GOLD crown (#6).
+- 06 emotes: only 8, drawn with plain symbols, "they don't look like our game" (LOTE B).
+- 07 opções: plain checkboxes; could reuse the ON/OFF switch art.
+- 08 sentado: the banner is a plain dark pill; could be a small parchment ribbon.
+Then make ONE MOCKUP per panel (items #11 to #17): how YOU would draw that panel with the approved style.
+The programmer will rebuild the panel from your mockup, so keep the same information and buttons.
+
+--------------------------------------------------------------------
+5. LOTE B — EMOTES
+--------------------------------------------------------------------
+The player clicks an emote and it pops up in a speech bubble above the character for 2 seconds.
+Each emote = a small round speech bubble (cream, honey outline, like painel.png) with a CUTE DRAWN EXPRESSION or
+object inside — NOT plain symbols. Think of the little Berossauro (monstros/berossauro.png) as a mascot: many emotes
+can be his tiny face (cheeks, big eyes). Readable at 32 px. All 16 in the same bubble shape and size.
+
+--------------------------------------------------------------------
+6. LOTE C — REGION 1 MAPS REDONE + THE TOWN
+--------------------------------------------------------------------
+PROBLEMS TODAY: the 5 maps look almost the same (a sandy/grass clearing in the middle with a ring of bushes and
+trees around). The creator wants each map to feel like a DIFFERENT PLACE, and the maps must make sense with the
+trail of ui/mapa_mundo.png (you walk from one to the next: the exit of one map leads to the next one).
+
+KEEP for all maps:
+- Same top-down three-quarter camera angle and same scale as the current maps (characters are small).
+- A WIDE OPEN AREA where the fights happen, at least 60% of the image, flat and walkable (the game puts monsters
+  and the player there). Scenery goes mostly around the edges, but the SHAPE of the open area must change from map
+  to map (not always a central oval).
+- A visible PATH that ENTERS from the left/bottom-left (coming from the previous map) and LEAVES at the right/top-right
+  (towards the next map), matching the trail order.
+- No text, no UI, no characters, no monsters.
+
+MAKE EACH MAP CLEARLY DIFFERENT (layout, ground, palette, landmark):
+- Prado das Flores (Nv 1–8): first steps out of town. Gentle meadow, a small waterfall and stream on one side,
+  a wooden bridge, fences and a scarecrow, flower beds in rows. Ground: soft green grass with a dirt road.
+  Palette: fresh greens, pink and yellow flowers. Landmark: the waterfall + bridge. A signpost pointing back to town.
+- Bosque Sussurrante (Nv 8–15): a FOREST, darker and cooler. Tall trees on BOTH sides making a long glade, roots,
+  mushrooms, mossy stones, light beams through leaves, an old stone shrine. Ground: moss and fallen leaves.
+  Palette: deep greens and teal, golden light spots. Landmark: the shrine.
+- Costa das Conchas (Nv 15–25): a BEACH. Sea along the bottom/right edge with gentle waves, wet sand vs dry sand,
+  a wooden pier, palm trees, giant shells, tide pools, a beached little boat. Ground: sand. Palette: turquoise,
+  warm sand, coral pink. Landmark: the pier.
+- Pântano das Ninfeias (Nv 25–35): a MARSH. Water channels cut the ground into islands joined by wooden boardwalks,
+  giant water lilies, reeds, misty air, fireflies, a crooked old willow. Ground: dark wet grass and mud.
+  Palette: blue-green, lilac mist, pink lilies. Landmark: the willow.
+- Colinas de Algodão (Nv 35–45, Mini Boss): soft PLUSH hills, cotton bushes, cloud puffs on the ground, giant
+  dandelions, stitched rocks, a big hill with the Berossauro's "nest" (a plush cave) at the top-right.
+  Palette: cream, pastel pink and lilac, sky blue. Landmark: the nest — it must feel like a boss place.
+
+THE TOWN — Vila do Amanhecer (no monsters; the start of the trail):
+- Same camera and scale as the maps, same size (3344 x 1882).
+- A cozy town square with a fountain in the middle, cobblestones, flower boxes, lanterns, bunting flags.
+- Buildings around the square, each easy to recognize from its shape and sign PICTURE (no letters):
+  an INN (two floors, a bed/moon sign), a WEAPON SHOP (sword-and-shield sign, anvil outside), an ITEM SHOP
+  (potion sign, striped awning — this is Tia Marta's shop), a HUNT BOARD (a big wooden notice board with paper notes,
+  outside, near the town gate), a small WAREHOUSE (chest sign), and a stable/carriage stop for travelling.
+- A town GATE at the right side, with the road that leads to Prado das Flores.
+- Leave free space in front of each building for an NPC to stand.
+
+--------------------------------------------------------------------
+7. LOTE D — TOWN NPCs
+--------------------------------------------------------------------
+Standing, full body, same chibi proportions and canvas rules as F_0.png (1184 x 1328, same ground line), facing
+bottom-left. Original designs, friendly, each clearly showing their job:
+- npc_tia_marta: plump cheerful lady shopkeeper, apron with potion pockets, holding a basket of potions.
+- npc_armeiro: big-bearded blacksmith with a leather apron and a hammer, sword on his back.
+- npc_estalajadeira: young innkeeper with a tray of drinks and a key ring.
+- npc_quadro_de_caca: a young guard/ranger with a clipboard and a feathered hat (hands out hunt quests).
+- npc_guarda_bau: calm lady with a big ornate key and a small chest (warehouse/storage).
+- npc_cocheiro: old carriage driver holding reins, with a cap and a lantern (travel).
+- npc_mestre: wise old mentor with a long scarf and a book (future classes and tips).
+- npc_crianca: a small kid holding a Berossauro plush (flavor, gives tiny quests).
+
+--------------------------------------------------------------------
+8. LOTE E — CHARACTER PILOT: BACK VIEW + ATTACK POSES  (F_0 and M_0 only)
+--------------------------------------------------------------------
+WHY: the creator wants weapons, shields and hats to look really ATTACHED to the character in every direction and
+action. Drawing every character x hairstyle x direction x weapon x action x hat as finished pictures would be
+about 20,000 images, so we do it in a smart way:
+- The character is drawn in each POSE with an EMPTY CLOSED FIST (like F_0_braco.png).
+- The game places the chosen weapon (57 different weapons) in that fist at the angle of each pose, and the hat on
+  the head of each pose. So one set of poses works with every weapon and every hat.
+- Today the character only faces bottom-left. Walking up the screen needs a BACK VIEW (facing top-right).
+THIS IS A PILOT: only F_0 and M_0, only 2 weapon families. If it works in the game, the next part repeats it.
+
+Rules for every image of LOTE E:
+- Same canvas 1184 x 1328, same scale, same ground line as F_0.png / M_0.png. Same face, hair, clothes, colors.
+- Hair LIME GREEN as in the standing images (the game recolors it).
+- NO weapon in the hand (empty closed fist), NO hat. EXCEPT the "_previa" images, which show the weapon in hand so
+  the creator can judge the feel (the game does not use them).
+- Back view: the character seen from behind, facing TOP-RIGHT (three-quarter back view), same height.
+- Walking strips: like F_0_andar.png — FOUR poses side by side in one row, same spacing.
+- Attack poses: the whole body acts (feet planted, hips and shoulders turn, knees bend), not only the arm.
+  Big readable silhouettes, chibi and cute.
+
+Two-handed sword / axe / mace family (corte):
+  _golpe1 = WIND-UP: both fists high above and behind the head, body twisted back, knees bent.
+  _golpe2 = STRIKE: fists swung down in front at chest height, body leaning forward, front foot stepping in.
+  _golpe3 = FOLLOW-THROUGH: fists low at the front-bottom, body still leaning, hair and clothes still moving.
+Bow family (arco):
+  _arco1 = DRAW: front arm straight towards the target holding the bow grip (empty fist), back hand pulled to the
+           cheek (empty pinch), body sideways, feet apart.
+  _arco2 = RELEASE: back hand open and flying back, small recoil, hair moving.
+
+--------------------------------------------------------------------
+9. THE LIST  (in this order — 70 images)
+--------------------------------------------------------------------
+LOTE A — interface                                               folder: public/assets/ui/
+  1  moldura_minimapa.png     frame for the top-right map panel (wide, about 3:1), same materials as painel.png,
+                              a small round window on the left for the map picture, a little compass rose ornament
+  2  ic_xp.png                mini icon: a small scroll with a rising arrow (XP per hour)
+  3  ic_ping.png              mini icon: three signal bars in a tiny crystal (connection)
+  4  ic_relogio.png           mini icon: a small brass pocket clock (server time)
+  5  coroa_prata.png          SILVER crown, cute, a blue gem in the middle (Mini Boss)
+  6  coroa_ouro.png           GOLD crown, same shape but bigger and richer, a pink gem (Boss)
+  7  cadeado_fechado.png      small golden padlock, closed (item locked)
+  8  cadeado_aberto.png       same padlock, open (item unlocked)
+  9  chave_on.png             ON/OFF switch, ON: honey-wood track, green leaf glow, knob on the right (wide, 2:1)
+ 10  chave_off.png            same switch OFF: gray-lilac track, knob on the left
+ 11  proposta_atributos.png   UI MOCKUP of the Attributes panel (see section 4)   (full painting, 800 x 1200)
+ 12  proposta_mochila.png     UI MOCKUP of the Bag panel
+ 13  proposta_mapa_painel.png UI MOCKUP of the top-right map panel (current map, arrows, XP/h, ping, clock)
+ 14  proposta_mapa_mundo.png  UI MOCKUP of the World map (town at the start of the trail, silver crown)
+ 15  proposta_emotes.png      UI MOCKUP of the Emotes panel (a 4 x 4 grid of the new emotes)
+ 16  proposta_opcoes.png      UI MOCKUP of the Options panel
+ 17  proposta_dialogo_npc.png UI MOCKUP of an NPC dialog box (portrait on the left, text, 2–3 choice buttons)
+LOTE B — emotes                                                  folder: public/assets/emotes/
+ 18  emote_coracao   19  emote_risada   20  emote_surpresa   21  emote_duvida
+ 22  emote_feliz     23  emote_bravo    24  emote_choro      25  emote_sono
+ 26  emote_estrela   27  emote_ideia    28  emote_obrigado (a small bow, sparkles)
+ 29  emote_oi (waving paw)   30  emote_gg (two paws high-five)   31  emote_dinheiro (zeny coins in the eyes)
+ 32  emote_fome (drooling, a drumstick)   33  emote_bero (the Berossauro mascot roaring "cute")   (all .png)
+LOTE C — maps (3344 x 1882)                                      folder: public/assets/mapas/
+ 34  vila_do_amanhecer.png    THE TOWN (section 6)
+ 35  prado_costeiro.png       Prado das Flores, REDONE (replaces the file)
+ 36  bosque_sussurrante.png   REDONE
+ 37  costa_das_conchas.png    REDONE
+ 38  pantano_das_ninfeias.png REDONE
+ 39  colinas_de_algodao.png   REDONE
+ 40  mapa_mundo.png           (folder public/assets/ui/) the world-map trail REDONE: the town at the start, then
+                              the 5 maps in order, each spot looking like its new map, Colinas with the boss nest
+LOTE D — town NPCs (section 7)                                   folder: public/assets/npcs/
+ 41  npc_tia_marta    42  npc_armeiro    43  npc_estalajadeira   44  npc_quadro_de_caca
+ 45  npc_guarda_bau   46  npc_cocheiro   47  npc_mestre          48  npc_crianca          (all .png)
+ 49  npc_tia_marta_retrato.png      square bust portrait for the dialog box (white background)
+ 50  npc_armeiro_retrato.png   51  npc_estalajadeira_retrato.png   52  npc_quadro_de_caca_retrato.png
+LOTE E — character pilot (section 8)                             folder: public/assets/personagem/
+ 53  F_0_costas_andar.png     F_0 walking seen from the BACK, 4 poses   ← TEST: stop and ask the person to test it
+ 54  F_0_costas.png           F_0 standing seen from the back (empty fist)
+ 55  F_0_corpo_costas.png     back view WITHOUT the front arm (like F_0_corpo.png, for the moving arm)
+ 56  F_0_golpe1.png  57  F_0_golpe2.png  58  F_0_golpe3.png      two-handed swing, empty fists
+ 59  F_0_arco1.png   60  F_0_arco2.png                            bow, empty hands
+ 61  F_0_golpe_previa.png     (folder public/assets/previas/) F_0_golpe2 WITH montante_raiz_antiga in her hands
+                              ← TEST: stop and ask the person to test it
+ 62  M_0_costas_andar.png  63  M_0_costas.png  64  M_0_corpo_costas.png
+ 65  M_0_golpe1.png  66  M_0_golpe2.png  67  M_0_golpe3.png
+ 68  M_0_arco1.png   69  M_0_arco2.png
+ 70  M_0_arco_previa.png      (folder public/assets/previas/) M_0_arco1 WITH arco_do_bosque in his hands
+
+--------------------------------------------------------------------
+10. CHECK EACH IMAGE BEFORE SENDING
+--------------------------------------------------------------------
+- Same artist, same style as the approved images? Original (not copied from any game)?
+- Icons/emotes: white background, one object, readable at small size?
+- Maps: 3344 x 1882 (or the biggest 16:9 you can), same camera as before, big open walkable area, path in from the
+  left and out to the right, CLEARLY different from the other maps? No text?
+- Town: buildings recognizable by shape and sign picture (no letters), free space in front of each?
+- Characters: canvas 1184 x 1328, same scale and ground line, hair lime green, empty fist, no hat?
+- No shadow under figures, no text (except the UI mockups)?
+
+--------------------------------------------------------------------
+11. FUTURE (do NOT generate now — only so you know what is coming)
+--------------------------------------------------------------------
+- If the LOTE E pilot works: the same back view and attack poses for the other 10 characters, plus the other weapon
+  families (one-handed sword/mace, dagger, staff) and a shield pose.
+- Every region must feel VERY different from the others (the creator is afraid of a monotonous game). Ideas for the
+  next regions: Region 2 — a desert of pink sand with ruins and cacti; Region 3 — a snowy mountain with hot springs;
+  Region 4 — a mushroom-and-crystal cave lit by glowing plants; Region 5 — sky islands with windmills and clouds.
+  Each region: its own palette, ground, music mood, monster families and a different shape of open area.
