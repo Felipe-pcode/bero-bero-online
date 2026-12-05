@@ -151,6 +151,59 @@ export function acharMarcas(c: HTMLCanvasElement): Maos {
   return m;
 }
 
+/**
+ * Âncoras das mãos que vieram com a arte (public/assets/personagem/ancoras-das-maos.json):
+ * centro de cada ponto por quadro e as cores originais da luva embaixo dele.
+ * Com isso o ponto some sem borrão e a mão fica no lugar exato.
+ */
+interface PontoAncora { x: number; y: number; raio: number; rgb_original: string }
+interface AncoraArquivo { largura_quadro: number; altura: number; quadros: { arma?: PontoAncora; escudo?: PontoAncora }[] }
+let ANCORAS: Record<string, AncoraArquivo> = {};
+
+/** Tira os pontos da imagem devolvendo as cores da luva. Devolve as mãos de cada quadro (coordenadas do quadro). */
+function limparComAncoras(img: HTMLImageElement, arquivo: string): { c: HTMLCanvasElement; maos: Maos[] } | null {
+  const a = ANCORAS[arquivo];
+  if (!a) return null;
+  const c = document.createElement('canvas');
+  c.width = img.width;
+  c.height = img.height;
+  const g = c.getContext('2d', { willReadFrequently: true })!;
+  g.drawImage(img, 0, 0);
+  const im = g.getImageData(0, 0, c.width, c.height);
+  const d = im.data;
+  const maos: Maos[] = a.quadros.map((q, n) => {
+    const m: Maos = {};
+    for (const lado of ['arma', 'escudo'] as const) {
+      const p = q[lado];
+      if (!p) continue;
+      m[lado] = { x: p.x, y: p.y };
+      const bin = atob(p.rgb_original);
+      const cor = lado === 'arma' ? [255, 0, 255] : [0, 255, 255];
+      let k = 0;
+      const ox = n * a.largura_quadro;
+      for (let y: number = p.y - p.raio; y <= p.y + p.raio; y++)
+        for (let x: number = ox + p.x - p.raio; x <= ox + p.x + p.raio; x++) {
+          if (x < 0 || y < 0 || x >= c.width || y >= c.height || k + 2 >= bin.length) continue;
+          const i = (y * c.width + x) * 4;
+          if (d[i] !== cor[0] || d[i + 1] !== cor[1] || d[i + 2] !== cor[2]) continue;
+          d[i] = bin.charCodeAt(k++);
+          d[i + 1] = bin.charCodeAt(k++);
+          d[i + 2] = bin.charCodeAt(k++);
+        }
+    }
+    return m;
+  });
+  g.putImageData(im, 0, 0);
+  return { c, maos };
+}
+
+/** Mãos (coordenadas da imagem inteira/do quadro) levadas para dentro do recorte. */
+function maosNoRecorte(m: Maos | undefined, r: Recorte): Maos {
+  const o = r.origem ?? { x: 0, y: 0 };
+  const f = (p?: { x: number; y: number }) => (p ? { x: p.x - o.x, y: p.y - o.y } : undefined);
+  return { arma: f(m?.arma), escudo: f(m?.escudo) };
+}
+
 /** Leva as marcas (da imagem recortada) para pixels do jogo a partir dos pés, como reduzir() faz. */
 function maosReduzidas(m: Maos, recorte: HTMLCanvasElement, alturaFinal: number, pe: number): Maos {
   const s = alturaFinal / recorte.height;
@@ -186,6 +239,12 @@ export function carregarImagem(url: string): Promise<HTMLImageElement | null> {
 
 /** Procura as 12 imagens (e as sentadas). As que faltarem são ignoradas. */
 export async function carregarPacoteHeroi(): Promise<void> {
+  try {
+    const resp = await fetch(`${PASTA}ancoras-das-maos.json`);
+    if (resp.ok) ANCORAS = await resp.json();
+  } catch {
+    /* sem âncoras: as marcas são achadas pela cor */
+  }
   const tarefas: Promise<void>[] = [];
   for (const sexo of ['F', 'M'])
     for (let estilo = 0; estilo < 6; estilo++) {
@@ -197,7 +256,9 @@ export async function carregarPacoteHeroi(): Promise<void> {
           const sentado = await carregarImagem(`${PASTA}${nome}_sentado.png`);
           const poses: HTMLCanvasElement[] = [];
           // Caminhada numa imagem só: 4 poses lado a lado (<nome>_andar.png)
-          const tira = await carregarImagem(`${PASTA}${nome}_andar.png`);
+          const tiraImg = await carregarImagem(`${PASTA}${nome}_andar.png`);
+          const limpaA = tiraImg ? limparComAncoras(tiraImg, `${nome}_andar.png`) : null;
+          const tira = limpaA?.c ?? tiraImg;
           if (tira) {
             const w = Math.floor(tira.width / 4);
             for (let n = 0; n < 4; n++) {
@@ -208,7 +269,7 @@ export async function carregarPacoteHeroi(): Promise<void> {
               poses.push(tirarFundoERecortar(c));
             }
           }
-          const marcasAndar = poses.map((r) => acharMarcas(r));
+          const marcasAndar = poses.map((r, k) => (limpaA ? maosNoRecorte(limpaA.maos[k], r) : acharMarcas(r)));
           // …ou uma imagem por pose (<nome>_andar_1.png … _andar_4.png)
           for (let n = 1; n <= 4 && !tira; n++) {
             const q = await carregarImagem(`${PASTA}${nome}_andar_${n}.png`);
@@ -221,7 +282,9 @@ export async function carregarPacoteHeroi(): Promise<void> {
           const maosAndar = poses.map((r, k) => maosReduzidas(marcasAndar[k] ?? {}, r, Math.round((ALTURA * r.height) / hMax), FEET_Y + 1));
           const peRecorte = tirarFundoERecortar(pe);
           // Caminhada de costas (opcional), mesma tira de 4 poses e mesma escala da de frente
-          const tiraC = await carregarImagem(`${PASTA}${nome}_costas_andar.png`);
+          const tiraCImg = await carregarImagem(`${PASTA}${nome}_costas_andar.png`);
+          const limpaC = tiraCImg ? limparComAncoras(tiraCImg, `${nome}_costas_andar.png`) : null;
+          const tiraC = limpaC?.c ?? tiraCImg;
           const posesC: HTMLCanvasElement[] = [];
           if (tiraC) {
             const w = Math.floor(tiraC.width / 4);
@@ -233,7 +296,7 @@ export async function carregarPacoteHeroi(): Promise<void> {
               posesC.push(tirarFundoERecortar(c));
             }
           }
-          const marcasC = posesC.map((r) => acharMarcas(r));
+          const marcasC = posesC.map((r, k) => (limpaC ? maosNoRecorte(limpaC.maos[k], r) : acharMarcas(r)));
           const hMaxC = Math.max(1, ...posesC.map((r) => r.height));
           const costas = posesC.map((r) => reduzir(r, Math.round((ALTURA * r.height) / hMaxC), ART_H, FEET_Y + 1));
           const maosCostas = posesC.map((r, k) => maosReduzidas(marcasC[k], r, Math.round((ALTURA * r.height) / hMaxC), FEET_Y + 1));
@@ -274,7 +337,8 @@ export async function carregarPacoteHeroi(): Promise<void> {
           const [costasP, g1, g2, g3, a1, a2] = await Promise.all(nomesPose.map((p) => carregarImagem(`${PASTA}${nome}_${p}.png`)));
           if (costasP) {
             const maos: Maos = {};
-            e.costasParado = noPalco(costasP, mapa, maos);
+            const limpaP = limparComAncoras(costasP, `${nome}_costas.png`);
+            e.costasParado = noPalco(limpaP?.c ?? costasP, mapa, maos, limpaP?.maos[0]);
             e.maosCostasParado = maos;
           }
           const pg = PEGAS[nome];
@@ -342,9 +406,9 @@ function mapaDe(peRecorte: Recorte, larguraTela: number): Mapa {
  * Põe uma pose (mesma tela da figura em pé) no "palco": mesma escala, figura
  * em pé no meio e o chão na linha dos pés. Assim todas as poses se encaixam.
  */
-function noPalco(img: CanvasImageSource & { width: number; height: number }, m: Mapa, maos?: Maos): HTMLCanvasElement {
+function noPalco(img: CanvasImageSource & { width: number; height: number }, m: Mapa, maos?: Maos, prontas?: Maos): HTMLCanvasElement {
   const r = tirarFundoERecortar(img);
-  const marcas = acharMarcas(r);
+  const marcas = prontas ? maosNoRecorte(prontas, r) : acharMarcas(r);
   const o = r.origem ?? { x: 0, y: 0 };
   const alt = Math.max(2, Math.round(r.height * m.s));
   const q = reduzir(r, alt);
