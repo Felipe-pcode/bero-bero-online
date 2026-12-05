@@ -216,14 +216,15 @@ export function motivoNaoEquipa(p: Personagem, it: ItemInst): string | null {
 }
 
 /** Equipa um item da mochila. O que estava no lugar volta para a mochila. */
-export function equipar(p: Personagem, uid: number): string | null {
+/** slotDesejado: ao arrastar um acessório para o espaço 1 ou 2 (outros itens ignoram). */
+export function equipar(p: Personagem, uid: number, slotDesejado?: Encaixe): string | null {
   const idx = p.mochila.findIndex((i) => i.uid === uid);
   if (idx < 0) return 'Item não encontrado.';
   const it = p.mochila[idx];
   const motivo = motivoNaoEquipa(p, it);
   if (motivo) return motivo;
   const def = ITENS[it.id];
-  const slot = encaixeDe(p, def)!;
+  const slot = def.encaixe === 'acessorio' && (slotDesejado === 'acessorio1' || slotDesejado === 'acessorio2') ? slotDesejado : encaixeDe(p, def)!;
   const saem: ItemInst[] = [];
   if (p.equipado[slot]) saem.push(p.equipado[slot]!);
   // Arma de duas mãos tira o escudo; escudo tira a arma de duas mãos

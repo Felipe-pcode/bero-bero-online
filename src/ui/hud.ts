@@ -1283,8 +1283,84 @@ export class Hud {
   private iconeItem(it: ItemInst | undefined, extra = ''): string {
     if (!it) return `<div class="slot vazio ${extra}"></div>`;
     const d = ITENS[it.id];
-    return `<button class="slot r-${d.raridade} ${it.identificado ? '' : 'nid'} ${this.selecionado === it.uid ? 'sel' : ''} ${extra}" data-uid="${it.uid}" title="${nomeItem(it)}">
-      <span>${it.identificado ? icone(it.id) : uic('ic_desconhecido', '❓')}</span>${it.refino ? `<i>+${it.refino}</i>` : ''}<em class="cad${it.travado ? ' on' : ''}" data-lock="${it.uid}" title="${it.travado ? 'Travado: não pode ser vendido. Toque para destravar.' : 'Toque para travar (não vende por engano)'}">${it.travado ? uic('cadeado_fechado', '🔒') : uic('cadeado_aberto', '🔓')}</em></button>`;
+    return `<button class="slot r-${d.raridade} ${it.identificado ? '' : 'nid'} ${this.selecionado === it.uid ? 'sel' : ''} ${extra}" data-uid="${it.uid}" title="${nomeItem(it)}${it.identificado && (it.subs ?? []).length ? ` · sub-status: ${(it.subs ?? []).map((s) => QUALIDADE_SUB[s.q]).join(', ')}` : ''}">
+      <span>${it.identificado ? icone(it.id) : uic('ic_desconhecido', '❓')}</span>${it.refino ? `<i>+${it.refino}</i>` : ''}${it.identificado && (it.subs ?? []).length ? `<u class="q-bol">${(it.subs ?? []).map((s) => `<b class="qb${s.q}"></b>`).join('')}</u>` : ''}<em class="cad${it.travado ? ' on' : ''}" data-lock="${it.uid}" title="${it.travado ? 'Travado: não pode ser vendido. Toque para destravar.' : 'Toque para travar (não vende por engano)'}">${it.travado ? uic('cadeado_fechado', '🔒') : uic('cadeado_aberto', '🔓')}</em></button>`;
+  }
+
+/** Quadro com a soma dos bônus de tudo que está vestido. */
+  private totalBonusEquip(p: Personagem): string {
+    const e = bonusEquipado(p);
+    const linhas = BONUS_INFO.filter(([k]) => (e[k] ?? 0) > 0).map(([k, n, f]) => `<div><span>${n}</span><b>${f(e[k]!)}</b></div>`);
+    return linhas.length ? `<div class="moch-total"><h4 class="serifa">Bônus totais dos equipamentos</h4><div class="moch-total-g">${linhas.join('')}</div></div>` : '';
+  }
+
+  /**
+   * Arrastar para equipar: da lista até um espaço do personagem (os espaços certos
+   * acendem em verde) e de um espaço vestido de volta para a lista (tira).
+   */
+  private ligarArrastar(sheet: HTMLElement, salvar: (msg?: string, cls?: string) => void): void {
+    const p = this.ctx.personagem;
+    const espacos = [...sheet.querySelectorAll<HTMLElement>('.equipados .eq[data-slot]')];
+    const lista = sheet.querySelector<HTMLElement>('.moch-esq');
+    const servem = (it: ItemInst): Encaixe[] => {
+      const e = ITENS[it.id].encaixe;
+      return !e ? [] : e === 'acessorio' ? ['acessorio1', 'acessorio2'] : [e as Encaixe];
+    };
+    let arrastando: { uid: number; vestido: Encaixe | null } | null = null;
+    const limpar = () => {
+      arrastando = null;
+      sheet.querySelectorAll('.alvo-ok, .alvo-em, .arrastando').forEach((x) => x.classList.remove('alvo-ok', 'alvo-em', 'arrastando'));
+    };
+    sheet.querySelectorAll<HTMLElement>('.slot[data-uid]').forEach((s) => {
+      const uid = Number(s.dataset.uid);
+      const vestido = ENCAIXES.find((k) => p.equipado[k]?.uid === uid) ?? null;
+      const it = vestido ? p.equipado[vestido] : p.mochila.find((i) => i.uid === uid);
+      if (!it || (!vestido && !servem(it).length)) return;
+      s.draggable = true;
+      s.addEventListener('dragstart', (e) => {
+        arrastando = { uid, vestido };
+        e.dataTransfer?.setData('text/plain', String(uid));
+        if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+        s.classList.add('arrastando');
+        if (vestido) lista?.classList.add('alvo-ok');
+        else for (const esp of espacos) if (servem(it).includes(esp.dataset.slot as Encaixe)) esp.classList.add('alvo-ok');
+      });
+      s.addEventListener('dragend', limpar);
+    });
+    for (const esp of espacos) {
+      esp.addEventListener('dragover', (e) => {
+        if (!arrastando || !esp.classList.contains('alvo-ok')) return;
+        e.preventDefault();
+        esp.classList.add('alvo-em');
+      });
+      esp.addEventListener('dragleave', () => esp.classList.remove('alvo-em'));
+      esp.addEventListener('drop', (e) => {
+        if (!arrastando || !esp.classList.contains('alvo-ok')) return;
+        e.preventDefault();
+        const { uid } = arrastando;
+        limpar();
+        const it = p.mochila.find((i) => i.uid === uid);
+        if (!it) return;
+        const err = equipar(p, uid, esp.dataset.slot as Encaixe);
+        salvar(err ?? `Equipou ${nomeItem(it)}.`, err ? 'bad' : 'info');
+      });
+    }
+    lista?.addEventListener('dragover', (e) => {
+      if (!arrastando?.vestido) return;
+      e.preventDefault();
+      lista.classList.add('alvo-em');
+    });
+    lista?.addEventListener('dragleave', (e) => {
+      if (!lista.contains(e.relatedTarget as Node)) lista.classList.remove('alvo-em');
+    });
+    lista?.addEventListener('drop', (e) => {
+      if (!arrastando?.vestido) return;
+      e.preventDefault();
+      const slot = arrastando.vestido;
+      limpar();
+      const err = desequipar(p, slot);
+      salvar(err ?? undefined, 'bad');
+    });
   }
 
   private linhasBonus(b: Bonus | undefined, comparar?: Bonus): string {
@@ -1355,6 +1431,8 @@ export class Hud {
   }
 
   private filtroMochila: FiltroMochila = 'todos';
+  /** Filtros finos da mochila: raridades marcadas, qualidade mínima de sub-status, bônus e só destravados. */
+  private filtroFino = { aberto: false, raridades: [] as Raridade[], qualidade: -1, bonus: '' as '' | keyof Bonus, soDestravados: false };
   private filtroLoja = 'cons';
 
   /**
@@ -1573,19 +1651,41 @@ export class Hud {
       .sort(([a], [b]) => ITENS[a].tipo.localeCompare(ITENS[b].tipo));
     const naoId = p.mochila.filter((i) => !i.identificado).length;
     const velas = p.estoque[ID_VELA] ?? 0;
-    const ordem = [...p.mochila].filter((it) => filtro === 'todos' || !verEquip || grupoEquip(it.id) === filtro).sort((a, b) => rank(ITENS[b.id].raridade) - rank(ITENS[a.id].raridade) || (ITENS[b.id].nivelMin ?? 1) - (ITENS[a.id].nivelMin ?? 1));
+    const ff = this.filtroFino;
+    const passaFino = (it: ItemInst) => {
+      if (ff.soDestravados && it.travado) return false;
+      if (ff.raridades.length && !ff.raridades.includes(ITENS[it.id].raridade)) return false;
+      if (ff.qualidade >= 0 && !(it.identificado && (it.subs ?? []).some((s) => s.q >= ff.qualidade))) return false;
+      if (ff.bonus && !(it.identificado && (bonusDoItem(it)[ff.bonus] ?? 0) > 0)) return false;
+      return true;
+    };
+    const qtdFinos = (ff.raridades.length ? 1 : 0) + (ff.qualidade >= 0 ? 1 : 0) + (ff.bonus ? 1 : 0);
+    const ordem = [...p.mochila].filter((it) => (filtro === 'todos' || !verEquip || grupoEquip(it.id) === filtro) && passaFino(it)).sort((a, b) => rank(ITENS[b.id].raridade) - rank(ITENS[a.id].raridade) || (ITENS[b.id].nivelMin ?? 1) - (ITENS[a.id].nivelMin ?? 1));
     const rolagemEsq = this.el.sheet.querySelector('.moch-esq')?.scrollTop ?? 0;
     const rolagemDir = this.el.sheet.querySelector('.moch-dir')?.scrollTop ?? 0;
     this.el.sheet.innerHTML = `
       ${this.sheetHeader(`Mochila <small>${p.mochila.length}/${B.mochila.espacos}</small>`)}
       <div class="moch-lay"><div class="moch-dir">
       <div class="equipados">
-        ${ENCAIXES.map((k) => `<div class="eq"><small>${NOME_ENCAIXE[k]}</small>${p.equipado[k] ? this.iconeItem(p.equipado[k]) : `<div class="slot vazio">${uic(`silh_${k.replace(/d$/, '')}`, '')}</div>`}</div>`).join('')}
+        ${ENCAIXES.map((k) => `<div class="eq" data-slot="${k}"><small>${NOME_ENCAIXE[k]}</small>${p.equipado[k] ? this.iconeItem(p.equipado[k]) : `<div class="slot vazio">${uic(`silh_${k.replace(/d$/, '')}`, '')}</div>`}</div>`).join('')}
       </div>
       <div class="poder-linha">${uic('ic_poder', '⚡')} ${fmt(pontosDePoder(p))} de Poder</div>
+      <p class="help moch-arraste">Arraste um item da lista até um espaço acima para vestir, ou de volta para a lista para tirar.</p>
+      ${this.totalBonusEquip(p)}
       ${naMochila || vestido ? this.detalhe((naMochila ?? vestido)!, vestidoSlot) : '<p class="help moch-dica">Toque num item para ver, equipar ou vender.</p>'}
       </div><div class="moch-esq">
       <div class="seg filtros">${FILTROS_MOCHILA.map(([k, n]) => `<button data-f="${k}" class="${k === filtro ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <div class="ff-linha"><button class="ff-abrir${ff.aberto ? ' on' : ''}">⚙️ Filtros${qtdFinos ? ` <b>${qtdFinos}</b>` : ''}</button>
+        <label class="ff-dest"><input type="checkbox" class="ff-so" ${ff.soDestravados ? 'checked' : ''}> Só destravados</label>
+        ${qtdFinos ? '<button class="ff-limpar">Limpar filtros</button>' : ''}</div>
+      ${ff.aberto ? `<div class="ff-painel">
+        <small>Raridade</small>
+        <div class="ff-chips">${RARIDADES.map((r) => `<button data-rar="${r}" class="r-${r}${ff.raridades.includes(r) ? ' on' : ''}">${NOME_RARIDADE[r]}</button>`).join('')}</div>
+        <small>Sub-status com qualidade</small>
+        <div class="ff-chips">${[-1, 1, 2, 3, 4].map((q) => `<button data-q="${q}" class="${q >= 0 ? `qb-chip q${q}` : ''}${ff.qualidade === q ? ' on' : ''}">${q < 0 ? 'Qualquer' : `${QUALIDADE_SUB[q]}${q < 4 ? ' ou melhor' : ''}`}</button>`).join('')}</div>
+        <small>Dá o bônus</small>
+        <select class="ff-bonus"><option value="">Qualquer bônus</option>${BONUS_INFO.map(([k, n]) => `<option value="${k}" ${ff.bonus === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      </div>` : ''}
       ${naoId ? `<button class="wide ident-todos" ${velas ? '' : 'disabled'}>🕯️ Identificar todos (${Math.min(naoId, velas)} de ${naoId}, você tem ${velas} vela${velas === 1 ? '' : 's'})</button>` : ''}
       ${verEquip ? `<h3>Equipamentos</h3>
       <div class="grade">${ordem.map((it) => this.iconeItem(it)).join('') || '<p class="help">Nada aqui. Os itens caem dos monstros.</p>'}</div>` : ''}
@@ -1672,6 +1772,37 @@ export class Hud {
         this.renderMochila();
       }),
     );
+    // Filtros finos: raridade, qualidade dos sub-status, bônus, só destravados
+    sheet.querySelector('.ff-abrir')?.addEventListener('click', () => {
+      ff.aberto = !ff.aberto;
+      this.renderMochila();
+    });
+    sheet.querySelector<HTMLInputElement>('.ff-so')?.addEventListener('change', (e) => {
+      ff.soDestravados = (e.target as HTMLInputElement).checked;
+      this.renderMochila();
+    });
+    sheet.querySelector('.ff-limpar')?.addEventListener('click', () => {
+      Object.assign(ff, { raridades: [], qualidade: -1, bonus: '' });
+      this.renderMochila();
+    });
+    sheet.querySelectorAll<HTMLButtonElement>('.ff-chips button[data-rar]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const r = b.dataset.rar as Raridade;
+        ff.raridades = ff.raridades.includes(r) ? ff.raridades.filter((x) => x !== r) : [...ff.raridades, r];
+        this.renderMochila();
+      }),
+    );
+    sheet.querySelectorAll<HTMLButtonElement>('.ff-chips button[data-q]').forEach((b) =>
+      b.addEventListener('click', () => {
+        ff.qualidade = Number(b.dataset.q);
+        this.renderMochila();
+      }),
+    );
+    sheet.querySelector<HTMLSelectElement>('.ff-bonus')?.addEventListener('change', (e) => {
+      ff.bonus = (e.target as HTMLSelectElement).value as typeof ff.bonus;
+      this.renderMochila();
+    });
+    this.ligarArrastar(sheet, salvar);
     sheet.querySelector('.forjar')?.addEventListener('click', () => {
       this.forjaSel = it!.uid;
       this.abrir('forja');

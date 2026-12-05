@@ -1759,3 +1759,32 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 }
 /* "Equipar" verde de verdade (antes a cor rosa do .acao.equipar ganhava e o texto sumia) */
 .acao.btn-verde:not(:disabled) { background: #3f7a5a; color: #fff7e6; border-color: #2f5e45; }
+
+/* ===== Mochila: bolinhas de qualidade, filtros finos, total dos bônus, arrastar ===== */
+.slot .q-bol { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); display: flex; gap: 2px; text-decoration: none; pointer-events: none; }
+.slot .q-bol b { width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgba(40, 25, 15, 0.45); }
+.moch-larga .slot .q-bol b { width: 9px; height: 9px; }
+.qb0 { background: #b9ae9c; } .qb1 { background: #5aa04f; } .qb2 { background: #3a86d8; } .qb3 { background: #a052d8; } .qb4 { background: #f0b830; box-shadow: 0 0 4px #ffd35a; }
+.ff-linha { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.ff-linha button { border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 800; border: 2px solid #e0c49a; background: #fff8ea; }
+.ff-linha .ff-abrir.on { background: #ffe2a8; border-color: #c88a2c; }
+.ff-linha .ff-abrir b { display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: #c0392b; color: #fff; font-size: 11px; }
+.ff-dest { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; }
+.ff-painel { display: grid; gap: 4px; padding: 8px 10px; margin-bottom: 8px; border: 2px solid #e3c9a0; border-radius: 12px; background: #fffaf0; }
+.ff-painel small { font-weight: 800; color: var(--ink-soft); margin-top: 2px; }
+.ff-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.ff-chips button { border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 800; border: 2px solid var(--r, #e0c49a); background: #fff; color: color-mix(in srgb, var(--r, #6a5040) 75%, #2a1e10); }
+.ff-chips button.on { background: color-mix(in srgb, var(--r, #e0b060) 30%, #fff); box-shadow: 0 0 0 2px color-mix(in srgb, var(--r, #c88a2c) 45%, transparent); }
+.ff-chips .qb-chip.q0 { --r: #b9ae9c; } .ff-chips .qb-chip.q1 { --r: #5aa04f; } .ff-chips .qb-chip.q2 { --r: #3a86d8; } .ff-chips .qb-chip.q3 { --r: #a052d8; } .ff-chips .qb-chip.q4 { --r: #d09a20; }
+.ff-bonus { justify-self: start; padding: 4px 8px; border-radius: 8px; border: 2px solid #e0c49a; font-weight: 700; }
+.moch-total { margin-top: 8px; padding: 8px 10px; border: 2px solid #e3c9a0; border-radius: 12px; background: #fff; }
+.moch-total h4 { margin: 0 0 4px; font-size: 13px; }
+.moch-total-g { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; font-size: 12px; }
+.moch-total-g div { display: flex; justify-content: space-between; }
+.moch-total-g b { color: #2c9a55; }
+.moch-arraste { font-size: 11px; text-align: center; margin: 4px 0 0; }
+.slot.arrastando { opacity: 0.45; }
+.equipados .eq.alvo-ok .slot { outline: 3px dashed #3aa35f; outline-offset: 2px; background: #e6f6ec; }
+.equipados .eq.alvo-em .slot { outline-style: solid; box-shadow: 0 0 12px rgba(58, 163, 95, 0.7); }
+.moch-esq.alvo-ok { outline: 3px dashed #3aa35f; outline-offset: -3px; border-radius: 12px; }
+.moch-esq.alvo-em { background: #eef8f1; }
