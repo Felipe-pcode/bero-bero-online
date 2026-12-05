@@ -21,6 +21,8 @@ import { covilDoChefe, limitar, lugarDeNascer, lugarQualquer, pontoDaArea } from
 
 /** Raio do corpo do personagem (em tiles). */
 const RAIO_HEROI = 0.32;
+/** Cor do projétil dos monstros que atacam de longe, pelo elemento. */
+const COR_ELEMENTO: Record<string, number> = { agua: 0x6ec8ff, vento: 0xb8f0a8, terra: 0xc89a5a, fogo: 0xff7a3a, sagrado: 0xfff2a0, sombra: 0x9a6ad8, neutro: 0xf0d8c0, gelo: 0xbfefff, raio: 0xfff36a, veneno: 0x9ad84a };
 
 export class BattleView {
   target: Slime | null = null;
@@ -41,7 +43,9 @@ export class BattleView {
   private golpesNoAr = 0;
   private esperando: (() => void)[] = [];
   private esperaT = 0;
-  private projeteis: { g: Graphics; de: { x: number; y: number }; para: () => { x: number; y: number }; t: number; dur: number; tipo: 'flecha' | 'magia'; chega: () => void }[] = [];
+  private projeteis: { g: Graphics; de: { x: number; y: number }; para: () => { x: number; y: number }; t: number; dur: number; tipo: 'flecha' | 'magia' | 'inimigo'; cor?: number; chega: () => void }[] = [];
+  /** Monstros de corpo a corpo andando até o personagem para bater. */
+  private investidas: { s: Slime; t: number; golpe: () => void }[] = [];
   private air: Container;
   /** Monstros já derrotados pelo motor, esperando o golpe chegar para sumir. */
   private condenados = new Set<Slime>();
@@ -253,6 +257,8 @@ export class BattleView {
         this.target = s;
         if (!s) return;
         s.frozen = true;
+        s.targetI = s.i; // parado até a hora de atacar
+        s.targetJ = s.j;
         // Vira para o personagem (a arte dos monstros olha para a esquerda)
         s.sprite.scale.x = (hero.screenPos.x > s.screenPos.x ? -1 : 1) * Math.abs(s.sprite.scale.x);
         if (ev.monstro.def.chefe) {
@@ -333,13 +339,48 @@ export class BattleView {
             this.projeteis.push({ g, de, para: () => ({ x: s.screenPos.x, y: s.screenPos.y - 10 }), t: 0, dur: Math.max(0.12, dist / (tipo === 'flecha' ? 420 : 260)), tipo, chega: acerto });
           });
         } else {
-          s.lunge(hero.i, hero.j);
-          if (MONSTROS[s.monsterId]?.chefe && this.rng.chance(0.3)) this.gritar(s);
-          if (ev.acertou) {
-            hero.flash();
-            this.fx.damage(hp.x, hp.y - 20, ev.dano, 'recebido');
+          const def = MONSTROS[s.monsterId];
+          // O golpe do monstro aparece quando chega no personagem
+          const levou = () => {
+            const h = hero.screenPos;
+            if (ev.acertou) {
+              hero.flash();
+              this.fx.damage(h.x, h.y - 20, ev.dano, 'recebido');
+            } else {
+              this.fx.damage(h.x, h.y - 20, 'Esquivou', 'errou');
+            }
+          };
+          if (def?.chefe && this.rng.chance(0.3)) this.gritar(s);
+          if (def?.ataque === 'distancia') {
+            // De longe: dá um pulinho e lança um projétil na cor do elemento dele
+            s.lunge(hero.i, hero.j);
+            const cor = COR_ELEMENTO[def.elemento] ?? 0xff9a7a;
+            const g = new Graphics();
+            g.circle(0, 0, 5).fill({ color: cor, alpha: 0.35 });
+            g.circle(0, 0, 3).fill(cor);
+            g.circle(-0.8, -0.8, 1.1).fill(0xffffff);
+            this.air.addChild(g);
+            const de = { x: sp.x, y: sp.y - Math.min(18, s.altura / 2) };
+            const dist = Math.hypot(hp.x - de.x, hp.y - de.y);
+            this.projeteis.push({ g, de, para: () => ({ x: hero.screenPos.x, y: hero.screenPos.y - 14 }), t: 0, dur: Math.max(0.15, dist / 240), tipo: 'inimigo', cor, chega: levou });
           } else {
-            this.fx.damage(hp.x, hp.y - 20, 'Esquivou', 'errou');
+            // Corpo a corpo: se estiver longe (você ataca de longe), anda até encostar e só então bate
+            const di = hero.i - s.i;
+            const dj = hero.j - s.j;
+            const d = Math.hypot(di, dj) || 1;
+            const encosta = s.raio + RAIO_HEROI + 0.1;
+            const bater = () => {
+              s.lunge(hero.i, hero.j);
+              levou();
+            };
+            if (d > encosta + 0.35 && !this.investidas.some((x) => x.s === s)) {
+              const alvo = limitar(this.map, hero.i - (di / d) * encosta, hero.j - (dj / d) * encosta, 0.8);
+              s.targetI = alvo.i;
+              s.targetJ = alvo.j;
+              this.investidas.push({ s, t: 0, golpe: bater });
+            } else if (this.investidas.some((x) => x.s === s)) {
+              this.investidas.push({ s, t: 0, golpe: bater });
+            } else bater();
           }
         }
         break;
@@ -442,12 +483,22 @@ export class BattleView {
       const x = pr.de.x + (alvo.x - pr.de.x) * t;
       const y = pr.de.y + (alvo.y - pr.de.y) * t - arco;
       if (pr.tipo === 'flecha') pr.g.rotation = Math.atan2(alvo.y - pr.de.y - Math.cos(t * Math.PI) * 10 * Math.PI, alvo.x - pr.de.x);
-      else if (Math.random() < 0.5) this.fx.burst(x, y, 0xd9c2ff, 1, 0.4);
+      else if (Math.random() < 0.5) this.fx.burst(x, y, pr.cor ?? 0xd9c2ff, 1, 0.4);
       pr.g.position.set(x, y);
       if (pr.t >= 1) {
         pr.g.destroy();
         this.projeteis.splice(k, 1);
         pr.chega();
+      }
+    }
+    // Monstros indo até o personagem: bate quando chega (ou depois de 1,6 s, para não travar)
+    for (let k = this.investidas.length - 1; k >= 0; k--) {
+      const iv = this.investidas[k];
+      iv.t += dt;
+      if (!iv.s.alive) this.investidas.splice(k, 1);
+      else if (!iv.s.moving || iv.t > 1.6) {
+        this.investidas.splice(k, 1);
+        iv.golpe();
       }
     }
     // Segurança: se algo travar (ex.: o personagem caiu), não deixa a morte do monstro presa

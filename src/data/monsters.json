@@ -1,5 +1,5 @@
 {
-  "_leia": "Monstros. Status = nível (ver monstroBase em balance.json) × 'mult'. 'arte' e 'variante' escolhem a imagem; 'tinta' (opcional) pinta a imagem com uma cor, até a arte própria do monstro chegar. 'faixa' = de qual faixa de equipamentos ele derruba (1: nível 1, 2: nível 8, 3: nível 15). 'drops' = itens próprios dele e a chance de cada um (0.35 = 35%). 'alturaArte' = altura da arte própria (public/assets/monstros/<id>.png); quando esse arquivo existir, ele substitui o slime pintado. 'chefe' = 'mini' (Mini Boss) ou 'boss'; 'fala' = o que ele grita na luta; 'escala' = tamanho do slime provisório.",
+  "_leia": "Monstros. Status = nível (ver monstroBase em balance.json) × 'mult'. 'arte' e 'variante' escolhem a imagem; 'tinta' (opcional) pinta a imagem com uma cor, até a arte própria do monstro chegar. 'faixa' = de qual faixa de equipamentos ele derruba (1: nível 1, 2: nível 8, 3: nível 15). 'drops' = itens próprios dele e a chance de cada um (0.35 = 35%). 'alturaArte' = altura da arte própria (public/assets/monstros/<id>.png); quando esse arquivo existir, ele substitui o slime pintado. 'chefe' = 'mini' (Mini Boss) ou 'boss'; 'fala' = o que ele grita na luta; 'escala' = tamanho do slime provisório. 'ataque': 'distancia' = ataca de longe com um projétil (sem isso, anda até você e bate de perto).",
   "lista": [
     {
       "id": "slime_agua",
@@ -201,7 +201,8 @@
           "chance": 0.3
         }
       ],
-      "alturaArte": 36
+      "alturaArte": 36,
+      "ataque": "distancia"
     },
     {
       "id": "slime_coral",
@@ -285,7 +286,8 @@
           "chance": 0.001
         }
       ],
-      "alturaArte": 34
+      "alturaArte": 34,
+      "ataque": "distancia"
     },
     {
       "id": "slime_lodo",
@@ -369,7 +371,8 @@
           "chance": 0.001
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "ataque": "distancia"
     },
     {
       "id": "slime_nuvem",

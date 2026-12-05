@@ -223,6 +223,8 @@ export interface MonstroDef {
    * só luta quando você ataca). Todo Boss é agressivo; Mini Boss pode ser um ou outro.
    */
   agressivo?: boolean;
+  /** "distancia": ataca de longe com um projétil (sem isso, anda até você e bate de perto). */
+  ataque?: 'distancia';
   /** O que ele grita durante a luta (ex.: "Bero Bero!"). */
   fala?: string;
   /** Tamanho do slime provisório (até a arte própria chegar). */

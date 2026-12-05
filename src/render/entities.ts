@@ -338,6 +338,8 @@ export class Slime extends Walker {
     let lift = 0;
     if (this.frozen) {
       this.hopT = -1;
+      // Na luta: anda (aos pulinhos) até o personagem para bater de perto
+      if (this.step(dt, 3)) lift = Math.abs(Math.sin(performance.now() / 85)) * 4;
     } else if (this.hopT >= 0) {
       this.hopT += dt;
       const p = Math.min(1, this.hopT / 0.5);
