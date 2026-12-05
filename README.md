@@ -31,7 +31,7 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - **Masmorra e Mítica+ num mapa:** o grupo anda pelo caminho da Toca do Berossauro. Os monstros aparecem conforme vocês avançam, até o chefe na clareira lá em cima. A Mítica+ usa o mesmo mapa, mais escuro.
 - **Torre sem Fim:** cada andar é uma sala quadrada; todos os monstros aparecem de uma vez. Venceu: **Próximo andar** (o grupo sobe a escada) ou **Voltar**. A chave **Subir sozinho** (ON/OFF) sobe sozinha depois de 3 segundos. Caiu: volta para a cidade.
 - **Arte em cada ponto da roda de talentos:** força, magia, crítico, vida, recarga... e as trilhas das classes duais. Tocar num ponto mostra o desenho grande.
-- **Roupa da classe no personagem:** a roupa liberada pela classe (Talentos → Roupas) aparece no corpo do personagem, com o rosto e o cabelo dele. Os bots da masmorra usam a roupa da classe deles. Por enquanto só o **Guerreiro** tem a arte; as outras 11 chegam na próxima leva.
+- **Roupa da classe no personagem:** a roupa liberada pela classe (Talentos → Roupas) aparece no corpo do personagem, com o rosto e o cabelo dele. Os bots da masmorra usam a roupa da classe deles. As 12 classes já têm a roupa desenhada.
 - **Comunidade (👥):** os botões de Emotes e Comunidade ficam à direita do chat. Na Comunidade: amigos, quem está jogando agora, **+ Amigo** e **Conversar** (abre a aba **Privado** do chat). Ainda sem servidor: os outros jogadores são simulados.
 - **Forja só no Armeiro Bruno, na Vila** (como a loja). Forjar de qualquer lugar vai ser vantagem do VIP (futuro).
 - **Alcance:** arco 5,4 e cajado 4,6 (antes 4 e 3,6).
