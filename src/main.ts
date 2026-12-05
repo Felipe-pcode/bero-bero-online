@@ -206,18 +206,13 @@ async function start() {
   };
   window.addEventListener('resize', onResize);
   onResize();
-  // ZOOM: rodinha do mouse sobre o mapa ou os botões + e − (aproxima até 2,5×)
+  // ZOOM: rodinha do mouse sobre o mapa (aproxima até 2,5×)
   let zoomAlvo = 1;
   const mudarZoom = (f: number) => (zoomAlvo = Math.max(1, Math.min(2.5, zoomAlvo * f)));
   app.canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     mudarZoom(e.deltaY < 0 ? 1.12 : 1 / 1.12);
   }, { passive: false });
-  const ctlZoom = document.createElement('div');
-  ctlZoom.className = 'zoom-ctl';
-  ctlZoom.innerHTML = '<button data-z="1" aria-label="Aproximar" data-dica="Aproximar (ou rodinha do mouse)">+</button><button data-z="-1" aria-label="Afastar" data-dica="Afastar">−</button>';
-  ctlZoom.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => mudarZoom(b.dataset.z === '1' ? 1.25 : 0.8)));
-  document.body.appendChild(ctlZoom);
 
   // Enquanto a tela de criação está aberta, o mapa fica animando atrás
   let hero: Hero | null = null;
@@ -442,7 +437,6 @@ async function start() {
           scene.visible = !sim;
           overlay.visible = !sim;
           numbers.visible = !sim;
-          ctlZoom.style.display = sim ? 'none' : '';
           document.body.classList.toggle('em-aventura', sim);
         },
       }),

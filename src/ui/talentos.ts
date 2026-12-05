@@ -68,6 +68,20 @@ export function textoBonus(b: BonusTalento): string {
 }
 
 let selecionado: string | null = null;
+/** Zoom da roda (1 = inteira) e o centro da vista; fica igual ao redesenhar. */
+const vista = { s: 1, x: 0, y: 0 };
+const RAIO_VISTA = 114;
+const viewBox = () => {
+  const r = RAIO_VISTA / vista.s;
+  return `${(vista.x - r).toFixed(2)} ${(vista.y - r).toFixed(2)} ${(2 * r).toFixed(2)} ${(2 * r).toFixed(2)}`;
+};
+/** Não deixa a vista sair da roda. */
+const prender = () => {
+  vista.s = Math.min(4, Math.max(1, vista.s));
+  const lim = RAIO_VISTA - RAIO_VISTA / vista.s;
+  vista.x = Math.min(lim, Math.max(-lim, vista.x));
+  vista.y = Math.min(lim, Math.max(-lim, vista.y));
+};
 let aba: 'nada' | 'asc' | 'roupas' = 'nada';
 
 function corDoNo(id: string): string {
@@ -198,7 +212,8 @@ export function renderTalentos(c: PainelCtx): void {
     ${c.header(`${uic('btn_talentos', '🌀')} Talentos e classe <span class="tal-livres">${livres} ponto${livres === 1 ? '' : 's'} livre${livres === 1 ? '' : 's'}</span>`)}
     <div class="tal-lay">
       <div class="tal-roda-box">
-        <svg class="roda" viewBox="-114 -114 228 228">${ESTRELAS}${aneis}${linhas.join('')}${nos}${rotulos}</svg>
+        <svg class="roda" viewBox="${viewBox()}">${ESTRELAS}${aneis}${linhas.join('')}${nos}${rotulos}</svg>
+        <div class="roda-zoom"><button data-z="0" aria-label="Ver a roda inteira" data-dica="Ver a roda inteira">⟲</button></div>
       </div>
       <div class="tal-lado">
         <div class="tal-classe">
@@ -231,8 +246,68 @@ export function renderTalentos(c: PainelCtx): void {
     const depois = classeDe(p);
     salvar(err, depois.id !== antes && depois.tipo !== 'nenhuma' ? `🌀 Classe reconhecida: ${depois.nome}! Roupa liberada.` : `Aprendeu ${NO[id].nome}.`, depois.id !== antes ? 'up' : 'info');
   };
+  // Zoom: rodinha do mouse (aproxima onde o mouse está), botão ⟲ e arrastar para andar pela roda
+  const svg = sh.querySelector<SVGSVGElement>('.roda')!;
+  const ponto = (cx: number, cy: number) => {
+    const r = svg.getBoundingClientRect();
+    const lado = (2 * RAIO_VISTA) / vista.s;
+    return { x: vista.x - lado / 2 + ((cx - r.left) / r.width) * lado, y: vista.y - lado / 2 + ((cy - r.top) / r.height) * lado };
+  };
+  const zoom = (k: number, cx?: number, cy?: number) => {
+    const antes = cx !== undefined ? ponto(cx, cy!) : { x: vista.x, y: vista.y };
+    vista.s = k === 0 ? 1 : vista.s * k;
+    prender();
+    if (cx !== undefined) {
+      // O ponto embaixo do mouse continua embaixo do mouse
+      const depois = ponto(cx, cy!);
+      vista.x += antes.x - depois.x;
+      vista.y += antes.y - depois.y;
+      prender();
+    }
+    svg.setAttribute('viewBox', viewBox());
+  };
+  svg.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      zoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX, e.clientY);
+    },
+    { passive: false },
+  );
+  sh.querySelectorAll<HTMLButtonElement>('.roda-zoom button').forEach((b) => b.addEventListener('click', () => zoom(Number(b.dataset.z))));
+  let arrasto: { x: number; y: number; vx: number; vy: number; andou: boolean } | null = null;
+  let acabouDeArrastar = false;
+  svg.addEventListener('pointerdown', (e) => {
+    if (vista.s <= 1) return;
+    arrasto = { x: e.clientX, y: e.clientY, vx: vista.x, vy: vista.y, andou: false };
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!arrasto) return;
+    const dx = e.clientX - arrasto.x;
+    const dy = e.clientY - arrasto.y;
+    if (!arrasto.andou && Math.hypot(dx, dy) < 5) return;
+    if (!arrasto.andou) svg.setPointerCapture(e.pointerId);
+    arrasto.andou = true;
+    const k = (2 * RAIO_VISTA) / vista.s / svg.getBoundingClientRect().width;
+    vista.x = arrasto.vx - dx * k;
+    vista.y = arrasto.vy - dy * k;
+    prender();
+    svg.setAttribute('viewBox', viewBox());
+  });
+  const soltar = () => {
+    acabouDeArrastar = !!arrasto?.andou;
+    arrasto = null;
+  };
+  svg.addEventListener('pointerup', soltar);
+  svg.addEventListener('pointercancel', soltar);
+  svg.classList.toggle('com-zoom', vista.s > 1);
   sh.querySelectorAll<SVGGElement>('.roda .no').forEach((g) =>
     g.addEventListener('click', () => {
+      // Soltar depois de arrastar a roda não conta como toque no ponto
+      if (acabouDeArrastar) {
+        acabouDeArrastar = false;
+        return;
+      }
       const id = g.dataset.no!;
       // Toque duplo num ponto que pode ser aprendido: aprende direto
       if (selecionado === id && !tem.has(id) && !podeAprender(p, id)) return aprenderSel(id);

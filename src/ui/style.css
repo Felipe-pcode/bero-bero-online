@@ -1305,8 +1305,6 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 /* ================================================================ Etapas 3 a 7 (desenho provisório) */
 
 /* Zoom da câmera */
-.zoom-ctl { position: fixed; left: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 5; }
-.zoom-ctl button { width: 34px; height: 34px; border-radius: 10px; border: 2px solid var(--edge); background: var(--paper); font-size: 20px; font-weight: 900; color: var(--ink); cursor: pointer; box-shadow: 0 3px 10px rgba(42, 24, 64, 0.25); }
 
 /* Filtros */
 .seg.filtros { margin: 8px 0 4px; }
@@ -1654,3 +1652,34 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 .at-sit .dk-ic img { max-width: 30px; max-height: 30px; }
 .at-sit.on { background: linear-gradient(#e6dcff, #c9b8f0); border-color: #8a6cc8; transform: translateY(1px); box-shadow: none; }
 @media (max-width: 640px) { .at-sit { width: 38px; height: 38px; } }
+
+/* Revelação de vários itens: janela larga, em grade (2 a 4 por linha) */
+.revelar.varios { max-width: min(1060px, 94vw); width: max-content; }
+.revelar.varios .rev-lista { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(220px, 250px)); gap: 10px; max-height: 66vh; }
+.revelar .rev-card { position: relative; }
+.rev-n { position: absolute; top: 6px; right: 9px; font-style: normal; font-size: 11px; color: var(--ink-soft); }
+.rev-conta { display: inline-block; margin: -4px 0 8px; padding: 2px 12px; border-radius: 999px; font-size: 12px; background: rgba(160, 112, 200, 0.25); border: 1px solid #a070c8; }
+@media (max-width: 900px) { .revelar.varios .rev-lista { grid-template-columns: repeat(2, minmax(200px, 1fr)); } }
+@media (max-width: 560px) { .revelar.varios .rev-lista { grid-template-columns: 1fr; } .revelar.varios { width: auto; } }
+
+/* O X de fechar fica sempre visível: o topo do painel não rola junto */
+.sheet-head {
+  position: sticky;
+  top: -10px;
+  z-index: 6;
+  margin: -10px -14px 6px;
+  padding: 10px 14px 6px;
+  background: var(--paper);
+  border-radius: 14px 14px 0 0;
+}
+.sheet .sheet-head, .sheet.larga .sheet-head { position: sticky; top: -10px; }
+.skin-painel .sheet .sheet-head { background: #fbf0dc; }
+
+/* Roda de talentos maior, com zoom (rodinha do mouse ou + −) */
+.sheet.larga.tal-grande { width: min(1180px, calc(100vw - 20px)); }
+.tal-grande .tal-lay { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.72fr); }
+.tal-roda-box { position: relative; }
+.tal-roda-box .roda { touch-action: none; cursor: zoom-in; }
+.tal-roda-box .roda.com-zoom { cursor: grab; }
+.roda-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.roda-zoom button { width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 2px solid #b48a55; background: rgba(255, 243, 218, 0.92); font-size: 17px; font-weight: 900; color: #4a2e2a; }

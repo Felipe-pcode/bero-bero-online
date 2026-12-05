@@ -395,6 +395,24 @@ export class Hud {
     void iconesDaBarra(this.root).then(() => this.barra.atualizar());
     // Clicar fora do cartão do mapa do mundo fecha
     this.el.mundo.addEventListener('click', (e) => e.target === this.el.mundo && this.toggle('mapa'));
+    // ESC fecha a janela que estiver aberta: primeiro a janelinha (modal), depois o painel
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const foco = document.activeElement;
+      if (foco instanceof HTMLInputElement || foco instanceof HTMLTextAreaElement) {
+        foco.blur();
+        return;
+      }
+      if (!this.el.modal.classList.contains('hidden')) {
+        this.el.modal.classList.add('hidden');
+        e.preventDefault();
+        return;
+      }
+      if (this.open) {
+        this.toggle(this.open);
+        e.preventDefault();
+      }
+    });
     this.update();
   }
 
@@ -861,6 +879,7 @@ export class Hud {
     if (this.open === 'talentos') this.renderTalentos();
     if (this.open === 'aventuras') this.renderAventuras();
     this.el.sheet.classList.toggle('larga', this.open === 'talentos' || this.open === 'aventuras' || this.open === 'forja');
+    this.el.sheet.classList.toggle('tal-grande', this.open === 'talentos');
   }
 
   /** Abre um painel (se já não estiver aberto). */
@@ -1328,20 +1347,24 @@ export class Hud {
     const vela = `assets/ui/cenas/${melhor === 3 ? 'vela_excelente' : 'vela_lendaria'}.png`;
     m.innerHTML = `<div class="modal-card revelar ${raro ? `suspense q${melhor}` : ''}"><img class="vela" src="${vela}" alt="🕯️"><p>${raro ? 'Algo forte está se revelando…' : 'A vela está queimando…'}</p></div>`;
     m.classList.remove('hidden');
+    // Vários itens: janela larga, em grade de 2 a 4 por linha (sem rolar para ver tudo)
+    const n = itens.length;
+    const cols = n <= 4 ? Math.min(n, n === 4 ? 2 : 3) : n % 4 === 0 || n > 9 ? 4 : 3;
     const cartoes = itens
-      .map((it) => {
+      .map((it, k) => {
         const d = ITENS[it.id];
         const tipo = d.arma ? ARMA_NOME[d.arma] : d.encaixe === 'acessorio' ? 'Acessório' : NOME_ENCAIXE[d.encaixe as Encaixe];
         return `<div class="rev-card">
-          <div class="rev-topo"><span class="ic">${icone(it.id)}</span><div><b class="serifa">${nomeItem(it)}</b><small>${tipo} · <span class="r-${d.raridade} rar">${NOME_RARIDADE[d.raridade]}</span></small></div></div>
+          ${n > 1 ? `<i class="rev-n">#${k + 1}</i>` : ''}<div class="rev-topo"><span class="ic">${icone(it.id)}</span><div><b class="serifa">${nomeItem(it)}</b><small>${tipo} · <span class="r-${d.raridade} rar">${NOME_RARIDADE[d.raridade]}</span></small></div></div>
           ${(it.subs ?? []).length ? `<h4 class="serifa">Sub-status</h4>${this.linhasSubs(it)}` : '<small class="help">Sem sub-status.</small>'}
         </div>`;
       })
       .join('');
     window.setTimeout(() => {
-      m.innerHTML = `<div class="modal-card revelar aberto ${raro ? `brilho q${melhor}` : ''}">
+      m.innerHTML = `<div class="modal-card revelar aberto ${n > 1 ? 'varios' : ''} ${raro ? `brilho q${melhor}` : ''}" style="--cols:${cols}">
         <img class="vela" src="${vela}" alt="">
         <h2 class="serifa ${raro ? `q${melhor}` : ''}">${raro ? (melhor === 4 ? 'ROLL LENDÁRIO!' : 'ROLL EXCELENTE!') : 'Revelado!'}</h2>
+        ${n > 1 ? `<p class="rev-conta">${n} itens revelados</p>` : ''}
         <div class="rev-lista">${cartoes}</div>
         <button class="btn-verde fechar-rev">Guardar</button></div>`;
       m.querySelector('.fechar-rev')!.addEventListener('click', () => m.classList.add('hidden'));
