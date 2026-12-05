@@ -1137,19 +1137,13 @@ button:disabled { opacity: 0.45; }
 .chat-puxar[data-dica]::after { left: auto; right: 0; transform: translateY(4px); }
 .chat-puxar[data-dica]:hover::after { transform: none; }
 
-/* ---------- Barra única: auto-ataque + atalhos (1 a -) + botões do menu, numa moldura só */
-.panel.barra {
-  left: auto;
-  right: 10px;
-  bottom: 10px;
-  padding: 6px 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
+/* ---------- Duas barras, cada uma na sua moldura: atalhos (com o auto-ataque) e menu */
+.panel.barra { left: auto; bottom: 10px; padding: 6px 8px; display: flex; align-items: center; gap: 6px; }
+.panel.barra-menu { right: 10px; }
+/* Atalhos: ao lado do menu (tela larga) ou em cima dele (tela mais estreita) */
+.panel.barra-atalhos { right: var(--menu-w, 330px); }
 .barra .dock { position: static; display: flex; gap: 4px; }
 .barra .dock button { width: 44px; height: 44px; font-size: 22px; box-shadow: 0 3px 0 rgba(59, 47, 92, 0.2); }
-.barra-sep { width: 2px; align-self: stretch; margin: 2px 2px; border-radius: 2px; background: linear-gradient(rgba(232, 200, 150, 0), rgba(176, 130, 80, 0.7), rgba(232, 200, 150, 0)); }
 .atalhos { display: flex; gap: 3px; }
 .atalho {
   position: relative;
@@ -1251,28 +1245,22 @@ button:disabled { opacity: 0.45; }
 .auto-mon img { width: 34px; height: 34px; object-fit: contain; }
 .auto-mon small { opacity: 0.7; }
 
-/* Telas mais estreitas: a moldura continua uma só, com os botões do menu em cima e os atalhos embaixo */
+/* Telas mais estreitas: a barra de atalhos sobe e fica em cima da barra do menu */
 @media (max-width: 1360px) {
-  .panel.barra {
-    display: grid;
-    grid-template-columns: auto auto;
-    grid-template-areas: 'dock dock' 'auto at';
-    justify-items: end;
-    row-gap: 6px;
-  }
-  .barra .auto-grupo { grid-area: auto; }
-  .barra .atalhos { grid-area: at; }
-  .barra .dock { grid-area: dock; }
-  .barra-sep { display: none; }
+  .panel.barra-atalhos { right: 10px; bottom: var(--menu-h, 74px); }
 }
 @media (max-width: 640px) {
-  .panel.barra { left: 8px; right: 8px; bottom: 8px; padding: 4px; grid-template-columns: auto 1fr; grid-template-areas: 'auto dock' 'at at'; justify-items: stretch; gap: 4px; }
-  .barra .dock { justify-content: flex-end; }
-  .barra .atalhos { justify-content: space-between; }
-  .atalho { width: 29px; height: 34px; font-size: 16px; }
-  .atalho .at-ic img { width: 24px; height: 24px; }
+  .panel.barra { left: 8px; right: 8px; padding: 4px; gap: 4px; justify-content: space-between; }
+  .panel.barra-menu { bottom: 8px; }
+  .panel.barra-atalhos { bottom: var(--menu-h, 62px); }
+  .barra .dock { flex: 1; justify-content: space-between; }
+  .atalho { flex: 1 1 0; min-width: 0; width: auto; height: 34px; font-size: 15px; }
+  .atalho .at-ic img { width: 22px; height: 22px; }
+  .barra .atalhos { flex: 1; justify-content: space-between; gap: 2px; }
   .barra .dock button { width: 40px; height: 40px; }
-  .auto-at { height: 40px; }
-  .auto-cfg { height: 40px; }
-  .chat { bottom: 150px; }
+  .auto-at { height: 38px; min-width: 44px; }
+  .auto-cfg { height: 38px; width: 16px; }
+  .chat { bottom: var(--barras-h, 150px); }
+  .sheet { bottom: var(--barras-h, 150px); }
+  .skin-painel .panel.barra { border-image-width: 16px; padding: 2px 4px; }
 }

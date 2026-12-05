@@ -238,13 +238,14 @@ export class Hud {
         <div class="msgs"></div>
         <form class="enviar"><input maxlength="80" placeholder="Escreva no chat…" aria-label="Mensagem"><button>Enviar</button></form>
       </div>
-      <div class="panel barra">
+      <div class="panel barra barra-atalhos">
       <div class="auto-grupo${ctx.mapas.find((m) => m.id === ctx.mapaAtual)?.cidade ? ' hidden' : ''}">
         <button class="auto-at" data-dica="Auto-ataque (liga/desliga)" aria-label="Ligar ou desligar o auto-ataque"><span>⚔️</span><b>AUTO</b></button>
         <button class="auto-cfg" data-dica="Quais monstros atacar neste mapa" aria-label="Escolher quais monstros atacar">▾</button>
       </div>
       <div class="atalhos-lugar"></div>
-      <i class="barra-sep"></i>
+      </div>
+      <div class="panel barra barra-menu">
       <div class="dock">
         ${DOCK.map(
           ([p, ic, dica]) =>
@@ -305,6 +306,21 @@ export class Hud {
       imagemUi: (n) => imagensUi.get(n),
     });
     this.root.querySelector('.atalhos-lugar')!.replaceWith(this.barra.el);
+    // A barra de atalhos fica ao lado da barra do menu (ou em cima dela): mede o menu
+    const menu = this.root.querySelector<HTMLElement>('.barra-menu')!;
+    const medirMenu = () => {
+      const r = menu.getBoundingClientRect();
+      this.root.style.setProperty('--menu-w', Math.round(window.innerWidth - r.left + 10) + 'px');
+      this.root.style.setProperty('--menu-h', Math.round(window.innerHeight - r.top + 10) + 'px');
+      // Altura das duas barras juntas (no celular, o chat e os painéis ficam em cima delas)
+      const topo = Math.min(r.top, atalhos.getBoundingClientRect().top);
+      this.root.style.setProperty('--barras-h', Math.round(window.innerHeight - topo + 6) + 'px');
+    };
+    const atalhos = this.root.querySelector<HTMLElement>('.barra-atalhos')!;
+    const obs = new ResizeObserver(medirMenu);
+    obs.observe(menu);
+    obs.observe(atalhos);
+    window.addEventListener('resize', medirMenu);
     this.root.querySelector('.auto-at')!.addEventListener('click', () => this.alternarAuto());
     this.root.querySelector('.auto-cfg')!.addEventListener('click', () => this.configurarAuto());
     this.desenharAuto();
@@ -575,7 +591,8 @@ export class Hud {
         return;
       }
       // Não passa por baixo da barra de atalhos (no celular, a barra fica embaixo do chat)
-      const barra = this.root.querySelector<HTMLElement>('.barra')?.offsetWidth ?? 0;
+      // Barra mais larga que fica na mesma linha do chat (a de atalhos sobe quando a tela é estreita)
+      const barra = Math.max(...[...this.root.querySelectorAll<HTMLElement>('.barra')].filter((b) => b.offsetTop + b.offsetHeight > window.innerHeight - 80).map((b) => b.getBoundingClientRect().left).map((x) => window.innerWidth - x), 0);
       const livre = window.innerWidth > 640 ? window.innerWidth - barra - 34 : window.innerWidth - 16;
       const maxW = Math.max(240, Math.min(760, livre));
       const maxH = Math.max(60, Math.min(520, window.innerHeight * 0.6));
