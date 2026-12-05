@@ -19,6 +19,20 @@ import { EMOTES, imagemDoEmote } from '../render/emotes';
 import { icone } from './icones';
 import { HABILIDADE, habilidadesDe } from '../core/talentos';
 
+/** Dica curta de uma habilidade na barra: "Bola de Fogo · área · dano ×2.4 · recarga 7 s". */
+function dicaDaHabilidade(id: string): string {
+  const h = HABILIDADE[id];
+  const partes = [h.nome];
+  if (h.area) partes.push('área');
+  if (h.mult) partes.push(`dano ×${h.mult}${h.golpes ? ` em ${h.golpes} golpes` : ''}`);
+  if (h.cura) partes.push(`cura ${Math.round(h.cura * 100)}% da vida`);
+  if (h.buff?.defesaPct) partes.push(`+${Math.round(h.buff.defesaPct * 100)}% de defesa por ${h.buff.dur} s`);
+  if (h.atordoa) partes.push(`atordoa ${h.atordoa} s`);
+  if (h.critico) partes.push('sempre crítico');
+  partes.push(`recarga ${h.recarga} s`);
+  return partes.join(' · ');
+}
+
 /** Ações que cabem na barra: id, ícone (emoji ou imagem da barra), nome. */
 export const ACOES: { id: string; ic: string; ui?: string; nome: string }[] = [
   { id: 'sentar', ic: '💤', ui: 'btn_sentar', nome: 'Sentar / levantar' },
@@ -138,18 +152,20 @@ export class BarraAtalhos {
   }
 
   /** Ícone, nome e número (quantidade) de um atalho. */
-  private visual(a: Atalho | null): { ic: string; nome: string; n?: number; apagado?: boolean; vestido?: boolean; hab?: string; manual?: boolean } {
+  private visual(a: Atalho | null): { ic: string; nome: string; dica?: string; n?: number; apagado?: boolean; vestido?: boolean; hab?: string; manual?: boolean } {
     if (!a) return { ic: '', nome: 'Vazio: clique para escolher' };
     if (a.tipo === 'item') {
       const d = ITENS[a.id];
       if (!d) return { ic: '❔', nome: 'Item desconhecido' };
       const n = this.ctx.p.estoque[a.id] ?? 0;
-      return { ic: icone(a.id), nome: d.nome, n, apagado: n <= 0 };
+      const cura = d.efeito?.curaPct;
+      const oQueFaz = cura ? `recupera ${Math.round(cura * 100)}% da vida` : (d.descricao ?? '');
+      return { ic: icone(a.id), nome: d.nome, dica: oQueFaz ? `${d.nome} · ${oQueFaz}` : d.nome, n, apagado: n <= 0 };
     }
     if (a.tipo === 'equip') {
       const r = this.itemDoUid(a.uid);
       if (!r) return { ic: '❔', nome: 'Equipamento que não está mais com você', apagado: true };
-      return { ic: r.it.identificado ? icone(r.it.id) : uic('ic_desconhecido', '❓'), nome: nomeItem(r.it), vestido: r.vestido };
+      return { ic: r.it.identificado ? icone(r.it.id) : uic('ic_desconhecido', '❓'), nome: nomeItem(r.it), dica: `${nomeItem(r.it)} · ${r.vestido ? 'vestido (aperte para tirar)' : 'aperte para vestir'}`, vestido: r.vestido };
     }
     if (a.tipo === 'acao') {
       const ac = ACOES.find((x) => x.id === a.id);
@@ -161,7 +177,7 @@ export class BarraAtalhos {
     const h = HABILIDADE[a.id];
     if (!h) return { ic: uic('ic_habilidade', '✨'), nome: 'Habilidade' };
     const manual = (this.ctx.p.habManual ?? []).includes(h.id);
-    return { ic: uic(`hab_${h.id}`, '✨'), nome: `${h.nome} (recarga ${h.recarga} s)${manual ? ' — manual: só quando você aperta' : ' — usada sozinha na luta'}`, hab: h.id, manual };
+    return { ic: uic(`hab_${h.id}`, '✨'), nome: h.nome, dica: dicaDaHabilidade(h.id), hab: h.id, manual };
   }
 
   /** Redesenha só se algo mudou (chamado várias vezes por segundo). */
@@ -179,7 +195,7 @@ export class BarraAtalhos {
     this.grade.innerHTML = vis
       .map(
         (v, k) =>
-          `<button class="atalho${v.apagado ? ' apagado' : ''}${v.vestido ? ' vestido' : ''}${v.hab ? ' hab' : ''}${p.atalhos![k] ? '' : ' vazio'}" data-k="${k}"${v.hab ? ` data-hab="${v.hab}"` : ''} data-dica="${v.nome.replace(/"/g, '')}" aria-label="Atalho ${nomeTecla(teclas[k])}: ${v.nome.replace(/"/g, '')}">
+          `<button class="atalho${v.apagado ? ' apagado' : ''}${v.vestido ? ' vestido' : ''}${v.hab ? ' hab' : ''}${p.atalhos![k] ? '' : ' vazio'}" data-k="${k}"${v.hab ? ` data-hab="${v.hab}"` : ''} data-dica="${(v.dica ?? v.nome).replace(/"/g, '')}" aria-label="Atalho ${nomeTecla(teclas[k])}: ${v.nome.replace(/"/g, '')}">
             <span class="at-ic">${v.ic}</span><kbd>${nomeTecla(teclas[k])}</kbd>${v.n !== undefined ? `<b class="at-n">${v.n}</b>` : ''}${v.vestido ? '<em class="at-e">E</em>' : ''}${v.hab ? `<i class="at-cd"></i><b class="at-cd-t"></b>${v.manual ? '' : '<em class="at-auto">A</em>'}` : ''}
           </button>`,
       )
