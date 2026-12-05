@@ -71,6 +71,12 @@ let selecionado: string | null = null;
 /** Zoom da roda (1 = inteira) e o centro da vista; fica igual ao redesenhar. */
 const vista = { s: 1, x: 0, y: 0 };
 const RAIO_VISTA = 114;
+/** Zoom ao abrir a tela: o miolo da roda, com os ícones grandes. */
+const ZOOM_INICIAL = 1.9;
+/** Ao abrir a tela: começa aproximada no meio da roda (redesenhar mantém o zoom do jogador). */
+export function zoomInicialDaRoda(): void {
+  Object.assign(vista, { s: ZOOM_INICIAL, x: 0, y: 0 });
+}
 const viewBox = () => {
   const r = RAIO_VISTA / vista.s;
   return `${(vista.x - r).toFixed(2)} ${(vista.y - r).toFixed(2)} ${(2 * r).toFixed(2)} ${(2 * r).toFixed(2)}`;

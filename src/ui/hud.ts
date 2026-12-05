@@ -10,7 +10,7 @@ import {
   ID_REPARO, ID_SELO, ID_TREVO, acharItem, chanceDescer, chanceDespertar, chanceQuebra, chanceRefino, copiasDisponiveis, custoDespertar,
   custoRefino, despertar, materiaisDisponiveis, motivoNaoDesperta, motivoNaoRefina, refinar, reparar,
 } from '../core/refino';
-import { renderTalentos } from './talentos';
+import { renderTalentos, zoomInicialDaRoda } from './talentos';
 import { HABILIDADE } from '../core/talentos';
 import { renderAventuras, type AventurasCtx } from './aventuras';
 import {
@@ -876,7 +876,10 @@ export class Hud {
     if (this.open === 'loja') this.renderLoja();
     if (this.open === 'mapa') this.renderMapa();
     if (this.open === 'forja') this.renderForja();
-    if (this.open === 'talentos') this.renderTalentos();
+    if (this.open === 'talentos') {
+      zoomInicialDaRoda();
+      this.renderTalentos();
+    }
     if (this.open === 'aventuras') this.renderAventuras();
     this.el.sheet.classList.toggle('larga', this.open === 'talentos' || this.open === 'aventuras' || this.open === 'forja');
     this.el.sheet.classList.toggle('tal-grande', this.open === 'talentos');

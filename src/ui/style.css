@@ -1676,8 +1676,18 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 .skin-painel .sheet .sheet-head { background: #fbf0dc; }
 
 /* Roda de talentos maior, com zoom (rodinha do mouse ou + −) */
-.sheet.larga.tal-grande { width: min(1180px, calc(100vw - 20px)); }
-.tal-grande .tal-lay { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.72fr); }
+/* Talentos: tela do tamanho da roda, sem barra de rolagem; a roda abre aproximada e o jogador mexe com a rodinha e arrastando */
+.sheet.larga.tal-grande { width: auto; max-width: calc(100vw - 20px); bottom: auto; max-height: calc(100vh - 84px); --roda: min(560px, calc(100vh - 190px), calc(100vw - 420px));}
+@media (min-width: 641px) { .sheet.larga.tal-grande { max-height: calc(100vh - 210px); --roda: max(300px, min(560px, calc(100vh - 368px), calc(100vw - 420px))); } }
+.tal-grande .tal-lay { grid-template-columns: auto minmax(280px, 330px); }
+.tal-grande .roda { width: var(--roda); height: var(--roda); }
+.tal-grande .tal-lado { max-height: calc(var(--roda) + 12px); overflow-y: auto; padding-right: 4px; }
+@media (max-width: 720px) {
+  .sheet.larga.tal-grande { width: calc(100vw - 20px); bottom: 74px; }
+  .tal-grande .tal-lay { grid-template-columns: 1fr; }
+  .tal-grande .roda { width: 100%; height: auto; }
+  .tal-grande .tal-lado { max-height: none; overflow: visible; }
+}
 .tal-roda-box { position: relative; }
 .tal-roda-box .roda { touch-action: none; cursor: zoom-in; }
 .tal-roda-box .roda.com-zoom { cursor: grab; }
