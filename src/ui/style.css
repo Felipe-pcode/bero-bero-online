@@ -1683,3 +1683,16 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 .tal-roda-box .roda.com-zoom { cursor: grab; }
 .roda-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; }
 .roda-zoom button { width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 2px solid #b48a55; background: rgba(255, 243, 218, 0.92); font-size: 17px; font-weight: 900; color: #4a2e2a; }
+
+/* Dicas dos ícones: uma só, por cima de tudo e sempre dentro da tela (src/ui/dica.ts) */
+[data-dica]::after { content: none !important; display: none !important; }
+.dica-flutuante {
+  position: fixed; left: 0; top: 0; z-index: 10000;
+  max-width: min(320px, calc(100vw - 12px));
+  padding: 4px 10px; border-radius: 8px;
+  background: rgba(42, 30, 66, 0.94); color: #fff;
+  font-size: 12px; font-weight: 900; line-height: 1.35; text-align: center;
+  pointer-events: none; opacity: 0; visibility: hidden;
+  transition: opacity 0.12s;
+}
+.dica-flutuante.on { opacity: 1; visibility: visible; }

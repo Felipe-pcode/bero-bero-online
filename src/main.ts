@@ -47,6 +47,7 @@ import { abrirTitulo } from './ui/titulo';
 import { carregarSkin } from './ui/skin';
 import { FX_LABELS } from './ui/hud';
 import { cursorNoMapa, ligarCursores, type Cursor } from './ui/cursores';
+import { ligarDicas } from './ui/dica';
 
 /** Depois de "Criar personagem" com save existente, a página recarrega direto na criação. */
 const IR_PARA_CRIACAO = 'idle-mmorpg:ir-para-criacao';
@@ -62,6 +63,7 @@ async function start() {
   const titulo = pularTitulo ? null : abrirTitulo(destino ? `Viajando para ${destino}…` : undefined);
   void carregarSkin(); // molduras e botões desenhados (se existirem)
   ligarCursores();
+  ligarDicas();
 
   const app = new Application();
   await app.init({
