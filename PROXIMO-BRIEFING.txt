@@ -2,7 +2,9 @@ PEDIDOS GUARDADOS PARA O PRÓXIMO BRIEFING (Parte 12)
 Quando o briefing da Parte 12 for escrito, estes itens entram nele. Depois disso, este arquivo é apagado.
 
 1. MOLDURA DO CHAT (pedido do criador do jogo, 2026-12-05)
-   O chat é a única peça da tela sem a moldura desenhada. Pedir à IA de arte:
+   O chat é a única peça da tela sem a moldura desenhada. O criador confirmou (2026-12-05): o chat
+   tem que ficar NO MESMO DESIGN do resto do jogo (status, minimapa, barra de atalhos, menu). Pedir à
+   IA de arte:
    - chat_moldura.png: moldura de 9 partes (nine-slice), no mesmo estilo de painel_moldura (madeira
      creme, cantos com flores), mas com o MEIO TRANSPARENTE ou roxo bem escuro translúcido, porque as
      mensagens ficam por cima do mapa e precisam ser lidas em cima do cenário. Cantos de ~64 px numa
