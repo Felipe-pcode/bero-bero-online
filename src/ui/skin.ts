@@ -121,6 +121,8 @@ export const ICONES_UI: Record<string, string> = {
   classe_aprendiz: 'sem classe (Aprendiz)',
   ...Object.fromEntries([...TALENTOS.linhas, ...TALENTOS.duais].map((c) => [`classe_${c.id}`, `classe ${c.nome}`])),
   ...Object.fromEntries(TALENTOS.habilidades.map((h) => [`hab_${h.id}`, `habilidade ${h.nome}`])),
+  btn_talentos: 'botão Talentos',
+  btn_aventuras: 'botão Aventuras',
   ic_forja: 'Forja do Armeiro (bigorna e martelo)',
   ic_refino: 'refino (martelo com faísca)',
   ic_despertar: 'despertar (estrela de 4 pontas)',

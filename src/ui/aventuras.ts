@@ -12,7 +12,6 @@ import type { Personagem } from '../core/types';
 import type { DanoFisico } from '../core/types';
 import { abrirArena } from './arena';
 import { uic } from './skin';
-import { retratoDoMonstro } from '../render/assets';
 import type { PainelCtx } from './talentos';
 
 /** O que o painel precisa do jogo. */
@@ -34,49 +33,50 @@ export function renderAventuras(c: PainelCtx & { fechar: () => void; aventuras?:
   const ctx = c.aventuras;
   const m = AVENTURAS.masmorras[0];
   const fq = m.chefe.fraquezas;
-  const img = retratoDoMonstro(m.chefe.id);
-  const botao = (cfg: ConfigArena, texto: string) => {
+  const botao = (cfg: ConfigArena, texto: string, largo = false) => {
     const err = motivoNaoEntra(p, poder, cfg);
-    return `<button class="acao entrar" data-cfg='${JSON.stringify(cfg.chave)}' ${err || !ctx ? 'disabled' : ''}>${texto}</button>${err ? `<small class="aviso">${err}</small>` : ''}`;
+    return `<button class="${err ? 'btn-claro' : 'btn-verde'} entrar ${largo ? 'wide' : ''}" data-cfg='${JSON.stringify(cfg.chave)}' ${err || !ctx ? 'disabled' : ''}>${texto}</button>`;
   };
   const mitMax = av.miticaMax + 1;
   miticaEscolhida = Math.max(1, Math.min(mitMax, miticaEscolhida));
+  const andar = av.torreMax + 1;
+  const cfgTorre = andar <= AVENTURAS.torre.andares ? configTorre(andar, new Rng(1)) : null;
+  const cfgMit = configMitica(miticaEscolhida);
+  const errMit = motivoNaoEntra(p, poder, cfgMit);
   c.sheet.innerHTML = `
-    ${c.header('Aventuras')}
-    <p class="help">Seu Poder: <b>${poder}</b>. Enquanto você estiver numa aventura, o farm do mapa espera.</p>
-    <div class="av-card">
-      <div class="av-topo">${img ? `<img src="${img}" alt="">` : '🦖'}<div><h3>${uic('ic_masmorra', '🕳️')} ${m.nome}</h3><p class="help">${m.descricao}</p></div></div>
-      <p>Grupo de 3: você + 2 aventureiros (bots). ${m.ondas.length} ondas e o chefe <b>${m.chefe.nome}</b>.</p>
-      <div class="fraquezas">Fraquezas do chefe: <span class="fq">${uic(`fq_${fq.fisico}`, '⚔')} ${NOME_FISICO[fq.fisico as DanoFisico]}</span><span class="fq">${uic(`el_${fq.elemento}`, '✦')} ${NOME_ELEMENTO[fq.elemento]}</span></div>
-      <p class="help">Acertar as fraquezas esvazia a barra de quebra. Chefe quebrado não ataca, leva mais dano e, se morrer assim, dá um item a mais.</p>
-      <div class="av-difs">${DIFICULDADES.map((d) => {
-        const D = (m.dificuldades as Record<Dificuldade, { nome: string; nivel: number; nivelMin: number; poderMin: number }>)[d];
-        const venceu = (av.vencidas[m.id] ?? []).includes(d);
-        return `<div class="av-dif ${venceu ? 'venceu' : ''}"><b>${D.nome} ${venceu ? '✔' : ''}</b><small>Monstros Nv. ${D.nivel} · pede Nv. ${D.nivelMin} e ${D.poderMin} de Poder</small>${botao(configMasmorra(m.id, d), 'Entrar')}</div>`;
-      }).join('')}</div>
-    </div>
-    <div class="av-card">
-      <h3>${uic('ic_torre', '🗼')} Torre sem Fim</h3>
-      <p>Sozinho, andar por andar. A cada ${AVENTURAS.torre.chefeACada} andares, um chefe com fraquezas sorteadas. Recorde: <b>andar ${av.torreMax}</b>.</p>
-      <div class="av-difs">
-        <div class="av-dif"><b>Andar ${av.torreMax + 1}</b><small>Monstros Nv. ${Math.round(AVENTURAS.torre.nivelBase + (av.torreMax + 1) * AVENTURAS.torre.nivelPorAndar)}</small>${av.torreMax + 1 <= AVENTURAS.torre.andares ? botao(configTorre(av.torreMax + 1, new Rng(1)), 'Subir') : '<small>Topo do protótipo!</small>'}</div>
+    ${c.header(`${uic('btn_aventuras', '🏰')} Aventuras <span class="tal-livres">Seu Poder: ${poder.toLocaleString('pt-BR')}</span>`)}
+    <div class="av-lay">
+      <div class="caixa av-masmorra">
+        <div class="av-banner"><img src="assets/ui/cenas/banner_toca.png" alt="${m.nome}: fraquezas ${NOME_FISICO[fq.fisico as DanoFisico]} e ${NOME_ELEMENTO[fq.elemento]}"></div>
+        <p class="help">Você + 2 aventureiros, ${m.ondas.length} ondas e o chefe <b>${m.chefe.nome}</b>. Acerte as fraquezas para quebrar o chefe: quebrado ele não ataca, leva mais dano e, se morrer assim, dá um item a mais.</p>
+        ${DIFICULDADES.map((d) => {
+          const D = (m.dificuldades as Record<Dificuldade, { nome: string; nivel: number; nivelMin: number; poderMin: number }>)[d];
+          const venceu = (av.vencidas[m.id] ?? []).includes(d);
+          const err = motivoNaoEntra(p, poder, configMasmorra(m.id, d));
+          const estado = venceu ? '<small class="ok">✔ Concluída</small>' : err ? `<small class="trava">Bloqueado · ${err}</small>` : '<small class="ok">Disponível</small>';
+          return `<div class="av-dif ${err ? 'travada' : ''}"><div><h3>${D.nome}</h3><span>Monstros Nv. ${D.nivel} · pede Nv. ${D.nivelMin} e ${D.poderMin.toLocaleString('pt-BR')} de Poder</span>${estado}</div>${err ? '<i class="cadeado">🔒</i>' : ''}${botao(configMasmorra(m.id, d), 'Entrar')}</div>`;
+        }).join('')}
       </div>
-    </div>
-    <div class="av-card">
-      <h3>${uic('ic_mitica', '💠')} Mítica+</h3>
-      <p>A ${m.nome} cada vez mais forte (+${Math.round((AVENTURAS.mitica.mult - 1) * 100)}% de vida e ataque por nível), com <b>${AVENTURAS.mitica.tempo / 60} minutos</b>. Vencer no tempo libera o próximo nível. O bônus do chefe quebrado diminui a cada nível.</p>
-      <p>Maior nível vencido: <b>${av.miticaMax ? `+${av.miticaMax}` : 'nenhum'}</b>.</p>
-      <div class="av-difs"><div class="av-dif">
-        <label>Nível <select class="mit-nivel">${Array.from({ length: mitMax }, (_, k) => `<option value="${k + 1}" ${k + 1 === miticaEscolhida ? 'selected' : ''}>+${k + 1}</option>`).join('')}</select></label>
-        <small>Pede ${poderMinMitica(miticaEscolhida)} de Poder</small>
-        ${botao(configMitica(miticaEscolhida), 'Entrar')}
-      </div></div>
+      <div class="av-col">
+        <div class="caixa av-modo">
+          <img src="assets/ui/cenas/torre.png" alt="">
+          <div><h3>Torre sem Fim</h3><b class="av-grande">Andar ${Math.min(andar, AVENTURAS.torre.andares)}</b><small>Sozinho. Monstros Nv. ${cfgTorre ? cfgTorre.nivel : '—'}; chefe a cada ${AVENTURAS.torre.chefeACada} andares. Recorde: andar ${av.torreMax}.</small></div>
+          ${cfgTorre ? botao(cfgTorre, 'Subir', true) : '<p class="help wide">Você chegou ao topo do protótipo!</p>'}
+        </div>
+        <div class="caixa av-modo">
+          <img src="assets/ui/cenas/mitica.png" alt="">
+          <div><h3>Mítica+</h3>
+            <div class="mit-sel"><button class="mit-menos" ${miticaEscolhida <= 1 ? 'disabled' : ''}>‹</button><b class="av-grande">+${miticaEscolhida}</b><button class="mit-mais" ${miticaEscolhida >= mitMax ? 'disabled' : ''}>›</button></div>
+            <small>Tempo · ${AVENTURAS.mitica.tempo / 60} min · +${Math.round((AVENTURAS.mitica.mult - 1) * 100)}% de força por nível. Melhor: ${av.miticaMax ? `+${av.miticaMax}` : 'nenhum'}.</small>
+            ${errMit ? `<small class="trava">${errMit}</small>` : `<small>Pede ${poderMinMitica(miticaEscolhida).toLocaleString('pt-BR')} de Poder</small>`}
+          </div>
+          ${botao(cfgMit, 'Entrar', true)}
+        </div>
+      </div>
     </div>`;
   c.bindClose();
-  c.sheet.querySelector<HTMLSelectElement>('.mit-nivel')?.addEventListener('change', (e) => {
-    miticaEscolhida = Number((e.target as HTMLSelectElement).value);
-    c.rerender();
-  });
+  c.sheet.querySelector('.mit-menos')?.addEventListener('click', () => { miticaEscolhida--; c.rerender(); });
+  c.sheet.querySelector('.mit-mais')?.addEventListener('click', () => { miticaEscolhida++; c.rerender(); });
   c.sheet.querySelectorAll<HTMLButtonElement>('.entrar').forEach((b) =>
     b.addEventListener('click', () => {
       if (!ctx) return;

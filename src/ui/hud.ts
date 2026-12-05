@@ -829,7 +829,7 @@ export class Hud {
     if (this.open === 'forja') this.renderForja();
     if (this.open === 'talentos') this.renderTalentos();
     if (this.open === 'aventuras') this.renderAventuras();
-    this.el.sheet.classList.toggle('larga', this.open === 'talentos' || this.open === 'aventuras');
+    this.el.sheet.classList.toggle('larga', this.open === 'talentos' || this.open === 'aventuras' || this.open === 'forja');
   }
 
   /** Abre um painel (se já não estiver aberto). */
@@ -1222,24 +1222,21 @@ export class Hud {
     }
     const slot: Encaixe | undefined = d.encaixe === 'acessorio' ? 'acessorio1' : (d.encaixe as Encaixe);
     const atual = !vestido && slot ? p.equipado[slot] : undefined;
-    const subs = (it.subs ?? []).map((s) => {
-      const info = BONUS_INFO.find(([k]) => k === s.k);
-      return `<div class="sub q${s.q}"><span>${info ? info[1] : s.k}</span><b>${info ? info[2](s.v) : s.v}</b><small>${QUALIDADE_SUB[s.q]}</small></div>`;
-    }).join('');
+    const subs = (it.subs ?? []).length ? this.linhasSubs(it) : '';
     const motivo = vestido ? null : motivoNaoEquipa(p, it);
     const tipo = d.arma ? ARMA_NOME[d.arma] : d.encaixe === 'acessorio' ? 'Acessório' : NOME_ENCAIXE[d.encaixe as Encaixe];
     return `<div class="detalhe r-${d.raridade}">
-      <h3>${it.identificado ? icone(it.id) : uic('ic_desconhecido', '❓')} ${nomeItem(it)}</h3>
-      <div class="sub"><span class="r-${d.raridade}">${NOME_RARIDADE[d.raridade]}</span> · ${tipo} · Nível ${d.nivelMin ?? 1}</div>
+      <div class="det-topo"><div class="det-vitrine"><span class="ic">${icone(it.id)}</span><small class="r-${d.raridade} rar">${NOME_RARIDADE[d.raridade]}</small></div>
+        <div><h3 class="serifa">${nomeItem(it)}</h3><small>${tipo} · Nível ${d.nivelMin ?? 1}</small></div></div>
       ${d.descricao ? `<p class="help">${d.descricao}</p>` : ''}
       <div class="derived">${this.linhasBonus(bonusDoItem(it), atual ? bonusDoItem(atual) : vestido ? undefined : {})}</div>
-      ${subs ? `<div class="subs"><small>Sub-status (já somados acima)</small>${subs}</div>` : ''}
+      ${subs ? `<h4 class="serifa det-sec">Sub-status <small>(já somados acima)</small></h4>${subs}` : ''}
       ${it.refino || it.despertar ? `<p class="help">Refino +${it.refino} e despertar ✦${it.despertar}: status do item ×${multItem(it).toFixed(2)}.</p>` : ''}
       ${it.quebrado ? `<p class="aviso">Quebrado no refino: não conta até ser consertado na Forja (Kit de Reparo).</p>` : ''}
       ${atual ? `<p class="help">Comparando com o que está vestido: ${nomeItem(atual)}.</p>` : ''}
       ${motivo ? `<p class="aviso">${motivo}</p>` : ''}
       <div class="acoes">
-        ${vestido ? `<button class="acao tirar">Tirar</button>` : `<button class="acao equipar" ${motivo ? 'disabled' : ''}>Equipar</button>${this.botaoVender(it)}`}
+        ${vestido ? `<button class="acao btn-verde tirar">Tirar</button>` : `<button class="acao btn-verde equipar" ${motivo ? 'disabled' : ''}>Equipar</button>${this.botaoVender(it)}`}
         <button class="acao forjar">${uic('ic_forja', '🔨')} Forja</button>
         <button class="acao travar">${it.travado ? `${uic('cadeado_aberto', '🔓')} Destravar` : `${uic('cadeado_fechado', '🔒')} Travar`}</button>
       </div></div>`;
@@ -1273,25 +1270,35 @@ export class Hud {
     const melhor = Math.max(...itens.map((i) => melhorSub(i)));
     const raro = melhor >= 3;
     const m = this.el.modal;
-    m.innerHTML = `<div class="modal-card revelar ${raro ? `suspense q${melhor}` : ''}"><div class="vela-chama">🕯️</div><p>${raro ? 'Algo forte está se revelando…' : 'A vela está queimando…'}</p></div>`;
+    const vela = `assets/ui/cenas/${melhor === 3 ? 'vela_excelente' : 'vela_lendaria'}.png`;
+    m.innerHTML = `<div class="modal-card revelar ${raro ? `suspense q${melhor}` : ''}"><img class="vela" src="${vela}" alt="🕯️"><p>${raro ? 'Algo forte está se revelando…' : 'A vela está queimando…'}</p></div>`;
     m.classList.remove('hidden');
-    const linhas = itens
+    const cartoes = itens
       .map((it) => {
         const d = ITENS[it.id];
-        const subs = (it.subs ?? []).map((s) => {
-          const info = BONUS_INFO.find(([k]) => k === s.k);
-          return `<span class="sub q${s.q}">${info ? info[1] : s.k} ${info ? info[2](s.v) : s.v}</span>`;
-        }).join('');
-        return `<div class="rev-item r-${d.raridade}"><span class="ic">${icone(it.id)}</span><div><b>${nomeItem(it)}</b><div class="rev-subs">${subs || '<small>sem sub-status</small>'}</div></div></div>`;
+        const tipo = d.arma ? ARMA_NOME[d.arma] : d.encaixe === 'acessorio' ? 'Acessório' : NOME_ENCAIXE[d.encaixe as Encaixe];
+        return `<div class="rev-card">
+          <div class="rev-topo"><span class="ic">${icone(it.id)}</span><div><b class="serifa">${nomeItem(it)}</b><small>${tipo} · <span class="r-${d.raridade} rar">${NOME_RARIDADE[d.raridade]}</span></small></div></div>
+          ${(it.subs ?? []).length ? `<h4 class="serifa">Sub-status</h4>${this.linhasSubs(it)}` : '<small class="help">Sem sub-status.</small>'}
+        </div>`;
       })
       .join('');
     window.setTimeout(() => {
       m.innerHTML = `<div class="modal-card revelar aberto ${raro ? `brilho q${melhor}` : ''}">
-        ${raro ? `<h2 class="q${melhor}">${melhor === 4 ? '🌟 ROLL LENDÁRIO!' : '💜 ROLL EXCELENTE!'}</h2>` : '<h2>Revelado!</h2>'}
-        <div class="rev-lista">${linhas}</div>
-        <button class="wide fechar-rev">Guardar</button></div>`;
+        <img class="vela" src="${vela}" alt="">
+        <h2 class="serifa ${raro ? `q${melhor}` : ''}">${raro ? (melhor === 4 ? 'ROLL LENDÁRIO!' : 'ROLL EXCELENTE!') : 'Revelado!'}</h2>
+        <div class="rev-lista">${cartoes}</div>
+        <button class="btn-verde fechar-rev">Guardar</button></div>`;
       m.querySelector('.fechar-rev')!.addEventListener('click', () => m.classList.add('hidden'));
     }, raro ? (melhor === 4 ? 2600 : 1900) : 700);
+  }
+
+  /** Linhas de sub-status com a cor e o nome da qualidade (detalhe e revelação). */
+  private linhasSubs(it: ItemInst): string {
+    return `<div class="subs-linhas">${(it.subs ?? []).map((s) => {
+      const info = BONUS_INFO.find(([k]) => k === s.k);
+      return `<div class="sub q${s.q}"><span>${info ? info[1] : s.k} ${info ? info[2](s.v) : s.v}</span><b>${s.q === 4 ? '✦ ' : ''}${QUALIDADE_SUB[s.q]}</b></div>`;
+    }).join('')}</div>`;
   }
 
   // ------------------------------------------------------------ Forja (refino, despertar, reparo)
@@ -1317,13 +1324,13 @@ export class Hud {
       const tem = (id: string) => p.estoque[id] ?? 0;
       if (it.quebrado) {
         corpo = `<p class="aviso">Este item quebrou no refino. Ele não conta até ser consertado (mantém o +${it.refino} e o ✦${it.despertar}).</p>
-          <button class="wide consertar" ${tem(ID_REPARO) ? '' : 'disabled'}>🧰 Consertar com Kit de Reparo (você tem ${tem(ID_REPARO)})</button>`;
+          <button class="btn-verde wide consertar" ${tem(ID_REPARO) ? '' : 'disabled'}>🧰 Consertar com Kit de Reparo (você tem ${tem(ID_REPARO)})</button>`;
       } else if (this.forjaAba === 'refino') {
         const c = custoRefino(it);
         const ch = chanceRefino(it, this.forjaTrevo && tem(ID_TREVO) > 0);
         const motivo = motivoNaoRefina(p, it, this.forjaTrevo);
         corpo = it.refino >= B.refino.maximo ? '<p class="help">Refino no máximo!</p>' : `
-          <div class="forja-chance"><b>+${it.refino} → +${it.refino + 1}</b><span class="grande">${pct(ch)}</span><small>de chance${it.falhas ? ` (inclui +${pct(Math.min(B.refino.bonusFalhaMax, it.falhas * B.refino.bonusPorFalha))} por ${it.falhas} falha${it.falhas > 1 ? 's' : ''} seguida${it.falhas > 1 ? 's' : ''})` : ''}</small></div>
+          <div class="fj-chance"><b>+${it.refino} → +${it.refino + 1}</b><span>${pct(ch)} de chance</span></div><div class="fj-barra"><i style="width:${Math.round(ch * 100)}%"></i></div>${it.falhas ? `<small class="fj-nota">Inclui +${pct(Math.min(B.refino.bonusFalhaMax, it.falhas * B.refino.bonusPorFalha))} por ${it.falhas} falha${it.falhas > 1 ? 's' : ''} seguida${it.falhas > 1 ? 's' : ''}.</small>` : ''}
           <div class="derived">
             <div><span>Se falhar: quebra</span><b>${pct(chanceQuebra(it))}</b></div>
             <div><span>Se falhar: baixa 1 nível</span><b>${pct(chanceDescer(it))}</b></div>
@@ -1331,34 +1338,40 @@ export class Hud {
             <div><span>Materiais que servem (faixa do item ou acima)</span><b>${materiaisDisponiveis(p, it)}</b></div>
             <div><span>Depois: status do item</span><b>×${multItem({ refino: it.refino + 1, despertar: it.despertar }).toFixed(2)}</b></div>
           </div>
-          <label class="linha"><input type="checkbox" class="usar-trevo" ${this.forjaTrevo ? 'checked' : ''} ${tem(ID_TREVO) ? '' : 'disabled'}> 🍀 Usar Trevo da Sorte (+${pct(B.refino.sorte)}) — você tem ${tem(ID_TREVO)}</label>
           ${motivo ? `<p class="aviso">${motivo}</p>` : ''}
-          <button class="wide tentar-refino" ${motivo ? 'disabled' : ''}>${uic('ic_refino', '🔨')} Refinar</button>`;
+          <div class="fj-acao"><label class="linha"><input type="checkbox" class="usar-trevo" ${this.forjaTrevo ? 'checked' : ''} ${tem(ID_TREVO) ? '' : 'disabled'}> Usar Trevo da Sorte (+${pct(B.refino.sorte)}) · tem ${tem(ID_TREVO)}</label><button class="btn-verde tentar-refino" ${motivo ? 'disabled' : ''}>${uic('ic_refino', '🔨')} Refinar</button></div>`;
       } else {
         const c = custoDespertar(it);
         const motivo = motivoNaoDesperta(p, it, this.forjaSelo);
         corpo = it.despertar >= B.despertar.maximo ? '<p class="help">Despertar no máximo!</p>' : `
-          <div class="forja-chance"><b>✦${it.despertar} → ✦${it.despertar + 1}</b><span class="grande">${pct(chanceDespertar(it))}</span><small>de chance</small></div>
+          <div class="fj-chance"><b>✦${it.despertar} → ✦${it.despertar + 1}</b><span>${pct(chanceDespertar(it))} de chance</span></div><div class="fj-barra"><i style="width:${Math.round(chanceDespertar(it) * 100)}%"></i></div>
           <div class="derived">
             <div><span>Cópias de ${d.nome} gastas</span><b>${c.copias} (na mochila: ${copiasDisponiveis(p, it).length})</b></div>
             <div><span>Custo</span><b>${fmt(c.zeny)} z</b></div>
             <div><span>Se falhar</span><b>${this.forjaSelo ? 'as cópias ficam (Selo)' : 'perde as cópias'}</b></div>
             <div><span>Depois: status do item</span><b>×${multItem({ refino: it.refino, despertar: it.despertar + 1 }).toFixed(2)}</b></div>
           </div>
-          <label class="linha"><input type="checkbox" class="usar-selo" ${this.forjaSelo ? 'checked' : ''} ${tem(ID_SELO) ? '' : 'disabled'}> 🔰 Usar Selo de Proteção — você tem ${tem(ID_SELO)}</label>
           <p class="help">As cópias são o MESMO item, identificado e sem cadeado, na mochila (os mais fracos são gastos primeiro).</p>
           ${motivo ? `<p class="aviso">${motivo}</p>` : ''}
-          <button class="wide tentar-despertar" ${motivo ? 'disabled' : ''}>${uic('ic_despertar', '✦')} Despertar</button>`;
+          <div class="fj-acao"><label class="linha"><input type="checkbox" class="usar-selo" ${this.forjaSelo ? 'checked' : ''} ${tem(ID_SELO) ? '' : 'disabled'}> Usar Selo de Proteção · tem ${tem(ID_SELO)}</label><button class="btn-verde tentar-despertar" ${motivo ? 'disabled' : ''}>${uic('ic_despertar', '✦')} Despertar</button></div>`;
       }
-      corpo = `<div class="forja-item r-${d.raridade}"><span class="ic">${icone(it.id)}</span><div><b>${nomeItem(it)}</b><small>${achado!.vestido ? 'Vestido' : 'Na mochila'} · ${fmt(p.zeny)} zeny</small></div></div>
-        <div class="seg abas-forja"><button data-a="refino" class="${this.forjaAba === 'refino' ? 'on' : ''}">Refino (até +${B.refino.maximo})</button><button data-a="despertar" class="${this.forjaAba === 'despertar' ? 'on' : ''}">Despertar (até ✦${B.despertar.maximo})</button></div>
-        ${this.forjaMsg ? `<div class="forja-msg">${this.forjaMsg}</div>` : ''}
-        ${corpo}`;
+      const tipo = d.arma ? ARMA_NOME[d.arma] : d.encaixe === 'acessorio' ? 'Acessório' : NOME_ENCAIXE[d.encaixe as Encaixe];
+      corpo = `<div class="fj-lay">
+        <div class="caixa fj-item">
+          <div class="fj-cena r-${d.raridade}" style="background-image:url(assets/ui/cenas/forja_cena.png)"><span class="fj-ic">${icone(it.id)}</span><div class="fj-nome">${nomeItem(it)}</div></div>
+          <p>${tipo} · ${achado!.vestido ? 'Vestido' : 'Na mochila'}</p><b class="fj-rar r-${d.raridade}">${NOME_RARIDADE[d.raridade]}</b>
+        </div>
+        <div class="caixa fj-painel">
+          <div class="abas-forja"><button data-a="refino" class="${this.forjaAba === 'refino' ? 'btn-verde' : 'btn-claro'}">Refino (até +${B.refino.maximo})</button><button data-a="despertar" class="${this.forjaAba === 'despertar' ? 'btn-verde' : 'btn-claro'}">Despertar (até ✦${B.despertar.maximo})</button></div>
+          ${this.forjaMsg ? `<div class="forja-msg">${this.forjaMsg}</div>` : ''}
+          ${corpo}
+        </div>
+      </div>`;
     }
     this.el.sheet.innerHTML = `
-      ${this.sheetHeader('Forja do Armeiro Bruno')}
+      ${this.sheetHeader(`${uic('ic_forja', '🔨')} Forja do Armeiro Bruno <span class="tal-livres">${fmt(p.zeny)} zeny</span>`)}
       ${corpo}
-      <h3>Escolha o item</h3>
+      <h3 class="fj-escolha">Escolha o item</h3>
       <div class="grade forja-grade">${todos.map((i) => this.iconeItem(i, i.uid === this.forjaSel ? 'sel' : '')).join('')}</div>
       <p class="help">Trevo, Selo e Kit de Reparo estão na loja da Tia Marta. Materiais caem dos monstros.</p>`;
     this.bindClose();

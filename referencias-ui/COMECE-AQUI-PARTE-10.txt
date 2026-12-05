@@ -1,0 +1,20 @@
+Bero Bero Online — Parte 10 · Classes e aventuras
+
+Para a IA que vai integrar esta entrega
+Use os 66 PNGs com os nomes e caminhos deste pacote. Preserve a árvore public/assets ao copiar para o projeto. Substitua os emojis pelos ícones correspondentes e mantenha as regras de progressão e combate do jogo.
+
+public/assets/ui/ — 44 imagens
+Dois botões de menu, treze emblemas de classe, doze habilidades ativas, oito ícones da forja e das aventuras e nove fraquezas físicas ou elementais. Os botões seguem a tela quadrada do botão de mochila. Os demais ícones usam 640 × 640. Remova o fundo branco externo antes de reduzir ao tamanho usado pela interface. Preserve os reflexos internos claros.
+
+public/assets/icones/ — 4 imagens
+Trevo da Sorte, Selo de Proteção, Kit de Reparo e Pena do Recomeço. Relacione cada imagem ao item pelo nome do arquivo e aproveite a rotina de recorte já existente.
+
+referencias-ui/ — 6 propostas de tela, 1600 × 1000
+Reconstrua em código a forja, os talentos, os detalhes do item, a revelação, as aventuras e a arena. Use texto real, botões clicáveis e os valores do estado do jogo. Na proposta de revelação, os diálogos dourado e roxo aparecem lado a lado para comparação. Exiba apenas a variante correspondente à qualidade obtida.
+Na roda, comece no topo e siga no sentido horário por Guerreiro, Mago, Clérigo, Guardião, Caçador e Ladino. Cada linha tem dez pontos. Use losangos nos pontos 3 e 6 e um nó maior no ponto 10. Entre linhas vizinhas há três pontos de ponte. Na arena, conecte a barra de quebra às duas fraquezas, o escudo à janela de defesa e o orbe ao bônus de inspiração.
+
+public/assets/roupas/ — 12 conceitos
+Uma roupa frontal por classe, sobre a aventureira F_0, em telas de 1184 × 1328. Estes são conceitos de corpo inteiro para aprovação visual. As outras bases, direções e animações serão produzidas em etapa posterior.
+
+Conferência no projeto
+Observe os emblemas e as habilidades a 16–24 px e confira o alinhamento das botas sobre a linha de chão de F_0. Valide a troca de classe, o refino, a revelação e o estado de defesa em combate após integrar os arquivos.

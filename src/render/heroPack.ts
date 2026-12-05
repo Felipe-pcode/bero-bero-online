@@ -832,3 +832,14 @@ export function retratoDoHeroi(look: Look): string {
   ctx.drawImage(base, x0, y0, lado, lado, 0, 0, lado * k, lado * k);
   return c.toDataURL();
 }
+
+const CORPOS = new Map<string, string>();
+/** Corpo inteiro do personagem parado (para a arena), como data URL nítida. */
+export function corpoDoHeroi(look: Look): string {
+  const chave = JSON.stringify(look);
+  const pronto = CORPOS.get(chave);
+  if (pronto) return pronto;
+  const url = quadrosDoHeroi(look).parado.toDataURL();
+  CORPOS.set(chave, url);
+  return url;
+}

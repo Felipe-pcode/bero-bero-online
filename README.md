@@ -25,7 +25,9 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - `npm run sim:refino` mostra quantas tentativas, zeny e materiais custam o +10, +15, +20 e o despertar.
 - `npm run sim:aventuras` faz grupos lutarem na masmorra (3 dificuldades), na Torre e na Mítica+ e mostra quantas vezes venceram.
 
-## Novidades das Etapas 3 a 7 (desenho provisório)
+## Novidades das Etapas 3 a 7 (com a arte da Parte 10)
+
+**Parte 10 (arte do ChatGPT) instalada:** forja, talentos, detalhe do item com sub-status, revelação, aventuras e arena foram refeitas no desenho da outra IA (modelos em `referencias-ui/proposta_*.png`). Ícones das 12 classes e habilidades, botões, elementos, fraquezas, cenas e as 12 roupas de classe já estão em `public/assets/`.
 
 - **Forja do Armeiro** (Armeiro Bruno, na Vila, ou o botão 🔨 Forja no detalhe de um item): **Refino até +20** (pode falhar, baixar 1 nível ou até quebrar a partir do +4; Trevo da Sorte ajuda, Kit de Reparo conserta) e **Despertar até ✦10** (gasta cópias do mesmo item; Selo de Proteção salva as cópias). Trevo, Selo, Kit e Pena estão na loja da Tia Marta.
 - **Sub-status nos itens:** cada item que cai sorteia de 0 a 4 status extras, com qualidade Fraco, Bom, Ótimo, **Excelente** (roxo) ou **Lendário** (dourado). Roxo e lendário ganham revelação com suspense ao identificar.

@@ -1,6 +1,7 @@
 /**
- * PAINEL DE TALENTOS: a roda (SVG), a classe reconhecida, a ascensão, as
- * habilidades e as roupas. Desenho provisório: a arte final vem depois.
+ * PAINEL DE TALENTOS (desenho da Parte 10): a roda num painel estrelado à
+ * esquerda; à direita a classe, as barras das linhas, o ponto escolhido, as
+ * habilidades, a ascensão, as roupas e o reset.
  */
 import type { Personagem } from '../core/types';
 import { uic } from './skin';
@@ -44,6 +45,7 @@ export function textoBonus(b: BonusTalento): string {
 }
 
 let selecionado: string | null = null;
+let aba: 'nada' | 'asc' | 'roupas' = 'nada';
 
 function corDoNo(id: string): string {
   const n = NO[id];
@@ -55,6 +57,23 @@ function corDoNo(id: string): string {
   }
   return '#f4e2b8';
 }
+
+/** "Ponto 3 · Mago" ou "Trilha · Cavaleiro Arcano". */
+function ondeFica(id: string): string {
+  const n = NO[id];
+  if (n.linha) return `Ponto ${id.split('_').pop()} · ${LINHA[n.linha].nome}`;
+  if (n.ponte) return `Trilha ${id.split('_').pop()}/3 · ${TALENTOS.duais.find((d) => d.id === n.ponte)!.nome}`;
+  return 'Centro da roda';
+}
+
+/** Estrelinhas fixas do fundo (sempre as mesmas). */
+const ESTRELAS = Array.from({ length: 70 }, (_, k) => {
+  const a = Math.sin(k * 12.9898) * 43758.5453;
+  const b = Math.sin(k * 78.233) * 12543.123;
+  const x = ((a - Math.floor(a)) * 2 - 1) * 122;
+  const y = ((b - Math.floor(b)) * 2 - 1) * 122;
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${k % 7 === 0 ? 0.9 : 0.5}" class="estrela"/>`;
+}).join('');
 
 export function renderTalentos(c: PainelCtx): void {
   const { p } = c;
@@ -75,63 +94,103 @@ export function renderTalentos(c: PainelCtx): void {
     .map((n) => {
       const ok = tem.has(n.id);
       const pode = !ok && !podeAprender(p, n.id);
-      const r = n.id === 'centro' ? 6 : n.notavel || n.habilidade ? 5 : 3.6;
       const cor = corDoNo(n.id);
-      const cls = `no ${ok ? 'tem' : pode ? 'pode' : 'longe'} ${selecionado === n.id ? 'sel' : ''} ${n.habilidade ? 'hab' : ''}`;
-      const forma = n.habilidade
-        ? `<rect x="${n.x - r}" y="${n.y - r}" width="${r * 2}" height="${r * 2}" rx="1.5" transform="rotate(45 ${n.x} ${n.y})" fill="${ok ? cor : '#3b2f5c'}" stroke="${cor}"/>`
-        : `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${ok ? cor : '#3b2f5c'}" stroke="${cor}"/>`;
-      return `<g class="${cls}" data-no="${n.id}">${forma}</g>`;
+      const cls = `no ${ok ? 'tem' : pode ? 'pode' : 'longe'} ${selecionado === n.id ? 'sel' : ''}`;
+      let forma: string;
+      if (n.id === 'centro') {
+        forma = `<circle cx="0" cy="0" r="8" fill="#c98a3e" stroke="#f6d48a" stroke-width="1.6"/><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="#ffe7a8"/>`;
+      } else if (n.habilidade) {
+        const r = 3.6;
+        forma = `<rect x="${n.x - r}" y="${n.y - r}" width="${r * 2}" height="${r * 2}" transform="rotate(45 ${n.x} ${n.y})" fill="${ok ? cor : '#2a2540'}" stroke="${ok ? '#fff3d6' : cor}"/>`;
+      } else {
+        const r = n.notavel ? 5 : n.ponte ? 2.2 : 2.8;
+        forma = `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${ok ? cor : '#2a2540'}" stroke="${n.ponte && !ok ? '#bfa67a' : cor}"/>`;
+      }
+      const halo = selecionado === n.id ? `<circle cx="${n.x}" cy="${n.y}" r="7.5" class="halo"/>` : '';
+      return `<g class="${cls}" data-no="${n.id}">${halo}${forma}</g>`;
     })
     .join('');
-  // Rótulos das linhas na borda
+  // Rótulos das linhas, além da ponta
   const rotulos = TALENTOS.linhas
     .map((l, k) => {
       const a = ((-90 + 60 * k) * Math.PI) / 180;
-      return `<text x="${Math.cos(a) * 112}" y="${Math.sin(a) * 112 + 2}" fill="${l.cor}">${l.icone} ${l.nome}</text>`;
+      const r = 101;
+      return `<text x="${(Math.cos(a) * r).toFixed(1)}" y="${(Math.sin(a) * r + 3).toFixed(1)}" fill="${l.cor}">${l.nome}</text>`;
     })
     .join('');
-  const sel = selecionado ? NO[selecionado] : null;
-  let detalhe = '<p class="help">Toque num ponto da roda para ver o que ele dá. Losangos são habilidades ativas; pontos grandes são notáveis.</p>';
-  if (sel && sel.id !== 'centro') {
+  const aneis = [30, 55, 80, 100].map((r) => `<circle cx="0" cy="0" r="${r}" class="anel"/>`).join('');
+
+  // ------- Coluna da direita
+  const sel = selecionado && selecionado !== 'centro' ? NO[selecionado] : null;
+  let detalhe = `<div class="tal-ponto vazio"><p class="help">Toque num ponto da roda para ver o que ele dá. Losangos são habilidades ativas; os pontos grandes nas pontas são notáveis. Toque duas vezes para aprender.</p></div>`;
+  if (sel) {
     const ok = tem.has(sel.id);
     const err = ok ? null : podeAprender(p, sel.id);
     const hab = sel.habilidade ? HABILIDADE[sel.habilidade] : null;
-    detalhe = `<div class="tal-detalhe">
-      <b style="color:${corDoNo(sel.id)}">${sel.nome}</b>
-      ${hab ? `<p>Habilidade ativa: ${hab.desc} Recarga ${hab.recarga} s.${hab.mult ? ` Dano ×${hab.mult}${hab.golpes ? ` em ${hab.golpes} golpes` : ''}.` : ''}</p>` : ''}
-      ${textoBonus(sel.bonus) ? `<p>${textoBonus(sel.bonus)}</p>` : ''}
-      ${ok
-        ? `<button class="acao tirar-pena" ${podeRemover(p, sel.id) ? '' : 'disabled'}>🪶 Tirar com Pena do Recomeço (${p.estoque['pena_do_recomeco'] ?? 0})</button>`
-        : `<button class="acao aprender" ${err ? 'disabled' : ''}>Aprender (1 ponto)</button>${err ? `<small class="aviso">${err}</small>` : ''}`}
+    const efeito = [
+      hab ? `${hab.desc} Recarga ${hab.recarga} s.${hab.mult ? ` Dano ×${hab.mult}${hab.golpes ? ` em ${hab.golpes} golpes` : ''}.` : ''}` : '',
+      textoBonus(sel.bonus),
+    ].filter(Boolean).join(' · ');
+    detalhe = `<div class="tal-ponto">
+      <div class="tal-ponto-topo">
+        ${hab ? uic(`hab_${hab.id}`, '◆') : ''}
+        <div><h3 style="--c:${corDoNo(sel.id)}">${hab ? hab.nome : sel.nome}</h3><small>${ondeFica(sel.id)}${hab ? ' · habilidade ativa' : sel.notavel ? ' · notável' : ''}</small></div>
+        ${ok
+          ? `<button class="btn-claro tirar-pena" ${podeRemover(p, sel.id) ? '' : 'disabled'} title="Devolve o ponto (só da ponta do caminho)">🪶 Tirar (${p.estoque['pena_do_recomeco'] ?? 0})</button>`
+          : `<button class="btn-verde aprender" ${err ? 'disabled' : ''}>Aprender</button>`}
+      </div>
+      ${efeito ? `<p>${efeito}</p>` : ''}
+      ${!ok && err ? `<small class="aviso">${err}</small>` : ''}
     </div>`;
   }
   const asc = TALENTOS.ascensao[classe.id] ?? [];
   const ascTem = ascensaoAtiva(p);
   const ascTotal = pontosAscensaoTotal(p);
   const habs = habilidadesDe(p);
+  const nomeTipo = classe.tipo === 'principal' ? 'Classe principal' : classe.tipo === 'dual' ? 'Classe dual' : null;
+  const roupas = p.roupas ?? [];
+  let extra = '';
+  if (aba === 'asc')
+    extra = classe.tipo === 'nenhuma'
+      ? '<p class="help">A ascensão abre quando a classe for reconhecida.</p>'
+      : `<p class="help">1 ponto a cada ${TALENTOS.regras.ascensaoACadaNiveis} Níveis de Talento, na ordem.</p><div class="tal-asc">${asc
+          .map((n, k) => {
+            const ok = ascTem.some((x) => x.id === n.id);
+            const pode = !ok && ascTem.length < ascTotal && (k === 0 || ascTem.some((x) => x.id === asc[k - 1].id));
+            return `<button class="asc ${ok ? 'tem' : ''}" data-asc="${n.id}" ${pode ? '' : 'disabled'}><b>${n.nome}</b><small>${textoBonus(n.bonus)}</small></button>`;
+          })
+          .join('')}</div>`;
+  if (aba === 'roupas')
+    extra = roupas.length
+      ? `<div class="tal-roupas">
+          <button class="roupa-op ${!p.roupa ? 'on' : ''}" data-roupa=""><span class="roupa-img padrao">🧑</span><small>Aventureiro</small></button>
+          ${roupas.map((r) => `<button class="roupa-op ${p.roupa === r ? 'on' : ''}" data-roupa="${r}"><img class="roupa-img" src="assets/roupas/F_0_roupa_${r}.png" alt=""><small>${nomeRoupa(r).replace('Roupa de ', '')}</small></button>`).join('')}
+        </div><p class="help">Prévia da roupa na aventureira. A roupa em todos os personagens chega numa próxima parte da arte.</p>`
+      : '<p class="help">Cada classe reconhecida libera a roupa dela.</p>';
+
   c.sheet.innerHTML = `
-    ${c.header('Talentos e classe')}
-    <div class="tal-topo">
-      <div class="tal-classe"><span>${uic(`classe_${classe.id}`, classe.icone)}</span><div><b>${classe.nome}</b><small>${classe.tipo === 'principal' ? 'Classe principal' : classe.tipo === 'dual' ? 'Classe dual' : `Sem classe: junte ${TALENTOS.regras.principalMinimo} pontos numa linha`}</small></div></div>
-      <div class="tal-pontos"><b>${livres}</b><small>ponto${livres === 1 ? '' : 's'} livre${livres === 1 ? '' : 's'}</small></div>
+    ${c.header(`${uic('btn_talentos', '🌀')} Talentos e classe <span class="tal-livres">${livres} ponto${livres === 1 ? '' : 's'} livre${livres === 1 ? '' : 's'}</span>`)}
+    <div class="tal-lay">
+      <div class="tal-roda-box">
+        <svg class="roda" viewBox="-114 -114 228 228">${ESTRELAS}${aneis}${linhas.join('')}${nos}${rotulos}</svg>
+      </div>
+      <div class="tal-lado">
+        <div class="tal-classe">
+          <span class="emblema">${uic(`classe_${classe.id}`, classe.icone)}</span>
+          <div><h3>${nomeTipo ? `${classe.nome} — ${nomeTipo}` : 'Aprendiz'}</h3>${nomeTipo ? '' : `<small>Sem classe: junte ${TALENTOS.regras.principalMinimo} pontos numa linha</small>`}</div>
+        </div>
+        <div class="tal-barras">${TALENTOS.linhas.map((l) => `<div><span>${l.nome}</span><i><b style="width:${Math.min(100, (pts[l.id] / 10) * 100)}%;background:${l.cor}"></b></i></div>`).join('')}</div>
+        ${detalhe}
+        <h3 class="tal-sec">Habilidades ativas</h3>
+        <div class="tal-habs">${habs.map((h) => `<div class="hab">${uic(`hab_${h.id}`, '◆')}<span>${h.nome}</span><b>${h.recarga} s</b></div>`).join('') || '<p class="help">Nenhuma ainda. Os losangos da roda dão habilidades.</p>'}</div>
+        <div class="tal-botoes">
+          <button class="btn-claro aba ${aba === 'asc' ? 'on' : ''}" data-aba="asc">Ascensão ${ascTem.length}/${ascTotal}</button>
+          <button class="btn-claro aba ${aba === 'roupas' ? 'on' : ''}" data-aba="roupas">Roupas</button>
+        </div>
+        ${extra}
+        <button class="btn-claro wide reset-tal">Devolver todos os pontos (${custoReset(p).toLocaleString('pt-BR')} zeny)</button>
+      </div>
     </div>
-    <div class="tal-barras">${TALENTOS.linhas.map((l) => `<div title="${l.nome}"><i style="width:${Math.min(100, (pts[l.id] / 12) * 100)}%;background:${l.cor}"></i><span>${uic(`classe_${l.id}`, l.icone)} ${pts[l.id]}</span></div>`).join('')}</div>
-    <svg class="roda" viewBox="-125 -125 250 250">${linhas.join('')}${nos}${rotulos}</svg>
-    ${detalhe}
-    <h3>Habilidades ativas <small>(usadas sozinhas na luta, até ${TALENTOS.regras.maxHabilidadesAtivas})</small></h3>
-    <div class="tal-habs">${habs.map((h) => `<div>${uic(`hab_${h.id}`, '◆')}<b>${h.nome}</b><small>${h.desc} · ${h.recarga} s</small></div>`).join('') || '<p class="help">Nenhuma ainda. Os losangos da roda dão habilidades.</p>'}</div>
-    <h3>Ascensão ${classe.tipo !== 'nenhuma' ? `de ${classe.nome}` : ''} <small>${ascTem.length}/${ascTotal} (1 ponto a cada ${TALENTOS.regras.ascensaoACadaNiveis} Níveis de Talento)</small></h3>
-    ${classe.tipo === 'nenhuma' ? '<p class="help">Abre quando a classe for reconhecida.</p>' : `<div class="tal-asc">${asc
-      .map((n, k) => {
-        const ok = ascTem.some((x) => x.id === n.id);
-        const pode = !ok && ascTem.length < ascTotal && (k === 0 || ascTem.some((x) => x.id === asc[k - 1].id));
-        return `<button class="asc ${ok ? 'tem' : ''}" data-asc="${n.id}" ${pode ? '' : 'disabled'}><b>${n.nome}</b><small>${textoBonus(n.bonus)}</small></button>`;
-      })
-      .join('')}</div>`}
-    <h3>Roupas</h3>
-    ${(p.roupas ?? []).length ? `<label class="linha">Vestir: <select class="roupa"><option value="">Aventureiro (padrão)</option>${(p.roupas ?? []).map((r) => `<option value="${r}" ${p.roupa === r ? 'selected' : ''}>${nomeRoupa(r)}</option>`).join('')}</select></label><p class="help">A arte de cada roupa chega no próximo briefing.</p>` : '<p class="help">Cada classe reconhecida libera uma roupa.</p>'}
-    <button class="wide reset-tal">Devolver todos os pontos (${custoReset(p)} zeny)</button>
   `;
   c.bindClose();
   const sh = c.sheet;
@@ -140,40 +199,41 @@ export function renderTalentos(c: PainelCtx): void {
     c.onChange();
     c.rerender();
   };
+  const aprenderSel = (id: string) => {
+    const antes = classeDe(p).id;
+    const err = aprender(p, id);
+    const depois = classeDe(p);
+    salvar(err, depois.id !== antes && depois.tipo !== 'nenhuma' ? `🌀 Classe reconhecida: ${depois.nome}! Roupa liberada.` : `Aprendeu ${NO[id].nome}.`, depois.id !== antes ? 'up' : 'info');
+  };
   sh.querySelectorAll<SVGGElement>('.roda .no').forEach((g) =>
     g.addEventListener('click', () => {
       const id = g.dataset.no!;
       // Toque duplo num ponto que pode ser aprendido: aprende direto
-      if (selecionado === id && !tem.has(id) && !podeAprender(p, id)) {
-        const antes = classeDe(p).id;
-        const err = aprender(p, id);
-        const depois = classeDe(p);
-        salvar(err, depois.id !== antes && depois.tipo !== 'nenhuma' ? `🌀 Classe reconhecida: ${depois.nome}! Roupa liberada.` : `Aprendeu ${NO[id].nome}.`, depois.id !== antes ? 'up' : 'info');
-        return;
-      }
+      if (selecionado === id && !tem.has(id) && !podeAprender(p, id)) return aprenderSel(id);
       selecionado = id;
       c.rerender();
     }),
   );
-  sh.querySelector('.aprender')?.addEventListener('click', () => {
-    const antes = classeDe(p).id;
-    const err = aprender(p, selecionado!);
-    const depois = classeDe(p);
-    salvar(err, depois.id !== antes && depois.tipo !== 'nenhuma' ? `🌀 Classe reconhecida: ${depois.nome}! Roupa liberada.` : `Aprendeu ${NO[selecionado!].nome}.`, depois.id !== antes ? 'up' : 'info');
-  });
-  sh.querySelector('.tirar-pena')?.addEventListener('click', () => {
-    const err = removerComPena(p, selecionado!);
-    salvar(err, 'A pena devolveu 1 ponto de talento.');
-  });
+  sh.querySelector('.aprender')?.addEventListener('click', () => aprenderSel(selecionado!));
+  sh.querySelector('.tirar-pena')?.addEventListener('click', () => salvar(removerComPena(p, selecionado!), 'A pena devolveu 1 ponto de talento.'));
+  sh.querySelectorAll<HTMLButtonElement>('.aba').forEach((b) =>
+    b.addEventListener('click', () => {
+      aba = aba === b.dataset.aba ? 'nada' : (b.dataset.aba as typeof aba);
+      c.rerender();
+    }),
+  );
   sh.querySelectorAll<HTMLButtonElement>('.asc[data-asc]').forEach((b) =>
     b.addEventListener('click', () => salvar(aprenderAscensao(p, b.dataset.asc!), 'Ascensão aprendida!', 'up')),
   );
-  sh.querySelector<HTMLSelectElement>('.roupa')?.addEventListener('change', (e) => {
-    p.roupa = (e.target as HTMLSelectElement).value || null;
-    c.onChange();
-  });
+  sh.querySelectorAll<HTMLButtonElement>('.roupa-op').forEach((b) =>
+    b.addEventListener('click', () => {
+      p.roupa = b.dataset.roupa || null;
+      c.onChange();
+      c.rerender();
+    }),
+  );
   sh.querySelector('.reset-tal')?.addEventListener('click', () => {
-    if (!confirm(`Devolver todos os talentos por ${custoReset(p)} zeny?`)) return;
+    if (!confirm(`Devolver todos os talentos por ${custoReset(p).toLocaleString('pt-BR')} zeny?`)) return;
     selecionado = null;
     salvar(resetarTalentos(p), 'Talentos devolvidos. Escolha um novo caminho!');
   });

@@ -11,19 +11,28 @@ import {
 import { ITENS, nomeItem } from '../core/items';
 import type { Personagem } from '../core/types';
 import { retratoDoMonstro } from '../render/assets';
-import { retratoDoHeroi } from '../render/heroPack';
+import { corpoDoHeroi, retratoDoHeroi } from '../render/heroPack';
 import { icone } from './icones';
 import { uic } from './skin';
 import type { AventurasCtx } from './aventuras';
 
 const fmtT = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
+/** Cartão do grupo, à esquerda (retrato, nome, classe e vida). */
 function cartao(l: Lutador): string {
-  const img = l.monstroId ? retratoDoMonstro(l.monstroId) : l.look ? retratoDoHeroi(l.look) : null;
-  return `<div class="lut ${l.chefe ? 'chefe' : ''} ${l.jogador ? 'eu' : ''}" data-id="${l.id}">
-    <div class="lut-img">${img ? `<img src="${img}" alt="">` : '👾'}<div class="nums"></div></div>
-    <b>${l.nome}</b><small>${l.classe ?? (l.chefe ? 'Chefe' : '')}</small>
-    <div class="bar hp"><i></i><span></span></div></div>`;
+  const img = l.look ? retratoDoHeroi(l.look) : null;
+  return `<div class="pcard ${l.jogador ? 'eu' : ''}" data-id="${l.id}">
+    <div class="p-img">${img ? `<img src="${img}" alt="">` : '🙂'}</div>
+    <div class="p-info"><b class="serifa">${l.nome}</b><small>${l.classe ?? ''}</small><div class="bar hp"><i></i></div></div></div>`;
+}
+
+/** Figura no campo (personagem ou monstro), com os números que saltam. */
+function figura(l: Lutador): string {
+  const img = l.monstroId ? retratoDoMonstro(l.monstroId) : l.look ? corpoDoHeroi(l.look) : null;
+  return `<div class="lut ${l.chefe ? 'chefe' : ''} ${l.jogador ? 'eu' : ''} ${l.lado}" data-id="${l.id}">
+    <div class="nums"></div>
+    ${img ? `<img src="${img}" alt="${l.nome}">` : '👾'}
+    ${l.chefe ? '' : '<div class="bar hp mini"><i></i></div>'}</div>`;
 }
 
 export function abrirArena(p: Personagem, cfg: ConfigArena, ctx: AventurasCtx): void {
@@ -31,18 +40,25 @@ export function abrirArena(p: Personagem, cfg: ConfigArena, ctx: AventurasCtx): 
   const a: EstadoArena = novaArena(p, cfg, ctx.rng);
   const el = document.createElement('div');
   el.className = 'arena';
+  const fundo = cfg.tipo === 'torre' ? 'colinas_de_algodao' : 'bosque_sussurrante';
   el.innerHTML = `
     <div class="arena-card">
-      <div class="arena-topo"><h2>${cfg.titulo}</h2><span class="arena-onda"></span><span class="arena-tempo"></span><button class="arena-sair">Desistir</button></div>
-      <div class="arena-quebra hidden">
-        <div class="q-nome"></div>
-        <div class="bar quebra"><i></i><span></span></div>
-        <div class="q-fraq">${cfg.chefe ? `Fraquezas: <b>${uic(`fq_${cfg.chefe.fraquezas.fisico}`, '⚔')} ${NOME_FISICO[cfg.chefe.fraquezas.fisico]}</b> <b>${uic(`el_${cfg.chefe.fraquezas.elemento}`, '✦')} ${NOME_ELEMENTO[cfg.chefe.fraquezas.elemento]}</b>` : ''}</div>
-      </div>
-      <div class="arena-campo">
+      <div class="arena-fundo" style="background-image:url(assets/mapas/${fundo}.jpg)"></div>
+      <div class="arena-topo"><h2 class="serifa">${cfg.titulo}</h2><span class="arena-onda"></span><span class="arena-tempo"></span><button class="btn-claro arena-sair">Desistir</button></div>
+      <div class="arena-corpo">
         <div class="lado grupo">${a.grupo.map(cartao).join('')}</div>
-        <div class="meio"><button class="defender hidden">${uic('ic_defender', '🛡️')} DEFENDER!</button><button class="orbe hidden">${uic('ic_orbe', '✨')}</button><div class="aviso-meio"></div></div>
-        <div class="lado inimigos"></div>
+        <div class="arena-direita">
+          <div class="arena-quebra hidden">
+            <div class="q-topo"><b class="q-nome serifa"></b><span class="q-pct"></span></div>
+            <div class="bar chefe-hp"><i></i></div>
+            <div class="q-linha"><b class="q-rot">Quebra</b><div class="bar quebra"><i></i></div><span class="q-fraq">${cfg.chefe ? `Fraquezas: ${uic(`fq_${cfg.chefe.fraquezas.fisico}`, '⚔')} ${NOME_FISICO[cfg.chefe.fraquezas.fisico]}, ${uic(`el_${cfg.chefe.fraquezas.elemento}`, '✦')} ${NOME_ELEMENTO[cfg.chefe.fraquezas.elemento]}` : ''}</span></div>
+          </div>
+          <div class="arena-campo">
+            <div class="campo-grupo">${a.grupo.map(figura).join('')}</div>
+            <div class="meio"><button class="defender hidden">${uic('ic_defender', '🛡️')}<b>DEFENDER!</b></button><button class="orbe hidden">${uic('ic_orbe', '✨')}</button><div class="aviso-meio"></div></div>
+            <div class="lado inimigos"></div>
+          </div>
+        </div>
       </div>
       <div class="arena-log"></div>
       <div class="arena-fim hidden"></div>
@@ -53,9 +69,10 @@ export function abrirArena(p: Personagem, cfg: ConfigArena, ctx: AventurasCtx): 
   const log = (m: string, cls = '') => {
     const d = document.createElement('div');
     d.className = cls;
-    d.textContent = m;
+    d.innerHTML = `<time>${fmtT(a.t)}</time><span></span>`;
+    d.querySelector('span')!.textContent = m;
     logEl.prepend(d);
-    while (logEl.children.length > 5) logEl.lastChild!.remove();
+    while (logEl.children.length > 3) logEl.lastChild!.remove();
   };
   const aviso = (m: string, cls = '') => {
     const av = q('.aviso-meio');
@@ -97,7 +114,7 @@ export function abrirArena(p: Personagem, cfg: ConfigArena, ctx: AventurasCtx): 
     for (const ev of evs) {
       switch (ev.tipo) {
         case 'onda':
-          q('.lado.inimigos').innerHTML = a.inimigos.map(cartao).join('');
+          q('.lado.inimigos').innerHTML = a.inimigos.map(figura).join('');
           q('.arena-onda').textContent = `Onda ${ev.n}/${ev.total}`;
           break;
         case 'chefe':
@@ -124,6 +141,7 @@ export function abrirArena(p: Personagem, cfg: ConfigArena, ctx: AventurasCtx): 
         case 'carga':
           q('.defender').classList.remove('hidden');
           aviso('O chefe está carregando um GOLPE FORTE!', 'perigo');
+          log(`${nomeDe(a.inimigos.find((x) => x.chefe)?.id ?? '')} prepara um golpe forte!`, 'mau');
           break;
         case 'defendeu':
           q('.defender').classList.add('hidden');
@@ -160,19 +178,21 @@ export function abrirArena(p: Personagem, cfg: ConfigArena, ctx: AventurasCtx): 
   };
   const atualizar = () => {
     for (const l of [...a.grupo, ...a.inimigos]) {
-      const c = el.querySelector<HTMLElement>(`.lut[data-id="${l.id}"]`);
-      if (!c) continue;
-      c.querySelector<HTMLElement>('.bar.hp i')!.style.width = `${(100 * l.hp) / l.hpMax}%`;
-      c.querySelector<HTMLElement>('.bar.hp span')!.textContent = `${Math.ceil(l.hp)}`;
+      el.querySelectorAll<HTMLElement>(`[data-id="${l.id}"] .bar.hp i`).forEach((b) => (b.style.width = `${(100 * l.hp) / l.hpMax}%`));
+      el.querySelector(`.pcard[data-id="${l.id}"]`)?.classList.toggle('caido', l.hp <= 0);
+      if (l.chefe) {
+        q<HTMLElement>('.chefe-hp i').style.width = `${(100 * l.hp) / l.hpMax}%`;
+        q('.q-pct').textContent = `${Math.ceil((100 * l.hp) / l.hpMax)}%`;
+      }
     }
     if (a.quebra) {
       const qb = a.quebra;
       q<HTMLElement>('.bar.quebra i').style.width = `${qb.quebrado > 0 ? 100 : (100 * qb.atual) / qb.max}%`;
       q('.bar.quebra').classList.toggle('quebrado', qb.quebrado > 0);
-      q('.bar.quebra span').textContent = qb.quebrado > 0 ? `QUEBRADO ${qb.quebrado.toFixed(1)} s` : `Quebra ${Math.ceil(qb.atual)}`;
+      q('.q-rot').textContent = qb.quebrado > 0 ? `QUEBRADO ${qb.quebrado.toFixed(1)} s` : `Quebra ${Math.ceil(qb.atual)}`;
     }
     if (a.orbe <= 0) q('.orbe').classList.add('hidden');
-    q('.arena-tempo').textContent = cfg.limite ? `⏳ ${fmtT(Math.max(0, cfg.limite - a.t))}` : `⏱ ${fmtT(a.t)}`;
+    q('.arena-tempo').textContent = cfg.limite ? fmtT(Math.max(0, cfg.limite - a.t)) : fmtT(a.t);
     el.classList.toggle('inspirado', a.inspiracao > 0);
   };
   q('.defender').addEventListener('click', () => tratar(defender(a)));
@@ -191,14 +211,14 @@ export function abrirArena(p: Personagem, cfg: ConfigArena, ctx: AventurasCtx): 
         <p>+${rec.xp} XP · +${rec.zeny} zeny${rec.vendidos ? ` · +${rec.vendidos} zeny (mochila cheia, vendido)` : ''}</p>
         ${mats ? `<p>${mats}</p>` : ''}
         <div class="rev-lista">${rec.itens.map((it) => `<div class="rev-item r-${ITENS[it.id].raridade}"><span class="ic">${it.identificado ? icone(it.id) : '❓'}</span><b>${nomeItem(it)}</b></div>`).join('')}</div>
-        <div class="acoes">${proximo ? '<button class="acao prox">Próximo andar</button>' : ''}<button class="acao voltar">Voltar</button></div>`;
+        <div class="acoes">${proximo ? '<button class="btn-verde prox">Próximo andar</button>' : ''}<button class="btn-claro voltar">Voltar</button></div>`;
       ctx.log(`🏆 ${cfg.titulo}: vitória! +${rec.xp} XP, +${rec.zeny} zeny.`, 'up');
       fimEl.querySelector('.prox')?.addEventListener('click', () => {
         sair();
         abrirArena(p, configTorre((cfg.chave.andar ?? 0) + 1, ctx.rng), ctx);
       });
     } else {
-      fimEl.innerHTML = `<h2>${r === 'tempo' ? '⏳ O tempo acabou' : '💀 O grupo caiu'}</h2><p>Fique mais forte (refino, talentos, equipamento) e tente de novo.</p><div class="acoes"><button class="acao voltar">Voltar</button></div>`;
+      fimEl.innerHTML = `<h2>${r === 'tempo' ? '⏳ O tempo acabou' : '💀 O grupo caiu'}</h2><p>Fique mais forte (refino, talentos, equipamento) e tente de novo.</p><div class="acoes"><button class="btn-claro voltar">Voltar</button></div>`;
       ctx.log(`${cfg.titulo}: ${r === 'tempo' ? 'tempo esgotado' : 'derrota'}.`, 'bad');
     }
     fimEl.querySelector('.voltar')!.addEventListener('click', sair);
