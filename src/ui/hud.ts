@@ -370,9 +370,11 @@ export class Hud {
         this.el.chat.style.maxWidth = Math.max(240, Math.round(menuEsq - bw - 80)) + 'px';
         const rc = this.el.chat.getBoundingClientRect();
         const inter = this.root.querySelector<HTMLElement>('.interacoes')!;
-        inter.style.left = `${Math.round(rc.right + 6)}px`;
+        // Botões de interação colados ao chat, com a mesma altura dele
+        inter.style.left = `${Math.round(rc.right + 4)}px`;
         inter.style.bottom = `${Math.round(H - rc.bottom)}px`;
-        const chatDir = rc.right + 6 + inter.offsetWidth + 10;
+        inter.style.height = `${Math.round(rc.height)}px`;
+        const chatDir = rc.right + 4 + inter.offsetWidth + 10;
         const x = Math.min(Math.max(W / 2 - bw / 2, chatDir), menuEsq - bw);
         if (x >= chatDir) {
           atalhos.style.left = `${Math.round(x)}px`;
