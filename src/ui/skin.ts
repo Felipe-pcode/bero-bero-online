@@ -13,6 +13,9 @@
  *   ic_*.png, coroa_*.png, cadeado_*.png   ícones pequenos (ver ICONES_UI); cada um
  *                       troca sozinho o emoji que estiver no lugar dele
  *   chave_on.png, chave_off.png   chave liga/desliga das opções
+ *   chat_moldura.png (moldura do chat, miolo transparente), chat_aba.png /
+ *   chat_aba_on.png (aba normal / escolhida), chat_texto.png (campo),
+ *   chat_enviar.png (botão Enviar), chat_emote.png (quadradinho dos emotes)
  *
  * As molduras usam "9 fatias": os cantos ficam como estão e as bordas esticam,
  * então servem para painéis de qualquer tamanho.
@@ -83,6 +86,14 @@ export async function carregarSkin(): Promise<void> {
       if (!p) return;
       raiz.setProperty('--skin-perfil', `url("${p.url}")`);
       corpo.add('skin-perfil');
+    })(),
+    (async () => {
+      // Chat: a moldura liga o visual; as outras peças entram se existirem
+      const pecas = ['chat_moldura', 'chat_aba', 'chat_aba_on', 'chat_texto', 'chat_enviar', 'chat_emote'];
+      const ps = await Promise.all(pecas.map((n) => pronta(n, 1024, false)));
+      if (!ps[0]) return;
+      ps.forEach((p, k) => p && raiz.setProperty(`--skin-${pecas[k].replaceAll('_', '-')}`, `url("${p.url}")`));
+      corpo.add('skin-chat');
     })(),
     (async () => {
       const p = await pronta('mapa_mundo', 1400, false, 'image/jpeg', 0.9);
