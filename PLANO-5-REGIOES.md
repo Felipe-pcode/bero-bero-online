@@ -150,7 +150,7 @@ E também:
    - ✅ arte recebida num ZIP só (Parte 13): 5 mapas, vila, 8 moradores, 17 monstros;
    - ✅ montar os 5 mapas, a Aldeia Floco de Neve, os monstros (Nv 41–60), o Mini Boss (Lobo da Geada, Nv 51, Bosque de Pinheiros) e o Boss (Yeti Ancião, Nv 62, Cume da Nevasca);
    - ✅ agressivos da Região 3: Coelho Floco, Ouriço da Geada, Foca Bolinha, Morcego de Cristal, Mamute de Pelúcia (1 por mapa);
-   - falta: equipamentos comuns acima do nível 35 (as faixas de loot param no 35).
+   - ✅ equipamentos do 45 ao 95 (Etapa F, abaixo).
 5. **Etapa D, Região 4:**
    - ✅ arte recebida num ZIP só (Parte 14): 5 mapas, vila, 8 moradores, 17 monstros;
    - ✅ montar os 5 mapas, a Vila Brasa, os monstros (Nv 61–80), o Mini Boss (Golem de Obsidiana, Nv 79, Cratera Fumegante) e o Boss (Dragão de Magma, Nv 82, Coração do Vulcão);
@@ -159,4 +159,5 @@ E também:
    - ✅ arte recebida em 2 ZIPs (Parte 15): 5 mapas, a Capital, 15 moradores, 17 monstros;
    - ✅ montar os 5 mapas, a Cidade Aurora, os monstros (Nv 81–99, todos agressivos), o Mini Boss (Quimera Estelar, Nv 95, Ruínas Estelares) e o Boss final (Guardião da Aurora, Nv 99, Trono da Aurora);
    - ✅ moradores só da Capital: Leiloeiro (mercado), Mestra das Guildas, Campeão da Arena (abre Masmorra/Torre/Mítica+), Mestre das Classes, Estilista, Encantadora de Runas, Relojoeiro;
-   - falta: as funções novas da Capital (mercado, guildas, classes, estilista, runas, eventos) e os equipamentos comuns acima do nível 35.
+   - falta: as funções novas da Capital (mercado, guildas, classes, estilista, runas, eventos) .
+7. **Etapa F, itens do 1 ao 99:** ✅ 11 faixas (1 a 95), cada uma com 14 comuns (loja), 4 incomuns, 3 raros e 2 épicos, todos com um monstro dono; míticos novos nos níveis 40, 70 e 95; Poção Enorme e Elixir da Aurora. Tabela em ITENS.md.

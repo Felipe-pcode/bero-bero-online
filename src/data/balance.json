@@ -132,9 +132,15 @@
       8,
       15,
       25,
-      35
+      35,
+      45,
+      55,
+      65,
+      75,
+      85,
+      95
     ],
-    "_faixas": "Nível mínimo dos equipamentos de cada faixa (faixa 1 = itens de nível 1, faixa 2 = nível 8...)."
+    "_faixas": "Nível mínimo dos equipamentos de cada faixa (faixa 1 = itens de nível 1, faixa 2 = nível 8...). Monstro de nível N derruba a faixa mais alta que não passa de N+2."
   },
   "_mochila": "Espaços da mochila (só equipamentos; poções e materiais ficam empilhados à parte, sem limite).",
   "mochila": {

@@ -5,7 +5,9 @@
  *    às vezes, um equipamento especial.
  * 2. Um equipamento da FAIXA do monstro, com chance por raridade
  *    (balance.json → loot.chances). No máximo um por monstro.
- * 3. Extras de qualquer monstro: Fragmento Mítico, Vela da Verdade e Poção Pequena.
+ * 3. Extras de qualquer monstro: Fragmento Mítico, Vela da Verdade e uma poção
+ *    do tamanho certo para o nível do monstro (Pequena até o 19, Média até o 39,
+ *    Grande até o 69, Enorme do 70 em diante).
  *
  * PITY (contador de azar): cada monstro sem drop raro ou melhor soma 1.
  * Depois de "pityInicio", a chance de raro/épico vai multiplicando até
@@ -33,6 +35,11 @@ function pool(faixa: number, r: Raridade): ItemDef[] {
     POOL.set(key, list);
   }
   return list;
+}
+
+/** A poção que cai de um monstro deste nível. */
+export function pocaoDoNivel(nivel: number): string {
+  return nivel < 20 ? 'pocao_pequena' : nivel < 40 ? 'pocao_media' : nivel < 70 ? 'pocao_grande' : 'pocao_enorme';
 }
 
 /** Multiplicador do pity para raro/épico (1 = normal). */
@@ -91,6 +98,6 @@ export function rolarDrops(p: Personagem, m: MonstroDef, rng: Rng): EventoDrop[]
   };
   extra(ID_FRAGMENTO, L.fragmentoChance);
   extra(ID_VELA, L.velaChance);
-  extra('pocao_pequena', L.pocaoChance);
+  extra(pocaoDoNivel(m.nivel), L.pocaoChance);
   return out;
 }

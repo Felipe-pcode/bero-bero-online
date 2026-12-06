@@ -363,12 +363,18 @@ export function melhorPocao(p: Personagem): ItemDef | null {
   return best;
 }
 
-/** Junta fragmentos e cria um item mítico aleatório (já identificado). */
+/**
+ * Junta fragmentos e cria um item mítico aleatório (já identificado), da
+ * geração mais alta que o personagem já pode usar (níveis 1/10, 40, 70 e 95).
+ */
 export function juntarFragmentos(p: Personagem, rng: Rng): ItemInst | string {
   const n = B.loot.fragmentosParaMitico;
   if ((p.estoque[ID_FRAGMENTO] ?? 0) < n) return `Precisa de ${n} fragmentos.`;
   if (mochilaCheia(p)) return 'Mochila cheia.';
-  const miticos = Object.values(ITENS).filter((d) => d.tipo === 'equip' && d.raridade === 'mitico');
+  const todos = Object.values(ITENS).filter((d) => d.tipo === 'equip' && d.raridade === 'mitico');
+  const geracao = (d: ItemDef) => ((d.nivelMin ?? 1) <= 10 ? 10 : d.nivelMin ?? 1);
+  const teto = Math.max(10, ...todos.map(geracao).filter((g) => g <= p.nivel));
+  const miticos = todos.filter((d) => geracao(d) === teto);
   tirarEstoque(p, ID_FRAGMENTO, n);
   const it = criarItem(p, rng.pick(miticos).id, true, () => rng.next());
   p.mochila.push(it);

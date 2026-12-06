@@ -20,6 +20,14 @@
         {
           "item": "gosma_azul",
           "chance": 0.35
+        },
+        {
+          "item": "espada_do_orvalho",
+          "chance": 0.004
+        },
+        {
+          "item": "anel_de_gosma",
+          "chance": 0.004
         }
       ]
     },
@@ -42,6 +50,14 @@
         {
           "item": "gosma_rosa",
           "chance": 0.35
+        },
+        {
+          "item": "cajado_florido",
+          "chance": 0.004
+        },
+        {
+          "item": "lamina_de_petala",
+          "chance": 0.001
         }
       ]
     },
@@ -68,6 +84,10 @@
         {
           "item": "gema_de_mel",
           "chance": 0.0015
+        },
+        {
+          "item": "escudo_gelatina",
+          "chance": 0.001
         }
       ]
     },
@@ -95,6 +115,10 @@
         {
           "item": "chapeu_de_cogumelo",
           "chance": 0.004
+        },
+        {
+          "item": "coroa_do_slime_rei",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32
@@ -123,6 +147,10 @@
         {
           "item": "manto_da_raposa",
           "chance": 0.001
+        },
+        {
+          "item": "espada_aurora",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 34
@@ -147,6 +175,10 @@
         {
           "item": "gel_de_musgo",
           "chance": 0.3
+        },
+        {
+          "item": "botas_saltitantes",
+          "chance": 0.004
         }
       ],
       "alturaArte": 30
@@ -175,6 +207,10 @@
         {
           "item": "elmo_caranguejo",
           "chance": 0.004
+        },
+        {
+          "item": "arco_do_bosque",
+          "chance": 0.004
         }
       ],
       "alturaArte": 28
@@ -199,6 +235,14 @@
         {
           "item": "gel_de_agua_viva",
           "chance": 0.3
+        },
+        {
+          "item": "machado_musgoso",
+          "chance": 0.004
+        },
+        {
+          "item": "capa_de_folhas",
+          "chance": 0.004
         }
       ],
       "alturaArte": 36,
@@ -228,6 +272,10 @@
         {
           "item": "armadura_de_concha_real",
           "chance": 0.0008
+        },
+        {
+          "item": "montante_raiz_antiga",
+          "chance": 0.001
         }
       ],
       "alturaArte": 30
@@ -256,6 +304,10 @@
         {
           "item": "escudo_casco_de_sapo",
           "chance": 0.0008
+        },
+        {
+          "item": "cajado_lua_musgo",
+          "chance": 0.001
         }
       ],
       "alturaArte": 30
@@ -284,6 +336,10 @@
         {
           "item": "adaga_ferrao_de_libelula",
           "chance": 0.001
+        },
+        {
+          "item": "cajado_sussurro_do_bosque",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 34,
@@ -313,6 +369,10 @@
         {
           "item": "botas_de_ninfeia",
           "chance": 0.004
+        },
+        {
+          "item": "botas_do_vento_verde",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 30
@@ -456,6 +516,14 @@
         {
           "item": "areia_dourada",
           "chance": 0.3
+        },
+        {
+          "item": "adaga_mare",
+          "chance": 0.004
+        },
+        {
+          "item": "anel_tridente",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32
@@ -479,6 +547,14 @@
         {
           "item": "escama_listrada",
           "chance": 0.3
+        },
+        {
+          "item": "maca_concha",
+          "chance": 0.004
+        },
+        {
+          "item": "lamina_abissal",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32
@@ -502,6 +578,18 @@
         {
           "item": "espinho_macio",
           "chance": 0.3
+        },
+        {
+          "item": "colar_de_coral",
+          "chance": 0.004
+        },
+        {
+          "item": "arco_canto_das_ondas",
+          "chance": 0.001
+        },
+        {
+          "item": "egide_de_coral",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
@@ -526,6 +614,10 @@
         {
           "item": "folha_de_palmeira",
           "chance": 0.3
+        },
+        {
+          "item": "cajado_de_junco",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32
@@ -549,6 +641,10 @@
         {
           "item": "semente_de_tamara",
           "chance": 0.3
+        },
+        {
+          "item": "turbante_do_deserto",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -573,6 +669,10 @@
         {
           "item": "gota_de_oasis",
           "chance": 0.3
+        },
+        {
+          "item": "arco_orvalho_eterno",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32
@@ -596,6 +696,10 @@
         {
           "item": "lenco_vermelho",
           "chance": 0.3
+        },
+        {
+          "item": "cimitarra_de_areia",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -620,6 +724,10 @@
         {
           "item": "pena_empoeirada",
           "chance": 0.3
+        },
+        {
+          "item": "cajado_da_miragem",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
@@ -644,6 +752,10 @@
         {
           "item": "casca_de_rubi",
           "chance": 0.3
+        },
+        {
+          "item": "machado_do_sol_poente",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32
@@ -667,6 +779,10 @@
         {
           "item": "faixa_de_linho",
           "chance": 0.3
+        },
+        {
+          "item": "maca_nuvem",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -691,6 +807,10 @@
         {
           "item": "vime_trancado",
           "chance": 0.3
+        },
+        {
+          "item": "escudo_solar",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
@@ -715,6 +835,10 @@
         {
           "item": "pedra_do_sol",
           "chance": 0.3
+        },
+        {
+          "item": "espada_brisa_doce",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32
@@ -763,6 +887,10 @@
         {
           "item": "casca_dourada",
           "chance": 0.3
+        },
+        {
+          "item": "adaga_de_ambar",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32
@@ -786,6 +914,10 @@
         {
           "item": "fossil_de_ambar",
           "chance": 0.3
+        },
+        {
+          "item": "cajado_do_oasis",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32
@@ -873,6 +1005,10 @@
         {
           "item": "floco_de_neve",
           "chance": 0.3
+        },
+        {
+          "item": "peitoral_de_escaravelho",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32
@@ -908,7 +1044,7 @@
       "elemento": "agua",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 6,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -920,6 +1056,10 @@
         {
           "item": "nariz_de_cenoura",
           "chance": 0.3
+        },
+        {
+          "item": "machado_do_lenhador_gelado",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -932,7 +1072,7 @@
       "elemento": "agua",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 6,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -944,6 +1084,10 @@
         {
           "item": "espinho_de_gelo",
           "chance": 0.3
+        },
+        {
+          "item": "arco_de_pinho",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -956,7 +1100,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 6,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -968,6 +1112,10 @@
         {
           "item": "pinha_dourada",
           "chance": 0.3
+        },
+        {
+          "item": "capa_de_pele_de_coelho",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -980,7 +1128,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 6,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -992,6 +1140,14 @@
         {
           "item": "resina_de_pinheiro",
           "chance": 0.3
+        },
+        {
+          "item": "montante_da_nevasca",
+          "chance": 0.001
+        },
+        {
+          "item": "adaga_presa_de_gelo",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32
@@ -1003,7 +1159,7 @@
       "elemento": "agua",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 6,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -1015,6 +1171,10 @@
         {
           "item": "patim_pequenino",
           "chance": 0.3
+        },
+        {
+          "item": "gorro_de_pompom",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32
@@ -1026,7 +1186,7 @@
       "elemento": "agua",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 6,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1038,6 +1198,10 @@
         {
           "item": "bolha_de_gelo",
           "chance": 0.3
+        },
+        {
+          "item": "botas_de_patinador",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
@@ -1051,7 +1215,7 @@
       "elemento": "agua",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 6,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1063,6 +1227,14 @@
         {
           "item": "geleia_gelada",
           "chance": 0.3
+        },
+        {
+          "item": "cajado_do_inverno",
+          "chance": 0.001
+        },
+        {
+          "item": "armadura_do_mamute",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32
@@ -1074,7 +1246,7 @@
       "elemento": "vento",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 7,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1086,6 +1258,10 @@
         {
           "item": "asa_de_cristal",
           "chance": 0.3
+        },
+        {
+          "item": "anel_de_pinguim",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1099,7 +1275,7 @@
       "elemento": "sagrado",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 7,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1111,6 +1287,10 @@
         {
           "item": "lasca_de_cristal",
           "chance": 0.3
+        },
+        {
+          "item": "botas_de_raquete",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1123,7 +1303,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 7,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1135,6 +1315,14 @@
         {
           "item": "bloco_de_gelo",
           "chance": 0.3
+        },
+        {
+          "item": "arco_da_aurora_boreal",
+          "chance": 0.001
+        },
+        {
+          "item": "elmo_do_cume",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32
@@ -1146,7 +1334,7 @@
       "elemento": "vento",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 7,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1158,6 +1346,10 @@
         {
           "item": "sopro_de_nevasca",
           "chance": 0.3
+        },
+        {
+          "item": "colar_da_nevasca",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
@@ -1170,7 +1362,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 7,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -1182,6 +1374,10 @@
         {
           "item": "cachecol_listrado",
           "chance": 0.3
+        },
+        {
+          "item": "espada_de_estalactite",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1194,7 +1390,7 @@
       "elemento": "sagrado",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 7,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1206,6 +1402,10 @@
         {
           "item": "gota_de_aurora",
           "chance": 0.3
+        },
+        {
+          "item": "maca_do_golem_de_gelo",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32
@@ -1217,7 +1417,7 @@
       "elemento": "agua",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 6,
       "mult": {
         "hp": 8,
         "ataque": 3,
@@ -1248,7 +1448,7 @@
       "elemento": "agua",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 7,
       "mult": {
         "hp": 14,
         "ataque": 3.5,
@@ -1282,7 +1482,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 7,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -1294,6 +1494,10 @@
         {
           "item": "cinza_morna",
           "chance": 0.3
+        },
+        {
+          "item": "escudo_de_iglu",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1306,7 +1510,7 @@
       "elemento": "fogo",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 7,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1318,6 +1522,10 @@
         {
           "item": "pena_de_fuligem",
           "chance": 0.3
+        },
+        {
+          "item": "cajado_coracao_de_cristal",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
@@ -1331,7 +1539,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 8,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1343,6 +1551,14 @@
         {
           "item": "capacete_de_minerador",
           "chance": 0.3
+        },
+        {
+          "item": "espada_rio_de_lava",
+          "chance": 0.001
+        },
+        {
+          "item": "montante_rio_ardente",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32
@@ -1354,7 +1570,7 @@
       "elemento": "fogo",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 8,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -1366,6 +1582,10 @@
         {
           "item": "cauda_flamejante",
           "chance": 0.3
+        },
+        {
+          "item": "machado_de_fuligem",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1378,7 +1598,7 @@
       "elemento": "fogo",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 8,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1390,6 +1610,10 @@
         {
           "item": "escama_de_magma",
           "chance": 0.3
+        },
+        {
+          "item": "adaga_salamandra",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1403,7 +1627,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 8,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1415,6 +1639,14 @@
         {
           "item": "casco_vulcanico",
           "chance": 0.3
+        },
+        {
+          "item": "escudo_casco_vulcanico",
+          "chance": 0.001
+        },
+        {
+          "item": "botas_de_brasa_viva",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32
@@ -1426,7 +1658,7 @@
       "elemento": "neutro",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 8,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -1438,6 +1670,10 @@
         {
           "item": "cabo_de_martelo",
           "chance": 0.3
+        },
+        {
+          "item": "capacete_de_mineiro",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1450,7 +1686,7 @@
       "elemento": "fogo",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 8,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1462,6 +1698,10 @@
         {
           "item": "pavio_eterno",
           "chance": 0.3
+        },
+        {
+          "item": "capa_de_fumaca",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1475,7 +1715,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 8,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1487,6 +1727,10 @@
         {
           "item": "engrenagem_pequena",
           "chance": 0.3
+        },
+        {
+          "item": "anel_de_lava",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32
@@ -1498,7 +1742,7 @@
       "elemento": "fogo",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 9,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -1510,6 +1754,10 @@
         {
           "item": "geleia_de_magma",
           "chance": 0.3
+        },
+        {
+          "item": "martelo_do_ferreiro",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1522,7 +1770,7 @@
       "elemento": "vento",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 9,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1534,6 +1782,10 @@
         {
           "item": "nuvem_de_vapor",
           "chance": 0.3
+        },
+        {
+          "item": "colar_de_brasa",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1546,7 +1798,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 9,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1558,6 +1810,14 @@
         {
           "item": "garra_de_obsidiana",
           "chance": 0.3
+        },
+        {
+          "item": "machado_da_forja_antiga",
+          "chance": 0.001
+        },
+        {
+          "item": "anel_do_coracao_do_vulcao",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
@@ -1570,7 +1830,7 @@
       "elemento": "fogo",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 9,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1582,6 +1842,10 @@
         {
           "item": "pena_de_fenix",
           "chance": 0.3
+        },
+        {
+          "item": "armadura_de_escamas_de_dragaozinho",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
@@ -1595,7 +1859,7 @@
       "elemento": "fogo",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 9,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -1607,6 +1871,10 @@
         {
           "item": "escama_de_dragaozinho",
           "chance": 0.3
+        },
+        {
+          "item": "arco_de_bronze",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1619,7 +1887,7 @@
       "elemento": "fogo",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 9,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1631,6 +1899,10 @@
         {
           "item": "fragmento_de_rubi",
           "chance": 0.3
+        },
+        {
+          "item": "cajado_do_lampiao",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32
@@ -1642,7 +1914,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 9,
       "mult": {
         "hp": 8,
         "ataque": 3,
@@ -1672,7 +1944,7 @@
       "elemento": "fogo",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 9,
       "mult": {
         "hp": 14,
         "ataque": 3.5,
@@ -1706,7 +1978,7 @@
       "elemento": "vento",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 9,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -1718,6 +1990,10 @@
         {
           "item": "nuvem_fofa",
           "chance": 0.3
+        },
+        {
+          "item": "elmo_de_engrenagem",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1730,7 +2006,7 @@
       "elemento": "vento",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 9,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1742,6 +2018,10 @@
         {
           "item": "pena_de_brisa",
           "chance": 0.3
+        },
+        {
+          "item": "arco_asa_flamejante",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
@@ -1755,7 +2035,7 @@
       "elemento": "vento",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 10,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1767,6 +2047,14 @@
         {
           "item": "crina_de_nuvem",
           "chance": 0.3
+        },
+        {
+          "item": "montante_do_observatorio",
+          "chance": 0.001
+        },
+        {
+          "item": "egide_celestial",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
@@ -1779,7 +2067,7 @@
       "elemento": "vento",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 10,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -1791,6 +2079,10 @@
         {
           "item": "po_de_asa",
           "chance": 0.3
+        },
+        {
+          "item": "espada_de_pena",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1803,7 +2095,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 10,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1815,6 +2107,10 @@
         {
           "item": "polen_estelar",
           "chance": 0.3
+        },
+        {
+          "item": "botas_de_nuvem",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1828,7 +2124,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 10,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1840,6 +2136,14 @@
         {
           "item": "musgo_de_marmore",
           "chance": 0.3
+        },
+        {
+          "item": "adaga_pena_de_brisa",
+          "chance": 0.001
+        },
+        {
+          "item": "colar_lunar",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
@@ -1852,7 +2156,7 @@
       "elemento": "sombrio",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 10,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -1864,6 +2168,10 @@
         {
           "item": "pena_lunar",
           "chance": 0.3
+        },
+        {
+          "item": "cajado_de_petala",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1876,7 +2184,7 @@
       "elemento": "sagrado",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 10,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1888,6 +2196,10 @@
         {
           "item": "poeira_estelar",
           "chance": 0.3
+        },
+        {
+          "item": "anel_de_petala",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1901,7 +2213,7 @@
       "elemento": "neutro",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 10,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1913,6 +2225,10 @@
         {
           "item": "placa_dourada",
           "chance": 0.3
+        },
+        {
+          "item": "capa_da_borboleta_aurora",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
@@ -1925,7 +2241,7 @@
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 11,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -1937,6 +2253,10 @@
         {
           "item": "galho_de_cristal",
           "chance": 0.3
+        },
+        {
+          "item": "machado_de_prisma",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -1949,7 +2269,7 @@
       "elemento": "sagrado",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 11,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -1961,6 +2281,14 @@
         {
           "item": "asa_de_fada",
           "chance": 0.3
+        },
+        {
+          "item": "elmo_de_leaozinho",
+          "chance": 0.004
+        },
+        {
+          "item": "adaga_cauda_de_cometa",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
@@ -1974,7 +2302,7 @@
       "elemento": "sagrado",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 11,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -1986,6 +2314,14 @@
         {
           "item": "prisma_puro",
           "chance": 0.3
+        },
+        {
+          "item": "espada_juba_de_estrelas",
+          "chance": 0.001
+        },
+        {
+          "item": "armadura_de_cristal_celeste",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
@@ -1998,7 +2334,7 @@
       "elemento": "sagrado",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 11,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -2010,6 +2346,10 @@
         {
           "item": "juba_de_estrelas",
           "chance": 0.3
+        },
+        {
+          "item": "maca_arco_iris",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -2022,7 +2362,7 @@
       "elemento": "fogo",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 11,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -2034,6 +2374,10 @@
         {
           "item": "cauda_de_cometa",
           "chance": 0.3
+        },
+        {
+          "item": "arco_cometa",
+          "chance": 0.004
         }
       ],
       "alturaArte": 32,
@@ -2047,7 +2391,7 @@
       "elemento": "sagrado",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 11,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -2059,6 +2403,14 @@
         {
           "item": "gota_arco_iris",
           "chance": 0.3
+        },
+        {
+          "item": "cajado_do_prisma",
+          "chance": 0.001
+        },
+        {
+          "item": "montante_do_topo_do_mundo",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
@@ -2071,7 +2423,7 @@
       "elemento": "sagrado",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 11,
       "mult": {
         "hp": 8,
         "ataque": 3,
@@ -2102,7 +2454,7 @@
       "elemento": "sagrado",
       "arte": "mob.slime",
       "variante": 0,
-      "faixa": 5,
+      "faixa": 11,
       "mult": {
         "hp": 16,
         "ataque": 3.8,
