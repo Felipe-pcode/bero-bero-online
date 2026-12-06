@@ -1,0 +1,159 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "caverna_cristal_gelo",
+  "nome": "Caverna de Cristal de Gelo",
+  "descricao": "Uma caverna de gelo azul cheia de cristais que brilham sozinhos.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 149,
+  "pintado": {
+    "imagem": "assets/mapas/caverna_cristal_gelo.jpg",
+    "reserva": "assets/mapas/caverna_cristal_gelo.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "52 a 56",
+  "monstros": [
+    {
+      "id": "morcego_cristal",
+      "peso": 5
+    },
+    {
+      "id": "cristal_vivo",
+      "peso": 3
+    },
+    {
+      "id": "golem_gelo",
+      "peso": 2
+    }
+  ],
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.5,
+      0.5
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.06,
+    0.95
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.99
+      ],
+      [
+        0.08,
+        0.99
+      ],
+      [
+        0.15,
+        0.85
+      ],
+      [
+        0.25,
+        0.8
+      ],
+      [
+        0.45,
+        0.86
+      ],
+      [
+        0.65,
+        0.85
+      ],
+      [
+        0.78,
+        0.76
+      ],
+      [
+        0.86,
+        0.66
+      ],
+      [
+        0.9,
+        0.55
+      ],
+      [
+        0.88,
+        0.35
+      ],
+      [
+        0.92,
+        0.2
+      ],
+      [
+        0.95,
+        0.06
+      ],
+      [
+        0.88,
+        0.03
+      ],
+      [
+        0.83,
+        0.14
+      ],
+      [
+        0.7,
+        0.18
+      ],
+      [
+        0.5,
+        0.18
+      ],
+      [
+        0.3,
+        0.18
+      ],
+      [
+        0.2,
+        0.24
+      ],
+      [
+        0.18,
+        0.42
+      ],
+      [
+        0.15,
+        0.55
+      ],
+      [
+        0.12,
+        0.7
+      ],
+      [
+        0.08,
+        0.78
+      ],
+      [
+        0.02,
+        0.88
+      ]
+    ]
+  }
+}

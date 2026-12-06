@@ -2268,6 +2268,213 @@
       "venda": 2400,
       "descricao": "Um escaravelho de âmbar com o sol nas costas. Só cai do Faraó Escaravelho.",
       "exclusivo": true
+    },
+    {
+      "id": "floco_de_neve",
+      "nome": "Floco de Neve",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "❄️",
+      "venda": 76,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "pompom_de_neve",
+      "nome": "Pompom de Neve",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "⚪",
+      "venda": 77,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "nariz_de_cenoura",
+      "nome": "Nariz de Cenoura",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🥕",
+      "venda": 80,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "espinho_de_gelo",
+      "nome": "Espinho de Gelo",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🧊",
+      "venda": 82,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "pinha_dourada",
+      "nome": "Pinha Dourada",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌰",
+      "venda": 84,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "resina_de_pinheiro",
+      "nome": "Resina de Pinheiro",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌲",
+      "venda": 87,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "patim_pequenino",
+      "nome": "Patim Pequenino",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "⛸️",
+      "venda": 88,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "bolha_de_gelo",
+      "nome": "Bolha de Gelo",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🫧",
+      "venda": 90,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "geleia_gelada",
+      "nome": "Geleia Gelada",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "💠",
+      "venda": 93,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "asa_de_cristal",
+      "nome": "Asa de Cristal",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🦇",
+      "venda": 95,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "lasca_de_cristal",
+      "nome": "Lasca de Cristal",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🔷",
+      "venda": 96,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "bloco_de_gelo",
+      "nome": "Bloco de Gelo",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🧱",
+      "venda": 100,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "sopro_de_nevasca",
+      "nome": "Sopro de Nevasca",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌬️",
+      "venda": 101,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "cachecol_listrado",
+      "nome": "Cachecol Listrado",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🧣",
+      "venda": 103,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "gota_de_aurora",
+      "nome": "Gota de Aurora",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌈",
+      "venda": 106,
+      "descricao": "Material de refino (Forja do Armeiro). Região 3: Picos Gelados."
+    },
+    {
+      "id": "presa_da_geada",
+      "nome": "Presa da Geada",
+      "tipo": "material",
+      "raridade": "incomum",
+      "icone": "🐺",
+      "venda": 450,
+      "descricao": "Uma presa fria como gelo. Lembrança do Lobo da Geada."
+    },
+    {
+      "id": "colar_do_lobo",
+      "nome": "Colar do Lobo",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "📿",
+      "encaixe": "acessorio",
+      "nivelMin": 45,
+      "bonus": {
+        "FOR": 8,
+        "AGI": 8,
+        "chanceCritico": 0.04
+      },
+      "venda": 900,
+      "descricao": "Um colar de pelo azul-gelo. Só cai do Lobo da Geada.",
+      "exclusivo": true
+    },
+    {
+      "id": "coracao_de_gelo",
+      "nome": "Coração de Gelo",
+      "tipo": "material",
+      "raridade": "raro",
+      "icone": "💎",
+      "venda": 900,
+      "descricao": "Um cristal que nunca derrete, tirado da coroa do Yeti Ancião."
+    },
+    {
+      "id": "coroa_de_cristal",
+      "nome": "Coroa de Cristal",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "👑",
+      "encaixe": "cabeca",
+      "nivelMin": 55,
+      "bonus": {
+        "defesa": 44,
+        "defesaMagica": 36,
+        "INT": 7,
+        "VIT": 7,
+        "SOR": 6
+      },
+      "venda": 1800,
+      "descricao": "Cristais de gelo que brilham como aurora. Só cai do Yeti Ancião.",
+      "exclusivo": true
+    },
+    {
+      "id": "floco_eterno",
+      "nome": "Floco Eterno",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "❄️",
+      "encaixe": "acessorio",
+      "nivelMin": 55,
+      "bonus": {
+        "hp": 450,
+        "FOR": 11,
+        "INT": 11,
+        "SOR": 8
+      },
+      "venda": 3600,
+      "descricao": "Um floco de neve que nunca derrete. Só cai do Yeti Ancião.",
+      "exclusivo": true
     }
   ]
 }

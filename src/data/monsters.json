@@ -853,6 +853,427 @@
       "chefe": "boss",
       "fala": "O sol do deserto é MEU!",
       "escala": 3
+    },
+    {
+      "id": "slime_neve",
+      "nome": "Slime de Neve",
+      "nivel": 41,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "floco_de_neve",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "coelho_floco",
+      "nome": "Coelho Floco",
+      "nivel": 42,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "pompom_de_neve",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "boneco_de_neve",
+      "nome": "Boneco de Neve",
+      "nivel": 44,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "nariz_de_cenoura",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia"
+    },
+    {
+      "id": "ourico_geada",
+      "nome": "Ouriço da Geada",
+      "nivel": 45,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "espinho_de_gelo",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "esquilo_pinha",
+      "nome": "Esquilo Pinha",
+      "nivel": 46,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "pinha_dourada",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia"
+    },
+    {
+      "id": "pinheirinho_vivo",
+      "nome": "Pinheirinho Vivo",
+      "nivel": 48,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "resina_de_pinheiro",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "pinguim_patinador",
+      "nome": "Pinguim Patinador",
+      "nivel": 49,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "patim_pequenino",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "foca_bolinha",
+      "nome": "Foca Bolinha",
+      "nivel": 50,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "bolha_de_gelo",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "slime_gelo",
+      "nome": "Slime de Gelo",
+      "nivel": 52,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "geleia_gelada",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "morcego_cristal",
+      "nome": "Morcego de Cristal",
+      "nivel": 53,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "asa_de_cristal",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "cristal_vivo",
+      "nome": "Cristal Vivo",
+      "nivel": 54,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "lasca_de_cristal",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia"
+    },
+    {
+      "id": "golem_gelo",
+      "nome": "Golem de Gelo",
+      "nivel": 56,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "bloco_de_gelo",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "espirito_nevasca",
+      "nome": "Espírito da Nevasca",
+      "nivel": 57,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "sopro_de_nevasca",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia"
+    },
+    {
+      "id": "mamute_pelucia",
+      "nome": "Mamute de Pelúcia",
+      "nivel": 58,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "cachecol_listrado",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "slime_aurora",
+      "nome": "Slime Aurora",
+      "nivel": 60,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "gota_de_aurora",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "lobo_da_geada",
+      "nome": "Lobo da Geada",
+      "nivel": 51,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 8,
+        "ataque": 3,
+        "defesa": 1.3,
+        "xp": 15,
+        "zeny": 20
+      },
+      "drops": [
+        {
+          "item": "presa_da_geada",
+          "chance": 1
+        },
+        {
+          "item": "colar_do_lobo",
+          "chance": 0.06
+        }
+      ],
+      "alturaArte": 92,
+      "chefe": "mini",
+      "agressivo": true,
+      "fala": "Auuuu! Este bosque é meu!",
+      "escala": 2.3
+    },
+    {
+      "id": "yeti_anciao",
+      "nome": "Yeti Ancião",
+      "nivel": 62,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 14,
+        "ataque": 3.5,
+        "defesa": 1.5,
+        "xp": 30,
+        "zeny": 40
+      },
+      "drops": [
+        {
+          "item": "coracao_de_gelo",
+          "chance": 1
+        },
+        {
+          "item": "coroa_de_cristal",
+          "chance": 0.05
+        },
+        {
+          "item": "floco_eterno",
+          "chance": 0.02
+        }
+      ],
+      "alturaArte": 135,
+      "chefe": "boss",
+      "fala": "Quem ousa subir o MEU cume?!",
+      "escala": 3
     }
   ]
 }

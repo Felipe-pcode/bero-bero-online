@@ -1,0 +1,151 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "bosque_de_pinheiros",
+  "nome": "Bosque de Pinheiros",
+  "descricao": "Pinheiros altos cobertos de neve. Debaixo do pinheiro gigante mora o Lobo da Geada.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 137,
+  "pintado": {
+    "imagem": "assets/mapas/bosque_de_pinheiros.jpg",
+    "reserva": "assets/mapas/bosque_de_pinheiros.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "44 a 48",
+  "monstros": [
+    {
+      "id": "ourico_geada",
+      "peso": 5
+    },
+    {
+      "id": "esquilo_pinha",
+      "peso": 3
+    },
+    {
+      "id": "pinheirinho_vivo",
+      "peso": 2
+    }
+  ],
+  "miniBoss": {
+    "id": "lobo_da_geada",
+    "chance": 0.005
+  },
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.72,
+      0.27
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.06,
+    0.95
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.99
+      ],
+      [
+        0.12,
+        0.99
+      ],
+      [
+        0.2,
+        0.88
+      ],
+      [
+        0.5,
+        0.86
+      ],
+      [
+        0.64,
+        0.84
+      ],
+      [
+        0.82,
+        0.78
+      ],
+      [
+        0.85,
+        0.45
+      ],
+      [
+        0.85,
+        0.3
+      ],
+      [
+        0.92,
+        0.12
+      ],
+      [
+        0.99,
+        0.03
+      ],
+      [
+        0.92,
+        0
+      ],
+      [
+        0.86,
+        0.06
+      ],
+      [
+        0.8,
+        0.18
+      ],
+      [
+        0.65,
+        0.2
+      ],
+      [
+        0.4,
+        0.2
+      ],
+      [
+        0.2,
+        0.22
+      ],
+      [
+        0.1,
+        0.3
+      ],
+      [
+        0.1,
+        0.6
+      ],
+      [
+        0.08,
+        0.8
+      ],
+      [
+        0,
+        0.9
+      ]
+    ]
+  }
+}

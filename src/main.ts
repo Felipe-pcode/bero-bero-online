@@ -321,7 +321,7 @@ async function start() {
   const farmRng = new Rng((Date.now() & 0x7fffffff) || 1);
   const fx = new Effects(numbers, air, shadows, world);
   // Poeira do chão com a cor de cada lugar (pedra da vila, terra do prado, areia da costa…)
-  fx.corPoeira = ({ vila_do_amanhecer: 0xd8ccb4, prado: 0xdcd09c, bosque_sussurrante: 0xbdb88e, costa_das_conchas: 0xf2e0b4, pantano_das_ninfeias: 0xb0b090, colinas_de_algodao: 0xf6eaf2, oasis_de_ambar: 0xe8cfa0, dunas_douradas: 0xf0d090, oasis_das_palmeiras: 0xe8d4a0, canion_vermelho: 0xe0a070, ruinas_do_sol: 0xecd29a, templo_soterrado: 0xecd29a } as Record<string, number>)[map.id] ?? 0xe0d2b0;
+  fx.corPoeira = ({ vila_do_amanhecer: 0xd8ccb4, prado: 0xdcd09c, bosque_sussurrante: 0xbdb88e, costa_das_conchas: 0xf2e0b4, pantano_das_ninfeias: 0xb0b090, colinas_de_algodao: 0xf6eaf2, oasis_de_ambar: 0xe8cfa0, dunas_douradas: 0xf0d090, oasis_das_palmeiras: 0xe8d4a0, canion_vermelho: 0xe0a070, ruinas_do_sol: 0xecd29a, templo_soterrado: 0xecd29a, aldeia_floco_de_neve: 0xeef2f8, trilha_nevada: 0xf4f8ff, bosque_de_pinheiros: 0xeef4fa, lago_congelado: 0xdcf0fa, caverna_cristal_gelo: 0xd8ecfa, cume_da_nevasca: 0xeceaf6 } as Record<string, number>)[map.id] ?? 0xe0d2b0;
   Slime.aoPousar = (x, y, forca) => fx.poeira(x, y, forca);
   /** Passos: uma nuvenzinha de poeira a cada passo de quem anda. */
   const passos = new Map<object, { x: number; y: number; d: number }>();

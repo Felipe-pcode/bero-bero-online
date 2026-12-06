@@ -1,0 +1,151 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "trilha_nevada",
+  "nome": "Trilha Nevada",
+  "descricao": "O começo dos Picos Gelados: uma trilha de neve fofinha entre pedras e pinheiros.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 131,
+  "pintado": {
+    "imagem": "assets/mapas/trilha_nevada.jpg",
+    "reserva": "assets/mapas/trilha_nevada.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "40 a 44",
+  "monstros": [
+    {
+      "id": "slime_neve",
+      "peso": 5
+    },
+    {
+      "id": "coelho_floco",
+      "peso": 3
+    },
+    {
+      "id": "boneco_de_neve",
+      "peso": 2
+    }
+  ],
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.5,
+      0.5
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.06,
+    0.95
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.99
+      ],
+      [
+        0.13,
+        0.99
+      ],
+      [
+        0.22,
+        0.87
+      ],
+      [
+        0.55,
+        0.85
+      ],
+      [
+        0.72,
+        0.82
+      ],
+      [
+        0.86,
+        0.74
+      ],
+      [
+        0.88,
+        0.55
+      ],
+      [
+        0.88,
+        0.3
+      ],
+      [
+        0.95,
+        0.14
+      ],
+      [
+        0.99,
+        0.04
+      ],
+      [
+        0.94,
+        0
+      ],
+      [
+        0.9,
+        0.02
+      ],
+      [
+        0.84,
+        0.12
+      ],
+      [
+        0.6,
+        0.12
+      ],
+      [
+        0.35,
+        0.12
+      ],
+      [
+        0.15,
+        0.15
+      ],
+      [
+        0.12,
+        0.25
+      ],
+      [
+        0.13,
+        0.5
+      ],
+      [
+        0.12,
+        0.75
+      ],
+      [
+        0.06,
+        0.85
+      ],
+      [
+        0,
+        0.92
+      ]
+    ]
+  }
+}

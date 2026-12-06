@@ -1,0 +1,167 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "cume_da_nevasca",
+  "nome": "Cume da Nevasca",
+  "descricao": "O fim do caminho: a praça no alto da montanha. O Yeti Ancião guarda o portão de cristal.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 157,
+  "pintado": {
+    "imagem": "assets/mapas/cume_da_nevasca.jpg",
+    "reserva": "assets/mapas/cume_da_nevasca.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "56 a 60",
+  "monstros": [
+    {
+      "id": "espirito_nevasca",
+      "peso": 5
+    },
+    {
+      "id": "mamute_pelucia",
+      "peso": 3
+    },
+    {
+      "id": "slime_aurora",
+      "peso": 2
+    }
+  ],
+  "miniBoss": {
+    "id": "yeti_anciao",
+    "chance": 0.004
+  },
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.79,
+      0.3
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.06,
+    0.95
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.98
+      ],
+      [
+        0.15,
+        0.98
+      ],
+      [
+        0.22,
+        0.88
+      ],
+      [
+        0.35,
+        0.92
+      ],
+      [
+        0.65,
+        0.9
+      ],
+      [
+        0.75,
+        0.82
+      ],
+      [
+        0.86,
+        0.72
+      ],
+      [
+        0.91,
+        0.6
+      ],
+      [
+        0.9,
+        0.5
+      ],
+      [
+        0.86,
+        0.42
+      ],
+      [
+        0.82,
+        0.36
+      ],
+      [
+        0.8,
+        0.24
+      ],
+      [
+        0.76,
+        0.22
+      ],
+      [
+        0.73,
+        0.33
+      ],
+      [
+        0.66,
+        0.27
+      ],
+      [
+        0.55,
+        0.22
+      ],
+      [
+        0.32,
+        0.25
+      ],
+      [
+        0.2,
+        0.3
+      ],
+      [
+        0.12,
+        0.38
+      ],
+      [
+        0.06,
+        0.48
+      ],
+      [
+        0.05,
+        0.62
+      ],
+      [
+        0.1,
+        0.74
+      ],
+      [
+        0.04,
+        0.8
+      ],
+      [
+        0,
+        0.85
+      ]
+    ]
+  }
+}

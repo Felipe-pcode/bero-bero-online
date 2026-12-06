@@ -1,0 +1,444 @@
+{
+  "_leia": "Cidade (sem monstros). A pintura inteira é o mapa. Em 'cenario' tudo é marcado em FRAÇÕES DA PINTURA (0 a 1; esquerda→direita, cima→baixo): chao = onde se anda; obstaculos = o que não se atravessa (elipse c/r ou polígono p); frentes = pedaços da pintura que ficam na frente do personagem quando ele passa atrás (base = linha do chão do objeto); saidas = levam a outro mapa. Os NPCs também ficam em frações da pintura (pos) e ninguém passa por cima deles. entrada = onde o jogador aparece.",
+  "id": "aldeia_floco_de_neve",
+  "nome": "Aldeia Floco de Neve",
+  "descricao": "A vila da montanha, em volta de uma fonte congelada com um floco de neve dourado. Chocolate quente para todo mundo.",
+  "cidade": true,
+  "largura": 20,
+  "altura": 20,
+  "semente": 83,
+  "pintado": {
+    "imagem": "assets/mapas/aldeia_floco_de_neve.jpg",
+    "reserva": "assets/mapas/aldeia_floco_de_neve.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.66,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 0,
+    "frequencia": 0,
+    "largura": 0
+  },
+  "decoracao": {},
+  "slimes": 0,
+  "nivelRecomendado": "Cidade",
+  "monstros": [],
+  "grande": {
+    "largura": 2100,
+    "altura": 1150,
+    "monstros": 0
+  },
+  "npcs": [
+    {
+      "id": "r3_loja",
+      "nome": "Vovô Cacau",
+      "papel": "loja",
+      "pos": [
+        0.7,
+        0.33
+      ],
+      "fala": "Poções e chocolate quente! No frio, quem não se esquenta, congela.",
+      "look": {
+        "sex": "M",
+        "hairStyle": 2,
+        "hairColor": "#e8e4dc"
+      },
+      "casa": {
+        "icone": "🧪",
+        "cor": "#e8a0b0"
+      },
+      "imagem": "assets/npcs/npc_r3_loja.png",
+      "retrato": "assets/npcs/npc_r3_loja_retrato.png",
+      "conversa": [
+        "Uma caneca de cacau e você sobe a montanha inteira!",
+        "Esse gorro? Minha neta que tricotou.",
+        "Leve uma poção extra. Lá em cima venta muito."
+      ]
+    },
+    {
+      "id": "r3_armeiro",
+      "nome": "Mestra Geada",
+      "papel": "armas",
+      "pos": [
+        0.44,
+        0.31
+      ],
+      "fala": "Aço temperado na neve: não quebra nem no frio. Escolha a sua!",
+      "look": {
+        "sex": "F",
+        "hairStyle": 0,
+        "hairColor": "#8ab4d8"
+      },
+      "casa": {
+        "icone": "⚔️",
+        "cor": "#a8b4c8"
+      },
+      "imagem": "assets/npcs/npc_r3_armeiro.png",
+      "retrato": "assets/npcs/npc_r3_armeiro_retrato.png",
+      "conversa": [
+        "*tum! tum!* O martelo de gelo nunca derrete.",
+        "Lâmina congelada? Eu aqueço.",
+        "Esse escudo já levou uma patada de mamute."
+      ]
+    },
+    {
+      "id": "r3_estalajadeira",
+      "nome": "Neve",
+      "papel": "inn",
+      "pos": [
+        0.21,
+        0.36
+      ],
+      "fala": "Bem-vindo à Estalagem da Lua Cheia! Uma sopa quentinha e você sai novinho.",
+      "look": {
+        "sex": "F",
+        "hairStyle": 1,
+        "hairColor": "#f0d8a0"
+      },
+      "casa": {
+        "icone": "🛏️",
+        "cor": "#f0c890"
+      },
+      "imagem": "assets/npcs/npc_r3_estalajadeira.png",
+      "retrato": "assets/npcs/npc_r3_estalajadeira_retrato.png",
+      "conversa": [
+        "Sopa de abóbora para quem chega da nevasca!",
+        "As cobertas estão bem fofinhas.",
+        "De noite dá para ver a aurora daqui."
+      ]
+    },
+    {
+      "id": "r3_quadro_de_caca",
+      "nome": "Caçador Pinho",
+      "papel": "caca",
+      "pos": [
+        0.84,
+        0.53
+      ],
+      "fala": "Os pedidos de caça da montanha ficam aqui. E as masmorras também!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 0,
+        "hairColor": "#6a4a2a"
+      },
+      "casa": {
+        "icone": "📜",
+        "cor": "#c8a070"
+      },
+      "imagem": "assets/npcs/npc_r3_quadro_de_caca.png",
+      "retrato": "assets/npcs/npc_r3_quadro_de_caca_retrato.png",
+      "conversa": [
+        "O Lobo da Geada uivou de novo ontem.",
+        "Dizem que o Yeti Ancião mora no cume.",
+        "Raquetes de neve: nunca saia sem elas."
+      ]
+    },
+    {
+      "id": "r3_guarda_bau",
+      "nome": "Guardião Iglu",
+      "papel": "bau",
+      "pos": [
+        0.25,
+        0.62
+      ],
+      "fala": "Seus tesouros ficam seguros no meu baú congelado.",
+      "look": {
+        "sex": "M",
+        "hairStyle": 3,
+        "hairColor": "#4a3a2a"
+      },
+      "casa": {
+        "icone": "📦",
+        "cor": "#b8a0d8"
+      },
+      "imagem": "assets/npcs/npc_r3_guarda_bau.png",
+      "retrato": "assets/npcs/npc_r3_guarda_bau_retrato.png",
+      "conversa": [
+        "Tudo guardado, tudo geladinho.",
+        "Esta chave? Abre muita coisa.",
+        "Nem um floco de neve entra aqui."
+      ]
+    },
+    {
+      "id": "r3_cocheiro",
+      "nome": "Trenó-Mestre Bóris",
+      "papel": "viagem",
+      "pos": [
+        0.74,
+        0.8
+      ],
+      "fala": "O trenó leva você para qualquer mapa ou vila. Para onde vamos?",
+      "look": {
+        "sex": "M",
+        "hairStyle": 4,
+        "hairColor": "#c86a3a"
+      },
+      "casa": {
+        "icone": "🛷",
+        "cor": "#d0b080"
+      },
+      "imagem": "assets/npcs/npc_r3_cocheiro.png",
+      "retrato": "assets/npcs/npc_r3_cocheiro_retrato.png",
+      "conversa": [
+        "*blim blim* Esse é o sininho do trenó!",
+        "Segure o gorro, o trenó é rápido!",
+        "Na descida é sempre mais divertido."
+      ]
+    },
+    {
+      "id": "r3_mestre",
+      "nome": "Ancião Floquinho",
+      "papel": "mestre",
+      "pos": [
+        0.35,
+        0.58
+      ],
+      "fala": "Cada floco de neve é diferente, como cada herói. Quer rever seus talentos?",
+      "look": {
+        "sex": "M",
+        "hairStyle": 5,
+        "hairColor": "#f4f4f4"
+      },
+      "casa": {
+        "icone": "📖",
+        "cor": "#a0c8e8"
+      },
+      "imagem": "assets/npcs/npc_r3_mestre.png",
+      "retrato": "assets/npcs/npc_r3_mestre_retrato.png",
+      "conversa": [
+        "A montanha ensina calma.",
+        "Força sem calma é só vento.",
+        "Hmm… a aurora está bonita hoje."
+      ]
+    },
+    {
+      "id": "r3_crianca",
+      "nome": "Bia",
+      "papel": "conversa",
+      "pos": [
+        0.56,
+        0.66
+      ],
+      "fala": "Você já viu o Yeti Ancião?! Ele mora lá no Cume da Nevasca!",
+      "look": {
+        "sex": "F",
+        "hairStyle": 1,
+        "hairColor": "#8a5a3a"
+      },
+      "casa": null,
+      "imagem": "assets/npcs/npc_r3_crianca.png",
+      "retrato": "assets/npcs/npc_r3_crianca_retrato.png",
+      "conversa": [
+        "Esse é o Pingo, meu pinguim de pelúcia!",
+        "Quando eu crescer vou guiar trenó!",
+        "Vamos fazer um boneco de neve?"
+      ],
+      "passeia": 3
+    }
+  ],
+  "entrada": [
+    0.9,
+    0.28
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0.04,
+        0.32
+      ],
+      [
+        0.25,
+        0.32
+      ],
+      [
+        0.3,
+        0.29
+      ],
+      [
+        0.6,
+        0.28
+      ],
+      [
+        0.65,
+        0.31
+      ],
+      [
+        0.82,
+        0.32
+      ],
+      [
+        0.86,
+        0.25
+      ],
+      [
+        0.88,
+        0.12
+      ],
+      [
+        0.96,
+        0.12
+      ],
+      [
+        0.96,
+        0.28
+      ],
+      [
+        0.92,
+        0.34
+      ],
+      [
+        0.8,
+        0.37
+      ],
+      [
+        0.79,
+        0.55
+      ],
+      [
+        0.93,
+        0.56
+      ],
+      [
+        0.78,
+        0.6
+      ],
+      [
+        0.74,
+        0.7
+      ],
+      [
+        0.78,
+        0.86
+      ],
+      [
+        0.7,
+        0.92
+      ],
+      [
+        0.55,
+        0.88
+      ],
+      [
+        0.4,
+        0.86
+      ],
+      [
+        0.25,
+        0.85
+      ],
+      [
+        0.12,
+        0.83
+      ],
+      [
+        0.05,
+        0.76
+      ],
+      [
+        0.06,
+        0.69
+      ],
+      [
+        0.22,
+        0.68
+      ],
+      [
+        0.23,
+        0.4
+      ],
+      [
+        0.04,
+        0.4
+      ]
+    ],
+    "obstaculos": [
+      {
+        "c": [
+          0.5,
+          0.43
+        ],
+        "r": [
+          0.12,
+          0.09
+        ]
+      },
+      {
+        "c": [
+          0.26,
+          0.71
+        ],
+        "r": [
+          0.03,
+          0.025
+        ]
+      },
+      {
+        "c": [
+          0.32,
+          0.75
+        ],
+        "r": [
+          0.035,
+          0.025
+        ]
+      },
+      {
+        "c": [
+          0.38,
+          0.8
+        ],
+        "r": [
+          0.035,
+          0.025
+        ]
+      },
+      {
+        "c": [
+          0.6,
+          0.84
+        ],
+        "r": [
+          0.035,
+          0.025
+        ]
+      },
+      {
+        "c": [
+          0.68,
+          0.77
+        ],
+        "r": [
+          0.04,
+          0.03
+        ]
+      }
+    ],
+    "saidas": [
+      {
+        "p": [
+          [
+            0.88,
+            0.1
+          ],
+          [
+            0.96,
+            0.1
+          ],
+          [
+            0.96,
+            0.18
+          ],
+          [
+            0.88,
+            0.2
+          ]
+        ],
+        "mapa": "trilha_nevada"
+      }
+    ]
+  }
+}
