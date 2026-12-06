@@ -1,0 +1,193 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 15  (THE LAST REGION)
+(REGION 5 "REINO CELESTIAL": 5 connected maps, the CAPITAL city and its NPCs, 15 monsters + Mini Boss + final Boss)
+=================================================================================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+THE GAME IS CALLED:  Bero Bero Online  (same game, same style as Parts 1–14 in this conversation)
+
+NO PAUSES, TWO ZIPs (like Parts 13 and 14, which were perfect)
+- Generate ALL 85 images of section 9, in order, WITHOUT stopping to ask "próxima" and WITHOUT waiting for approval.
+- Do NOT stop for tests. Do NOT show each image for approval. Just keep going until item 85.
+- If you hit a usage or time limit, stop where you are and say in Portuguese: "Parei na imagem N de 85. Diga
+  'continue' para seguir." When the person says "continue", go on from the next image.
+- Deliver TWO ZIPs, keeping the folder paths (public/assets/mapas/..., public/assets/npcs/..., public/assets/monstros/...),
+  every file with EXACTLY the name of the list:
+    ZIP 1  Bero_Bero_Online_Parte_15_Regiao_5.zip   = items 1 to 64  (deliver it as soon as item 64 is done)
+    ZIP 2  Bero_Bero_Online_Parte_15_Capital.zip    = items 65 to 85 (the extra Capital NPCs)
+  Only if a ZIP is too big for one download, split it into ..._parte1.zip and ..._parte2.zip.
+- Under each ZIP, write in Portuguese a SHORT checklist: "64 de 64 arquivos" / "21 de 21 arquivos" (or which ones are
+  missing), and the size of the maps.
+- ALWAYS answer in Brazilian Portuguese (pt-BR), short and simple sentences.
+
+REFERENCE IMAGES. The person sends, with this file (ARTE-PARTE-15.zip, folder ref/) — all APPROVED in Part 14:
+  ref/campos_de_cinza.jpg        = an approved map (camera, scale, wide open fighting area, path in and out).
+  ref/coracao_do_vulcao.jpg      = the approved BOSS map (end of the road, boss gate at the top-right).
+  ref/vila_brasa.jpg             = the approved town (layout, buildings with picture signs, free space in front).
+  ref/slime_cinza.png, ref/slime_cinza_anim.png
+                                 = an approved monster and its 4-pose strip.
+  ref/golem_obsidiana.png        = the approved MINI BOSS (size and detail).
+  ref/dragao_de_magma.png        = the approved BOSS (size, detail, crown/halo element).
+  ref/npc_r4_loja.png, ref/npc_r4_loja_retrato.png, ref/npc_r4_loja_vida.png
+                                 = an approved NPC: full body, portrait and 4-pose "life" strip.
+Everything must look like it was made by the SAME ARTIST as the approved images, with the SAME sizes.
+
+--------------------------------------------------------------------
+1. THE GAME
+--------------------------------------------------------------------
+Bero Bero Online is an original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute monsters
+automatically on big painted maps. Warm, cheerful, adventurous. ORIGINAL game: do not copy any character, design,
+logo, emblem or interface from any existing game, movie or anime. No religious or holiday symbols (no angels, no
+temples of gods, no crosses, no halos of saints): the sky kingdom is pure fantasy.
+
+--------------------------------------------------------------------
+2. WHAT IS NEW (why Part 15)
+--------------------------------------------------------------------
+The game goes from level 1 to 99 through 5 REGIONS of 5 maps each. Regions 1 to 4 are done.
+This part makes the LAST REGION 5: "Reino Celestial" (Sky Kingdom), levels 80–99, with the CAPITAL of the game
+("Cidade Aurora"), a MINI BOSS on map 3 and the FINAL BOSS at the end of map 5.
+
+The 5 maps must feel CONNECTED, like one road going up through the sky to the final Boss:
+- each map has a path that ENTERS on the left/bottom-left and LEAVES on the right/top-right;
+- the RIGHT edge of map N and the LEFT edge of map N+1 use the same ground and scenery, so walking on feels continuous;
+- the landscape changes gradually and gets higher and more magical: cloud bridges → hanging gardens → star ruins →
+  crystal forest → the aurora throne (the final Boss).
+
+--------------------------------------------------------------------
+3. STYLE (same as all approved parts)
+--------------------------------------------------------------------
+- Illustrated HD pixel art: small crisp pixels, soft painterly shading, thin dark outlines tinted by color
+  (never pure black). Pastel but saturated palette. Light from the top-left.
+- Sky palette: soft white and cream marble, pale gold trims, sky blue, lilac and pink clouds, aurora ribbons (mint
+  green, pink, violet), little twinkling stars, fresh green grass and flowers on the islands. Bright, dreamy, epic and
+  cozy. The walkable ground must be clearly readable (marble, grass or packed cloud), never confusing with the sky.
+
+--------------------------------------------------------------------
+4. TECHNICAL RULES (identical to Part 14)
+--------------------------------------------------------------------
+a) Background PLAIN PURE WHITE (#FFFFFF), perfectly flat, EXCEPT maps and the town.
+b) Do not use pure white on the outer edge of a subject; use cream or light blue-gray (important on cloud creatures!).
+c) No text inside images. No ground shadows under characters/monsters (the game draws them).
+d) MAPS and CAPITAL: landscape 3344 x 1882 (16:9), same three-quarter top-down camera and same scale as
+   ref/campos_de_cinza.jpg. Wide open flat walkable area (at least 60% of the image), scenery mostly around the edges,
+   the SHAPE of the open area different on each map. The open sky / drop-off only around the edges, never in the
+   middle of the walking area. No characters, no monsters, no text.
+e) NPCs: 1184 x 1328, SAME chibi proportions and SAME ground line as ref/npc_r4_loja.png, facing bottom-left.
+   Portrait 512 x 512 like ref/npc_r4_loja_retrato.png. Life strip 4736 x 1328: 4 poses in one row, same scale, like
+   ref/npc_r4_loja_vida.png (breathe, blink, a gesture of the job, back to calm). Elegant capital clothes: white,
+   cream, sky blue and gold, capes, little star details, rosy cheeks.
+f) MONSTERS: 1254 x 1254 like ref/slime_cinza.png (one monster, centered, white background, cute, plush/toy-like,
+   never gory, facing LEFT). Strip "_anim" 5016 x 1254: 4 poses of the SAME monster, same scale, one row, like
+   ref/slime_cinza_anim.png: pose 1 IDLE · pose 2 CROUCH (ready) · pose 3 ATTACK (lunging forward, or shooting for
+   the "longe" ones: mouth/hand/crystal glowing) · pose 4 HURT (eyes shut like > <, leaning back, a sweat drop).
+   MINI BOSS: 2006 x 2006 canvas (strip 8024 x 2006), like ref/golem_obsidiana.png.
+   BOSS: 2759 x 2759 canvas (strip 11036 x 2759), like ref/dragao_de_magma.png, with a crown/halo-like element.
+
+--------------------------------------------------------------------
+5. THE MAPS — folder public/assets/mapas/
+--------------------------------------------------------------------
+- pontes_de_nuvem (Nv 80–84): a big floating island of fluffy packed cloud and grass, joined to smaller islands by
+  white rope-and-plank bridges and arches of cloud; little rainbow, birds far away. The path comes in from the left on
+  a bridge that starts at a rocky mountain cliff (the end of the earth below).
+- jardins_suspensos (Nv 84–88): terraced floating gardens: hedges, fountains whose water falls off the island into the
+  sky, flower arches, marble benches, giant blooming trees with pink and lilac petals.
+- ruinas_estelares (Nv 88–92, MINI BOSS): ruins of white-and-gold marble observatories, broken columns, star maps
+  carved on the floor (no letters), floating star stones, a big telescope; in the top-right corner a lair under a
+  broken dome full of starlight for the Mini Boss (Quimera Estelar).
+- bosque_de_cristal (Nv 92–96): a forest of trees made of glowing crystal (aqua, pink, violet), crystal grass and
+  flowers, soft light beams; a wide flat glade in the middle.
+- trono_da_aurora (Nv 96–99, FINAL BOSS): the highest island, a huge round marble plaza with aurora ribbons in the sky,
+  golden pillars, floating stars, a grand staircase to a majestic gold-and-crystal throne gate at the top-right where
+  the final Boss lives. It must feel like the end of the whole game: the most epic map.
+
+THE CAPITAL — cidade_aurora (no monsters): the BIGGEST and most beautiful town of the game, on a floating island,
+same camera/scale/size as the maps (buildings may be a bit more compact to fit everything). White and cream houses
+with blue and gold roofs, banners WITHOUT letters, flower boxes, a big central plaza with a fountain and a floating
+aurora crystal. Buildings easy to recognize by shape and sign PICTURE (no letters), each with free space in front for
+an NPC:
+  INN (moon sign) · WEAPON SHOP (sword-and-shield sign, anvil) · ITEM SHOP (potion sign) · HUNT BOARD ·
+  BANK / VAULT (coin-and-chest sign, strong door) · TELEPORT CIRCLE (a glowing round platform with floating rings,
+  for travel) · MARKET / AUCTION (stalls with a gavel sign) · GUILD HALL (a big hall with crossed banners) ·
+  ARENA (a small round colosseum with flags) · CLASS HALL (a tower with a sign of crossed sword, staff and bow) ·
+  STYLIST SALON (scissors-and-comb sign) · RUNE WORKSHOP (glowing rune-stone sign) · CLOCK TOWER (tall, a big clock
+  with no numbers, only dots).
+A town gate on the right with the bridge road to the Pontes de Nuvem.
+
+--------------------------------------------------------------------
+6. THE CAPITAL NPCs — same jobs as the other towns, NEW people (names only for you) — folder public/assets/npcs/
+--------------------------------------------------------------------
+- npc_r5_loja           "Tia Estrela": cheerful shopkeeper with a starry apron full of potion bottles and a tray.
+- npc_r5_armeiro        "Mestre Cometa": proud smith in shiny white-gold armor, holding a blade with a star on it.
+- npc_r5_estalajadeira  "Lumi": sweet innkeeper with a cloud-shaped pillow and a little bell.
+- npc_r5_quadro_de_caca "Capitã Celeste": sky-guard captain with a feathered helmet, a spyglass and a rolled map.
+- npc_r5_guarda_bau     "Banqueiro Dobrão": round friendly banker with a monocle, a big gold key and a coin pouch.
+- npc_r5_cocheiro       "Teleportadora Íris": young mage with floating rings around her hands (she does the travel).
+- npc_r5_mestre         "Arquimaga Nébula": wise old mage with long silver-lilac hair and a staff with a little
+                        galaxy inside a crystal.
+- npc_r5_crianca        "Lili": a small kid with a sky-blue cape hugging a plush star.
+For each: <name>.png (full body), <name>_retrato.png (portrait), <name>_vida.png (4-pose life strip).
+
+--------------------------------------------------------------------
+7. THE EXTRA CAPITAL NPCs (only in the Capital) — folder public/assets/npcs/  — go in ZIP 2
+--------------------------------------------------------------------
+- npc_cap_mercado   "Leiloeiro Pepe": cheerful auctioneer with a top hat and a little wooden gavel.
+- npc_cap_guildas   "Mestra Aurélia": guild master with a long cape and a small banner on a pole (no letters).
+- npc_cap_arena     "Campeão Rocco": friendly champion with a big golden belt and a trophy.
+- npc_cap_classes   "Mestre Sólon": calm class master holding an open book with emblems of sword, staff and bow.
+- npc_cap_estilista "Estilista Fifi": fashionable stylist with a big comb, scissors and a hair-color palette.
+- npc_cap_runas     "Encantadora Runa": rune enchanter with glowing rune stones floating around her hands.
+- npc_cap_relogio   "Relojoeiro Tic": tiny old clockmaker with big goggles and a huge pocket watch.
+For each: <name>.png (full body), <name>_retrato.png (portrait), <name>_vida.png (4-pose life strip).
+
+--------------------------------------------------------------------
+8. THE MONSTERS — folder public/assets/monstros/  — cute, plush/toy-like, clearly sky/star themed.
+   "longe" = attacks from a distance (its pose 3 shows it shooting), "perto" = walks up and hits.
+--------------------------------------------------------------------
+Map 1 pontes_de_nuvem:      slime_nuvem (perto) a fluffy white cloud slime with a tiny rainbow on top;
+                            passaro_brisa (longe, shoots feather darts) a round little sky-blue bird;
+                            potrinho_alado (perto) a plush little winged pony with a cloud mane.
+Map 2 jardins_suspensos:    flor_estelar (longe, shoots star pollen) a living flower with a smiling star face;
+                            borboleta_aurora (perto) a chubby butterfly with aurora-colored wings;
+                            golem_jardim (perto) a little marble golem with moss and flowers on its head.
+Map 3 ruinas_estelares:     estrelinha_viva (longe, shoots star sparks) a small living golden star;
+                            coruja_lunar (perto) a round owl with a crescent moon on its chest;
+                            armadura_vazia (perto) a cute empty white-and-gold armor with glowing eyes in the helmet.
+Map 4 bosque_de_cristal:    veado_cristal (perto) a fawn with little crystal antlers;
+                            slime_prisma (perto) a clear prism slime with rainbow light inside;
+                            fada_cristal (longe, shoots light beams) a tiny round sprite creature with crystal wings.
+Map 5 trono_da_aurora:      leao_celeste (perto) a plush lion cub with a mane of tiny stars;
+                            cometa_vivo (longe, throws little comets) a small comet with a happy face and a glowing tail;
+                            slime_arco_iris (perto) a rainbow slime wearing a tiny golden crown.
+MINI BOSS (map 3): quimera_estelar — a big cute chimera: lion head, starry blue wings, and a tail made of starlight;
+                   proud but adorable.
+FINAL BOSS (map 5): guardiao_da_aurora — a huge majestic celestial griffin-lion, white and gold fur, big wings painted
+                   with aurora colors, a ring of floating stars behind its head like a crown, kind eyes but very
+                   imposing. The most epic creature of the game.
+
+--------------------------------------------------------------------
+9. THE LIST (85 images, in this order)
+--------------------------------------------------------------------
+ZIP 1 — items 1 to 64
+MAPS AND CAPITAL (6)                                          folder: public/assets/mapas/
+  1 pontes_de_nuvem.png   2 jardins_suspensos.png   3 ruinas_estelares.png   4 bosque_de_cristal.png
+  5 trono_da_aurora.png   6 cidade_aurora.png
+CAPITAL NPCs (24)                                             folder: public/assets/npcs/
+  7–9   npc_r5_loja.png, npc_r5_loja_retrato.png, npc_r5_loja_vida.png
+ 10–12 npc_r5_armeiro (same 3)         13–15 npc_r5_estalajadeira (same 3)   16–18 npc_r5_quadro_de_caca (same 3)
+ 19–21 npc_r5_guarda_bau (same 3)      22–24 npc_r5_cocheiro (same 3)        25–27 npc_r5_mestre (same 3)
+ 28–30 npc_r5_crianca (same 3)
+MONSTERS (17)                                                 folder: public/assets/monstros/
+ 31 slime_nuvem  32 passaro_brisa  33 potrinho_alado  34 flor_estelar  35 borboleta_aurora  36 golem_jardim
+ 37 estrelinha_viva  38 coruja_lunar  39 armadura_vazia  40 veado_cristal  41 slime_prisma  42 fada_cristal
+ 43 leao_celeste  44 cometa_vivo  45 slime_arco_iris  46 quimera_estelar (MINI BOSS)  47 guardiao_da_aurora (BOSS)
+ (each saved as <name>.png)
+MONSTER STRIPS (17)                                           folder: public/assets/monstros/
+ 48–64 <name>_anim.png for items 31–47, in the same order.
+
+ZIP 2 — items 65 to 85
+EXTRA CAPITAL NPCs (21)                                       folder: public/assets/npcs/
+ 65–67 npc_cap_mercado.png, npc_cap_mercado_retrato.png, npc_cap_mercado_vida.png
+ 68–70 npc_cap_guildas (same 3)    71–73 npc_cap_arena (same 3)      74–76 npc_cap_classes (same 3)
+ 77–79 npc_cap_estilista (same 3)  80–82 npc_cap_runas (same 3)      83–85 npc_cap_relogio (same 3)
+
+Then: the TWO ZIPs (see "NO PAUSES, TWO ZIPs").
