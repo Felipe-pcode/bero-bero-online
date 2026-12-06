@@ -1,0 +1,169 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 14
+(REGION 4 "TERRAS VULCÂNICAS": 5 connected maps, the volcano village and its NPCs, 15 monsters + Mini Boss + Boss)
+=================================================================================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+THE GAME IS CALLED:  Bero Bero Online  (same game, same style as Parts 1–13 in this conversation)
+
+NO PAUSES, ONE FILE (exactly like Part 13, which was perfect)
+- Generate ALL 64 images of section 8, in order, WITHOUT stopping to ask "próxima" and WITHOUT waiting for approval.
+- Do NOT stop for tests. Do NOT show each image for approval. Just keep going until item 64.
+- If you hit a usage or time limit, stop where you are and say in Portuguese: "Parei na imagem N de 64. Diga
+  'continue' para seguir." When the person says "continue", go on from the next image.
+- At the END, deliver ONE single ZIP named  Bero_Bero_Online_Parte_14_Regiao_4.zip  with all 64 files, keeping the
+  folder paths (public/assets/mapas/..., public/assets/npcs/..., public/assets/monstros/...), every file with
+  EXACTLY the name of the list. Only if the ZIP is too big for one download, split it into
+  Bero_Bero_Online_Parte_14_Regiao_4_parte1.zip and ..._parte2.zip.
+- Under the ZIP, write in Portuguese a SHORT checklist: "64 de 64 arquivos" (or which ones are missing), and the size
+  of the maps.
+- ALWAYS answer in Brazilian Portuguese (pt-BR), short and simple sentences.
+
+REFERENCE IMAGES. The person sends, with this file (ARTE-PARTE-14.zip, folder ref/) — all APPROVED in Part 13:
+  ref/trilha_nevada.jpg          = an approved map (camera, scale, wide open fighting area, path in and out).
+  ref/cume_da_nevasca.jpg        = the approved BOSS map (end of the road, boss gate at the top-right).
+  ref/aldeia_floco_de_neve.jpg   = the approved town (layout, buildings with picture signs, free space in front).
+  ref/slime_neve.png, ref/slime_neve_anim.png
+                                 = an approved monster and its 4-pose strip.
+  ref/lobo_da_geada.png          = the approved MINI BOSS (size and detail).
+  ref/yeti_anciao.png            = the approved BOSS (size, detail, crown/halo element).
+  ref/npc_r3_loja.png, ref/npc_r3_loja_retrato.png, ref/npc_r3_loja_vida.png
+                                 = an approved NPC: full body, portrait and 4-pose "life" strip.
+Everything must look like it was made by the SAME ARTIST as the approved images, with the SAME sizes.
+
+--------------------------------------------------------------------
+1. THE GAME
+--------------------------------------------------------------------
+Bero Bero Online is an original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute monsters
+automatically on big painted maps. Warm, cheerful, adventurous. ORIGINAL game: do not copy any character, design,
+logo, emblem or interface from any existing game, movie or anime. No religious or holiday symbols.
+
+--------------------------------------------------------------------
+2. WHAT IS NEW (why Part 14)
+--------------------------------------------------------------------
+The game goes from level 1 to 99 through 5 REGIONS of 5 maps each. Regions 1, 2 and 3 are done.
+This part makes REGION 4: "Terras Vulcânicas" (Volcanic Lands), levels 60–80, with its TOWN, a MINI BOSS on map 4 and
+a BOSS at the end of map 5.
+
+The 5 maps must feel CONNECTED, like one road going deeper into the volcano up to the Boss:
+- each map has a path that ENTERS on the left/bottom-left and LEAVES on the right/top-right;
+- the RIGHT edge of map N and the LEFT edge of map N+1 use the same ground and scenery, so walking on feels continuous;
+- the landscape changes gradually and gets hotter: ash fields → lava river → old forges → smoking crater → the heart
+  of the volcano (the Boss).
+
+--------------------------------------------------------------------
+3. STYLE (same as all approved parts)
+--------------------------------------------------------------------
+- Illustrated HD pixel art: small crisp pixels, soft painterly shading, thin dark outlines tinted by color
+  (never pure black). Pastel but saturated palette. Light from the top-left.
+- Volcano palette: warm dark basalt (brown-purple, never pitch black), soft gray ash, glowing orange and gold lava,
+  ruby red, copper and bronze, a few green hardy plants and pink fire flowers for contrast. Hot but FRIENDLY and cozy,
+  never dark, gloomy or scary. The walkable ground must be clearly readable (light-colored stone or ash), not too dark.
+
+--------------------------------------------------------------------
+4. TECHNICAL RULES (identical to Part 13)
+--------------------------------------------------------------------
+a) Background PLAIN PURE WHITE (#FFFFFF), perfectly flat, EXCEPT maps and the town.
+b) Do not use pure white on the outer edge of a subject; use cream or light warm gray.
+c) No text inside images. No ground shadows under characters/monsters (the game draws them).
+d) MAPS and TOWN: landscape 3344 x 1882 (16:9), same three-quarter top-down camera and same scale as
+   ref/trilha_nevada.jpg. Wide open flat walkable area (at least 60% of the image), scenery mostly around the edges,
+   the SHAPE of the open area different on each map. Lava only around the edges or in clear channels, never in the
+   middle of the walking area. No characters, no monsters, no text.
+e) NPCs: 1184 x 1328, SAME chibi proportions and SAME ground line as ref/npc_r3_loja.png, facing bottom-left.
+   Portrait 512 x 512 like ref/npc_r3_loja_retrato.png. Life strip 4736 x 1328: 4 poses in one row, same scale, like
+   ref/npc_r3_loja_vida.png (breathe, blink, a gesture of the job, back to calm). Light work clothes for the heat,
+   leather aprons, scarves, goggles, rosy cheeks.
+f) MONSTERS: 1254 x 1254 like ref/slime_neve.png (one monster, centered, white background, cute, plush/toy-like,
+   never gory, facing LEFT). Strip "_anim" 5016 x 1254: 4 poses of the SAME monster, same scale, one row, like
+   ref/slime_neve_anim.png: pose 1 IDLE · pose 2 CROUCH (ready) · pose 3 ATTACK (lunging forward, or shooting for
+   the "longe" ones: mouth/hand/crystal glowing) · pose 4 HURT (eyes shut like > <, leaning back, a sweat drop).
+   MINI BOSS: 2006 x 2006 canvas (strip 8024 x 2006), like ref/lobo_da_geada.png.
+   BOSS: 2759 x 2759 canvas (strip 11036 x 2759), like ref/yeti_anciao.png, with a crown/halo-like element.
+
+--------------------------------------------------------------------
+5. THE MAPS — folder public/assets/mapas/
+--------------------------------------------------------------------
+- campos_de_cinza (Nv 60–64): the foot of the volcano. Soft gray ash fields, dark rocks with little glowing cracks,
+  hardy green shrubs and pink fire flowers, a few old wooden signposts, a small hot spring steaming. The path comes in
+  from the left where there is still some snow-free mountain grass (continuing from the mountain region).
+- rio_de_lava (Nv 64–68): a wide stone bank along a slow glowing lava river (the river runs along one edge), stone
+  bridges with chains, basalt columns, warm orange light reflecting on the rocks.
+- forjas_esquecidas (Nv 68–72): ruins of an old dwarf-style forge town carved in the rock (original design): big
+  stone anvils, cold chimneys, giant gears, bronze pipes, mine-cart rails, a lava waterfall feeding an old furnace.
+  Wide flat stone floor in the middle.
+- cratera_fumegante (Nv 72–76, MINI BOSS): inside a wide crater, smoke vents puffing white steam, glowing crystal
+  rocks (ruby and amber), bubbling lava pools near the edges; in the top-right corner a lair of shiny black obsidian
+  rocks for the Mini Boss (Golem de Obsidiana).
+- coracao_do_vulcao (Nv 76–80, BOSS): the heart of the volcano, a big round stone arena above a lake of glowing lava,
+  braziers with warm fire, carved dragon-scale patterns on the floor border (no letters), a big obsidian-and-gold
+  gate/throne at the top-right where the Boss lives. It must feel like the end of the road and very epic.
+
+THE TOWN — vila_brasa (no monsters): a cozy village of blacksmiths built on the warm side of the volcano, same
+camera/scale/size as the maps. Stone and copper houses with tiled roofs and smoking chimneys, warm orange windows,
+lanterns, a hot spring fountain in the middle with a big glowing ember-crystal on top (no letters), barrels and coal
+carts. Buildings easy to recognize by shape and sign PICTURE (no letters): an INN (moon sign), a WEAPON SHOP
+(sword-and-shield sign, anvil), an ITEM SHOP (potion sign), a HUNT BOARD, a small WAREHOUSE (chest sign), a MINE-CART
+STATION with a cute rail cart (travel). A town gate on the right with the road to the Campos de Cinza.
+Free space in front of each building for an NPC.
+
+--------------------------------------------------------------------
+6. THE TOWN NPCs — folder public/assets/npcs/  — same jobs as the other towns, NEW people (names only for you):
+--------------------------------------------------------------------
+- npc_r4_loja           "Vovó Pimenta": cheerful old shopkeeper with a red headscarf, an apron with potion bottles,
+                        holding a little basket of chili peppers.
+- npc_r4_armeiro        "Mestre Bigorna": big strong smith with a leather apron, goggles on the forehead, a glowing
+                        hammer on the shoulder.
+- npc_r4_estalajadeira  "Brasinha": young innkeeper with a bandana, holding a tray with a steaming teapot.
+- npc_r4_quadro_de_caca "Batedor Carvão": explorer with a heat-proof cloak, a pickaxe on the back and a rolled map.
+- npc_r4_guarda_bau     "Guardiã Basalta": calm tall woman in sturdy armor of dark stone plates, holding a big key.
+- npc_r4_cocheiro       "Maquinista Fagulha": smiling mine-cart driver with a cap, a lantern and a little whistle.
+- npc_r4_mestre         "Sábia Obsidiana": wise old mentor with silver hair in a bun and a staff topped by a glowing
+                        ember-crystal.
+- npc_r4_crianca        "Tico": a small kid with soot on the nose hugging a plush baby dragon.
+For each: <name>.png (full body), <name>_retrato.png (portrait), <name>_vida.png (4-pose life strip).
+
+--------------------------------------------------------------------
+7. THE MONSTERS — folder public/assets/monstros/  — cute, plush/toy-like, clearly fire/volcano themed.
+   "longe" = attacks from a distance (its pose 3 shows it shooting), "perto" = walks up and hits.
+--------------------------------------------------------------------
+Map 1 campos_de_cinza:      slime_cinza (perto) a soft gray ash slime with tiny glowing ember freckles;
+                            toupeira_brasa (perto) a chubby mole with a tiny miner helmet with an ember lamp;
+                            corvo_fuligem (longe, throws ember pebbles) a round sooty crow with an orange beak.
+Map 2 rio_de_lava:          salamandra_fogo (perto) a chubby orange salamander with a flame on its tail;
+                            peixe_magma (longe, spits lava drops) a round glowing lava fish with little fins;
+                            tartaruga_brasa (perto) a turtle whose shell is a tiny smoking volcano.
+Map 3 forjas_esquecidas:    martelinho_vivo (perto) a living little forge hammer with eyes and stubby legs;
+                            lampiao_vivo (longe, shoots fire sparks) a living bronze lantern with a cute flame face;
+                            engrenagem_bronze (perto) a rolling bronze gear creature with a bolt nose.
+Map 4 cratera_fumegante:    slime_magma (perto) a bright orange magma slime with a dark crust on top;
+                            fumacinha (longe, puffs hot steam) a little white-gray smoke cloud spirit with a smile;
+                            caranguejo_obsidiana (perto) a crab with a shiny black obsidian shell and orange claws.
+Map 5 coracao_do_vulcao:    fenix_filhote (longe, shoots fireballs) a fluffy baby phoenix chick with flame feathers;
+                            dragaozinho_brasa (perto) a small round baby dragon with tiny wings;
+                            slime_rubi (perto) a slime made of shining ruby crystal with a little flame inside.
+MINI BOSS (map 4): golem_obsidiana — a big chubby golem of shiny black obsidian with glowing orange cracks, cute
+                   round eyes, proud pose.
+BOSS (map 5):      dragao_de_magma — a huge round chubby dragon of warm red and gold, lava glowing between its scales,
+                   big wings, a crown of obsidian horns with a soft fire halo behind it, kind eyes but imposing.
+
+--------------------------------------------------------------------
+8. THE LIST (64 images, in this order)
+--------------------------------------------------------------------
+MAPS AND TOWN (6)                                             folder: public/assets/mapas/
+  1 campos_de_cinza.png   2 rio_de_lava.png   3 forjas_esquecidas.png   4 cratera_fumegante.png
+  5 coracao_do_vulcao.png   6 vila_brasa.png
+TOWN NPCs (24)                                                folder: public/assets/npcs/
+  7–9   npc_r4_loja.png, npc_r4_loja_retrato.png, npc_r4_loja_vida.png
+ 10–12 npc_r4_armeiro (same 3)         13–15 npc_r4_estalajadeira (same 3)   16–18 npc_r4_quadro_de_caca (same 3)
+ 19–21 npc_r4_guarda_bau (same 3)      22–24 npc_r4_cocheiro (same 3)        25–27 npc_r4_mestre (same 3)
+ 28–30 npc_r4_crianca (same 3)
+MONSTERS (17)                                                 folder: public/assets/monstros/
+ 31 slime_cinza  32 toupeira_brasa  33 corvo_fuligem  34 salamandra_fogo  35 peixe_magma  36 tartaruga_brasa
+ 37 martelinho_vivo  38 lampiao_vivo  39 engrenagem_bronze  40 slime_magma  41 fumacinha  42 caranguejo_obsidiana
+ 43 fenix_filhote  44 dragaozinho_brasa  45 slime_rubi  46 golem_obsidiana (MINI BOSS)  47 dragao_de_magma (BOSS)
+ (each saved as <name>.png)
+MONSTER STRIPS (17)                                           folder: public/assets/monstros/
+ 48–64 <name>_anim.png for items 31–47, in the same order.
+
+Then: ONE ZIP with everything (see "NO PAUSES, ONE FILE").
