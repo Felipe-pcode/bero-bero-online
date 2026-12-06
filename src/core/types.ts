@@ -59,7 +59,7 @@ export interface Personagem {
   /** Amigos (Comunidade). */
   amigos?: { nome: string; nivel: number; classe: string }[];
   /** Chefes de cada mapa: quando morreram e quando voltam (horário do relógio, em ms). */
-  chefes?: Record<string, { morto: number; volta: number }>;
+  chefes?: Record<string, { morto: number; volta: number; placar?: LinhaPlacar[] }>;
   /** VIP (futuro): libera a forja de qualquer lugar, entre outras coisas. */
   vip?: boolean;
   /** Habilidades que só são usadas quando o jogador aperta (não no automático). */
@@ -237,6 +237,10 @@ export interface MonstroDef {
   faixa: number;
   /** Região (1 a 5) onde vive: a força dele é multiplicada por balance.json → regioes. */
   regiao?: number;
+  /** Chefe: quantos jogadores (no mínimo) a luta pede. */
+  jogadores?: number;
+  /** Chefe: segundos de luta até ele ficar furioso (bate balance.json → chefeGrupo.furiaMult vezes mais forte). */
+  furia?: number;
   drops: { item: string; chance: number }[];
   mult: { hp: number; ataque: number; defesa: number; xp: number; zeny: number };
 }
@@ -258,4 +262,13 @@ export interface MapaFarm {
   monstros: { id: string; peso: number }[];
   /** Mini Boss do mapa: aparece de vez em quando no lugar de um monstro comum. */
   miniBoss?: { id: string; chance: number };
+}
+
+/** Uma linha da tabela de dano de uma luta contra chefe. */
+export interface LinhaPlacar {
+  nome: string;
+  classe: string;
+  dano: number;
+  voce?: boolean;
+  caiu?: boolean;
 }

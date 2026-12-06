@@ -3,7 +3,7 @@
  * registro de acontecimentos, barra de botões e painéis (Atributos, Emotes, Opções).
  * Só lê o estado e chama funções do core; não tem regra de jogo aqui.
  */
-import { ATRIBUTOS, ENCAIXES, RARIDADES, type Atributo, type Bonus, type Encaixe, type ItemInst, type Personagem, type Raridade } from '../core/types';
+import { ATRIBUTOS, ENCAIXES, RARIDADES, type Atributo, type Bonus, type Encaixe, type ItemInst, type LinhaPlacar, type Personagem, type Raridade } from '../core/types';
 import { alocarAutomatico, colocarPonto, custoResetAtributos, pontosGastos, resetarAtributos } from '../core/character';
 import { B, bonusDoItem, bonusEquipado, multItem, pontosDePoder, statusDoJogador, xpParaProximo, xpTalentoParaProximo } from '../core/formulas';
 import {
@@ -123,7 +123,7 @@ export interface DadosMinimapa {
   npcs: Ponto[];
 }
 
-type Panel = 'atributos' | 'mochila' | 'loja' | 'mapa' | 'emotes' | 'comunidade' | 'opcoes' | 'forja' | 'talentos' | 'aventuras' | null;
+type Panel = 'atributos' | 'mochila' | 'loja' | 'mapa' | 'emotes' | 'comunidade' | 'opcoes' | 'forja' | 'talentos' | 'aventuras' | 'chefes' | null;
 
 /** Botões da barra de baixo: painel, ícone provisório (emoji) e dica. */
 const DOCK: [Exclude<Panel, null> | 'sentar', string, string][] = [
@@ -132,6 +132,7 @@ const DOCK: [Exclude<Panel, null> | 'sentar', string, string][] = [
   ['talentos', '🌀', 'Talentos e classe'],
   ['aventuras', '🏰', 'Masmorra, Torre e Mítica+'],
   ['mapa', '🗺️', 'Mapa'],
+  ['chefes', '👑', 'Chefes: Mini Boss e Boss'],
   ['comunidade', '👥', 'Comunidade: amigos e conversa privada'],
   ['opcoes', '⚙️', 'Opções'],
 ];
@@ -222,6 +223,9 @@ export function dificuldade(nivel: number, txt: string): { cls: string; nome: st
 }
 
 const HORA_SERVIDOR = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+/** Hora e minuto no horário do servidor (Brasília), como o relógio do jogo. */
+const HORA_MIN = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+const horaServidor = (ms: number) => HORA_MIN.format(new Date(ms));
 
 /** Chavezinha liga/desliga (clicar muda). */
 function chave(on: boolean, cls = ''): string {
@@ -571,7 +575,7 @@ export class Hud {
     ponto(dados.jogador, 3.6, '#ffffff', '#ff6fa8');
     const aviso = this.el.mini.querySelector<HTMLElement>('.mm-aviso')!;
     const nomeChefe = dados.chefeTipo === 'boss' ? 'Boss' : 'Mini Boss';
-    const hora = (ms: number) => new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const hora = horaServidor;
     let txt = '';
     if (dados.chefe) txt = `${nomeChefe} no mapa!`;
     else if (dados.chefeEm !== null && dados.chefeMorto !== null && dados.chefeTipo) {
@@ -900,7 +904,8 @@ export class Hud {
       this.renderTalentos();
     }
     if (this.open === 'aventuras') this.renderAventuras();
-    this.el.sheet.classList.toggle('larga', this.open === 'talentos' || this.open === 'aventuras' || this.open === 'forja');
+    if (this.open === 'chefes') this.renderChefes();
+    this.el.sheet.classList.toggle('larga', this.open === 'talentos' || this.open === 'aventuras' || this.open === 'forja' || this.open === 'chefes');
     this.el.sheet.classList.toggle('tal-grande', this.open === 'talentos');
     this.el.sheet.classList.toggle('moch-larga', this.open === 'mochila');
     this.el.sheet.classList.toggle('op-larga', this.open === 'opcoes');
@@ -1277,6 +1282,116 @@ export class Hud {
     el.className = `banner loot r-${r}`;
     window.clearTimeout(this.flashT);
     this.flashT = window.setTimeout(() => (el.className = 'banner hidden'), 4000);
+  }
+
+  // ------------------------------------------------------------ Chefes
+
+  /** Tabela de dano (HTML), maior primeiro. */
+  private tabelaPlacar(placar: LinhaPlacar[]): string {
+    const total = placar.reduce((a, x) => a + x.dano, 0) || 1;
+    const medalha = ['🥇', '🥈', '🥉'];
+    return `<table class="placar">${placar
+      .map(
+        (x, k) => `<tr class="${x.voce ? 'voce' : ''}${k < 3 ? ' top' : ''}"><td class="pos">${medalha[k] ?? k + 1 + 'º'}</td><td class="quem">${x.nome}${x.voce ? ' <em>(você)</em>' : ''}<small>${x.classe}${x.caiu ? ' · caiu 💀' : ''}</small></td><td class="dano">${fmt(x.dano)}<i style="width:${Math.round((x.dano / total) * 100)}%"></i></td><td class="pct">${Math.round((x.dano / total) * 100)}%</td></tr>`,
+      )
+      .join('')}</table>`;
+  }
+
+  /** Depois da luta: a tabela de dano de quem participou. */
+  mostrarPlacar(nomeChefe: string, tipo: 'mini' | 'boss', placar: LinhaPlacar[], posicao: number): void {
+    const bonus = Math.round((B.chefeGrupo.bonusTop3 - 1) * 100);
+    const sua =
+      posicao < 0
+        ? 'Você não bateu nele desta vez: sem prêmio. Fique no mapa quando ele nascer!'
+        : posicao < 3
+          ? `Você ficou em ${posicao + 1}º lugar: top 3 ganha +${bonus}% de chance nos drops dele!`
+          : `Você ficou em ${posicao + 1}º lugar e ganhou a chance de drop.`;
+    this.el.modal.innerHTML = `
+      <div class="modal-card placar-card">
+        <h2>${coroa(tipo === 'boss' ? 'ouro' : 'prata')} ${tipo === 'boss' ? 'Boss' : 'Mini Boss'} ${nomeChefe} derrotado!</h2>
+        <p class="help">${sua}</p>
+        ${this.tabelaPlacar(placar)}
+        <p class="help">A tabela fica no menu 👑 Chefes até ele voltar.</p>
+        <button class="wide ok">Fechar</button>
+      </div>`;
+    this.el.modal.classList.remove('hidden');
+    this.el.modal.querySelector('.ok')!.addEventListener('click', () => this.el.modal.classList.add('hidden'));
+    if (this.open === 'chefes') this.renderChefes();
+  }
+
+  /** Atualiza o menu de chefes se estiver aberto (o chefe nasceu ou morreu). */
+  atualizarChefes(): void {
+    if (this.open === 'chefes') this.renderChefes();
+  }
+
+  private chefeAberto: string | null = null;
+
+  /** Menu de chefes: todos os Mini Boss e Boss, com loot, mapa, vivo/morto e a última luta. */
+  private renderChefes(): void {
+    const p = this.ctx.personagem;
+    const hora = horaServidor;
+    const lista = this.ctx.mapas
+      .filter((m) => m.miniBoss && MONSTROS[m.miniBoss.id]?.chefe)
+      .map((m) => ({ mapa: m, def: MONSTROS[m.miniBoss!.id] }))
+      .sort((a, b) => a.def.nivel - b.def.nivel);
+    const agora = Date.now();
+    const cartoes = lista
+      .map(({ mapa, def }) => {
+        const reg = p.chefes?.[mapa.id];
+        const tipo = def.chefe === 'boss' ? 'boss' : 'mini';
+        const j = B.chefeVolta[tipo];
+        const morto = !!reg && reg.volta > agora;
+        const estado = morto
+          ? `<b class="ch-morto">💀 Morto às ${hora(reg!.morto)}</b><small>Volta entre ${hora(reg!.morto + j.min * 60_000)} e ${hora(reg!.morto + j.max * 60_000)}</small>`
+          : `<b class="ch-vivo">● Vivo</b><small>Volta ${j.min}–${j.max} min depois de morrer</small>`;
+        const img = retratoDoMonstro(def.id);
+        const aberto = this.chefeAberto === def.id;
+        const drops = (def.drops ?? [])
+          .filter((d) => ITENS[d.item])
+          .map((d) => {
+            const it = ITENS[d.item];
+            const ch = d.chance * 100;
+            return `<li class="r-${it.raridade}">${it.icone} ${it.nome} <small>${ch >= 1 ? ch.toFixed(0) : ch.toFixed(ch >= 0.1 ? 1 : 3)}%</small></li>`;
+          })
+          .join('');
+        const placar = reg?.placar?.length && morto ? `<h4>Última luta</h4>${this.tabelaPlacar(reg.placar)}` : morto ? '<p class="help">Você não estava na última luta.</p>' : '';
+        return `<article class="ch-card ${tipo}${morto ? ' morto' : ''}${aberto ? ' aberto' : ''}" data-ch="${def.id}">
+          <header>
+            <div class="ch-img">${img ? `<img alt="" src="${img}">` : '👾'}</div>
+            <div class="ch-info">
+              <h3>${coroa(tipo === 'boss' ? 'ouro' : 'prata')} ${def.nome} <small>Nv. ${def.nivel}</small></h3>
+              <p>${tipo === 'boss' ? 'Boss' : 'Mini Boss'} · Região ${def.regiao ?? 1} · ${mapa.nome}</p>
+              <p class="ch-grupo">👥 Pede ${def.jogadores ?? 1}+ jogadores da região</p>
+            </div>
+            <div class="ch-estado">${estado}</div>
+          </header>
+          <div class="ch-corpo">
+            <h4>Drops <small>(top 3 de dano: +${Math.round((B.chefeGrupo.bonusTop3 - 1) * 100)}% de chance)</small></h4>
+            <ul class="ch-drops">${drops}<li>🎁 + equipamentos da faixa do nível</li></ul>
+            ${placar}
+            <button class="ch-ir" data-ir="${mapa.id}" ${mapa.id === this.ctx.mapaAtual ? 'disabled' : ''}>${mapa.id === this.ctx.mapaAtual ? 'Você está neste mapa' : '🐴 Ir ao mapa'}</button>
+          </div>
+        </article>`;
+      })
+      .join('');
+    this.el.sheet.innerHTML = `
+      ${this.sheetHeader('👑 Chefes')}
+      <p class="help">Quem estiver no mapa quando o chefe nascer pode lutar (não precisa de grupo). Todos que baterem têm chance de drop; o top 3 de dano ganha bônus. Toque num chefe para ver os drops.</p>
+      <div class="ch-lista">${cartoes}</div>`;
+    this.bindClose();
+    this.el.sheet.querySelectorAll<HTMLElement>('.ch-card header').forEach((h) =>
+      h.addEventListener('click', () => {
+        const id = h.parentElement!.dataset.ch!;
+        this.chefeAberto = this.chefeAberto === id ? null : id;
+        this.renderChefes();
+      }),
+    );
+    this.el.sheet.querySelectorAll<HTMLButtonElement>('.ch-ir').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.toggle(this.open);
+        this.ctx.onViajar(b.dataset.ir!);
+      }),
+    );
   }
 
   /** Janela "Enquanto você esteve fora". */

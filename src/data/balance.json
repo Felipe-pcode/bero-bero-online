@@ -433,5 +433,11 @@
       "max": 35
     },
     "fugiuSeg": 60
+  },
+  "_chefeGrupo": "Luta contra chefe em grupo: todos que estão no mapa podem entrar (sem precisar de grupo). bonusTop3 multiplica a chance dos drops próprios do chefe para os 3 que mais bateram. extras: quantos aventureiros a mais (além do mínimo-1) podem aparecer. furiaMult: depois de \"furia\" segundos de luta (monsters.json), o chefe bate furiaMult vezes mais forte; é o que faz um grupo menor que o pedido não dar conta.",
+  "chefeGrupo": {
+    "bonusTop3": 1.5,
+    "extras": 2,
+    "furiaMult": 4
   }
 }

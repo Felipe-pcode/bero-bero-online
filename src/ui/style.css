@@ -1911,3 +1911,42 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 .runa-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.55); border-left: 4px solid var(--r); }
 .runa-item div { flex: 1; display: flex; flex-direction: column; }
 .runa-item small { opacity: 0.8; }
+
+/* ---------------- Chefes: tabela de dano e menu 👑 */
+.placar { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 13px; }
+.placar td { padding: 3px 4px; border-bottom: 1px solid rgba(59, 47, 92, 0.12); vertical-align: middle; }
+.placar .pos { width: 28px; text-align: center; font-weight: 900; }
+.placar .quem small { display: block; color: var(--ink-soft); font-size: 11px; }
+.placar .quem em { color: #c0557f; font-style: normal; font-weight: 900; }
+.placar .dano { position: relative; width: 42%; font-weight: 900; text-align: right; padding-right: 6px; }
+.placar .dano i { position: absolute; left: 0; bottom: 2px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #ff9ec7, #e8a93a); }
+.placar .pct { width: 38px; text-align: right; color: var(--ink-soft); }
+.placar tr.top .pos { font-size: 16px; }
+.placar tr.voce { background: rgba(255, 158, 199, 0.22); }
+.placar-card { width: min(440px, 92vw); max-height: 86vh; overflow: auto; }
+.placar-card h2 .coroa-svg, .ch-card h3 .coroa-svg { width: 22px; height: 16px; vertical-align: -2px; }
+.ch-lista { display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+.ch-card { border: 2px solid var(--edge); border-radius: 12px; background: rgba(255, 255, 255, 0.55); }
+.ch-card.boss { border-color: #e8c24a; }
+.ch-card.morto { filter: saturate(0.6); }
+.ch-card header { display: flex; gap: 10px; align-items: center; padding: 8px; cursor: pointer; }
+.ch-img { width: 56px; height: 56px; flex: none; display: grid; place-items: center; background: rgba(59, 47, 92, 0.08); border-radius: 10px; font-size: 28px; }
+.ch-img img { max-width: 52px; max-height: 52px; object-fit: contain; }
+.ch-card.morto .ch-img img { filter: grayscale(1); opacity: 0.6; }
+.ch-info { flex: 1; min-width: 0; }
+.ch-info h3 { margin: 0; font-size: 15px; }
+.ch-info h3 small, .ch-info p { color: var(--ink-soft); font-size: 12px; margin: 1px 0 0; }
+.ch-info .ch-grupo { color: var(--ink); font-weight: 700; }
+.ch-estado { text-align: right; font-size: 12px; }
+.ch-estado b, .ch-estado small { display: block; }
+.ch-estado small { color: var(--ink-soft); }
+.ch-vivo { color: #2f9a4a; }
+.ch-morto { color: #b0455a; }
+.ch-corpo { display: none; padding: 0 10px 10px; }
+.ch-card.aberto .ch-corpo { display: block; }
+.ch-corpo h4 { margin: 6px 0 4px; font-size: 13px; }
+.ch-corpo h4 small { color: var(--ink-soft); font-weight: 400; }
+.ch-drops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 10px; font-size: 12px; }
+.ch-drops li { color: var(--r, var(--ink)); font-weight: 700; }
+.ch-drops li small { color: var(--ink-soft); font-weight: 400; }
+.ch-ir { margin-top: 8px; width: 100%; }

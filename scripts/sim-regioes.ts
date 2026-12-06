@@ -22,13 +22,10 @@
  *             cai 3 vezes ou mais por hora (na média das classes).
  * A força dos monstros de cada região fica em balance.json → regioes.
  */
-import { criarBot } from '../src/core/arena.ts';
+import { CLASSES, PERFIL, jogadorDoPerfil, lutadorDoChefe, novaLutaChefe, jogadoresDoChefe, nivelDoChefe } from '../src/core/perfil.ts';
 import { novoFarm, avancarFarm, MONSTROS } from '../src/core/farm.ts';
-import { TALENTOS } from '../src/core/talentos.ts';
-import { ITENS } from '../src/core/items.ts';
 import { B } from '../src/core/formulas.ts';
 import { Rng } from '../src/core/rng.ts';
-import { pocaoDoNivel } from '../src/core/loot.ts';
 // @ts-ignore -- roda só no Node, sem os tipos do Node instalados
 import { readFileSync } from 'node:fs';
 import type { MapaFarm, Personagem } from '../src/core/types.ts';
@@ -38,48 +35,10 @@ declare const process: { argv: string[] };
 const ORDEM = ['prado', 'bosque_sussurrante', 'costa_das_conchas', 'pantano_das_ninfeias', 'colinas_de_algodao', 'dunas_douradas', 'oasis_das_palmeiras', 'canion_vermelho', 'ruinas_do_sol', 'templo_soterrado', 'trilha_nevada', 'bosque_de_pinheiros', 'lago_congelado', 'caverna_cristal_gelo', 'cume_da_nevasca', 'campos_de_cinza', 'rio_de_lava', 'forjas_esquecidas', 'cratera_fumegante', 'coracao_do_vulcao', 'pontes_de_nuvem', 'jardins_suspensos', 'ruinas_estelares', 'bosque_de_cristal', 'trono_da_aurora'];
 const MAPAS = ORDEM.map((id) => JSON.parse(readFileSync(new URL(`../src/data/maps/${id}.json`, import.meta.url), 'utf8')));
 
-const look = { sex: 'F', hairStyle: 0, hairColor: '#f29bb6', eyeColor: '#7a5ad0', skin: '#ffd9bf', outfit: '#7fa8dc' } as const;
 const SEG = 1200;
 const SEEDS = [1, 2, 3];
-const classes = TALENTOS.linhas.map((l) => l.id);
-
-/** Perfil n = o jogador que a Região n pede. */
-const PERFIL = [
-  null,
-  { nome: 'só drops, pontos espalhados', refino: 0, despertar: 0, build: false, runas: false },
-  { nome: '+ atributos e talentos', refino: 0, despertar: 0, build: true, runas: false },
-  { nome: '+ refino +5', refino: 5, despertar: 0, build: true, runas: false },
-  { nome: '+ refino +7 e ✦2', refino: 7, despertar: 2, build: true, runas: false },
-  { nome: '+ refino +9, ✦4 e runas', refino: 9, despertar: 4, build: true, runas: true },
-];
-
-/** Uma runa com este bônus, rara se houver (senão incomum): o que dá para juntar farmando antes da Região 5. */
-function runaCom(k: string): string {
-  const tem = (r: string) => Object.values(ITENS).find((d) => d.tipo === 'runa' && d.raridade === r && d.bonus?.[k as 'hp']);
-  return (tem('raro') ?? tem('incomum') ?? tem('comum'))!.id;
-}
-
-function montar(perfil: number, nivel: number, classe: string, seed: number): Personagem {
-  const f = PERFIL[perfil]!;
-  const p = criarBot(nivel, classe, new Rng(nivel + classe.length + seed), { ...look }, 99);
-  if (!f.build) {
-    // Sem pensar na build: os pontos espalhados igual nos 6 atributos e nenhum talento
-    const ks = Object.keys(p.atributos) as (keyof typeof p.atributos)[];
-    const cada = Math.floor((B.pontosAtributoPorNivel * nivel) / ks.length);
-    for (const k of ks) p.atributos[k] = Math.min(B.atributoMaximo, B.atributoInicial + cada);
-    p.talentos = [];
-  }
-  const magico = classe === 'mago' || classe === 'clerigo';
-  for (const [slot, it] of Object.entries(p.equipado)) {
-    if (!it) continue;
-    it.refino = f.refino;
-    it.despertar = f.despertar;
-    // 2 runas (raras ou incomuns) por item: ataque na arma, vida e defesa no resto
-    if (f.runas) it.runas = slot === 'arma' ? [runaCom(magico ? 'ataqueMagico' : 'ataque'), runaCom(magico ? 'ataqueMagico' : 'ataque')] : [runaCom('hp'), runaCom('defesa')];
-  }
-  p.opcoes.pocaoAuto = 0;
-  return p;
-}
+const classes = CLASSES;
+const montar = jogadorDoPerfil;
 
 function farmar(perfil: number, nivel: number, mapa: MapaFarm) {
   let quedas = 0;
@@ -139,58 +98,59 @@ for (let r = 1; r <= 5; r++) {
   const fim = farmar(r, nv, ultimo);
   linha(fim.piorQuedas <= 1, `Nv ${nv} ${ultimo.nome}: perfil ${r} (${f.nome}) passa`, fim);
 }
-// CHEFES: o perfil da região, no nível em que se chega nele (no máximo o fim
-// da região), com 5 poções do nível e poção automática em 40%.
-// Meta (classes frágeis): Mini Boss vencido em 50% a 85% das lutas; Boss em
-// 30% a 60% (pede preparo: mais refino, poções, a classe certa). Testar ajustes sem mexer no
-// monsters.json:  -- chefes 3 chefe yeti_anciao vidaChefe 20 ataqueChefe 4
-const META: Record<string, [number, number]> = { mini: [50, 85], boss: [30, 60] };
-// A meta vale para as classes frágeis (guerreiro, mago, caçador): as de defesa e cura (guardião, clérigo, ladino) ganham mais.
-const FRAGEIS = ['guerreiro', 'mago', 'cacador'];
+// CHEFES (luta em grupo): N jogadores com o perfil da região do chefe, no nível
+// em que se chega nele, 5 poções cada e poção automática em 40%. Classes sorteadas.
+// Meta: com o mínimo pedido (monsters.json → jogadores) vence 70% a 95% das
+// lutas; com 1 a menos, no máximo 35%. Luta de 60 a 150 s (Mini) e 90 a 240 s (Boss).
+// Testar ajustes sem mexer no monsters.json:
+//   -- chefes chefe yeti_anciao vidaChefe 20 ataqueChefe 4
 const iChefe = process.argv.indexOf('chefe');
 if (iChefe > 0) {
   const m = MONSTROS[process.argv[iChefe + 1]];
   if (!isNaN(arg('vidaChefe'))) m.mult.hp = arg('vidaChefe');
   if (!isNaN(arg('ataqueChefe'))) m.mult.ataque = arg('ataqueChefe');
+  if (!isNaN(arg('furia'))) m.furia = arg('furia');
 }
-console.log('\nChefes (perfil da região, 5 poções, 20 lutas por classe): % de vitórias por classe');
+const LUTAS = Number.isNaN(arg('lutas')) ? 40 : arg('lutas');
+function lutaGrupo(m: (typeof MONSTROS)[string], n: number, seed: number): { venceu: boolean; t: number } {
+  const rng = new Rng(m.nivel * 977 + seed * 13 + n);
+  const nomes = Array.from({ length: n - 1 }, (_, k) => 'bot' + k);
+  const L = novaLutaChefe(m, nomes, rng);
+  for (const a of L.aliados) a.chega = rng.range(0, 3);
+  const p = lutadorDoChefe(m, rng.pick(classes), seed);
+  const farm = novoFarm({ id: 'sim', monstros: [] }, p);
+  farm.luta = L;
+  farm.escolher = () => m.id;
+  let t = 0;
+  while (t < 900) {
+    for (const ev of avancarFarm(farm, p, 0.5, rng)) {
+      if (ev.tipo === 'chefeVencido') return { venceu: true, t };
+      if (ev.tipo === 'chefeVenceu') return { venceu: false, t };
+    }
+    t += 0.5;
+  }
+  return { venceu: false, t };
+}
+console.log(`
+Chefes em grupo (${LUTAS} lutas, classes sorteadas): % de vitórias com o mínimo de jogadores e com 1 a menos`);
 for (const m of Object.values(MONSTROS).filter((x) => x.chefe && x.regiao).sort((a, b) => a.nivel - b.nivel)) {
   const r = m.regiao!;
   if (so && so !== r) continue;
   if (iChefe > 0 && process.argv[iChefe + 1] !== m.id) continue;
-  const nivel = Math.min(m.nivel, r === 5 ? 99 : r * 20);
-  const res: string[] = [];
-  let soma = 0, tempo = 0, pocoes = 0, fragil = 0;
-  for (const c of classes) {
-    let v = 0;
-    for (let k = 0; k < 20; k++) {
-      const p = montar(r, nivel, c, k);
-      p.opcoes.pocaoAuto = 0.4;
-      const pocao = pocaoDoNivel(nivel);
-      p.estoque[pocao] = 5;
-      const rng = new Rng(m.nivel * 977 + k);
-      const farm = novoFarm({ id: 'sim', monstros: [{ id: m.id, peso: 1 }] }, p);
-      let t = 0, fim = false;
-      while (!fim && t < 600) {
-        for (const ev of avancarFarm(farm, p, 0.5, rng)) {
-          if (ev.tipo === 'derrotou') { v++; tempo += t; fim = true; }
-          if (ev.tipo === 'caiu') fim = true;
-        }
-        t += 0.5;
-      }
-      p.nivel = nivel;
-      pocoes += 5 - (p.estoque[pocao] ?? 0);
+  const n = jogadoresDoChefe(m);
+  const medir = (q: number) => {
+    let v = 0, tempo = 0;
+    for (let k = 0; k < LUTAS; k++) {
+      const x = lutaGrupo(m, q, k);
+      if (x.venceu) { v++; tempo += x.t; }
     }
-    soma += v;
-    if (FRAGEIS.includes(c)) fragil += v;
-    res.push(`${c} ${v * 5}%`);
-  }
-  const media = Math.round((soma * 5) / classes.length);
-  const mediaFragil = Math.round((fragil * 5) / FRAGEIS.length);
-  const [min, max] = META[m.chefe!];
-  const ok = mediaFragil >= min && mediaFragil <= max;
+    return { pct: Math.round((v * 100) / LUTAS), t: v ? Math.round(tempo / v) : 0 };
+  };
+  const com = medir(n);
+  const menos = n > 1 ? medir(n - 1) : { pct: 0, t: 0 };
+  const [t0, t1] = m.chefe === 'boss' ? [90, 240] : [60, 150];
+  const ok = com.pct >= 70 && com.pct <= 95 && menos.pct <= 35 && com.t >= t0 && com.t <= t1;
   if (!ok) falhas++;
-  console.log(`${ok ? 'OK  ' : 'RUIM'} ${m.chefe === 'boss' ? 'Boss' : 'Mini'} ${m.nome} (Nv ${m.nivel}, perfil ${r} no Nv ${nivel}): frágeis ${mediaFragil}% (meta ${min}–${max}%) · todas ${media}% · luta ${soma ? Math.round(tempo / soma) : '-'} s · ${(pocoes / (classes.length * 20)).toFixed(1)} poções
-       ${res.join('  ')}`);
+  console.log(`${ok ? 'OK  ' : 'RUIM'} ${m.chefe === 'boss' ? 'Boss' : 'Mini'} ${m.nome} (Nv ${m.nivel}, perfil ${r} Nv ${nivelDoChefe(m)}): ${n} jogadores ${com.pct}% em ${com.t} s · ${n - 1} jogadores ${menos.pct}%`);
 }
 console.log(falhas ? `\n${falhas} teste(s) fora da meta.\n` : '\nTudo dentro da meta.\n');

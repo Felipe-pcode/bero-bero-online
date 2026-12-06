@@ -208,6 +208,11 @@ export class Hero extends Walker {
     this.braco = novo();
   }
 
+  /** Tira o personagem da tela de vez (aventureiro que foi embora). */
+  remover(): void {
+    for (const s of [this.sprite, this.shadow, this.escudo, this.arma, this.chapeu, this.chapeuTras, this.braco]) if (!s.destroyed) s.destroy();
+  }
+
   /** A roupa da classe ainda está carregando: quando chegar, veste. */
   private esperarRoupa(): void {
     const r = this.look.roupa;

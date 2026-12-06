@@ -166,7 +166,7 @@ export class BattleView {
     // O jogador clicou num monstro: é ele
     const pf = this.preferido;
     this.preferido = null;
-    if (pf && livre(pf)) {
+    if (pf && livre(pf) && (pf !== c || this.podeChefe())) {
       this.escolhido = pf;
       return pf.monsterId;
     }
@@ -174,13 +174,13 @@ export class BattleView {
     // Mini Boss: vai atrás dele em qualquer canto, a não ser que o jogador esteja
     // levando o personagem (aí só se ele estiver perto, para dar para fugir)
     const levando = performance.now() - this.ultimoComando < 60_000;
-    if (c && livre(c) && this.podeAtacar(c.monsterId) && (!levando || Math.hypot(c.screenPos.x - hp.x, c.screenPos.y - hp.y) < 520)) return c.monsterId;
+    if (c && livre(c) && this.podeChefe() && this.podeAtacar(c.monsterId) && (!levando || Math.hypot(c.screenPos.x - hp.x, c.screenPos.y - hp.y) < 520)) return c.monsterId;
     // Monstro agressivo que te viu vem primeiro (ele te ataca, você revida)
     const raio = B.combate.raioAgressivo * 18;
     let melhor: Slime | null = null;
     let md = Infinity;
     for (const s of this.slimes) {
-      if (!s.alive || this.condenados.has(s) || this.ocupados.has(s) || !ehAgressivo(MONSTROS[s.monsterId] ?? {}) || !this.podeAtacar(s.monsterId)) continue;
+      if (!s.alive || this.condenados.has(s) || this.ocupados.has(s) || !ehAgressivo(MONSTROS[s.monsterId] ?? {}) || !this.podeAtacar(s.monsterId) || (s === c && !this.podeChefe())) continue;
       const p = s.screenPos;
       const d = Math.hypot(p.x - hp.x, p.y - hp.y);
       if (d < raio && d < md) {
@@ -210,6 +210,10 @@ export class BattleView {
   autoLigado: () => boolean = () => true;
   /** O auto-ataque pode ir atrás deste tipo de monstro? */
   podeAtacar: (id: string) => boolean = () => true;
+  /** O jogador pode entrar na luta contra o chefe agora? (não se já caiu nesta luta) */
+  podeChefe: () => boolean = () => true;
+  /** Vida do chefe (0..1) enquanto a luta de grupo acontece, para a barra dele. */
+  vidaChefe: () => number | null = () => null;
   /** Monstro em que o jogador clicou (o próximo alvo). */
   preferido: Slime | null = null;
   /** Quando o jogador mandou andar pela última vez (performance.now). */
@@ -243,9 +247,10 @@ export class BattleView {
   }
 
   onEvent(ev: EventoFarm): void {
-    if (this.golpesNoAr > 0 && (ev.tipo === 'derrotou' || ev.tipo === 'drop' || ev.tipo === 'estoque')) {
+    if (this.golpesNoAr > 0 && (ev.tipo === 'derrotou' || ev.tipo === 'drop' || ev.tipo === 'estoque' || (ev.tipo === 'chefeVencido' && this.target === this.chefe))) {
       // Guarda QUAL monstro morreu: o próximo pode surgir antes do golpe chegar
       const alvo = this.target;
+      if (ev.tipo === 'chefeVencido') this.target = null;
       if (ev.tipo === 'derrotou') {
         this.target = null;
         if (alvo) this.condenados.add(alvo);
@@ -420,6 +425,42 @@ export class BattleView {
         this.fx.levelUp(p.x, p.y - 26, `Talento ${ev.nivel}`, '#d9b8ff', 0xd9c2ff);
         break;
       }
+      case 'chefeVencido': {
+        const s = this.chefe;
+        if (this.target === s) this.target = null;
+        if (!s || !s.alive) return;
+        const sp = s.screenPos;
+        this.gritar(s, 'Bero… bero…');
+        s.die();
+        this.ultimaMorte = { x: sp.x, y: sp.y };
+        this.pilhaItens = 0;
+        this.fx.burst(sp.x, sp.y - 6, 0xfff6d0, 30, 1.8);
+        this.fx.ring(sp.x, sp.y);
+        if (ev.xp) this.fx.damage(sp.x, sp.y - 4, ev.xp, 'xp');
+        this.aoMorrerChefe();
+        if (ev.posicao >= 0) this.emotes.show('jogador', 'estrela', this.heroHead);
+        break;
+      }
+      case 'chefeFuria': {
+        const s = this.chefe;
+        if (s && s.alive) {
+          const sp = s.screenPos;
+          this.fx.burst(sp.x, sp.y - s.altura / 2, 0xff4a3a, 34, 1.8);
+          this.fx.ring(sp.x, sp.y);
+          this.gritar(s, 'GRRRAAAH!!');
+        }
+        break;
+      }
+      case 'chefeVenceu': {
+        const s = this.chefe;
+        if (this.target === s) this.target = null;
+        if (s && s.alive) {
+          this.gritar(s, 'Bero bero bero!');
+          s.die();
+          this.chefeT = B.chefeVolta.fugiuSeg; // venceu: vai embora e volta logo, em outro lugar
+        }
+        break;
+      }
       case 'chefeFugiu': {
         const s = this.target;
         if (s) {
@@ -433,7 +474,7 @@ export class BattleView {
       }
       case 'caiu': {
         hero.down = true;
-        if (this.target) this.target.frozen = false;
+        if (this.target && this.target !== this.chefe) this.target.frozen = false;
         this.target = null;
         this.emotes.show('jogador', 'duvida', this.heroHead);
         break;
@@ -535,6 +576,7 @@ export class BattleView {
         const q = lugarQualquer(this.map, this.rng);
         const p = limitar(this.map, q.i, q.j, 1);
         ch.respawn(p.i, p.j, this.map.miniBoss.id, MONSTROS[this.map.miniBoss.id].variante);
+        ch.frozen = true; // o chefe espera parado: todos vão até ele
         this.fx.ring(ch.screenPos.x, ch.screenPos.y);
         this.gritar(ch);
         this.aoSurgirChefe(MONSTROS[this.map.miniBoss.id].nome);
@@ -572,6 +614,12 @@ export class BattleView {
     // A vida do personagem fica EMBAIXO dele (a mana entra aqui quando existir)
     const comBarra = this.mostrarBarras && !this.hero.down;
     if (comBarra) bar(hp.x, hp.y + 3, 24, hpFrac, hpFrac > 0.3 ? 0x7be08a : 0xff7b7b);
+    const vc = this.chefe && this.chefe.alive && this.target !== this.chefe ? this.vidaChefe() : null;
+    if (vc !== null && this.chefe) {
+      const sp = this.chefe.screenPos;
+      const alto = this.chefe.altura;
+      bar(sp.x, sp.y - alto - 5, Math.max(18, alto * 0.9), vc, 0xff8a7a);
+    }
     if (this.target && monsterFrac !== null) {
       const sp = this.target.screenPos;
       const alto = this.target.altura;

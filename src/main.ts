@@ -28,6 +28,8 @@ import { BattleView } from './render/battle';
 import { Rng } from './core/rng';
 import { novoPersonagem } from './core/character';
 import { avancarFarm, MONSTROS, novoFarm } from './core/farm';
+import { jogadoresDoChefe, novaLutaChefe } from './core/perfil';
+import type { LinhaPlacar } from './core/types';
 import { B, statusDoJogador } from './core/formulas';
 import { Hud } from './ui/hud';
 import { telaDeAparencia, telaDeCriacao } from './ui/creation';
@@ -344,13 +346,19 @@ async function start() {
   battle.podeAtacar = (id) => !(p.opcoes.naoAtacar?.[map.id] ?? []).includes(id);
   // Chefe do mapa: volta na hora salva (por mapa); sem registro, já está no mapa
   const tipoChefe = map.miniBoss ? MONSTROS[map.miniBoss.id]?.chefe ?? 'mini' : 'mini';
+  /** Tabela de dano da última luta (guardada junto com a hora da morte). */
+  let ultimoPlacar: LinhaPlacar[] | undefined;
+  battle.podeChefe = () => !farm.luta?.jogadorCaiu;
+  battle.vidaChefe = () => (farm.luta ? Math.max(0, farm.luta.chefe.hp / farm.luta.chefe.status.hpMax) : null);
   if (chefe) {
     battle.configurarChefe(chefe, p.chefes?.[map.id]?.volta ?? 0);
     battle.aoMorrerChefe = () => {
       const j = B.chefeVolta[tipoChefe];
       const agora = Date.now();
       const volta = agora + (j.min + Math.random() * (j.max - j.min)) * 60_000;
-      (p.chefes ??= {})[map.id] = { morto: agora, volta };
+      (p.chefes ??= {})[map.id] = { morto: agora, volta, placar: ultimoPlacar };
+      ultimoPlacar = undefined;
+      hud.atualizarChefes();
       battle.chefeVolta = volta;
       persist();
     };
@@ -471,6 +479,13 @@ async function start() {
   });
   hud.log(map.cidade ? `Você está na ${map.nome}. Clique no chão ou use WASD para andar; clique num morador para conversar.` : `Bem-vindo(a), ${p.nome}! O farm é automático.`, 'info');
   battle.aoSurgirChefe = (nome) => {
+    // Todos que estão no mapa podem lutar: os aventureiros daqui e outros que chegam
+    const def = MONSTROS[map.miniBoss!.id];
+    const n = Math.max(0, jogadoresDoChefe(def) - 1 + farmRng.int(0, B.chefeGrupo.extras));
+    const nomes = bots ? bots.formarGrupo(n) : Array.from({ length: n }, (_, k) => `Aventureiro ${k + 1}`);
+    farm.luta = novaLutaChefe(def, nomes, farmRng);
+    hud.atualizarChefes();
+    hud.log(`👥 ${n} aventureiro(s) vão lutar contra ele. O ${tipoChefe === 'boss' ? 'Boss' : 'Mini Boss'} pede ${jogadoresDoChefe(def)}+ jogadores da região.`, 'info');
     hud.log(`⚠️ O ${tipoChefe === 'boss' ? 'Boss' : 'Mini Boss'} ${nome} apareceu em algum lugar do mapa! Procure a coroa no minimapa.`, 'tal');
     hud.chat('geral', `[Aviso] ${nome} apareceu em ${map.nome}!`, 'chefe');
   };
@@ -720,7 +735,24 @@ async function start() {
     // Mapa grande: a luta só começa quando o personagem chega no monstro
     if (battle.chegando) farm.aproximar = Math.max(farm.aproximar, 0.15);
     for (const ev of avancarFarm(farm, p, gdt, farmRng)) {
+      if (ev.tipo === 'chefeVencido') ultimoPlacar = ev.placar;
       battle.onEvent(ev);
+      if (ev.tipo === 'grupoGolpe' || ev.tipo === 'chefeBate' || ev.tipo === 'aliadoCaiu' || ev.tipo === 'chefeVencido' || ev.tipo === 'chefeVenceu') bots?.onEvento(ev);
+      if (ev.tipo === 'chefeVencido') {
+        const nomeT = `${ev.monstro.def.chefe === 'boss' ? 'Boss' : 'Mini Boss'} ${ev.monstro.def.nome}`;
+        if (ev.posicao >= 0) {
+          hud.registrarXp(ev.xp);
+          hud.log(`🏆 ${nomeT} derrotado! Você ficou em ${ev.posicao + 1}º no dano: +${ev.xp} XP, +${ev.zeny} zeny${ev.posicao < 3 ? ' e bônus de drop (top 3)' : ''}.`, 'tal');
+        } else hud.log(`${nomeT} foi derrotado por outros aventureiros. Você não bateu nele: sem prêmio.`, 'bad');
+        const { placar, posicao } = ev;
+        const tipo = ev.monstro.def.chefe === 'boss' ? 'boss' : 'mini';
+        setTimeout(() => hud.mostrarPlacar(ev.monstro.def.nome, tipo, placar, posicao), 1400);
+      }
+      if (ev.tipo === 'chefeFuria') hud.log(`😡 ${ev.monstro.def.nome} ficou FURIOSO e bate muito mais forte! Acabem logo com ele!`, 'bad');
+      if (ev.tipo === 'chefeVenceu') {
+        hud.log(`Todos caíram! ${ev.monstro.def.nome} venceu e foi embora. Ele volta em ${B.chefeVolta.fugiuSeg} s, em outro lugar.`, 'bad');
+        hud.atualizarChefes();
+      }
       if (ev.tipo === 'derrotou') hud.registrarXp(ev.xp);
       if (ev.tipo === 'derrotou') hud.log(`${ev.monstro.def.nome} derrotado: +${ev.xp} XP, +${ev.zeny} zeny`);
       if (ev.tipo === 'nivel') hud.log(`Subiu para o nível ${ev.nivel}! +${B.pontosAtributoPorNivel} pontos de atributo`, 'up');

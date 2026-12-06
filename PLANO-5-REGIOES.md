@@ -31,7 +31,7 @@ Plano aprovado pelo criador em 2026-12-05 (temas, curva, e o Berossauro segue co
   - **Região 4:** + despertar (por volta de +7 e ✦2).
   - **Região 5:** + runas (por volta de +9, ✦4 e 2 runas em cada item).
   - A força dos monstros de cada região fica em `balance.json → regioes`: R1 ataque ×0,75 e vida ×0,9; R2 ×1; R3 ataque ×1,6 e vida ×1,2; R4 ataque ×1,95 e vida ×1,15; R5 ataque ×3,2 e vida ×1,2. Não vale nas aventuras, que têm os próprios multiplicadores.
-  - Conferido por `npm run sim:regioes` (6 classes, sem poção, 1 hora cada). O perfil da região farma com no máximo 1 queda por hora. O perfil da região anterior, no primeiro mapa da próxima, cai 3 vezes ou mais por hora (as classes de defesa e cura aguentam mais; guerreiro, mago e caçador caem). Os chefes de cada região também são vencidos pelo perfil dela.
+  - Conferido por `npm run sim:regioes` (6 classes, sem poção, 1 hora cada). O perfil da região farma com no máximo 1 queda por hora. O perfil da região anterior, no primeiro mapa da próxima, cai 3 vezes ou mais por hora (as classes de defesa e cura aguentam mais; guerreiro, mago e caçador caem). Os chefes são lutas em grupo: cada um pede N jogadores com o perfil da região dele (R1 Mini 2 · R2 Mini 2, Boss 3 · R3 Mini 3, Boss 5 · R4 Mini 4, Boss 7 · R5 Mini 7, Boss 10); com o mínimo o grupo vence ~80%, com 1 a menos quase nunca (fúria do chefe). Ver DESIGN.md.
 - **Monstros:**
   - quem ataca **de longe** solta um projétil que voa até o personagem (cor pelo elemento);
   - quem ataca **de perto** anda até encostar e só então bate (pulinho de ataque);
