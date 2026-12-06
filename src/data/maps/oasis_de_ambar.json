@@ -1,0 +1,470 @@
+{
+  "_leia": "Cidade (sem monstros). A pintura inteira é o mapa. Em 'cenario' tudo é marcado em FRAÇÕES DA PINTURA (0 a 1; esquerda→direita, cima→baixo): chao = onde se anda; obstaculos = o que não se atravessa (elipse c/r ou polígono p); frentes = pedaços da pintura que ficam na frente do personagem quando ele passa atrás (base = linha do chão do objeto); saidas = levam a outro mapa. Os NPCs também ficam em frações da pintura (pos) e ninguém passa por cima deles. entrada = onde o jogador aparece.",
+  "id": "oasis_de_ambar",
+  "nome": "Oásis de Âmbar",
+  "descricao": "A vila do deserto, em volta de um poço no oásis. Caravanas, lanternas e gente que adora chá.",
+  "cidade": true,
+  "largura": 20,
+  "altura": 20,
+  "semente": 71,
+  "pintado": {
+    "imagem": "assets/mapas/oasis_de_ambar.jpg",
+    "reserva": "assets/mapas/oasis_de_ambar.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.66,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 0,
+    "frequencia": 0,
+    "largura": 0
+  },
+  "decoracao": {},
+  "slimes": 0,
+  "nivelRecomendado": "Cidade",
+  "monstros": [],
+  "grande": {
+    "largura": 2100,
+    "altura": 1150,
+    "monstros": 0
+  },
+  "npcs": [
+    {
+      "id": "r2_loja",
+      "nome": "Vovó Tâmara",
+      "papel": "loja",
+      "pos": [
+        0.72,
+        0.34
+      ],
+      "fala": "Poções e tâmaras fresquinhas! No deserto, quem não bebe, cai.",
+      "look": {
+        "sex": "F",
+        "hairStyle": 3,
+        "hairColor": "#d8d0c8"
+      },
+      "casa": {
+        "icone": "🧪",
+        "cor": "#e8a0b0"
+      },
+      "imagem": "assets/npcs/npc_r2_loja.png",
+      "retrato": "assets/npcs/npc_r2_loja_retrato.png",
+      "conversa": [
+        "Uma tâmara por dia, e nada de desmaiar na areia!",
+        "Essa poção roxa? Receita da minha avó.",
+        "Cuidado com o sol, viu?"
+      ]
+    },
+    {
+      "id": "r2_armeiro",
+      "nome": "Mestre Basalto",
+      "papel": "armas",
+      "pos": [
+        0.42,
+        0.33
+      ],
+      "fala": "Lâminas de bronze, temperadas no calor do deserto. Escolha a sua!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 2,
+        "hairColor": "#4a3a2a"
+      },
+      "casa": {
+        "icone": "⚔️",
+        "cor": "#a8b4c8"
+      },
+      "imagem": "assets/npcs/npc_r2_armeiro.png",
+      "retrato": "assets/npcs/npc_r2_armeiro_retrato.png",
+      "conversa": [
+        "*tum! tum!* A forja aqui nunca esfria.",
+        "Areia na lâmina? Eu tiro.",
+        "Esse escudo já aguentou um escorpião inteiro."
+      ]
+    },
+    {
+      "id": "r2_estalajadeira",
+      "nome": "Lua",
+      "papel": "inn",
+      "pos": [
+        0.22,
+        0.37
+      ],
+      "fala": "Bem-vinda à Estalagem da Lua! Um chá, uma rede, e você sai novinho.",
+      "look": {
+        "sex": "F",
+        "hairStyle": 1,
+        "hairColor": "#2a2a4a"
+      },
+      "casa": {
+        "icone": "🛏️",
+        "cor": "#f0c890"
+      },
+      "imagem": "assets/npcs/npc_r2_estalajadeira.png",
+      "retrato": "assets/npcs/npc_r2_estalajadeira_retrato.png",
+      "conversa": [
+        "Chá de hortelã para quem chega da areia!",
+        "As redes estão bem fresquinhas.",
+        "À noite, o céu daqui é lindo."
+      ]
+    },
+    {
+      "id": "r2_quadro_de_caca",
+      "nome": "Batedora Sirocco",
+      "papel": "caca",
+      "pos": [
+        0.84,
+        0.52
+      ],
+      "fala": "Os pedidos de caça do deserto ficam aqui. E as masmorras também!",
+      "look": {
+        "sex": "F",
+        "hairStyle": 0,
+        "hairColor": "#c86a3a"
+      },
+      "casa": {
+        "icone": "📜",
+        "cor": "#c8a070"
+      },
+      "imagem": "assets/npcs/npc_r2_quadro_de_caca.png",
+      "retrato": "assets/npcs/npc_r2_quadro_de_caca_retrato.png",
+      "conversa": [
+        "O Cânion Vermelho anda agitado.",
+        "Dizem que o Faraó Escaravelho acordou.",
+        "Leve água. Sempre."
+      ]
+    },
+    {
+      "id": "r2_guarda_bau",
+      "nome": "Guardiã Duna",
+      "papel": "bau",
+      "pos": [
+        0.22,
+        0.66
+      ],
+      "fala": "Seus tesouros ficam seguros no meu baú de âmbar.",
+      "look": {
+        "sex": "F",
+        "hairStyle": 4,
+        "hairColor": "#b48be8"
+      },
+      "casa": {
+        "icone": "📦",
+        "cor": "#b8a0d8"
+      },
+      "imagem": "assets/npcs/npc_r2_guarda_bau.png",
+      "retrato": "assets/npcs/npc_r2_guarda_bau_retrato.png",
+      "conversa": [
+        "Tudo guardado, tudo contado.",
+        "Esta chave? Abre muita coisa.",
+        "Nem uma grãozinho de areia entra aqui."
+      ]
+    },
+    {
+      "id": "r2_cocheiro",
+      "nome": "Caravaneiro Ventura",
+      "papel": "viagem",
+      "pos": [
+        0.74,
+        0.86
+      ],
+      "fala": "A caravana leva você para qualquer mapa ou vila. Para onde vamos?",
+      "look": {
+        "sex": "M",
+        "hairStyle": 4,
+        "hairColor": "#f4efe4"
+      },
+      "casa": {
+        "icone": "🐪",
+        "cor": "#d0b080"
+      },
+      "imagem": "assets/npcs/npc_r2_cocheiro.png",
+      "retrato": "assets/npcs/npc_r2_cocheiro_retrato.png",
+      "conversa": [
+        "*blim blim* Esse é o sino do camelo!",
+        "A caravana sai quando você quiser.",
+        "O camelo se chama Bolinha. Não conte a ele."
+      ]
+    },
+    {
+      "id": "r2_mestre",
+      "nome": "Sábia Miragem",
+      "papel": "mestre",
+      "pos": [
+        0.36,
+        0.56
+      ],
+      "fala": "O deserto ensina paciência. Quer rever seus talentos?",
+      "look": {
+        "sex": "F",
+        "hairStyle": 5,
+        "hairColor": "#9ad0f5"
+      },
+      "casa": {
+        "icone": "📖",
+        "cor": "#a0c8e8"
+      },
+      "imagem": "assets/npcs/npc_r2_mestre.png",
+      "retrato": "assets/npcs/npc_r2_mestre_retrato.png",
+      "conversa": [
+        "A areia da ampulheta nunca mente.",
+        "Força sem paciência é só cansaço.",
+        "Hmm… as estrelas estão contentes hoje."
+      ]
+    },
+    {
+      "id": "r2_crianca",
+      "nome": "Pipo do Deserto",
+      "papel": "conversa",
+      "pos": [
+        0.55,
+        0.64
+      ],
+      "fala": "Você já viu o Faraó Escaravelho?! Ele mora no Templo Soterrado!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 1,
+        "hairColor": "#f29bb6"
+      },
+      "casa": null,
+      "imagem": "assets/npcs/npc_r2_crianca.png",
+      "retrato": "assets/npcs/npc_r2_crianca_retrato.png",
+      "conversa": [
+        "Esse é o Escarabeu, meu escaravelho de pelúcia!",
+        "Quando eu crescer vou ser caravaneiro!",
+        "Shhh… o camelo tá dormindo."
+      ],
+      "passeia": 3
+    }
+  ],
+  "entrada": [
+    0.9,
+    0.3
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0.08,
+        0.34
+      ],
+      [
+        0.28,
+        0.33
+      ],
+      [
+        0.3,
+        0.27
+      ],
+      [
+        0.55,
+        0.27
+      ],
+      [
+        0.62,
+        0.3
+      ],
+      [
+        0.8,
+        0.3
+      ],
+      [
+        0.86,
+        0.26
+      ],
+      [
+        0.9,
+        0.24
+      ],
+      [
+        0.91,
+        0.14
+      ],
+      [
+        0.955,
+        0.14
+      ],
+      [
+        0.96,
+        0.25
+      ],
+      [
+        0.94,
+        0.32
+      ],
+      [
+        0.83,
+        0.37
+      ],
+      [
+        0.8,
+        0.45
+      ],
+      [
+        0.92,
+        0.5
+      ],
+      [
+        0.95,
+        0.56
+      ],
+      [
+        0.88,
+        0.59
+      ],
+      [
+        0.78,
+        0.62
+      ],
+      [
+        0.75,
+        0.7
+      ],
+      [
+        0.72,
+        0.78
+      ],
+      [
+        0.8,
+        0.8
+      ],
+      [
+        0.84,
+        0.88
+      ],
+      [
+        0.78,
+        0.92
+      ],
+      [
+        0.68,
+        0.93
+      ],
+      [
+        0.58,
+        0.9
+      ],
+      [
+        0.5,
+        0.86
+      ],
+      [
+        0.42,
+        0.85
+      ],
+      [
+        0.36,
+        0.82
+      ],
+      [
+        0.3,
+        0.77
+      ],
+      [
+        0.22,
+        0.73
+      ],
+      [
+        0.12,
+        0.71
+      ],
+      [
+        0.2,
+        0.67
+      ],
+      [
+        0.23,
+        0.58
+      ],
+      [
+        0.25,
+        0.48
+      ],
+      [
+        0.22,
+        0.41
+      ],
+      [
+        0.1,
+        0.4
+      ]
+    ],
+    "obstaculos": [
+      {
+        "c": [
+          0.515,
+          0.42
+        ],
+        "r": [
+          0.11,
+          0.075
+        ]
+      },
+      {
+        "c": [
+          0.255,
+          0.72
+        ],
+        "r": [
+          0.04,
+          0.03
+        ]
+      },
+      {
+        "c": [
+          0.31,
+          0.775
+        ],
+        "r": [
+          0.04,
+          0.025
+        ]
+      },
+      {
+        "c": [
+          0.58,
+          0.82
+        ],
+        "r": [
+          0.035,
+          0.025
+        ]
+      },
+      {
+        "c": [
+          0.67,
+          0.765
+        ],
+        "r": [
+          0.04,
+          0.03
+        ]
+      }
+    ],
+    "saidas": [
+      {
+        "p": [
+          [
+            0.89,
+            0.12
+          ],
+          [
+            0.96,
+            0.12
+          ],
+          [
+            0.96,
+            0.2
+          ],
+          [
+            0.89,
+            0.22
+          ]
+        ],
+        "mapa": "dunas_douradas"
+      }
+    ]
+  }
+}

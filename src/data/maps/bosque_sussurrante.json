@@ -31,7 +31,7 @@
     "cogumelos": 8
   },
   "slimes": 6,
-  "nivelRecomendado": "8 a 15",
+  "nivelRecomendado": "4 a 8",
   "monstros": [
     {
       "id": "cogumelo_saltitante",

@@ -32,7 +32,7 @@ import { B, statusDoJogador } from './core/formulas';
 import { Hud } from './ui/hud';
 import { telaDeAparencia, telaDeCriacao } from './ui/creation';
 import { apagar, carregar, salvar, type Save } from './game/save';
-import { CIDADE, TODOS, mapaPorId } from './game/maps';
+import { TODOS, mapaPorId, regiaoDoMapa } from './game/maps';
 import { lugarDeNascer, limitar, pontoDaArea, prepararArea } from './render/area';
 import { buildGroundGrande } from './render/groundGrande';
 import { Cidade, type Npc } from './render/cidade';
@@ -321,7 +321,7 @@ async function start() {
   const farmRng = new Rng((Date.now() & 0x7fffffff) || 1);
   const fx = new Effects(numbers, air, shadows, world);
   // Poeira do chão com a cor de cada lugar (pedra da vila, terra do prado, areia da costa…)
-  fx.corPoeira = ({ vila_do_amanhecer: 0xd8ccb4, prado: 0xdcd09c, bosque_sussurrante: 0xbdb88e, costa_das_conchas: 0xf2e0b4, pantano_das_ninfeias: 0xb0b090, colinas_de_algodao: 0xf6eaf2 } as Record<string, number>)[map.id] ?? 0xe0d2b0;
+  fx.corPoeira = ({ vila_do_amanhecer: 0xd8ccb4, prado: 0xdcd09c, bosque_sussurrante: 0xbdb88e, costa_das_conchas: 0xf2e0b4, pantano_das_ninfeias: 0xb0b090, colinas_de_algodao: 0xf6eaf2, oasis_de_ambar: 0xe8cfa0, dunas_douradas: 0xf0d090, oasis_das_palmeiras: 0xe8d4a0, canion_vermelho: 0xe0a070, ruinas_do_sol: 0xecd29a, templo_soterrado: 0xecd29a } as Record<string, number>)[map.id] ?? 0xe0d2b0;
   Slime.aoPousar = (x, y, forca) => fx.poeira(x, y, forca);
   /** Passos: uma nuvenzinha de poeira a cada passo de quem anda. */
   const passos = new Map<object, { x: number; y: number; d: number }>();
@@ -442,7 +442,7 @@ async function start() {
           document.body.classList.toggle('em-aventura', sim);
         },
       }),
-      voltarCidade: () => viajarPara(CIDADE.id),
+      voltarCidade: () => viajarPara(regiaoDoMapa(map.id).cidade.id),
     },
     mapas: TODOS,
     minimapa: dadosMini,
@@ -457,7 +457,7 @@ async function start() {
   });
   hud.log(map.cidade ? `Você está na ${map.nome}. Clique no chão ou use WASD para andar; clique num morador para conversar.` : `Bem-vindo(a), ${p.nome}! O farm é automático.`, 'info');
   battle.aoSurgirChefe = (nome) => {
-    hud.log(`⚠️ O Mini Boss ${nome} apareceu no covil! Veja no minimapa.`, 'tal');
+    hud.log(`⚠️ O ${map.miniBoss && MONSTROS[map.miniBoss.id]?.chefe === 'boss' ? 'Boss' : 'Mini Boss'} ${nome} apareceu no covil! Veja no minimapa.`, 'tal');
     hud.chat('geral', `[Aviso] ${nome} apareceu em ${map.nome}!`, 'chefe');
   };
   if (bots) bots.aoAvisar = (msg) => hud.log(msg, 'bad');
@@ -698,10 +698,10 @@ async function start() {
       if (ev.tipo === 'nivel') hud.log(`Subiu para o nível ${ev.nivel}! +${B.pontosAtributoPorNivel} pontos de atributo`, 'up');
       if (ev.tipo === 'nivelTalento') hud.log(`Nível de Talento ${ev.nivel}! +${B.pontosTalentoPorNivel} ponto de talento`, 'tal');
       if (ev.tipo === 'surgiu' && ev.monstro.def.chefe) {
-        hud.log(map.area ? `⚔️ Indo enfrentar o Mini Boss ${ev.monstro.def.nome} (Nv. ${ev.monstro.def.nivel})!` : `⚠️ Mini Boss apareceu: ${ev.monstro.def.nome} (Nv. ${ev.monstro.def.nivel})!`, 'tal');
+        hud.log(map.area ? `⚔️ Indo enfrentar o ${ev.monstro.def.chefe === 'boss' ? 'Boss' : 'Mini Boss'} ${ev.monstro.def.nome} (Nv. ${ev.monstro.def.nivel})!` : `⚠️ ${ev.monstro.def.chefe === 'boss' ? 'Boss' : 'Mini Boss'} apareceu: ${ev.monstro.def.nome} (Nv. ${ev.monstro.def.nivel})!`, 'tal');
         if (ev.monstro.def.fala) hud.chat('geral', `${ev.monstro.def.nome}: ${ev.monstro.def.fala}`, 'chefe');
       }
-      if (ev.tipo === 'derrotou' && ev.monstro.def.chefe) hud.log(`🏆 Você venceu o Mini Boss ${ev.monstro.def.nome}!`, 'tal');
+      if (ev.tipo === 'derrotou' && ev.monstro.def.chefe) hud.log(`🏆 Você venceu o ${ev.monstro.def.chefe === 'boss' ? 'Boss' : 'Mini Boss'} ${ev.monstro.def.nome}!`, 'tal');
       if (ev.tipo === 'chefeFugiu') hud.log(`${ev.monstro.def.nome} foi embora rindo. Ele volta outra hora…`, 'bad');
       if (ev.tipo === 'caiu') hud.log('Você caiu! Revivendo em instantes…', 'bad');
       if (ev.tipo === 'drop') hud.onDrop(ev);

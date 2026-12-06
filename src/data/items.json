@@ -2061,6 +2061,213 @@
       "compra": 800,
       "venda": 150,
       "descricao": "Devolve 1 ponto de talento (tira um nó da ponta)."
+    },
+    {
+      "id": "areia_dourada",
+      "nome": "Areia Dourada",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "⏳",
+      "venda": 44,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "escama_listrada",
+      "nome": "Escama Listrada",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🦎",
+      "venda": 45,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "espinho_macio",
+      "nome": "Espinho Macio",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌵",
+      "venda": 48,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "folha_de_palmeira",
+      "nome": "Folha de Palmeira",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌴",
+      "venda": 50,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "semente_de_tamara",
+      "nome": "Semente de Tâmara",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌰",
+      "venda": 52,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "gota_de_oasis",
+      "nome": "Gota de Oásis",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "💧",
+      "venda": 55,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "lenco_vermelho",
+      "nome": "Lenço Vermelho",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🧣",
+      "venda": 56,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "pena_empoeirada",
+      "nome": "Pena Empoeirada",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🪶",
+      "venda": 58,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "casca_de_rubi",
+      "nome": "Casca de Rubi",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🔴",
+      "venda": 61,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "faixa_de_linho",
+      "nome": "Faixa de Linho",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🩹",
+      "venda": 63,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "vime_trancado",
+      "nome": "Vime Trançado",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🧺",
+      "venda": 64,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "pedra_do_sol",
+      "nome": "Pedra do Sol",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🪨",
+      "venda": 68,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "coleira_dourada",
+      "nome": "Coleira Dourada",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "📿",
+      "venda": 69,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "casca_dourada",
+      "nome": "Casca Dourada",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🟡",
+      "venda": 71,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "fossil_de_ambar",
+      "nome": "Fóssil de Âmbar",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🐚",
+      "venda": 74,
+      "descricao": "Material de refino (Forja do Armeiro). Região 2: Deserto de Âmbar."
+    },
+    {
+      "id": "ferrao_de_ambar",
+      "nome": "Ferrão de Âmbar",
+      "tipo": "material",
+      "raridade": "incomum",
+      "icone": "🦂",
+      "venda": 300,
+      "descricao": "Um ferrão de cristal que ainda brilha. Lembrança do Escorpião de Âmbar."
+    },
+    {
+      "id": "anel_de_ambar",
+      "nome": "Anel de Âmbar",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "💍",
+      "encaixe": "acessorio",
+      "nivelMin": 25,
+      "bonus": {
+        "FOR": 6,
+        "AGI": 6,
+        "chanceCritico": 0.03
+      },
+      "venda": 600,
+      "descricao": "Um anel com um pedacinho do Escorpião de Âmbar. Só cai dele.",
+      "exclusivo": true
+    },
+    {
+      "id": "disco_solar",
+      "nome": "Disco Solar",
+      "tipo": "material",
+      "raridade": "raro",
+      "icone": "🌞",
+      "venda": 600,
+      "descricao": "O disco de sol que flutuava sobre o Faraó Escaravelho."
+    },
+    {
+      "id": "coroa_do_farao",
+      "nome": "Coroa do Faraó",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "👑",
+      "encaixe": "cabeca",
+      "nivelMin": 35,
+      "bonus": {
+        "defesa": 32,
+        "defesaMagica": 26,
+        "INT": 5,
+        "VIT": 5,
+        "SOR": 5
+      },
+      "venda": 1200,
+      "descricao": "Listrada de ouro e turquesa. Só cai do Faraó Escaravelho.",
+      "exclusivo": true
+    },
+    {
+      "id": "amuleto_do_escaravelho",
+      "nome": "Amuleto do Escaravelho",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "🪲",
+      "encaixe": "acessorio",
+      "nivelMin": 35,
+      "bonus": {
+        "hp": 300,
+        "FOR": 8,
+        "INT": 8,
+        "SOR": 6
+      },
+      "venda": 2400,
+      "descricao": "Um escaravelho de âmbar com o sol nas costas. Só cai do Faraó Escaravelho.",
+      "exclusivo": true
     }
   ]
 }

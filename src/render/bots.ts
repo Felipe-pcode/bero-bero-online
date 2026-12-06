@@ -128,7 +128,7 @@ export class Aventureiros {
             if (--b.golpes <= 0) {
               const chefe = !!MONSTROS[s.monsterId]?.chefe;
               this.battle.derrotadoPorOutro(s);
-              if (chefe) this.aoAvisar(`${b.nome.text} derrotou o Mini Boss ${MONSTROS[s.monsterId].nome} antes de você!`);
+              if (chefe) this.aoAvisar(`${b.nome.text} derrotou o ${MONSTROS[s.monsterId].chefe === 'boss' ? 'Boss' : 'Mini Boss'} ${MONSTROS[s.monsterId].nome} antes de você!`);
               this.soltar(b);
             }
           });

@@ -142,9 +142,10 @@ E também:
    - ✅ Masmorra/Torre/Mítica+ andáveis (clique/WASD; parado, segue o grupo) com projétil e investida dos monstros;
    - o Boss no fim do mapa 5 e os agressivos entram junto com a Região 2 (precisam dos mapas novos).
 3. **Etapa B, Região 2:**
-   - ✅ briefing de arte enviado (Parte 12);
-   - montar os 5 mapas, a vila, os monstros e o Boss;
-   - renivelar a Região 1 para 1–20.
+   - ✅ briefing de arte enviado (Parte 12) e arte recebida (chat, 5 mapas, vila, 8 moradores, 17 monstros);
+   - ✅ montar os 5 mapas, a vila Oásis de Âmbar, os monstros (Nv 21–40), o Mini Boss (Escorpião de Âmbar, Nv 35, Cânion) e o Boss (Faraó Escaravelho, Nv 42, Templo);
+   - ✅ agressivos da Região 2: Raposinha Feneco (mapa 3), Múmia de Pelúcia (mapa 4), Gato Esfinge (mapa 5);
+   - ✅ renivelar a Região 1 para 1–20 (Berossauro Nv 23). Os itens exclusivos dos monstros da Região 1 continuam pedindo o nível antigo.
 4. **Etapa C:** Região 3.
 5. **Etapa D:** Região 4.
 6. **Etapa E:** Região 5 + Capital.

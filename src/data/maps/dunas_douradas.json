@@ -1,0 +1,223 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "dunas_douradas",
+  "nome": "Dunas Douradas",
+  "descricao": "O começo do deserto: dunas douradas, ossos de um gigante (simpático) e cactos que pulam.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 100,
+  "pintado": {
+    "imagem": "assets/mapas/dunas_douradas.jpg",
+    "reserva": "assets/mapas/dunas_douradas.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.55,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "20 a 24",
+  "monstros": [
+    {
+      "id": "slime_areia",
+      "peso": 5
+    },
+    {
+      "id": "lagartixa_duna",
+      "peso": 3
+    },
+    {
+      "id": "cacto_saltitante",
+      "peso": 2
+    }
+  ],
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.5,
+      0.3
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.03,
+    0.96
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.99
+      ],
+      [
+        0.07,
+        0.99
+      ],
+      [
+        0.13,
+        0.88
+      ],
+      [
+        0.2,
+        0.84
+      ],
+      [
+        0.3,
+        0.86
+      ],
+      [
+        0.4,
+        0.88
+      ],
+      [
+        0.52,
+        0.86
+      ],
+      [
+        0.66,
+        0.84
+      ],
+      [
+        0.74,
+        0.8
+      ],
+      [
+        0.8,
+        0.74
+      ],
+      [
+        0.88,
+        0.66
+      ],
+      [
+        0.88,
+        0.58
+      ],
+      [
+        0.88,
+        0.5
+      ],
+      [
+        0.92,
+        0.42
+      ],
+      [
+        0.92,
+        0.36
+      ],
+      [
+        0.9,
+        0.24
+      ],
+      [
+        0.86,
+        0.13
+      ],
+      [
+        0.92,
+        0.08
+      ],
+      [
+        0.95,
+        0.02
+      ],
+      [
+        0.99,
+        0
+      ],
+      [
+        0.89,
+        0
+      ],
+      [
+        0.82,
+        0.16
+      ],
+      [
+        0.75,
+        0.15
+      ],
+      [
+        0.68,
+        0.15
+      ],
+      [
+        0.55,
+        0.14
+      ],
+      [
+        0.42,
+        0.16
+      ],
+      [
+        0.3,
+        0.15
+      ],
+      [
+        0.18,
+        0.16
+      ],
+      [
+        0.1,
+        0.18
+      ],
+      [
+        0.1,
+        0.3
+      ],
+      [
+        0.04,
+        0.33
+      ],
+      [
+        0.08,
+        0.38
+      ],
+      [
+        0.04,
+        0.44
+      ],
+      [
+        0.1,
+        0.48
+      ],
+      [
+        0.14,
+        0.56
+      ],
+      [
+        0.15,
+        0.7
+      ],
+      [
+        0.11,
+        0.8
+      ],
+      [
+        0.07,
+        0.88
+      ],
+      [
+        0,
+        0.92
+      ]
+    ]
+  }
+}

@@ -22,7 +22,7 @@ import { covilDoChefe, limitar, lugarDeNascer, lugarQualquer, pontoDaArea } from
 /** Raio do corpo do personagem (em tiles). */
 const RAIO_HEROI = 0.32;
 /** Cor do projétil dos monstros que atacam de longe, pelo elemento. */
-const COR_ELEMENTO: Record<string, number> = { agua: 0x6ec8ff, vento: 0xb8f0a8, terra: 0xc89a5a, fogo: 0xff7a3a, sagrado: 0xfff2a0, sombra: 0x9a6ad8, neutro: 0xf0d8c0, gelo: 0xbfefff, raio: 0xfff36a, veneno: 0x9ad84a };
+const COR_ELEMENTO: Record<string, number> = { agua: 0x6ec8ff, vento: 0xb8f0a8, terra: 0xc89a5a, fogo: 0xff7a3a, sagrado: 0xfff2a0, sombra: 0x9a6ad8, sombrio: 0x9a6ad8, neutro: 0xf0d8c0, gelo: 0xbfefff, raio: 0xfff36a, veneno: 0x9ad84a };
 
 export class BattleView {
   target: Slime | null = null;

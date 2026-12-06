@@ -28,7 +28,7 @@
     "cogumelos": 8
   },
   "slimes": 6,
-  "nivelRecomendado": "1 a 8",
+  "nivelRecomendado": "1 a 4",
   "monstros": [
     {
       "id": "slime_agua",

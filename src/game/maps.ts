@@ -3,41 +3,54 @@
  * Para criar um mapa novo: copie um JSON de src/data/maps/, mude o id e
  * acrescente aqui.
  *
- * REGIÕES: a cada 5 mapas começa uma região nova. O 5º mapa de cada região
- * tem um Mini Boss (campo "miniBoss" no JSON do mapa).
+ * REGIÕES: a cada 5 mapas começa uma região nova, e cada região tem a sua
+ * vila (CIDADES, na mesma ordem). O chefe de um mapa fica no campo "miniBoss"
+ * do JSON (o monstro diz se é Mini Boss ou Boss: "chefe" em monsters.json).
  */
 import prado from '../data/maps/prado.json';
 import bosque from '../data/maps/bosque_sussurrante.json';
 import costa from '../data/maps/costa_das_conchas.json';
 import pantano from '../data/maps/pantano_das_ninfeias.json';
 import colinas from '../data/maps/colinas_de_algodao.json';
+import dunas from '../data/maps/dunas_douradas.json';
+import oasisPalmeiras from '../data/maps/oasis_das_palmeiras.json';
+import canion from '../data/maps/canion_vermelho.json';
+import ruinas from '../data/maps/ruinas_do_sol.json';
+import templo from '../data/maps/templo_soterrado.json';
 import vila from '../data/maps/vila_do_amanhecer.json';
+import oasisAmbar from '../data/maps/oasis_de_ambar.json';
 import type { MapDef } from '../render/ground';
 
-export const MAPAS: MapDef[] = [prado, bosque, costa, pantano, colinas] as unknown as MapDef[];
+export const MAPAS: MapDef[] = [prado, bosque, costa, pantano, colinas, dunas, oasisPalmeiras, canion, ruinas, templo] as unknown as MapDef[];
 
-/** A primeira cidade (sem monstros). Fica antes do 1º mapa na trilha. */
-export const CIDADE: MapDef = vila as unknown as MapDef;
+/** As vilas (sem monstros), uma por região, na ordem das regiões. */
+export const CIDADES: MapDef[] = [vila, oasisAmbar] as unknown as MapDef[];
 
-/** Cidade + mapas, na ordem das setas do painel de mapa. */
-export const TODOS: MapDef[] = [CIDADE, ...MAPAS];
+/** A primeira cidade (onde o jogo começa). */
+export const CIDADE: MapDef = CIDADES[0];
 
 export const MAPAS_POR_REGIAO = 5;
 
-/** Nomes das regiões, na ordem. A próxima aparece como "Em breve". */
-const NOMES_REGIAO = ['Terras do Amanhecer', 'Região 2'];
+/** Nomes das regiões, na ordem. */
+const NOMES_REGIAO = ['Terras do Amanhecer', 'Deserto de Âmbar'];
 
 export interface Regiao {
   numero: number;
   nome: string;
   mapas: MapDef[];
+  /** A vila da região. */
+  cidade: MapDef;
 }
 
 export const REGIOES: Regiao[] = Array.from({ length: Math.ceil(MAPAS.length / MAPAS_POR_REGIAO) }, (_, k) => ({
   numero: k + 1,
   nome: NOMES_REGIAO[k] ?? `Região ${k + 1}`,
   mapas: MAPAS.slice(k * MAPAS_POR_REGIAO, (k + 1) * MAPAS_POR_REGIAO),
+  cidade: CIDADES[k] ?? CIDADE,
 }));
+
+/** Vila + mapas de cada região, na ordem das setas do painel de mapa. */
+export const TODOS: MapDef[] = REGIOES.flatMap((r) => [r.cidade, ...r.mapas]);
 
 /**
  * REGIÕES QUE AINDA VÃO CHEGAR (plano das 5 regiões, PLANO-5-REGIOES.md).
@@ -100,7 +113,7 @@ export const REGIOES_FUTURAS: RegiaoFutura[] = [
 ].filter((r) => r.numero > Math.ceil(MAPAS.length / MAPAS_POR_REGIAO));
 
 export function regiaoDoMapa(id: string): Regiao {
-  return REGIOES.find((r) => r.mapas.some((m) => m.id === id)) ?? REGIOES[0];
+  return REGIOES.find((r) => r.cidade.id === id || r.mapas.some((m) => m.id === id)) ?? REGIOES[0];
 }
 
 export function mapaPorId(id: string | undefined): MapDef {

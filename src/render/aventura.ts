@@ -31,7 +31,7 @@ import { animarHabilidade, carregarFxHabilidades, tiroSimples, tremer } from './
 type Ponto = { x: number; y: number };
 
 /** Cor do projétil dos monstros de longe, pelo elemento (igual aos mapas de caça). */
-const COR_ELEMENTO: Record<string, number> = { agua: 0x6ec8ff, vento: 0xb8f0a8, terra: 0xc89a5a, fogo: 0xff7a3a, sagrado: 0xfff2a0, sombra: 0x9a6ad8, neutro: 0xf0d8c0, gelo: 0xbfefff, raio: 0xfff36a, veneno: 0x9ad84a };
+const COR_ELEMENTO: Record<string, number> = { agua: 0x6ec8ff, vento: 0xb8f0a8, terra: 0xc89a5a, fogo: 0xff7a3a, sagrado: 0xfff2a0, sombra: 0x9a6ad8, sombrio: 0x9a6ad8, neutro: 0xf0d8c0, gelo: 0xbfefff, raio: 0xfff36a, veneno: 0x9ad84a };
 /** Segundos parado até o personagem voltar a seguir o grupo sozinho. */
 const VOLTA_SOZINHO = 3;
 /** Distância (pixels do mapa) da próxima onda em que o jogador precisa chegar para ela aparecer. */

@@ -451,7 +451,7 @@ export class Hud {
       <div class="mm-topo">
         <button class="mm-seta" data-ir="${ant?.id ?? ''}" ${ant ? '' : 'disabled'} data-dica="${ant ? `Voltar: ${ant.nome}` : 'Primeiro mapa'}" aria-label="Mapa anterior">◀</button>
         <button class="mm-centro" data-dica="Abrir o mapa do mundo" aria-label="Abrir o mapa do mundo">
-          <span class="mm-txt"><b>${m.miniBoss ? `${coroa('prata')} ` : ''}${m.nome}</b><small>${cidade ? 'Cidade · sem monstros' : `Região ${reg.numero} · Mapa ${nReg}/${MAPAS_POR_REGIAO} · Nv. ${m.nivelRecomendado}`}</small><em class="dif ${cidade ? 'hidden' : ''}"></em></span>
+          <span class="mm-txt"><b>${m.miniBoss ? `${coroa(MONSTROS[m.miniBoss.id]?.chefe === 'boss' ? 'ouro' : 'prata')} ` : ''}${m.nome}</b><small>${cidade ? 'Cidade · sem monstros' : `Região ${reg.numero} · Mapa ${nReg}/${MAPAS_POR_REGIAO} · Nv. ${m.nivelRecomendado}`}</small><em class="dif ${cidade ? 'hidden' : ''}"></em></span>
         </button>
         <button class="mm-seta" data-ir="${prox?.id ?? ''}" ${prox ? '' : 'disabled'} data-dica="${prox ? `Ir para: ${prox.nome}` : 'Em breve'}" aria-label="Próximo mapa">▶</button>
       </div>
@@ -564,7 +564,9 @@ export class Hud {
     }
     ponto(dados.jogador, 3.6, '#ffffff', '#ff6fa8');
     const aviso = this.el.mini.querySelector<HTMLElement>('.mm-aviso')!;
-    const txt = dados.chefe ? 'Mini Boss no mapa!' : dados.chefeEm !== null ? `Mini Boss em ${Math.floor(dados.chefeEm / 60)}:${String(Math.floor(dados.chefeEm % 60)).padStart(2, '0')}` : '';
+    const qual = this.ctx.mapas.find((q) => q.id === this.ctx.mapaAtual)?.miniBoss;
+    const nomeChefe = qual && MONSTROS[qual.id]?.chefe === 'boss' ? 'Boss' : 'Mini Boss';
+    const txt = dados.chefe ? `${nomeChefe} no mapa!` : dados.chefeEm !== null ? `${nomeChefe} em ${Math.floor(dados.chefeEm / 60)}:${String(Math.floor(dados.chefeEm % 60)).padStart(2, '0')}` : '';
     aviso.textContent = txt;
     aviso.classList.toggle('hidden', !txt);
     aviso.classList.toggle('vivo', !!dados.chefe);
@@ -585,9 +587,9 @@ export class Hud {
     }
     if (def.papel === 'caca') acoes.push([`🏰 Masmorra, Torre sem Fim e Mítica+`, () => { fechar(); this.abrir('aventuras'); }]);
     if (def.papel === 'inn')
-      acoes.push([`${uic('ic_descansar', '🛏️')} Descansar (grátis)`, () => { ctx.onDescansar?.(); this.log('Você descansou na Pousada do Sol: vida cheia!', 'info'); fechar(); }]);
+      acoes.push([`${uic('ic_descansar', '🛏️')} Descansar (grátis)`, () => { ctx.onDescansar?.(); this.log(`Você descansou com ${def.nome}: vida cheia!`, 'info'); fechar(); }]);
     if (def.papel === 'viagem')
-      ctx.mapas.filter((m) => !m.cidade).forEach((m) => acoes.push([`${uic('ic_viajar', '🐴')} ${m.nome} (Nv. ${m.nivelRecomendado})`, () => ctx.onViajar(m.id)]));
+      ctx.mapas.filter((m) => m.id !== ctx.mapaAtual).forEach((m) => acoes.push([m.cidade ? `${uic('ic_cidade', '🏘️')} ${m.nome} (vila)` : `${uic('ic_viajar', '🐴')} ${m.nome} (Nv. ${m.nivelRecomendado})`, () => ctx.onViajar(m.id)]));
     if (def.papel === 'caca') acoes.push([`${uic('ic_quadro', '📜')} Ver o quadro de caça`, () => { this.log('Quadro de caça: os primeiros pedidos chegam em breve!', 'info'); fechar(); }]);
     acoes.push(['Tchau!', fechar]);
     this.el.modal.innerHTML = `
@@ -823,7 +825,7 @@ export class Hud {
     // Alvo
     if (f.monstro) {
       this.el.alvo.classList.remove('hidden');
-      const nomeAlvo = `${f.monstro.def.chefe ? `${coroa('prata')} Mini Boss · ` : ''}${f.monstro.def.nome} · Nv. ${f.monstro.def.nivel}`;
+      const nomeAlvo = `${f.monstro.def.chefe ? `${coroa(f.monstro.def.chefe === 'boss' ? 'ouro' : 'prata')} ${f.monstro.def.chefe === 'boss' ? 'Boss' : 'Mini Boss'} · ` : ''}${f.monstro.def.nome} · Nv. ${f.monstro.def.nivel}`;
       if (this.el.alvoNome.dataset.t !== nomeAlvo) {
         this.el.alvoNome.dataset.t = nomeAlvo;
         this.el.alvoNome.innerHTML = nomeAlvo;
@@ -1989,9 +1991,8 @@ export class Hud {
     const p = this.ctx.personagem;
     const mapas = this.ctx.mapas;
     this.mapaVisto ??= this.ctx.mapaAtual;
-    // A trilha mostra UMA região (5 mapas). O 5º mapa de cada região tem Mini Boss.
-    const vendoCidade = !!mapas.find((q) => q.id === this.mapaVisto)?.cidade;
-    const regiao = regiaoDoMapa(vendoCidade ? mapas.find((q) => !q.cidade)!.id : this.mapaVisto);
+    // A trilha mostra UMA região (5 mapas) e a vila dela.
+    const regiao = regiaoDoMapa(this.mapaVisto);
     const nReg = REGIOES.length;
     const pontos = Array.from({ length: MAPAS_POR_REGIAO }, (_, k) => regiao.mapas[k]?.id ?? 'breve');
     const pos = pontos.map((_, k) => ({ x: 10 + (80 * k) / (pontos.length - 1), y: k % 2 ? 30 : 70 }));
@@ -2003,7 +2004,8 @@ export class Hud {
     };
     const no = (id: string, k: number) => {
       const { x, y } = pos[k];
-      const chefe = k === MAPAS_POR_REGIAO - 1 ? `<i class="coroa">${coroa('prata')}</i>` : '';
+      const mc = mapas.find((q) => q.id === id)?.miniBoss;
+      const chefe = mc ? `<i class="coroa">${coroa(MONSTROS[mc.id]?.chefe === 'boss' ? 'ouro' : 'prata')}</i>` : '';
       if (id === 'breve') return `<div class="no breve" style="left:${x}%;top:${y}%"><span>?</span><b>Em breve</b>${chefe}</div>`;
       const mm = mapas.find((q) => q.id === id)!;
       return `<button class="no ${id === this.ctx.mapaAtual ? 'aqui' : ''} ${id === this.mapaVisto ? 'sel' : ''}" data-id="${id}" style="left:${x}%;top:${y}%">
@@ -2014,10 +2016,10 @@ export class Hud {
     const cabecalhoRegiao = `
       <div class="regiao">
         <button class="reg-seta" data-r="${regiao.numero - 2}" ${regiao.numero > 1 ? '' : 'disabled'} aria-label="Região anterior">◀</button>
-        <div><b>Região ${regiao.numero} · ${regiao.nome}</b><small>Mapas ${(regiao.numero - 1) * MAPAS_POR_REGIAO + 1} a ${regiao.numero * MAPAS_POR_REGIAO} · Mini Boss no 5º mapa</small></div>
+        <div><b>Região ${regiao.numero} · ${regiao.nome}</b><small>Mapas ${(regiao.numero - 1) * MAPAS_POR_REGIAO + 1} a ${regiao.numero * MAPAS_POR_REGIAO}${regiao.mapas.some((q) => q.miniBoss && MONSTROS[q.miniBoss.id]?.chefe === 'boss') ? ' · Boss no fim do caminho' : ''}</small></div>
         <button class="reg-seta" data-r="${regiao.numero}" ${regiao.numero < nReg + REGIOES_FUTURAS.length ? '' : 'disabled'} aria-label="Próxima região">▶</button>
       </div>
-      ${regiao.numero === 1 ? mapas.filter((q) => q.cidade).map((c) => `<button class="no no-cidade ${c.id === this.ctx.mapaAtual ? 'aqui' : ''} ${c.id === this.mapaVisto ? 'sel' : ''}" data-id="${c.id}">${uic('ic_cidade', '🏘️')} <b>${c.nome}</b><small>Cidade: lojas, pousada e quadro de caça · o caminho começa aqui</small>${c.id === this.ctx.mapaAtual ? '<i class="voce">Você</i>' : ''}</button>`).join('') : ''}
+      ${[regiao.cidade].map((c) => `<button class="no no-cidade ${c.id === this.ctx.mapaAtual ? 'aqui' : ''} ${c.id === this.mapaVisto ? 'sel' : ''}" data-id="${c.id}">${uic('ic_cidade', '🏘️')} <b>${c.nome}</b><small>Vila: lojas, pousada e quadro de caça · o caminho começa aqui</small>${c.id === this.ctx.mapaAtual ? '<i class="voce">Você</i>' : ''}</button>`).join('')}
       ${regiao.numero === nReg && REGIOES_FUTURAS[0] ? `<p class="reg-breve">Depois daqui: <b>Região ${nReg + 1} · ${REGIOES_FUTURAS[0].nome}</b> — em breve (use a seta ▶ para espiar).</p>` : ''}`;
     const m = mapas.find((mm) => mm.id === this.mapaVisto) ?? mapas[0];
     const aqui = m.id === this.ctx.mapaAtual;
@@ -2038,9 +2040,10 @@ export class Hud {
         </div>`;
     };
     const chefe = m.miniBoss && MONSTROS[m.miniBoss.id];
+    const ehBoss = chefe && chefe.chefe === 'boss';
     const blocoChefe = chefe
-      ? `<h4>${coroa('prata')} Mini Boss</h4>
-         ${linhaMob(chefe.id, `aparece de vez em quando (cerca de 1 a cada ${Math.round(1 / m.miniBoss!.chance)} monstros)`, 'mini-boss')}
+      ? `<h4>${coroa(ehBoss ? 'ouro' : 'prata')} ${ehBoss ? 'Boss' : 'Mini Boss'}</h4>
+         ${linhaMob(chefe.id, ehBoss ? `mora no fim do caminho e ataca quem chegar perto (cerca de 1 a cada ${Math.round(1 / m.miniBoss!.chance)} monstros)` : `aparece de vez em quando (cerca de 1 a cada ${Math.round(1 / m.miniBoss!.chance)} monstros)`, 'mini-boss')}
          <p class="help">${chefe.fala ? `Na luta ele grita <b>"${chefe.fala}"</b>. ` : ''}É bem mais forte que os outros: vá bem equipado e com poções. Se você cair, ele vai embora e volta outra hora.</p>`
       : '';
 

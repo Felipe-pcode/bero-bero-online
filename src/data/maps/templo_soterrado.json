@@ -1,0 +1,175 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "templo_soterrado",
+  "nome": "Templo Soterrado",
+  "descricao": "O fim do caminho: o pátio de um grande templo engolido pelas dunas. O Faraó Escaravelho guarda o portão.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 128,
+  "pintado": {
+    "imagem": "assets/mapas/templo_soterrado.jpg",
+    "reserva": "assets/mapas/templo_soterrado.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.55,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "36 a 40",
+  "monstros": [
+    {
+      "id": "gato_esfinge",
+      "peso": 3
+    },
+    {
+      "id": "escaravelho_dourado",
+      "peso": 5
+    },
+    {
+      "id": "slime_ambar",
+      "peso": 2
+    }
+  ],
+  "miniBoss": {
+    "id": "farao_escaravelho",
+    "chance": 0.004
+  },
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.78,
+      0.34
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.06,
+    0.96
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0.02,
+        0.99
+      ],
+      [
+        0.18,
+        0.99
+      ],
+      [
+        0.22,
+        0.88
+      ],
+      [
+        0.35,
+        0.92
+      ],
+      [
+        0.55,
+        0.94
+      ],
+      [
+        0.68,
+        0.88
+      ],
+      [
+        0.78,
+        0.8
+      ],
+      [
+        0.86,
+        0.72
+      ],
+      [
+        0.93,
+        0.62
+      ],
+      [
+        0.93,
+        0.52
+      ],
+      [
+        0.86,
+        0.44
+      ],
+      [
+        0.88,
+        0.36
+      ],
+      [
+        0.87,
+        0.22
+      ],
+      [
+        0.74,
+        0.22
+      ],
+      [
+        0.7,
+        0.32
+      ],
+      [
+        0.66,
+        0.28
+      ],
+      [
+        0.56,
+        0.22
+      ],
+      [
+        0.42,
+        0.2
+      ],
+      [
+        0.3,
+        0.28
+      ],
+      [
+        0.18,
+        0.36
+      ],
+      [
+        0.1,
+        0.44
+      ],
+      [
+        0.06,
+        0.52
+      ],
+      [
+        0.06,
+        0.62
+      ],
+      [
+        0.1,
+        0.74
+      ],
+      [
+        0.06,
+        0.82
+      ],
+      [
+        0,
+        0.88
+      ]
+    ]
+  }
+}

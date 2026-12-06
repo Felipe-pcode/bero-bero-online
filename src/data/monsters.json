@@ -26,7 +26,7 @@
     {
       "id": "slime_rosa",
       "nome": "Slime Rosa",
-      "nivel": 3,
+      "nivel": 2,
       "elemento": "sagrado",
       "arte": "mob.slime",
       "variante": 1,
@@ -48,7 +48,7 @@
     {
       "id": "slime_mel",
       "nome": "Slime de Mel",
-      "nivel": 5,
+      "nivel": 4,
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 2,
@@ -74,12 +74,12 @@
     {
       "id": "cogumelo_saltitante",
       "nome": "Cogumelo Saltitante",
-      "nivel": 9,
+      "nivel": 5,
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 2,
       "tinta": "#c98a6a",
-      "faixa": 2,
+      "faixa": 1,
       "mult": {
         "hp": 1,
         "ataque": 1,
@@ -102,12 +102,12 @@
     {
       "id": "raposa_do_musgo",
       "nome": "Raposa do Musgo",
-      "nivel": 12,
+      "nivel": 6,
       "elemento": "vento",
       "arte": "mob.slime",
       "variante": 0,
       "tinta": "#a8d08a",
-      "faixa": 2,
+      "faixa": 1,
       "mult": {
         "hp": 0.9,
         "ataque": 1.15,
@@ -130,12 +130,12 @@
     {
       "id": "slime_musgo",
       "nome": "Slime do Musgo",
-      "nivel": 14,
+      "nivel": 8,
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 0,
       "tinta": "#7fb070",
-      "faixa": 2,
+      "faixa": 1,
       "mult": {
         "hp": 1.3,
         "ataque": 1,
@@ -154,12 +154,12 @@
     {
       "id": "caranguejo_ermitao",
       "nome": "Caranguejo Ermitão",
-      "nivel": 17,
+      "nivel": 9,
       "elemento": "agua",
       "arte": "mob.slime",
       "variante": 1,
       "tinta": "#ff9a7a",
-      "faixa": 3,
+      "faixa": 2,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -182,12 +182,12 @@
     {
       "id": "agua_viva_bolha",
       "nome": "Água-viva Bolha",
-      "nivel": 20,
+      "nivel": 10,
       "elemento": "agua",
       "arte": "mob.slime",
       "variante": 0,
       "tinta": "#c4a8ff",
-      "faixa": 3,
+      "faixa": 2,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -207,12 +207,12 @@
     {
       "id": "slime_coral",
       "nome": "Slime Coral",
-      "nivel": 23,
+      "nivel": 12,
       "elemento": "agua",
       "arte": "mob.slime",
       "variante": 1,
       "tinta": "#ff8a70",
-      "faixa": 3,
+      "faixa": 2,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -235,12 +235,12 @@
     {
       "id": "sapo_ninfeia",
       "nome": "Sapo Ninfeia",
-      "nivel": 26,
+      "nivel": 13,
       "elemento": "agua",
       "arte": "mob.slime",
       "variante": 0,
       "tinta": "#7fc48a",
-      "faixa": 4,
+      "faixa": 2,
       "mult": {
         "hp": 1.1,
         "ataque": 1,
@@ -263,12 +263,12 @@
     {
       "id": "libelula_vitral",
       "nome": "Libélula Vitral",
-      "nivel": 29,
+      "nivel": 14,
       "elemento": "vento",
       "arte": "mob.slime",
       "variante": 0,
       "tinta": "#8fd8f0",
-      "faixa": 4,
+      "faixa": 2,
       "mult": {
         "hp": 0.85,
         "ataque": 1.2,
@@ -292,12 +292,12 @@
     {
       "id": "slime_lodo",
       "nome": "Slime de Lodo",
-      "nivel": 32,
+      "nivel": 16,
       "elemento": "terra",
       "arte": "mob.slime",
       "variante": 2,
       "tinta": "#8a9a5a",
-      "faixa": 4,
+      "faixa": 2,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -320,12 +320,12 @@
     {
       "id": "carneiro_algodao",
       "nome": "Carneirinho de Algodão",
-      "nivel": 36,
+      "nivel": 17,
       "elemento": "neutro",
       "arte": "mob.slime",
       "variante": 1,
       "tinta": "#fff0f4",
-      "faixa": 5,
+      "faixa": 3,
       "mult": {
         "hp": 1.2,
         "ataque": 1,
@@ -348,12 +348,12 @@
     {
       "id": "abelha_pelucia",
       "nome": "Abelha de Pelúcia",
-      "nivel": 39,
+      "nivel": 18,
       "elemento": "vento",
       "arte": "mob.slime",
       "variante": 2,
       "tinta": "#ffd86a",
-      "faixa": 5,
+      "faixa": 3,
       "mult": {
         "hp": 0.9,
         "ataque": 1.2,
@@ -377,12 +377,12 @@
     {
       "id": "slime_nuvem",
       "nome": "Slime Nuvem",
-      "nivel": 42,
+      "nivel": 20,
       "elemento": "sagrado",
       "arte": "mob.slime",
       "variante": 0,
       "tinta": "#dfe8ff",
-      "faixa": 5,
+      "faixa": 3,
       "mult": {
         "hp": 1.35,
         "ataque": 1.05,
@@ -405,12 +405,12 @@
     {
       "id": "berossauro",
       "nome": "Berossauro",
-      "nivel": 45,
+      "nivel": 23,
       "elemento": "neutro",
       "arte": "mob.slime",
       "variante": 0,
       "tinta": "#6fb8a0",
-      "faixa": 5,
+      "faixa": 3,
       "mult": {
         "hp": 8,
         "ataque": 3,
@@ -436,6 +436,423 @@
       "chefe": "mini",
       "fala": "Bero Bero!",
       "escala": 2.3
+    },
+    {
+      "id": "slime_areia",
+      "nome": "Slime de Areia",
+      "nivel": 21,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 3,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "areia_dourada",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "lagartixa_duna",
+      "nome": "Lagartixa da Duna",
+      "nivel": 22,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 3,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "escama_listrada",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "cacto_saltitante",
+      "nome": "Cacto Saltitante",
+      "nivel": 24,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 3,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "espinho_macio",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia"
+    },
+    {
+      "id": "tartaruga_palmeira",
+      "nome": "Tartaruga Palmeira",
+      "nivel": 25,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 4,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "folha_de_palmeira",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "passaro_tamara",
+      "nome": "Pássaro Tâmara",
+      "nivel": 26,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 4,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "semente_de_tamara",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia"
+    },
+    {
+      "id": "slime_oasis",
+      "nome": "Slime do Oásis",
+      "nivel": 28,
+      "elemento": "agua",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 4,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "gota_de_oasis",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "raposa_feneco",
+      "nome": "Raposinha Feneco",
+      "nivel": 29,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 4,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "lenco_vermelho",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "abutre_poeira",
+      "nome": "Abutre da Poeira",
+      "nivel": 30,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 4,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "pena_empoeirada",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia"
+    },
+    {
+      "id": "escaravelho_rubi",
+      "nome": "Escaravelho Rubi",
+      "nivel": 32,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 4,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "casca_de_rubi",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "mumia_pelucia",
+      "nome": "Múmia de Pelúcia",
+      "nivel": 33,
+      "elemento": "sombrio",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "faixa_de_linho",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "cobra_cesto",
+      "nome": "Cobrinha do Cesto",
+      "nivel": 34,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "vime_trancado",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia"
+    },
+    {
+      "id": "golem_arenito",
+      "nome": "Golem de Arenito",
+      "nivel": 36,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "pedra_do_sol",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "gato_esfinge",
+      "nome": "Gato Esfinge",
+      "nivel": 37,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "coleira_dourada",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "escaravelho_dourado",
+      "nome": "Escaravelho Dourado",
+      "nivel": 38,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "casca_dourada",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "slime_ambar",
+      "nome": "Slime de Âmbar",
+      "nivel": 40,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "fossil_de_ambar",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "escorpiao_ambar",
+      "nome": "Escorpião de Âmbar",
+      "nivel": 35,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 4,
+      "mult": {
+        "hp": 8,
+        "ataque": 3,
+        "defesa": 1.3,
+        "xp": 15,
+        "zeny": 20
+      },
+      "drops": [
+        {
+          "item": "ferrao_de_ambar",
+          "chance": 1
+        },
+        {
+          "item": "anel_de_ambar",
+          "chance": 0.06
+        }
+      ],
+      "alturaArte": 92,
+      "chefe": "mini",
+      "fala": "Clac clac! Âmbar é meu!",
+      "escala": 2.3
+    },
+    {
+      "id": "farao_escaravelho",
+      "nome": "Faraó Escaravelho",
+      "nivel": 42,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 14,
+        "ataque": 3.5,
+        "defesa": 1.5,
+        "xp": 30,
+        "zeny": 40
+      },
+      "drops": [
+        {
+          "item": "disco_solar",
+          "chance": 1
+        },
+        {
+          "item": "coroa_do_farao",
+          "chance": 0.05
+        },
+        {
+          "item": "amuleto_do_escaravelho",
+          "chance": 0.02
+        }
+      ],
+      "alturaArte": 135,
+      "chefe": "boss",
+      "fala": "O sol do deserto é MEU!",
+      "escala": 3
     }
   ]
 }

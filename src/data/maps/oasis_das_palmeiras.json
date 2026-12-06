@@ -1,0 +1,195 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "oasis_das_palmeiras",
+  "nome": "Oásis das Palmeiras",
+  "descricao": "Um lago turquesa cercado de palmeiras, onde uma caravana descansa.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 107,
+  "pintado": {
+    "imagem": "assets/mapas/oasis_das_palmeiras.jpg",
+    "reserva": "assets/mapas/oasis_das_palmeiras.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.55,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "24 a 28",
+  "monstros": [
+    {
+      "id": "tartaruga_palmeira",
+      "peso": 5
+    },
+    {
+      "id": "passaro_tamara",
+      "peso": 3
+    },
+    {
+      "id": "slime_oasis",
+      "peso": 2
+    }
+  ],
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.6,
+      0.3
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.03,
+    0.95
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.99
+      ],
+      [
+        0.06,
+        0.99
+      ],
+      [
+        0.14,
+        0.92
+      ],
+      [
+        0.25,
+        0.89
+      ],
+      [
+        0.4,
+        0.92
+      ],
+      [
+        0.55,
+        0.92
+      ],
+      [
+        0.65,
+        0.88
+      ],
+      [
+        0.78,
+        0.86
+      ],
+      [
+        0.88,
+        0.8
+      ],
+      [
+        0.94,
+        0.7
+      ],
+      [
+        0.94,
+        0.6
+      ],
+      [
+        0.97,
+        0.5
+      ],
+      [
+        0.93,
+        0.38
+      ],
+      [
+        0.88,
+        0.28
+      ],
+      [
+        0.86,
+        0.18
+      ],
+      [
+        0.9,
+        0.1
+      ],
+      [
+        0.96,
+        0.03
+      ],
+      [
+        0.99,
+        0
+      ],
+      [
+        0.88,
+        0
+      ],
+      [
+        0.8,
+        0.06
+      ],
+      [
+        0.7,
+        0.07
+      ],
+      [
+        0.55,
+        0.08
+      ],
+      [
+        0.4,
+        0.09
+      ],
+      [
+        0.33,
+        0.12
+      ],
+      [
+        0.27,
+        0.22
+      ],
+      [
+        0.15,
+        0.3
+      ],
+      [
+        0.06,
+        0.36
+      ],
+      [
+        0.04,
+        0.48
+      ],
+      [
+        0.07,
+        0.58
+      ],
+      [
+        0.1,
+        0.72
+      ],
+      [
+        0.08,
+        0.82
+      ],
+      [
+        0,
+        0.88
+      ]
+    ]
+  }
+}
