@@ -57,7 +57,8 @@ export function iconeDoNo(n: NoTalento): string | null {
   if (n.ponte) return `assets/talentos/tn_trilha_${n.ponte}.png`;
   if (n.notavel) return `assets/talentos/tn_${semAcento(n.nome)}.png`;
   const chaves = Object.keys(n.bonus).sort().join('+');
-  const achou = ICONE_BONUS.find(([k]) => k.split('+').sort().join('+') === chaves);
+  // Ponto com dois bônus sem arte própria: usa a arte do atributo
+  const achou = ICONE_BONUS.find(([k]) => k.split('+').sort().join('+') === chaves) ?? ICONE_BONUS.find(([k]) => !k.includes('+') && chaves.split('+').includes(k));
   return achou ? `assets/talentos/tn_${achou[1]}.png` : null;
 }
 

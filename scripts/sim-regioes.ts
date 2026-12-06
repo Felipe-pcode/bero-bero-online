@@ -120,7 +120,7 @@ function lutaGrupo(m: (typeof MONSTROS)[string], n: number, seed: number): { ven
   const p = lutadorDoChefe(m, rng.pick(classes), seed);
   const farm = novoFarm({ id: 'sim', monstros: [] }, p);
   farm.luta = L;
-  farm.escolher = () => m.id;
+  farm.escolher = () => [m.id];
   let t = 0;
   while (t < 900) {
     for (const ev of avancarFarm(farm, p, 0.5, rng)) {

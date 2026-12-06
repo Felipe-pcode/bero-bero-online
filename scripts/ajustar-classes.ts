@@ -66,5 +66,5 @@ for (const c of todos) {
   alvo.multDano = c.multDano;
   alvo.ajusteInicio = c.ajusteInicio ?? 0;
 }
-writeFileSync(arq, JSON.stringify(json, null, 1) + '\n');
+writeFileSync(arq, JSON.stringify(json, null, 2) + '\n');
 console.log('Gravado em', arq);

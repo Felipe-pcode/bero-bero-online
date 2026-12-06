@@ -51,10 +51,17 @@ export function multPity(pity: number): number {
 }
 
 /** bonus: multiplica a chance dos itens próprios do monstro (top 3 de dano contra chefe). */
-export function rolarDrops(p: Personagem, m: MonstroDef, rng: Rng, bonus = 1): EventoDrop[] {
+export function rolarDrops(p: Personagem, m: MonstroDef, rng: Rng, bonus = 1, peso = 1): EventoDrop[] {
+  // peso: monstro de bando vale uma fração de um monstro (chance de cada drop e pity)
+  if (peso !== 1) {
+    const base = rng;
+    rng = new Proxy(base, {
+      get: (t, k) => (k === 'chance' ? (c: number) => t.chance(c * peso) : typeof t[k as keyof Rng] === 'function' ? (t[k as keyof Rng] as (...a: unknown[]) => unknown).bind(t) : t[k as keyof Rng]),
+    });
+  }
   const out: EventoDrop[] = [];
   let veioRaro = false;
-  p.pity++;
+  p.pity += peso;
 
   const darEquip = (id: string, pity = false) => {
     const it = criarItem(p, id, undefined, () => rng.next());

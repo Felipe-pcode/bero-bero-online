@@ -27,7 +27,7 @@ import { Emotes, carregarEmotes } from './render/emotes';
 import { BattleView } from './render/battle';
 import { Rng } from './core/rng';
 import { novoPersonagem } from './core/character';
-import { avancarFarm, MONSTROS, novoFarm } from './core/farm';
+import { avancarFarm, largarLuta, MONSTROS, novoFarm } from './core/farm';
 import { jogadoresDoChefe, novaLutaChefe } from './core/perfil';
 import type { LinhaPlacar } from './core/types';
 import { B, statusDoJogador } from './core/formulas';
@@ -53,6 +53,8 @@ import { ligarDicas } from './ui/dica';
 
 /** Depois de "Criar personagem" com save existente, a página recarrega direto na criação. */
 const IR_PARA_CRIACAO = 'idle-mmorpg:ir-para-criacao';
+/** Câmera de ARPG: quanto mais longe que a câmera antiga (1 = antiga, o personagem com ~11% da altura da tela). */
+const CAMERA_ARPG = 0.62;
 /** Trocando de mapa: mostra só a tela de carregamento (sem o menu) e entra direto no mapa. */
 const VIAJANDO = 'idle-mmorpg:viajando';
 
@@ -167,13 +169,24 @@ async function start() {
   // Slimes espalhados (cada um representa um monstro da lista do mapa)
   const rng = new Rng(map.semente);
   const slimes: Slime[] = [];
+  /** Bandos do mapa (modo ARPG): cada um com 3 a 7 monstros da mesma espécie, juntinhos. */
+  const bandos: Slime[][] = [];
   const pesos = map.monstros.flatMap((m) => Array(m.peso).fill(m.id) as string[]);
   if (map.area && pesos.length) {
-    // Mapa grande: muitos monstros, cada tipo perto da sua zona de caça
+    // Mapa grande: muitos bandos, cada tipo perto da sua zona de caça
     for (let k = 0; k < (map.grande?.monstros ?? 0); k++) {
       const id = rng.pick(pesos);
-      const p = lugarDeNascer(map, rng, id);
-      slimes.push(new Slime(p.i, p.j, id, MONSTROS[id].variante, 500 + k, shadows, entities, map));
+      const c = lugarDeNascer(map, rng, id);
+      const grupo: Slime[] = [];
+      for (let n = rng.int(B.bando.min, B.bando.max); n > 0; n--) {
+        const q = limitar(map, c.i + rng.range(-1.1, 1.1), c.j + rng.range(-1.1, 1.1), 0.8);
+        const s = new Slime(q.i, q.j, id, MONSTROS[id].variante, 500 + slimes.length, shadows, entities, map);
+        s.grupo = bandos.length;
+        s.casa = { i: c.i, j: c.j };
+        grupo.push(s);
+        slimes.push(s);
+      }
+      bandos.push(grupo);
     }
   }
   // Mini Boss: um só, nasce no covil de tempos em tempos
@@ -195,16 +208,21 @@ async function start() {
   /** Zoom que cabe na tela (o mínimo) e quanto o jogador aproximou por cima dele (1 a 2,5). */
   let zoomBase = 3;
   let zoomExtra = 1;
+  /** Quanto a rodinha deixa afastar (abaixo de 1 = mais longe que a câmera normal). */
+  let zoomMin = 1;
   let camX = toScreen(map.largura / 2, map.altura / 2).x;
   let camY = toScreen(map.largura / 2, map.altura / 2).y;
   const onResize = () => {
     const w = app.screen.width;
     const h = app.screen.height;
     if (limites) {
-      // Mapa pintado: o personagem ocupa ~11% da altura da tela e a imagem
-      // sempre cobre a tela inteira
+      // Mapa pintado: câmera de ARPG, de longe (o personagem ocupa ~7% da
+      // altura da tela, para ver o bando todo e os bandos em volta). A imagem
+      // sempre cobre a tela inteira. A rodinha aproxima (até a câmera antiga, ~11%, e além).
       const cobrir = Math.max(w / limites.w, h / limites.h);
-      zoomBase = Math.max(cobrir, (h * 0.11) / 62);
+      const perto = (h * 0.11) / 62;
+      zoomBase = Math.max(cobrir, perto * CAMERA_ARPG);
+      zoomMin = Math.min(1, Math.max(cobrir, perto * 0.45) / zoomBase);
     } else zoomBase = Math.max(2, Math.min(5, Math.floor(Math.min(w, h * 1.3) / 300)));
     zoom = zoomBase * zoomExtra;
     world.scale.set(zoom);
@@ -212,9 +230,9 @@ async function start() {
   };
   window.addEventListener('resize', onResize);
   onResize();
-  // ZOOM: rodinha do mouse sobre o mapa (aproxima até 2,5×)
+  // ZOOM: rodinha do mouse sobre o mapa (aproxima até 3,5×, afasta até cobrir a tela)
   let zoomAlvo = 1;
-  const mudarZoom = (f: number) => (zoomAlvo = Math.max(1, Math.min(2.5, zoomAlvo * f)));
+  const mudarZoom = (f: number) => (zoomAlvo = Math.max(zoomMin, Math.min(3.5, zoomAlvo * f)));
   app.canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     mudarZoom(e.deltaY < 0 ? 1.12 : 1 / 1.12);
@@ -342,6 +360,7 @@ async function start() {
   };
   const emotes = new Emotes(numbers);
   const battle = new BattleView(hero, slimes, fx, emotes, map, air, numbers, world, p.nome);
+  battle.bandos = bandos;
   const h = hero;
   if (map.area && !map.cidade) farm.escolher = battle.escolher; // caça o monstro mais perto de verdade
   battle.autoLigado = () => p.opcoes.autoAtaque !== false;
@@ -401,10 +420,9 @@ async function start() {
   function sentar(): void {
     farm.sentado = !farm.sentado;
     if (farm.sentado && farm.monstro) {
-      // Levanta a mão da luta: o monstro volta a passear
-      if (battle.target) battle.target.frozen = false;
-      battle.target = null;
-      farm.monstro = null;
+      // Levanta a mão da luta: o bando volta a passear
+      battle.largar();
+      largarLuta(farm);
       farm.proximo = 1;
     }
     h.sitting = farm.sentado;
@@ -446,9 +464,8 @@ async function start() {
       pausar: (sim) => {
         farm.pausado = sim;
         if (sim) {
-          if (battle.target) battle.target.frozen = false;
-          battle.target = null;
-          farm.monstro = null;
+          battle.largar();
+          largarLuta(farm);
           farm.proximo = 1;
         }
       },
@@ -531,10 +548,8 @@ async function start() {
     aMao = true;
     if (farm.sentado) sentar();
     if (farm.monstro) {
-      if (battle.target) battle.target.frozen = false;
-      battle.target = null;
-      farm.monstro = null;
-      farm.aproximar = 0;
+      battle.largar();
+      largarLuta(farm);
     }
     farm.proximo = Math.max(farm.proximo, 0.5);
     return true;

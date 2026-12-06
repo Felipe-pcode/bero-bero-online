@@ -5,7 +5,12 @@
  *  1. se o jogador caiu, espera para reviver;
  *  2. se não há monstro, recupera vida e depois chama o próximo;
  *  3. durante a aproximação, ninguém ataca (é o tempo de andar até o monstro);
- *  4. jogador e monstro atacam conforme a velocidade de ataque de cada um.
+ *  4. jogador e monstros atacam conforme a velocidade de ataque de cada um.
+ *
+ * BANDOS (modo ARPG): a luta é contra um bando inteiro (balance.json → bando).
+ * "monstro" é o alvo do ataque normal; "bando" são todos na luta (inclusive o
+ * alvo). Todos do bando atacam; as habilidades de área acertam todos. Quando o
+ * alvo cai, o próximo do bando vira o alvo (evento "alvo").
  *
  * Cada coisa que acontece vira um EVENTO (golpe, derrota, nível...). A tela só
  * lê os eventos e anima. No futuro, o servidor roda isto e manda os eventos.
@@ -30,11 +35,16 @@ export interface MonstroVivo {
   def: MonstroDef;
   status: MonstroStatus;
   hp: number;
+  /** Segundos até o próximo golpe dele (cada monstro do bando tem o seu). */
+  timer?: number;
 }
 
 export interface EstadoFarm {
   mapa: MapaFarm;
+  /** O alvo do ataque normal (um do bando). */
   monstro: MonstroVivo | null;
+  /** Todos os monstros na luta agora (o alvo também). */
+  bando?: MonstroVivo[];
   hp: number;
   aproximar: number; // segundos até começar a luta
   proximo: number; // segundos até chamar o próximo monstro
@@ -45,10 +55,11 @@ export interface EstadoFarm {
   acumulado: number; // tempo ainda não processado (< 1 TICK)
   pocaoEspera: number; // segundos até poder usar outra poção
   /**
-   * Mapa grande: quem decide o próximo monstro é quem vê o mapa (o mais perto
-   * de verdade). Devolve o id do monstro, ou null se não há nenhum livre agora.
+   * Mapa grande: quem decide o próximo bando é quem vê o mapa (o mais perto
+   * de verdade). Devolve os ids do bando (o 1º é o alvo), ou null se não há
+   * nenhum livre agora. Sem isto (offline, simulações) o bando é sorteado.
    */
-  escolher?: () => string | null;
+  escolher?: () => string[] | null;
   /** Pausado (o jogador está numa masmorra ou na torre): o farm espera. */
   pausado?: boolean;
   /** Habilidade pedida pelo jogador (barra de atalhos): sai no próximo passo, se estiver pronta. */
@@ -98,8 +109,15 @@ export interface LutaChefe {
 }
 
 export type EventoFarm =
-  | { tipo: 'surgiu'; monstro: MonstroVivo }
-  | { tipo: 'golpe'; de: 'jogador' | 'monstro'; acertou: boolean; critico: boolean; dano: number; habilidade?: string; habId?: string; golpeN?: number }
+  /** Começou a luta contra um bando ("monstro" é o alvo). */
+  | { tipo: 'surgiu'; monstro: MonstroVivo; bando: MonstroVivo[] }
+  /** O alvo caiu e outro do bando virou o alvo. */
+  | { tipo: 'alvo'; monstro: MonstroVivo }
+  /**
+   * alvo: quem levou o golpe do jogador, ou quem atacou o jogador.
+   * areaN: na habilidade de área, a ordem do monstro atingido (0 = o primeiro).
+   */
+  | { tipo: 'golpe'; de: 'jogador' | 'monstro'; acertou: boolean; critico: boolean; dano: number; habilidade?: string; habId?: string; golpeN?: number; alvo?: MonstroVivo; areaN?: number }
   /** Habilidade sem dano (buff, cura): só o nome aparece na tela. */
   | { tipo: 'habilidade'; nome: string; id?: string }
   | { tipo: 'derrotou'; monstro: MonstroVivo; xp: number; zeny: number }
@@ -144,6 +162,33 @@ export function novoFarm(mapa: MapaFarm, p: Personagem): EstadoFarm {
   };
 }
 
+/** Monstros na luta agora (o bando; sem bando, só o alvo). */
+export function naLuta(e: EstadoFarm): MonstroVivo[] {
+  const m = e.monstro;
+  if (!m) return [];
+  return e.bando && e.bando.includes(m) ? e.bando : [m];
+}
+
+/** Larga a luta da vez (o jogador sentou, andou ou entrou numa aventura). */
+export function largarLuta(e: EstadoFarm): void {
+  e.monstro = null;
+  e.bando = undefined;
+  e.aproximar = 0;
+}
+
+/** Um monstro novo. Fora os chefes, todo monstro do mapa é de bando (mais fraco, vale menos). */
+export function novoMonstro(def: MonstroDef): MonstroVivo {
+  const st = statusDoMonstro(def);
+  if (!def.chefe) {
+    const k = B.bando;
+    st.hpMax = Math.max(1, Math.round(st.hpMax * k.vida));
+    st.ataque = Math.max(1, Math.round(st.ataque * k.ataque * (def.regiao ? k.ataquePorRegiao[def.regiao - 1] ?? 1 : 1)));
+    st.xp = Math.max(1, Math.round(st.xp * k.xp));
+    st.zeny = Math.round(st.zeny * k.zeny);
+  }
+  return { def, status: st, hp: st.hpMax };
+}
+
 function sortearMonstro(mapa: MapaFarm, rng: Rng): MonstroDef {
   // Mini Boss: de vez em quando ele aparece no lugar de um monstro comum
   if (mapa.miniBoss && MONSTROS[mapa.miniBoss.id] && rng.chance(mapa.miniBoss.chance)) return MONSTROS[mapa.miniBoss.id];
@@ -168,20 +213,28 @@ export function avancarFarm(e: EstadoFarm, p: Personagem, dt: number, rng: Rng):
   return eventos;
 }
 
-/** O monstro caiu: XP, zeny, drops e chama o próximo. */
-function derrotar(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
-  const m = e.monstro!;
+/** Um monstro do bando caiu: XP, zeny, drops; o próximo do bando vira o alvo (ou chama o próximo bando). */
+function derrotar(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[], m: MonstroVivo = e.monstro!): void {
   if (e.luta && m === e.luta.chefe) {
     // Chefe: quem fecha a luta (tabela, prêmios) é tickLuta
-    e.monstro = null;
+    largarLuta(e);
     e.proximo = B.combate.tempoProximoMonstro;
     return;
   }
   p.zeny += m.status.zeny;
   out.push({ tipo: 'derrotou', monstro: m, xp: m.status.xp, zeny: m.status.zeny });
   out.push(...ganharXp(p, m.status.xp));
-  out.push(...rolarDrops(p, m.def, rng));
-  e.monstro = null;
+  out.push(...rolarDrops(p, m.def, rng, 1, m.def.chefe ? 1 : B.bando.drop));
+  const resto = naLuta(e).filter((x) => x !== m && x.hp > 0);
+  if (resto.length) {
+    e.bando = resto;
+    if (m === e.monstro) {
+      e.monstro = resto[0];
+      out.push({ tipo: 'alvo', monstro: e.monstro });
+    }
+    return;
+  }
+  largarLuta(e);
   e.atordoado = 0;
   e.proximo = B.combate.tempoProximoMonstro;
 }
@@ -211,22 +264,27 @@ function usarHabilidades(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out:
       out.push({ tipo: 'habilidade', nome: h.nome, id: h.id });
       return false;
     }
-    const m = e.monstro!;
     const base = h.tipo === 'magico' ? s.ataqueMagico : s.ataqueFisico;
     const atk = base * s.multDano * h.mult;
-    for (let k = 0; k < (h.golpes ?? 1); k++) {
-      const g = golpe(rng, atk, s.precisao + (h.id === 'tiro_certeiro' ? 999 : 0), h.critico ? 1 : s.chanceCritico, s.danoCritico, m.status.defesa, m.status.esquiva);
-      contar(e, m, g.dano);
-      m.hp -= g.dano;
-      if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida);
-      out.push({ tipo: 'golpe', de: 'jogador', ...g, habilidade: h.nome, habId: h.id, golpeN: k });
-      if (m.hp <= 0) {
-        derrotar(e, p, rng, out);
-        return true;
+    // Área: acerta todos do bando; senão, só o alvo
+    const alvos = h.area ? naLuta(e).slice() : [e.monstro!];
+    let caiu = false;
+    alvos.forEach((m, n) => {
+      for (let k = 0; k < (h.golpes ?? 1); k++) {
+        const g = golpe(rng, atk, s.precisao + (h.id === 'tiro_certeiro' ? 999 : 0), h.critico ? 1 : s.chanceCritico, s.danoCritico, m.status.defesa, m.status.esquiva);
+        contar(e, m, g.dano);
+        m.hp -= g.dano;
+        if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida * (n ? 0.3 : 1));
+        out.push({ tipo: 'golpe', de: 'jogador', ...g, habilidade: h.nome, habId: h.id, golpeN: k, alvo: m, areaN: h.area ? n : undefined });
+        if (m.hp <= 0) {
+          derrotar(e, p, rng, out, m);
+          caiu = true;
+          break;
+        }
       }
-    }
-    if (h.atordoa) e.atordoado = h.atordoa;
-    return false;
+    });
+    if (h.atordoa && !caiu) e.atordoado = h.atordoa;
+    return caiu;
   }
   return false;
 }
@@ -263,11 +321,12 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
     e.hp = Math.min(s.hpMax, e.hp + s.hpMax * j.regenForaDeCombate * TICK);
     e.proximo -= TICK;
     if (e.proximo <= 0) {
-      const id = e.escolher ? e.escolher() : undefined;
-      if (id === null) {
+      const ids = e.escolher ? e.escolher() : undefined;
+      if (ids === null || ids?.length === 0) {
         e.proximo = 0.5; // ninguém livre por perto: espera um pouco
         return;
       }
+      const id = ids?.[0];
       const lt = e.luta;
       if (lt && id === lt.chefe.def.id) {
         // Entra na luta contra o chefe (a vida dele é a mesma para todos)
@@ -277,19 +336,29 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
         }
         lt.jogadorEntrou = true;
         e.monstro = lt.chefe;
+        e.bando = [lt.chefe];
         e.aproximar = B.combate.tempoAproximar;
         e.timerJogador = 0;
-        out.push({ tipo: 'surgiu', monstro: e.monstro });
+        out.push({ tipo: 'surgiu', monstro: e.monstro, bando: e.bando });
         return;
       }
-      const def = id && MONSTROS[id] ? MONSTROS[id] : sortearMonstro(e.mapa, rng);
-      const status = statusDoMonstro(def);
-      e.monstro = { def, status, hp: status.hpMax };
+      // O bando: o que o mapa mostrou, ou sorteado (mesma espécie do primeiro)
+      const primeiro = id && MONSTROS[id] ? MONSTROS[id] : sortearMonstro(e.mapa, rng);
+      const defs = primeiro.chefe
+        ? [primeiro]
+        : ids
+          ? ids.map((x) => MONSTROS[x] ?? primeiro)
+          : Array.from({ length: rng.int(B.bando.min, B.bando.max) }, () => primeiro);
+      e.bando = defs.map((def, k) => {
+        const m = novoMonstro(def);
+        // O monstro revida logo (reativo) ou já chega atacando (agressivo); os outros do bando logo depois
+        m.timer = (ehAgressivo(def) ? B.combate.reacaoAgressivo : B.combate.reacaoMonstro) + k * B.bando.escalonar;
+        return m;
+      });
+      e.monstro = e.bando[0];
       e.aproximar = B.combate.tempoAproximar;
       e.timerJogador = 0;
-      // O monstro revida logo (reativo) ou já chega atacando (agressivo)
-      e.timerMonstro = ehAgressivo(def) ? B.combate.reacaoAgressivo : B.combate.reacaoMonstro;
-      out.push({ tipo: 'surgiu', monstro: e.monstro });
+      out.push({ tipo: 'surgiu', monstro: e.monstro, bando: e.bando });
     }
     return;
   }
@@ -328,9 +397,9 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
     contar(e, m, g.dano);
     m.hp -= g.dano;
     if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida);
-    out.push({ tipo: 'golpe', de: 'jogador', ...g });
+    out.push({ tipo: 'golpe', de: 'jogador', ...g, alvo: m });
     if (m.hp <= 0) {
-      derrotar(e, p, rng, out);
+      derrotar(e, p, rng, out, m);
       return;
     }
   }
@@ -343,20 +412,22 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
   // Chefe em luta de grupo: quem ataca é tickLuta (um lutador sorteado por golpe)
   if (e.luta && m === e.luta.chefe) return;
 
-  // 4b. Monstro ataca (monstros não dão crítico por enquanto)
-  e.timerMonstro -= TICK;
-  if (e.timerMonstro <= 0) {
-    e.timerMonstro += 1 / m.status.velAtaque;
-    const g = golpe(rng, m.status.ataque, m.status.precisao, 0, 1, s.defesa * (1 + (e.buff?.defesaPct ?? 0)), s.esquiva);
+  // 4b. Cada monstro do bando ataca (monstros não dão crítico por enquanto)
+  for (const mm of naLuta(e)) {
+    mm.timer = (mm.timer ?? B.combate.reacaoMonstro) - TICK;
+    if (mm.timer > 0) continue;
+    mm.timer += 1 / mm.status.velAtaque;
+    const g = golpe(rng, mm.status.ataque, mm.status.precisao, 0, 1, s.defesa * (1 + (e.buff?.defesaPct ?? 0)), s.esquiva);
     e.hp -= g.dano;
-    out.push({ tipo: 'golpe', de: 'monstro', ...g });
+    out.push({ tipo: 'golpe', de: 'monstro', ...g, alvo: mm });
     if (e.hp <= 0) {
       e.hp = 0;
       e.morto = j.tempoReviver;
-      if (m.def.chefe) out.push({ tipo: 'chefeFugiu', monstro: m });
-      e.monstro = null;
+      if (mm.def.chefe) out.push({ tipo: 'chefeFugiu', monstro: mm });
+      largarLuta(e);
       e.proximo = B.combate.tempoProximoMonstro;
       out.push({ tipo: 'caiu' });
+      return;
     }
   }
 }
@@ -430,7 +501,7 @@ function tickLuta(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): vo
     if (e.hp <= 0) {
       e.hp = 0;
       e.morto = B.jogador.tempoReviver;
-      e.monstro = null;
+      largarLuta(e);
       e.proximo = B.combate.tempoProximoMonstro;
       L.jogadorCaiu = true;
       out.push({ tipo: 'caiu' });
@@ -444,7 +515,7 @@ function tickLuta(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): vo
   out.push({ tipo: 'chefeBate', k, acertou: g.acertou, dano: g.dano });
   if (a.e.hp <= 0) {
     a.caiu = true;
-    a.e.monstro = null;
+    largarLuta(a.e);
     out.push({ tipo: 'aliadoCaiu', k });
   }
 }
@@ -455,7 +526,7 @@ function vencerLuta(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): 
   L.fim = true;
   e.luta = undefined;
   if (e.monstro === L.chefe) {
-    e.monstro = null;
+    largarLuta(e);
     e.atordoado = 0;
     e.proximo = B.combate.tempoProximoMonstro;
   }

@@ -112,6 +112,21 @@
       "maximo": 12
     }
   },
+  "_bando": "BANDOS (modo ARPG): os monstros do mapa andam em grupos de 'min' a 'max'. Você luta com o bando todo de uma vez: todos te atacam, o ataque normal acerta um e as habilidades de área acertam todos. Cada monstro de bando é mais fraco e vale menos que um monstro sozinho: vida, ataque, xp, zeny e drop (chance de cada drop; também é quanto ele conta para o pity) multiplicados por estes números. 'junta': monstros livres a até essa distância (quadros) do alvo entram junto na luta, até 'maxNaLuta'. 'escalonar': segundos entre o 1º golpe de cada monstro do bando.",
+  "bando": {
+    "min": 3,
+    "max": 7,
+    "vida": 0.3,
+    "ataque": 0.25,
+    "xp": 0.3,
+    "zeny": 0.3,
+    "drop": 0.3,
+    "junta": 2.6,
+    "maxNaLuta": 10,
+    "escalonar": 0.18,
+    "_ataquePorRegiao": "Ajuste fino do ataque dos bandos em cada região (só bandos; chefes não). A Região 1 é para quem ainda não tem talentos.",
+    "ataquePorRegiao": [0.65, 1, 0.9, 1.06, 1]
+  },
   "_loot": "Drops de equipamento por monstro derrotado (chance de cair UM item daquela raridade, sorteado entre os itens da faixa do monstro). Raro ou melhor cai NÃO IDENTIFICADO. Pity: depois de 'pityInicio' monstros sem raro+, a chance de raro+ cresce até garantir um raro em 'pityGarantido'.",
   "loot": {
     "chances": {

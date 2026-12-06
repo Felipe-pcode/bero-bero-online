@@ -27,6 +27,12 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - Arte pronta do site: com o `npm run dev` aberto, rode `await exportarArte()` no console do navegador. Faça isso quando mudar arte de personagem, roupa, monstro ou interface (o `npm run build` avisa quando há arte pronta desatualizada).
 - `npm run sim:aventuras` faz grupos lutarem na masmorra (3 dificuldades), na Torre e na Mítica+ e mostra quantas vezes venceram.
 
+## Novidades da Fase 1 do modo ARPG (2026-12-06)
+
+- **Bandos de monstros:** os monstros andam em grupos de 3 a 7. Você luta com o grupo todo: todos te atacam, o ataque normal acerta um e as **habilidades de área acertam todos**. Cada monstro de grupo é mais fraco e vale menos, então o tempo para subir de nível continua parecido; quem usa área sobe mais rápido.
+- **Habilidade de área no 1º ponto de cada linha da roda de talentos:** Corte Giratório, Bola de Fogo, Círculo Sagrado, Pisão Sísmico, Chuva de Flechas e Leque de Adagas.
+- **Câmera mais de longe** nos mapas, para ver os bandos. A rodinha do mouse aproxima e afasta.
+
 ## Novidades da Parte 11
 
 - **Habilidades na barra de atalhos:** cada habilidade ativa aprendida na roda de talentos vai sozinha para o primeiro espaço livre da barra. Tocar nela usa na hora; o círculo escuro mostra a recarga. Ao tocar com o botão direito (ou segurar) no espaço, a caixinha **usar sozinha no combate automático** liga ou desliga o uso na luta automática (o "A" no canto). Cada habilidade tem a **animação própria** (giro, investida, bola de fogo, lança de gelo, chuva de flechas...).

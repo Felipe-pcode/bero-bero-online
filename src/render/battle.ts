@@ -4,7 +4,7 @@
  * monstro da vez, anda até ele e mostra golpes, números e efeitos.
  */
 import { Container, Graphics, Text, TextStyle } from 'pixi.js';
-import type { EventoFarm } from '../core/farm';
+import type { EventoFarm, MonstroVivo } from '../core/farm';
 import { MONSTROS, ehAgressivo } from '../core/farm';
 import { Rng } from '../core/rng';
 import type { Slime } from './entities';
@@ -49,6 +49,32 @@ export class BattleView {
   private air: Container;
   /** Monstros já derrotados pelo motor, esperando o golpe chegar para sumir. */
   private condenados = new Set<Slime>();
+  /** O bando na luta do jogador: monstro do motor → o desenho dele. */
+  private naLutaS = new Map<MonstroVivo, Slime>();
+  /** Bandos do mapa (s.grupo é o índice aqui). */
+  bandos: Slime[][] = [];
+  /** Acertos da habilidade de área da vez: todos acontecem juntos quando o efeito chega. */
+  private areaAtual: (() => void)[] | null = null;
+
+  /** Este monstro está na luta do jogador? (os outros aventureiros não pegam) */
+  naLuta(s: Slime): boolean {
+    for (const x of this.naLutaS.values()) if (x === s) return true;
+    return false;
+  }
+
+  /** O jogador largou a luta (sentou, andou, aventura): o bando volta a passear. */
+  largar(): void {
+    for (const x of this.naLutaS.values()) x.frozen = false;
+    this.naLutaS.clear();
+    this.target = null;
+  }
+
+  /** Um monstro morreu: renasce sozinho, ou o bando inteiro renasce junto quando o último cai. */
+  private morreu(s: Slime, t: number): void {
+    const b = s.grupo >= 0 ? this.bandos[s.grupo] : null;
+    if (!b) return void this.respawns.push({ slime: s, t });
+    if (b.every((x) => !x.alive) && !this.respawns.some((r) => r.slime.grupo === s.grupo)) this.respawns.push({ slime: s, t: t + 3 });
+  }
 
   constructor(
     private hero: Hero,
@@ -147,7 +173,7 @@ export class BattleView {
     this.ocupados.delete(s);
     this.fx.burst(p.x, p.y - 6, 0xfff6d0, 10, 1);
     if (s === this.chefe) this.aoMorrerChefe();
-    else this.respawns.push({ slime: s, t: 4 });
+    else this.morreu(s, 4);
   }
 
   /** O personagem ainda está andando até o monstro da vez (a luta espera). */
@@ -159,28 +185,47 @@ export class BattleView {
    * Quem caçar agora (o motor pergunta): o Mini Boss, se estiver vivo; senão
    * o monstro livre mais perto. Null = ninguém por perto ainda.
    */
-  escolher = (): string | null => {
+  escolher = (): string[] | null => {
+    const r = this.escolherAlvo();
+    if (!r) {
+      this.escolhidos = [];
+      return null;
+    }
+    if (r === this.chefe) {
+      this.escolhidos = [r];
+      return [r.monsterId];
+    }
+    // O bando: os companheiros dele e quem mais estiver livre bem perto
+    const B2 = B.bando;
+    const perto = this.slimes
+      .filter((s) => s !== r && s !== this.chefe && this.livre(s) && (s.grupo === r.grupo && r.grupo >= 0 ? Math.hypot(s.i - r.i, s.j - r.j) < B2.junta * 2 : Math.hypot(s.i - r.i, s.j - r.j) < B2.junta))
+      .sort((a, b) => Math.hypot(a.i - r.i, a.j - r.j) - Math.hypot(b.i - r.i, b.j - r.j))
+      .slice(0, B2.maxNaLuta - 1);
+    this.escolhidos = [r, ...perto];
+    return this.escolhidos.map((s) => s.monsterId);
+  };
+  private livre(s: Slime): boolean {
+    return s.alive && !this.condenados.has(s) && !this.ocupados.has(s) && !this.naLuta(s);
+  }
+  private escolherAlvo(): Slime | null {
     const c = this.chefe;
     const hp = this.hero.screenPos;
-    const livre = (s: Slime) => s.alive && !this.condenados.has(s) && !this.ocupados.has(s);
+    const livre = (s: Slime) => this.livre(s);
     // O jogador clicou num monstro: é ele
     const pf = this.preferido;
     this.preferido = null;
-    if (pf && livre(pf) && (pf !== c || this.podeChefe())) {
-      this.escolhido = pf;
-      return pf.monsterId;
-    }
+    if (pf && livre(pf) && (pf !== c || this.podeChefe())) return pf;
     if (!this.autoLigado()) return null;
     // Mini Boss: vai atrás dele em qualquer canto, a não ser que o jogador esteja
     // levando o personagem (aí só se ele estiver perto, para dar para fugir)
     const levando = performance.now() - this.ultimoComando < 60_000;
-    if (c && livre(c) && this.podeChefe() && this.podeAtacar(c.monsterId) && (!levando || Math.hypot(c.screenPos.x - hp.x, c.screenPos.y - hp.y) < 520)) return c.monsterId;
+    if (c && livre(c) && this.podeChefe() && this.podeAtacar(c.monsterId) && (!levando || Math.hypot(c.screenPos.x - hp.x, c.screenPos.y - hp.y) < 520)) return c;
     // Monstro agressivo que te viu vem primeiro (ele te ataca, você revida)
     const raio = B.combate.raioAgressivo * 18;
     let melhor: Slime | null = null;
     let md = Infinity;
     for (const s of this.slimes) {
-      if (!s.alive || this.condenados.has(s) || this.ocupados.has(s) || !ehAgressivo(MONSTROS[s.monsterId] ?? {}) || !this.podeAtacar(s.monsterId) || (s === c && !this.podeChefe())) continue;
+      if (!livre(s) || !ehAgressivo(MONSTROS[s.monsterId] ?? {}) || !this.podeAtacar(s.monsterId) || (s === c && !this.podeChefe())) continue;
       const p = s.screenPos;
       const d = Math.hypot(p.x - hp.x, p.y - hp.y);
       if (d < raio && d < md) {
@@ -188,13 +233,10 @@ export class BattleView {
         melhor = s;
       }
     }
-    if (melhor) {
-      this.escolhido = melhor;
-      return melhor.monsterId;
-    }
+    if (melhor) return melhor;
     md = Infinity;
     for (const s of this.slimes) {
-      if (!s.alive || s === c || !this.podeAtacar(s.monsterId) || this.condenados.has(s) || this.ocupados.has(s)) continue;
+      if (s === c || !livre(s) || !this.podeAtacar(s.monsterId)) continue;
       const p = s.screenPos;
       const d = Math.hypot(p.x - hp.x, p.y - hp.y);
       if (d < md) {
@@ -202,10 +244,9 @@ export class BattleView {
         melhor = s;
       }
     }
-    this.escolhido = melhor;
-    return melhor?.monsterId ?? null;
-  };
-  private escolhido: Slime | null = null;
+    return melhor;
+  }
+  private escolhidos: Slime[] = [];
   /** Auto-ataque ligado? (desligado: só luta com quem o jogador clicar) */
   autoLigado: () => boolean = () => true;
   /** O auto-ataque pode ir atrás deste tipo de monstro? */
@@ -220,14 +261,11 @@ export class BattleView {
   ultimoComando = -1e9;
 
   /** Escolhe qual slime representa o monstro que o motor chamou. */
-  private pickSlime(monsterId: string): Slime | null {
+  private pickSlime(monsterId: string, k = 0): Slime | null {
     if (this.chefe && this.chefe.alive && this.chefe.monsterId === monsterId) return this.chefe;
-    if (this.escolhido && this.escolhido.alive && this.escolhido.monsterId === monsterId && !this.ocupados.has(this.escolhido)) {
-      const e = this.escolhido;
-      this.escolhido = null;
-      return e;
-    }
-    const alive = this.slimes.filter((s) => s.alive && !this.condenados.has(s) && !this.ocupados.has(s) && s !== this.chefe);
+    const e = this.escolhidos[k];
+    if (e && e.monsterId === monsterId && this.livre(e)) return e;
+    const alive = this.slimes.filter((s) => this.livre(s) && s !== this.chefe);
     if (!alive.length) return null;
     const dist = (s: Slime) => Math.hypot(s.i - this.hero.i, s.j - this.hero.j);
     const same = alive.filter((s) => s.monsterId === monsterId).sort((a, b) => dist(a) - dist(b));
@@ -249,30 +287,66 @@ export class BattleView {
   onEvent(ev: EventoFarm): void {
     if (this.golpesNoAr > 0 && (ev.tipo === 'derrotou' || ev.tipo === 'drop' || ev.tipo === 'estoque' || (ev.tipo === 'chefeVencido' && this.target === this.chefe))) {
       // Guarda QUAL monstro morreu: o próximo pode surgir antes do golpe chegar
-      const alvo = this.target;
+      const alvo = ev.tipo === 'derrotou' ? this.naLutaS.get(ev.monstro) ?? this.target : this.target;
       if (ev.tipo === 'chefeVencido') this.target = null;
       if (ev.tipo === 'derrotou') {
-        this.target = null;
+        if (this.target === alvo) this.target = null;
+        this.naLutaS.delete(ev.monstro);
         if (alvo) this.condenados.add(alvo);
       }
       this.esperando.push(() => this.tratar(ev, alvo));
       return;
     }
-    this.tratar(ev, this.target);
+    this.tratar(ev, ev.tipo === 'derrotou' ? this.naLutaS.get(ev.monstro) ?? this.target : this.target);
+  }
+
+  /** Leva o personagem até o monstro (encostado, ou mais longe com arco/cajado). */
+  private irAte(s: Slime, chefe: boolean, soSeLonge = false): void {
+    const hero = this.hero;
+    const di = hero.i - s.i;
+    const dj = hero.j - s.j;
+    const d = Math.hypot(di, dj) || 1;
+    // Para encostado no corpo do monstro (nunca dentro dele), ou mais longe com arco/cajado
+    const encosta = s.raio + RAIO_HEROI + 0.05;
+    if (soSeLonge && d <= Math.max(hero.alcance, encosta) + 0.35) return;
+    const perto = Math.min(Math.max(hero.alcance + (chefe ? 0.7 : 0), encosta), Math.max(d, encosta));
+    let ti = s.i + (di / d) * perto;
+    let tj = s.j + (dj / d) * perto;
+    if (chefe) {
+      // Chefe alto: o personagem para AO LADO dele na tela (não na frente nem atrás)
+      const lado = hero.screenPos.x >= s.screenPos.x ? 1 : -1;
+      const k = Math.max(perto, 1.2) / Math.SQRT2;
+      const lim = limitar(this.map, s.i + lado * k, s.j - lado * k, 0.8);
+      ti = lim.i;
+      tj = lim.j;
+      s.sprite.scale.x = -lado * Math.abs(s.sprite.scale.x);
+    }
+    const far = Math.hypot(ti - hero.i, tj - hero.j);
+    // Mapa grande: anda de verdade até o monstro (a luta espera ele chegar)
+    if (this.map.area) hero.walkTo(ti, tj, 3.4);
+    else hero.walkTo(ti, tj, Math.max(2.4, far / 1.0)); // chega dentro do tempo de aproximação
   }
 
   private tratar(ev: EventoFarm, alvo: Slime | null): void {
     const hero = this.hero;
     switch (ev.tipo) {
       case 'surgiu': {
-        const s = this.pickSlime(ev.monstro.def.id);
+        for (const x of this.naLutaS.values()) x.frozen = false;
+        this.naLutaS.clear();
+        ev.bando.forEach((mv, k) => {
+          const b = this.pickSlime(mv.def.id, k);
+          if (!b || this.naLuta(b)) return;
+          this.naLutaS.set(mv, b);
+          b.frozen = true;
+          b.targetI = b.i; // parado até a hora de atacar
+          b.targetJ = b.j;
+          // Vira para o personagem (a arte dos monstros olha para a esquerda)
+          b.sprite.scale.x = (hero.screenPos.x > b.screenPos.x ? -1 : 1) * Math.abs(b.sprite.scale.x);
+        });
+        this.escolhidos = [];
+        const s = this.naLutaS.get(ev.monstro) ?? null;
         this.target = s;
         if (!s) return;
-        s.frozen = true;
-        s.targetI = s.i; // parado até a hora de atacar
-        s.targetJ = s.j;
-        // Vira para o personagem (a arte dos monstros olha para a esquerda)
-        s.sprite.scale.x = (hero.screenPos.x > s.screenPos.x ? -1 : 1) * Math.abs(s.sprite.scale.x);
         if (ev.monstro.def.chefe) {
           const sp = s.screenPos;
           this.fx.ring(sp.x, sp.y);
@@ -281,33 +355,18 @@ export class BattleView {
           this.emotes.show('jogador', 'surpresa', this.heroHead);
         }
         // Para perto do monstro (de longe, com arco ou cajado), do lado em que o personagem está
-        const di = hero.i - s.i;
-        const dj = hero.j - s.j;
-        const d = Math.hypot(di, dj) || 1;
-        // Monstro grande (chefe): para um pouco mais longe, para não ficar um em cima do outro
-        const chefe = !!ev.monstro.def.chefe;
-        // Para encostado no corpo do monstro (nunca dentro dele), ou mais longe com arco/cajado
-        const encosta = s.raio + RAIO_HEROI + 0.05;
-        const perto = Math.min(Math.max(hero.alcance + (chefe ? 0.7 : 0), encosta), Math.max(d, encosta));
-        let ti = s.i + (di / d) * perto;
-        let tj = s.j + (dj / d) * perto;
-        if (chefe) {
-          // Chefe alto: o personagem para AO LADO dele na tela (não na frente nem atrás)
-          const lado = hero.screenPos.x >= s.screenPos.x ? 1 : -1;
-          const k = Math.max(perto, 1.2) / Math.SQRT2;
-          const lim = limitar(this.map, s.i + lado * k, s.j - lado * k, 0.8);
-          ti = lim.i;
-          tj = lim.j;
-          s.sprite.scale.x = -lado * Math.abs(s.sprite.scale.x);
-        }
-        const far = Math.hypot(ti - hero.i, tj - hero.j);
-        // Mapa grande: anda de verdade até o monstro (a luta espera ele chegar)
-        if (this.map.area) hero.walkTo(ti, tj, 3.4);
-        else hero.walkTo(ti, tj, Math.max(2.4, far / 1.0)); // chega dentro do tempo de aproximação
+        this.irAte(s, !!ev.monstro.def.chefe);
+        break;
+      }
+      case 'alvo': {
+        // O alvo caiu: o próximo do bando (anda até ele se estiver longe)
+        const s = this.naLutaS.get(ev.monstro) ?? null;
+        this.target = s;
+        if (s && s.alive) this.irAte(s, false, true);
         break;
       }
       case 'golpe': {
-        const s = this.target;
+        const s = (ev.alvo && this.naLutaS.get(ev.alvo)) || this.target;
         if (!s) return;
         const sp = s.screenPos;
         const hp = hero.screenPos;
@@ -315,7 +374,7 @@ export class BattleView {
           // O efeito do acerto acontece quando o golpe chega (não na hora do clique do motor)
           const acerto = () => {
             const p = s.screenPos;
-            if (ev.habilidade && !ev.golpeN) {
+            if (ev.habilidade && !ev.golpeN && !ev.areaN) {
               this.fx.damage(hp.x, hp.y - 46, ev.habilidade, 'critico');
               tremer(this.world, 3);
             }
@@ -331,8 +390,26 @@ export class BattleView {
           };
           this.golpesNoAr++;
           this.esperaT = 1.2;
+          // Área: os outros monstros do bando levam o golpe junto com o primeiro (uma animação só)
+          if (ev.areaN && this.areaAtual) {
+            this.areaAtual.push(acerto);
+            break;
+          }
+          let chegou: () => void = acerto;
+          if (ev.areaN === 0) {
+            const lista = [acerto];
+            this.areaAtual = lista;
+            chegou = () => {
+              if (this.areaAtual === lista) this.areaAtual = null;
+              lista.forEach((f) => f());
+            };
+          }
           // Habilidade: animação própria (giro, bola de fogo, chuva de flechas…)
-          if (ev.habId && animarHabilidade(ev.habId, { fx: this.fx, heroi: hero, alvo: () => ({ x: s.screenPos.x, y: s.screenPos.y - Math.min(30, s.altura / 2) }), acerto, golpeN: ev.golpeN })) break;
+          if (ev.habId && animarHabilidade(ev.habId, { fx: this.fx, heroi: hero, alvo: () => ({ x: s.screenPos.x, y: s.screenPos.y - Math.min(30, s.altura / 2) }), acerto: chegou, golpeN: ev.golpeN })) break;
+          if (chegou !== acerto) {
+            chegou();
+            break;
+          }
           hero.atacar(s.i, s.j, () => {
             if (!hero.aDistancia) return acerto();
             const tipo = hero.tipoArma === 'arco' ? 'flecha' : 'magia';
@@ -410,7 +487,7 @@ export class BattleView {
         this.fx.burst(sp.x, sp.y - 6, 0xfff6d0, 14, 1.2);
         this.fx.damage(sp.x, sp.y - 4, ev.xp, 'xp');
         if (s === this.chefe) this.aoMorrerChefe();
-        else this.respawns.push({ slime: s, t: this.map.area ? 4 : 2.5 });
+        else this.morreu(s, this.map.area ? 4 : 2.5);
         if (this.rng.chance(0.06)) this.emotes.show('jogador', this.rng.pick(['feliz', 'risada', 'estrela'] as const), this.heroHead);
         break;
       }
@@ -467,14 +544,15 @@ export class BattleView {
           this.gritar(s, 'Bero bero bero!');
           s.die();
           if (s === this.chefe) this.chefeT = B.chefeVolta.fugiuSeg; // fugiu: volta logo, em outro lugar
-          else this.respawns.push({ slime: s, t: 2.5 });
+          else this.morreu(s, 2.5);
         }
         this.target = null;
         break;
       }
       case 'caiu': {
         hero.down = true;
-        if (this.target && this.target !== this.chefe) this.target.frozen = false;
+        for (const x of this.naLutaS.values()) if (x !== this.chefe) x.frozen = false;
+        this.naLutaS.clear();
         this.target = null;
         this.emotes.show('jogador', 'duvida', this.heroHead);
         break;
@@ -564,7 +642,13 @@ export class BattleView {
       if (r.t <= 0) {
         const id = this.rng.pick(this.map.monstros.flatMap((m) => Array(m.peso).fill(m.id) as string[]));
         const spot = this.randomSpot(id);
-        r.slime.respawn(spot.i, spot.j, id, MONSTROS[id].variante);
+        const b = r.slime.grupo >= 0 ? this.bandos[r.slime.grupo] : [r.slime];
+        // O bando inteiro renasce junto, num lugar novo
+        for (const x of b) {
+          const q = b.length > 1 ? limitar(this.map, spot.i + this.rng.range(-1.1, 1.1), spot.j + this.rng.range(-1.1, 1.1), 0.8) : spot;
+          x.respawn(q.i, q.j, id, MONSTROS[id].variante);
+          if (x.grupo >= 0) x.casa = { i: spot.i, j: spot.j };
+        }
         this.respawns.splice(k, 1);
       }
     }
@@ -619,6 +703,12 @@ export class BattleView {
       const sp = this.chefe.screenPos;
       const alto = this.chefe.altura;
       bar(sp.x, sp.y - alto - 5, Math.max(18, alto * 0.9), vc, 0xff8a7a);
+    }
+    // O resto do bando na luta: barrinha de cada um
+    for (const [mv, x] of this.naLutaS) {
+      if (!x.alive || x === this.target || mv.hp <= 0) continue;
+      const sp = x.screenPos;
+      bar(sp.x, sp.y - x.altura - 5, Math.max(14, x.altura * 0.7), mv.hp / mv.status.hpMax, 0xff8a7a);
     }
     if (this.target && monsterFrac !== null) {
       const sp = this.target.screenPos;

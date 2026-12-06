@@ -159,6 +159,57 @@ export function animarHabilidade(id: string, c: CtxHabilidade): boolean {
       window.setTimeout(c.acerto, 260);
       return true;
     }
+    case 'circulo_sagrado': {
+      // Luz que explode em volta do personagem (acerta o bando todo)
+      heroi.especial('conjurar');
+      window.setTimeout(() => {
+        const q = heroi.screenPos;
+        anel(fx, q, 0xfff0a0, 70, 0.6, true, 6);
+        anel(fx, q, 0xffffff, 46, 0.45, true, 3);
+        for (let k = 0; k < 10; k++) {
+          const a = (k / 10) * Math.PI * 2;
+          fx.burst(q.x + Math.cos(a) * 40, q.y + Math.sin(a) * 20, 0xfff0a0, 3, 0.8);
+        }
+        c.acerto();
+      }, 200);
+      return true;
+    }
+    case 'pisao_sismico': {
+      // Pulo e pisão: onda de terra em volta
+      heroi.especial('salto');
+      window.setTimeout(() => {
+        const q = heroi.screenPos;
+        anel(fx, q, 0xc89a5a, 72, 0.55, true, 7);
+        anel(fx, q, 0xe8d0a0, 50, 0.4, true, 3);
+        for (let k = 0; k < 12; k++) {
+          const a = (k / 12) * Math.PI * 2;
+          fx.burst(q.x + Math.cos(a) * 34, q.y + Math.sin(a) * 17, 0xb89060, 3, 1);
+        }
+        c.acerto();
+      }, 300);
+      return true;
+    }
+    case 'leque_de_adagas': {
+      // Cinco adagas em leque na direção do bando
+      let chegou = false;
+      for (let k = 0; k < 5; k++) {
+        const desvio = (k - 2) * 16;
+        const s2 = imagem('fx_laminas_rapidas', 18);
+        const node: Container = s2 ?? new Graphics().moveTo(-6, 0).lineTo(5, 0).stroke({ color: 0xdfe6f0, width: 2 }).poly([5, -2, 9, 0, 5, 2]).fill(0xffffff);
+        projetil(fx, node, mao(), () => {
+          const b = c.alvo();
+          return { x: b.x + desvio, y: b.y + desvio * 0.4 };
+        }, 480, () => {
+          const b = c.alvo();
+          fx.burst(b.x + desvio, b.y + desvio * 0.4, 0xdfe6f0, 4, 0.7);
+          if (!chegou) {
+            chegou = true;
+            c.acerto();
+          }
+        });
+      }
+      return true;
+    }
     case 'investida_brutal': {
       const a = c.alvo();
       heroi.especial('investida', a);

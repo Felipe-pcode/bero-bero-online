@@ -221,7 +221,7 @@ export class Aventureiros {
         continue;
       }
       // Alvo sumiu ou o jogador pegou primeiro: procura outro
-      if (b.alvo && (!b.alvo.alive || this.battle.target === b.alvo)) this.soltar(b);
+      if (b.alvo && (!b.alvo.alive || this.battle.naLuta(b.alvo))) this.soltar(b);
       if (!b.alvo) {
         b.pensaT -= dt;
         if (b.pensaT <= 0) {
@@ -271,7 +271,7 @@ export class Aventureiros {
     let melhor: Slime | null = null;
     let md = Infinity;
     for (const s of this.slimes) {
-      if (!s.alive || s === c || s === this.battle.target || this.battle.ocupados.has(s)) continue;
+      if (!s.alive || s === c || this.battle.naLuta(s) || this.battle.ocupados.has(s)) continue;
       const d = Math.hypot(s.i - b.hero.i, s.j - b.hero.j);
       if (d < md) {
         md = d;

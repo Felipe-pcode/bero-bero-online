@@ -223,6 +223,10 @@ export class Slime extends Walker {
   alive = true;
   /** Parado esperando a luta (não fica pulando por aí). */
   frozen = false;
+  /** Bando do mapa a que ele pertence (-1 = sozinho). */
+  grupo = -1;
+  /** Onde o bando dele mora: passeia por perto (o bando não se espalha). */
+  casa: { i: number; j: number } | null = null;
   private wait: number;
   private hopT = -1;
   private squash = 0;
@@ -367,7 +371,8 @@ export class Slime extends Walker {
     } else {
       this.wait -= dt;
       if (this.wait <= 0) {
-        const alvo = limitar(this.map, this.i + this.rng.range(-1, 1), this.j + this.rng.range(-1, 1), 0.8);
+        const c = this.casa && Math.hypot(this.i - this.casa.i, this.j - this.casa.j) > 1.3 ? this.casa : this;
+        const alvo = limitar(this.map, c.i + this.rng.range(-1, 1), c.j + this.rng.range(-1, 1), 0.8);
         this.targetI = alvo.i;
         this.targetJ = alvo.j;
         this.hopT = 0;

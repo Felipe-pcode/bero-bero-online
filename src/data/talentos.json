@@ -21,9 +21,9 @@
       "dano": "fisico",
       "cor": "#e0674f",
       "icone": "⚔️",
-      "multDano": 1.164,
+      "multDano": 1.183,
       "roupa": "Roupa de Guerreiro",
-      "ajusteInicio": -0.159
+      "ajusteInicio": -0.152
     },
     {
       "id": "mago",
@@ -35,9 +35,9 @@
       "dano": "magico",
       "cor": "#6f8cff",
       "icone": "🔮",
-      "multDano": 1.096,
+      "multDano": 1.089,
       "roupa": "Roupa de Mago",
-      "ajusteInicio": -0.207
+      "ajusteInicio": -0.195
     },
     {
       "id": "clerigo",
@@ -49,9 +49,9 @@
       "dano": "magico",
       "cor": "#f2d36b",
       "icone": "✨",
-      "multDano": 1.474,
+      "multDano": 1.471,
       "roupa": "Roupa de Clérigo",
-      "ajusteInicio": -0.094
+      "ajusteInicio": -0.206
     },
     {
       "id": "guardiao",
@@ -63,9 +63,9 @@
       "dano": "fisico",
       "cor": "#7fbf6a",
       "icone": "🛡️",
-      "multDano": 1.479,
+      "multDano": 1.418,
       "roupa": "Roupa de Guardião",
-      "ajusteInicio": 0.218
+      "ajusteInicio": 0.1
     },
     {
       "id": "cacador",
@@ -77,9 +77,9 @@
       "dano": "fisico",
       "cor": "#5fb8a0",
       "icone": "🏹",
-      "multDano": 0.946,
+      "multDano": 0.945,
       "roupa": "Roupa de Caçador",
-      "ajusteInicio": 0.254
+      "ajusteInicio": 0.24
     },
     {
       "id": "ladino",
@@ -91,9 +91,9 @@
       "dano": "fisico",
       "cor": "#b07ad6",
       "icone": "🗡️",
-      "multDano": 0.842,
+      "multDano": 0.836,
       "roupa": "Roupa de Ladino",
-      "ajusteInicio": 0.284
+      "ajusteInicio": 0.269
     }
   ],
   "duais": [
@@ -104,7 +104,7 @@
         "guerreiro",
         "mago"
       ],
-      "multDano": 0.863,
+      "multDano": 0.917,
       "icone": "⚡",
       "roupa": "Roupa de Cavaleiro Arcano",
       "ajusteInicio": 0
@@ -116,7 +116,7 @@
         "mago",
         "clerigo"
       ],
-      "multDano": 0.736,
+      "multDano": 0.789,
       "icone": "🌿",
       "roupa": "Roupa de Druida",
       "ajusteInicio": 0
@@ -128,7 +128,7 @@
         "clerigo",
         "guardiao"
       ],
-      "multDano": 1.434,
+      "multDano": 1.46,
       "icone": "🔆",
       "roupa": "Roupa de Paladino",
       "ajusteInicio": 0
@@ -140,7 +140,7 @@
         "guardiao",
         "cacador"
       ],
-      "multDano": 0.731,
+      "multDano": 0.718,
       "icone": "🐾",
       "roupa": "Roupa de Mestre das Feras",
       "ajusteInicio": 0
@@ -152,7 +152,7 @@
         "cacador",
         "ladino"
       ],
-      "multDano": 0.484,
+      "multDano": 0.508,
       "icone": "🍃",
       "roupa": "Roupa de Patrulheiro",
       "ajusteInicio": 0
@@ -164,7 +164,7 @@
         "ladino",
         "guerreiro"
       ],
-      "multDano": 0.526,
+      "multDano": 0.56,
       "icone": "🤺",
       "roupa": "Roupa de Duelista",
       "ajusteInicio": 0
@@ -197,10 +197,9 @@
         "centro",
         "guerreiro_2"
       ],
-      "nome": "+3 FOR",
-      "bonus": {
-        "FOR": 3
-      }
+      "nome": "Corte Giratório",
+      "bonus": {},
+      "habilidade": "corte_giratorio"
     },
     {
       "id": "guerreiro_2",
@@ -227,9 +226,10 @@
         "guerreiro_2",
         "guerreiro_4"
       ],
-      "nome": "Corte Giratório",
-      "bonus": {},
-      "habilidade": "corte_giratorio"
+      "nome": "+3 FOR",
+      "bonus": {
+        "FOR": 3
+      }
     },
     {
       "id": "guerreiro_4",
@@ -349,10 +349,9 @@
         "centro",
         "mago_2"
       ],
-      "nome": "+3 INT",
-      "bonus": {
-        "INT": 3
-      }
+      "nome": "Bola de Fogo",
+      "bonus": {},
+      "habilidade": "bola_de_fogo"
     },
     {
       "id": "mago_2",
@@ -379,9 +378,10 @@
         "mago_2",
         "mago_4"
       ],
-      "nome": "Bola de Fogo",
-      "bonus": {},
-      "habilidade": "bola_de_fogo"
+      "nome": "+3 INT",
+      "bonus": {
+        "INT": 3
+      }
     },
     {
       "id": "mago_4",
@@ -501,10 +501,9 @@
         "centro",
         "clerigo_2"
       ],
-      "nome": "+3 INT",
-      "bonus": {
-        "INT": 3
-      }
+      "nome": "Círculo Sagrado",
+      "bonus": {},
+      "habilidade": "circulo_sagrado"
     },
     {
       "id": "clerigo_2",
@@ -516,9 +515,10 @@
         "clerigo_1",
         "clerigo_3"
       ],
-      "nome": "Ataque mágico",
+      "nome": "Ataque mágico e +3 INT",
       "bonus": {
-        "magicoPct": 0.03
+        "magicoPct": 0.03,
+        "INT": 3
       }
     },
     {
@@ -654,10 +654,9 @@
         "centro",
         "guardiao_2"
       ],
-      "nome": "+3 VIT",
-      "bonus": {
-        "VIT": 3
-      }
+      "nome": "Pisão Sísmico",
+      "bonus": {},
+      "habilidade": "pisao_sismico"
     },
     {
       "id": "guardiao_2",
@@ -669,9 +668,10 @@
         "guardiao_1",
         "guardiao_3"
       ],
-      "nome": "Vida",
+      "nome": "Vida e +3 VIT",
       "bonus": {
-        "hpPct": 0.05
+        "hpPct": 0.05,
+        "VIT": 3
       }
     },
     {
@@ -806,10 +806,9 @@
         "centro",
         "cacador_2"
       ],
-      "nome": "+3 DES",
-      "bonus": {
-        "DES": 3
-      }
+      "nome": "Chuva de Flechas",
+      "bonus": {},
+      "habilidade": "chuva_de_flechas"
     },
     {
       "id": "cacador_2",
@@ -882,9 +881,10 @@
         "cacador_5",
         "cacador_7"
       ],
-      "nome": "Chuva de Flechas",
-      "bonus": {},
-      "habilidade": "chuva_de_flechas"
+      "nome": "+3 DES",
+      "bonus": {
+        "DES": 3
+      }
     },
     {
       "id": "cacador_7",
@@ -958,10 +958,9 @@
         "centro",
         "ladino_2"
       ],
-      "nome": "+3 AGI",
-      "bonus": {
-        "AGI": 3
-      }
+      "nome": "Leque de Adagas",
+      "bonus": {},
+      "habilidade": "leque_de_adagas"
     },
     {
       "id": "ladino_2",
@@ -973,9 +972,10 @@
         "ladino_1",
         "ladino_3"
       ],
-      "nome": "Velocidade de ataque",
+      "nome": "Vel. de ataque e +3 AGI",
       "bonus": {
-        "velAtaquePct": 0.04
+        "velAtaquePct": 0.04,
+        "AGI": 3
       }
     },
     {
@@ -1392,8 +1392,8 @@
       "id": "corte_giratorio",
       "nome": "Corte Giratório",
       "tipo": "fisico",
-      "mult": 2.2,
-      "recarga": 8,
+      "mult": 1.4,
+      "recarga": 5,
       "area": true,
       "elemento": "neutro",
       "desc": "Gira a arma e acerta todos os inimigos.",
@@ -1413,8 +1413,8 @@
       "id": "bola_de_fogo",
       "nome": "Bola de Fogo",
       "tipo": "magico",
-      "mult": 2.4,
-      "recarga": 7,
+      "mult": 1.7,
+      "recarga": 5,
       "area": true,
       "elemento": "fogo",
       "desc": "Explode em área com fogo.",
@@ -1429,6 +1429,17 @@
       "elemento": "agua",
       "desc": "Uma lança de gelo num inimigo.",
       "linha": "mago"
+    },
+    {
+      "id": "circulo_sagrado",
+      "nome": "Círculo Sagrado",
+      "tipo": "magico",
+      "mult": 0.8,
+      "recarga": 5,
+      "area": true,
+      "elemento": "sagrado",
+      "desc": "Um círculo de luz explode à sua volta e acerta todos os inimigos.",
+      "linha": "clerigo"
     },
     {
       "id": "luz_restauradora",
@@ -1450,6 +1461,17 @@
       "elemento": "sagrado",
       "desc": "Luz sagrada que queima um inimigo.",
       "linha": "clerigo"
+    },
+    {
+      "id": "pisao_sismico",
+      "nome": "Pisão Sísmico",
+      "tipo": "fisico",
+      "mult": 0.8,
+      "recarga": 5,
+      "area": true,
+      "elemento": "terra",
+      "desc": "Bate com força no chão e acerta todos os inimigos à volta.",
+      "linha": "guardiao"
     },
     {
       "id": "golpe_de_escudo",
@@ -1490,12 +1512,23 @@
       "id": "chuva_de_flechas",
       "nome": "Chuva de Flechas",
       "tipo": "fisico",
-      "mult": 1.7,
-      "recarga": 12,
+      "mult": 0.8,
+      "recarga": 5,
       "area": true,
       "elemento": "vento",
       "desc": "Flechas caem em todos os inimigos.",
       "linha": "cacador"
+    },
+    {
+      "id": "leque_de_adagas",
+      "nome": "Leque de Adagas",
+      "tipo": "fisico",
+      "mult": 0.85,
+      "recarga": 5,
+      "area": true,
+      "elemento": "neutro",
+      "desc": "Lança adagas em leque em todos os inimigos.",
+      "linha": "ladino"
     },
     {
       "id": "golpe_sombrio",
