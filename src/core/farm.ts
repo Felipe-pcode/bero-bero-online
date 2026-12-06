@@ -117,7 +117,7 @@ export type EventoFarm =
    * alvo: quem levou o golpe do jogador, ou quem atacou o jogador.
    * areaN: na habilidade de área, a ordem do monstro atingido (0 = o primeiro).
    */
-  | { tipo: 'golpe'; de: 'jogador' | 'monstro'; acertou: boolean; critico: boolean; dano: number; habilidade?: string; habId?: string; golpeN?: number; alvo?: MonstroVivo; areaN?: number }
+  | { tipo: 'golpe'; de: 'jogador' | 'monstro'; acertou: boolean; critico: boolean; dano: number; habilidade?: string; habId?: string; golpeN?: number; alvo?: MonstroVivo; areaN?: number; respingo?: boolean }
   /** Habilidade sem dano (buff, cura): só o nome aparece na tela. */
   | { tipo: 'habilidade'; nome: string; id?: string }
   | { tipo: 'derrotou'; monstro: MonstroVivo; xp: number; zeny: number }
@@ -265,13 +265,13 @@ function usarHabilidades(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out:
       return false;
     }
     const base = h.tipo === 'magico' ? s.ataqueMagico : s.ataqueFisico;
-    const atk = base * s.multDano * h.mult;
+    const atk = base * s.multDano * h.mult * (h.area ? 1 + s.danoArea : 1);
     // Área: acerta todos do bando; senão, só o alvo
     const alvos = h.area ? naLuta(e).slice() : [e.monstro!];
     let caiu = false;
     alvos.forEach((m, n) => {
       for (let k = 0; k < (h.golpes ?? 1); k++) {
-        const g = golpe(rng, atk, s.precisao + (h.id === 'tiro_certeiro' ? 999 : 0), h.critico ? 1 : s.chanceCritico, s.danoCritico, m.status.defesa, m.status.esquiva);
+        const g = golpe(rng, atk, s.precisao + (h.id === 'tiro_certeiro' ? 999 : 0), h.critico ? 1 : s.chanceCritico, s.danoCritico, m.status.defesa * (1 - s.penetracao), m.status.esquiva);
         contar(e, m, g.dano);
         m.hp -= g.dano;
         if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida * (n ? 0.3 : 1));
@@ -356,7 +356,7 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
         return m;
       });
       e.monstro = e.bando[0];
-      e.aproximar = B.combate.tempoAproximar;
+      e.aproximar = B.combate.tempoAproximar / (1 + s.velMov);
       e.timerJogador = 0;
       out.push({ tipo: 'surgiu', monstro: e.monstro, bando: e.bando });
     }
@@ -393,15 +393,24 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
   e.timerJogador -= TICK;
   if (e.timerJogador <= 0) {
     e.timerJogador += 1 / s.velAtaque;
-    const g = golpe(rng, ataqueBasico(s), s.precisao, s.chanceCritico, s.danoCritico, m.status.defesa, m.status.esquiva);
+    const g = golpe(rng, ataqueBasico(s), s.precisao, s.chanceCritico, s.danoCritico, m.status.defesa * (1 - s.penetracao), m.status.esquiva);
     contar(e, m, g.dano);
     m.hp -= g.dano;
     if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida);
     out.push({ tipo: 'golpe', de: 'jogador', ...g, alvo: m });
-    if (m.hp <= 0) {
-      derrotar(e, p, rng, out, m);
-      return;
+    const caiu = m.hp <= 0;
+    if (caiu) derrotar(e, p, rng, out, m);
+    // Ataque normal em área (respingo): o resto do bando leva uma parte do dano
+    if (g.acertou && s.respingo > 0) {
+      for (const o of naLuta(e).slice()) {
+        if (o === m || o.hp <= 0) continue;
+        const dano = Math.max(1, Math.round(g.dano * s.respingo));
+        o.hp -= dano;
+        out.push({ tipo: 'golpe', de: 'jogador', acertou: true, critico: false, dano, alvo: o, respingo: true });
+        if (o.hp <= 0) derrotar(e, p, rng, out, o);
+      }
     }
+    if (caiu || !e.monstro) return;
   }
   // Atordoado (Golpe de Escudo): o monstro não ataca
   if (e.atordoado && e.atordoado > 0) {

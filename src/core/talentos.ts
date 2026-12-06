@@ -39,6 +39,10 @@ export interface BonusTalento {
   danoPorVida?: number;
   precisao?: number;
   esquiva?: number;
+  velMov?: number;
+  penetracao?: number;
+  danoArea?: number;
+  respingo?: number;
 }
 
 export interface NoTalento {
@@ -292,6 +296,7 @@ export function bonusTalentos(p: Personagem): Required<BonusTalento> {
   const t: Required<BonusTalento> = {
     FOR: 0, VIT: 0, AGI: 0, DES: 0, INT: 0, SOR: 0, ataquePct: 0, magicoPct: 0, hpPct: 0, defesaPct: 0, defesaMagicaPct: 0,
     velAtaquePct: 0, chanceCritico: 0, danoCritico: 0, reducaoRecarga: 0, rouboVida: 0, danoPorVida: 0, precisao: 0, esquiva: 0,
+    velMov: 0, penetracao: 0, danoArea: 0, respingo: 0,
   };
   const somar = (b: BonusTalento) => {
     for (const k of Object.keys(b) as (keyof BonusTalento)[]) t[k] += b[k] ?? 0;

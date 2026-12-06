@@ -51,6 +51,7 @@ export function bonusEquipado(p: Personagem): Required<Bonus> {
   const t: Required<Bonus> = {
     ataque: 0, ataqueMagico: 0, defesa: 0, defesaMagica: 0, hp: 0, precisao: 0, esquiva: 0,
     chanceCritico: 0, danoCritico: 0, FOR: 0, VIT: 0, AGI: 0, DES: 0, INT: 0, SOR: 0,
+    velMov: 0, penetracao: 0, danoArea: 0, reducaoRecarga: 0, respingo: 0,
   };
   for (const it of Object.values(p.equipado ?? {})) {
     if (!it || !it.identificado || it.quebrado) continue;
@@ -109,11 +110,15 @@ export function statusDoJogador(p: Personagem): Status {
     velAtaque: Math.min(B.tetos.velAtaque, j.velAtaqueBase * (1 + j.velAtaquePorAgi * a.AGI + j.velAtaquePorDes * a.DES) * (1 + t.velAtaquePct)),
     chanceCritico: Math.min(B.tetos.chanceCritico, j.chanceCriticoBase + j.chanceCriticoPorSor * a.SOR + e.chanceCritico + t.chanceCritico),
     danoCritico: Math.min(B.tetos.danoCritico, j.danoCriticoBase + j.danoCriticoPorSor * a.SOR + e.danoCritico + t.danoCritico),
-    reducaoRecarga: Math.min(B.tetos.reducaoRecarga, t.reducaoRecarga),
+    reducaoRecarga: Math.min(B.tetos.reducaoRecarga, t.reducaoRecarga + e.reducaoRecarga),
     rouboVida: Math.min(B.tetos.rouboVida, t.rouboVida),
     multDano: multDanoClasse(p, arma),
     resistencia: 0,
     tipoDano: tipoDeDano(p),
+    velMov: Math.min(B.tetos.velMov, e.velMov + t.velMov),
+    penetracao: Math.min(B.tetos.penetracao, e.penetracao + t.penetracao),
+    danoArea: Math.min(B.tetos.danoArea, e.danoArea + t.danoArea),
+    respingo: Math.min(B.tetos.respingo, e.respingo + t.respingo),
   };
 }
 
@@ -136,6 +141,11 @@ export function pontosDePoder(p: Personagem): number {
       w.velAtaque * s.velAtaque +
       w.chanceCritico * s.chanceCritico +
       w.danoCritico * (s.danoCritico - 1) +
+      w.velMov * s.velMov +
+      w.penetracao * s.penetracao +
+      w.danoArea * s.danoArea +
+      w.reducaoRecarga * s.reducaoRecarga +
+      w.respingo * s.respingo +
       w.nivel * p.nivel,
   );
 }

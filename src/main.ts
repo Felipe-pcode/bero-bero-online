@@ -361,6 +361,7 @@ async function start() {
   const emotes = new Emotes(numbers);
   const battle = new BattleView(hero, slimes, fx, emotes, map, air, numbers, world, p.nome);
   battle.bandos = bandos;
+  battle.velAndar = () => B.jogador.velocidadeAndar * (1 + statusDoJogador(p).velMov);
   const h = hero;
   if (map.area && !map.cidade) farm.escolher = battle.escolher; // caça o monstro mais perto de verdade
   battle.autoLigado = () => p.opcoes.autoAtaque !== false;
@@ -387,7 +388,7 @@ async function start() {
   if (map.cidade) await Cidade.carregarArte(map);
   const cidade = map.cidade ? new Cidade(map, ground, shadows, entities, numbers, world, !!pintura && !recolorir, cenario) : null;
   if (cenario && teste?.get('grade')) ground.addChild(cenario.desenhoDaGrade()); // só para testes: mostra onde se anda
-  const bots = map.area && !map.cidade ? new Aventureiros(map, 4, shadows, entities, numbers, world, battle, slimes, fx) : null;
+  const bots = map.area && !map.cidade ? new Aventureiros(map, 6, shadows, entities, numbers, world, battle, slimes, fx) : null;
 
   // Minimapa: um retrato pequeno do chão + pontos (você, monstros, Mini Boss, aventureiros, moradores)
   let fundoMini: HTMLCanvasElement | null = null;
@@ -575,7 +576,7 @@ async function start() {
   function irPara(i: number, j: number, anel = true): void {
     if (!assumir()) return;
     const alvo = limitar(map, i, j, 0.6);
-    h.walkTo(alvo.i, alvo.j, 3.2);
+    h.walkTo(alvo.i, alvo.j, battle.velAndar());
     const fim = h.destino;
     if (anel) fx.ring(toScreen(fim.i, fim.j).x, toScreen(fim.i, fim.j).y);
   }
@@ -687,7 +688,7 @@ async function start() {
     const q = h.screenPos;
     const t = toTile(q.x + (dx / d) * 40, q.y + (dy / d) * 40);
     const alvo = cenario ? t : limitar(map, t.i, t.j, 0.6);
-    h.walkTo(alvo.i, alvo.j, 3.2, true);
+    h.walkTo(alvo.i, alvo.j, battle.velAndar(), true);
     return true;
   };
   /** Depois de andar: se entrou em algo, escorrega ao longo da parede (só o x ou só o y), ou para. */

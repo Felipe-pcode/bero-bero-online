@@ -21,9 +21,9 @@
       "dano": "fisico",
       "cor": "#e0674f",
       "icone": "⚔️",
-      "multDano": 1.183,
+      "multDano": 1.211,
       "roupa": "Roupa de Guerreiro",
-      "ajusteInicio": -0.152
+      "ajusteInicio": -0.193
     },
     {
       "id": "mago",
@@ -35,9 +35,9 @@
       "dano": "magico",
       "cor": "#6f8cff",
       "icone": "🔮",
-      "multDano": 1.089,
+      "multDano": 1.113,
       "roupa": "Roupa de Mago",
-      "ajusteInicio": -0.195
+      "ajusteInicio": -0.202
     },
     {
       "id": "clerigo",
@@ -49,9 +49,9 @@
       "dano": "magico",
       "cor": "#f2d36b",
       "icone": "✨",
-      "multDano": 1.471,
+      "multDano": 1.505,
       "roupa": "Roupa de Clérigo",
-      "ajusteInicio": -0.206
+      "ajusteInicio": -0.202
     },
     {
       "id": "guardiao",
@@ -63,9 +63,9 @@
       "dano": "fisico",
       "cor": "#7fbf6a",
       "icone": "🛡️",
-      "multDano": 1.418,
+      "multDano": 1.493,
       "roupa": "Roupa de Guardião",
-      "ajusteInicio": 0.1
+      "ajusteInicio": 0.067
     },
     {
       "id": "cacador",
@@ -77,9 +77,9 @@
       "dano": "fisico",
       "cor": "#5fb8a0",
       "icone": "🏹",
-      "multDano": 0.945,
+      "multDano": 0.928,
       "roupa": "Roupa de Caçador",
-      "ajusteInicio": 0.24
+      "ajusteInicio": 0.264
     },
     {
       "id": "ladino",
@@ -91,9 +91,9 @@
       "dano": "fisico",
       "cor": "#b07ad6",
       "icone": "🗡️",
-      "multDano": 0.836,
+      "multDano": 0.814,
       "roupa": "Roupa de Ladino",
-      "ajusteInicio": 0.269
+      "ajusteInicio": 0.319
     }
   ],
   "duais": [
@@ -104,7 +104,7 @@
         "guerreiro",
         "mago"
       ],
-      "multDano": 0.917,
+      "multDano": 0.959,
       "icone": "⚡",
       "roupa": "Roupa de Cavaleiro Arcano",
       "ajusteInicio": 0
@@ -116,7 +116,7 @@
         "mago",
         "clerigo"
       ],
-      "multDano": 0.789,
+      "multDano": 0.826,
       "icone": "🌿",
       "roupa": "Roupa de Druida",
       "ajusteInicio": 0
@@ -128,7 +128,7 @@
         "clerigo",
         "guardiao"
       ],
-      "multDano": 1.46,
+      "multDano": 1.496,
       "icone": "🔆",
       "roupa": "Roupa de Paladino",
       "ajusteInicio": 0
@@ -140,7 +140,7 @@
         "guardiao",
         "cacador"
       ],
-      "multDano": 0.718,
+      "multDano": 0.745,
       "icone": "🐾",
       "roupa": "Roupa de Mestre das Feras",
       "ajusteInicio": 0
@@ -152,7 +152,7 @@
         "cacador",
         "ladino"
       ],
-      "multDano": 0.508,
+      "multDano": 0.521,
       "icone": "🍃",
       "roupa": "Roupa de Patrulheiro",
       "ajusteInicio": 0
@@ -164,7 +164,7 @@
         "ladino",
         "guerreiro"
       ],
-      "multDano": 0.56,
+      "multDano": 0.559,
       "icone": "🤺",
       "roupa": "Roupa de Duelista",
       "ajusteInicio": 0
@@ -1392,8 +1392,8 @@
       "id": "corte_giratorio",
       "nome": "Corte Giratório",
       "tipo": "fisico",
-      "mult": 1.4,
-      "recarga": 5,
+      "mult": 0.7,
+      "recarga": 2.5,
       "area": true,
       "elemento": "neutro",
       "desc": "Gira a arma e acerta todos os inimigos.",
@@ -1403,8 +1403,8 @@
       "id": "investida_brutal",
       "nome": "Investida Brutal",
       "tipo": "fisico",
-      "mult": 3.6,
-      "recarga": 14,
+      "mult": 1.8,
+      "recarga": 7,
       "elemento": "neutro",
       "desc": "Um golpe pesado num inimigo.",
       "linha": "guerreiro"
@@ -1413,8 +1413,8 @@
       "id": "bola_de_fogo",
       "nome": "Bola de Fogo",
       "tipo": "magico",
-      "mult": 1.7,
-      "recarga": 5,
+      "mult": 0.85,
+      "recarga": 2.5,
       "area": true,
       "elemento": "fogo",
       "desc": "Explode em área com fogo.",
@@ -1424,8 +1424,8 @@
       "id": "lanca_de_gelo",
       "nome": "Lança de Gelo",
       "tipo": "magico",
-      "mult": 3.3,
-      "recarga": 12,
+      "mult": 1.65,
+      "recarga": 6,
       "elemento": "agua",
       "desc": "Uma lança de gelo num inimigo.",
       "linha": "mago"
@@ -1434,8 +1434,8 @@
       "id": "circulo_sagrado",
       "nome": "Círculo Sagrado",
       "tipo": "magico",
-      "mult": 0.8,
-      "recarga": 5,
+      "mult": 0.4,
+      "recarga": 2.5,
       "area": true,
       "elemento": "sagrado",
       "desc": "Um círculo de luz explode à sua volta e acerta todos os inimigos.",
@@ -1446,18 +1446,18 @@
       "nome": "Luz Restauradora",
       "tipo": "magico",
       "mult": 0,
-      "cura": 0.2,
-      "recarga": 12,
+      "cura": 0.14,
+      "recarga": 8,
       "elemento": "sagrado",
-      "desc": "Cura 20% da vida de todo o grupo.",
+      "desc": "Cura 14% da vida de todo o grupo.",
       "linha": "clerigo"
     },
     {
       "id": "julgamento",
       "nome": "Julgamento",
       "tipo": "magico",
-      "mult": 2.7,
-      "recarga": 10,
+      "mult": 1.35,
+      "recarga": 5,
       "elemento": "sagrado",
       "desc": "Luz sagrada que queima um inimigo.",
       "linha": "clerigo"
@@ -1466,8 +1466,8 @@
       "id": "pisao_sismico",
       "nome": "Pisão Sísmico",
       "tipo": "fisico",
-      "mult": 0.8,
-      "recarga": 5,
+      "mult": 0.4,
+      "recarga": 2.5,
       "area": true,
       "elemento": "terra",
       "desc": "Bate com força no chão e acerta todos os inimigos à volta.",
@@ -1477,11 +1477,11 @@
       "id": "golpe_de_escudo",
       "nome": "Golpe de Escudo",
       "tipo": "fisico",
-      "mult": 2,
-      "recarga": 8,
+      "mult": 1,
+      "recarga": 4,
       "elemento": "neutro",
-      "atordoa": 1.5,
-      "desc": "Bate com o escudo e atordoa por 1,5 s.",
+      "atordoa": 0.9,
+      "desc": "Bate com o escudo e atordoa por 0,9 s.",
       "linha": "guardiao"
     },
     {
@@ -1489,7 +1489,7 @@
       "nome": "Muralha",
       "tipo": "fisico",
       "mult": 0,
-      "recarga": 18,
+      "recarga": 12,
       "buff": {
         "defesaPct": 0.5,
         "dur": 6
@@ -1502,8 +1502,8 @@
       "id": "tiro_certeiro",
       "nome": "Tiro Certeiro",
       "tipo": "fisico",
-      "mult": 2.7,
-      "recarga": 8,
+      "mult": 1.35,
+      "recarga": 4,
       "elemento": "neutro",
       "desc": "Uma flecha que nunca erra.",
       "linha": "cacador"
@@ -1512,8 +1512,8 @@
       "id": "chuva_de_flechas",
       "nome": "Chuva de Flechas",
       "tipo": "fisico",
-      "mult": 0.8,
-      "recarga": 5,
+      "mult": 0.4,
+      "recarga": 2.5,
       "area": true,
       "elemento": "vento",
       "desc": "Flechas caem em todos os inimigos.",
@@ -1523,8 +1523,8 @@
       "id": "leque_de_adagas",
       "nome": "Leque de Adagas",
       "tipo": "fisico",
-      "mult": 0.85,
-      "recarga": 5,
+      "mult": 0.425,
+      "recarga": 2.5,
       "area": true,
       "elemento": "neutro",
       "desc": "Lança adagas em leque em todos os inimigos.",
@@ -1534,8 +1534,8 @@
       "id": "golpe_sombrio",
       "nome": "Golpe Sombrio",
       "tipo": "fisico",
-      "mult": 2.3,
-      "recarga": 9,
+      "mult": 1.15,
+      "recarga": 4.5,
       "critico": true,
       "elemento": "sombrio",
       "desc": "Sempre crítico.",
@@ -1545,9 +1545,9 @@
       "id": "laminas_rapidas",
       "nome": "Lâminas Rápidas",
       "tipo": "fisico",
-      "mult": 0.95,
+      "mult": 0.475,
       "golpes": 3,
-      "recarga": 11,
+      "recarga": 5.5,
       "elemento": "neutro",
       "desc": "Três golpes rápidos.",
       "linha": "ladino"

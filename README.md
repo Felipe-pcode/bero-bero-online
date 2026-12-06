@@ -32,6 +32,9 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - **Bandos de monstros:** os monstros andam em grupos de 3 a 7. Você luta com o grupo todo: todos te atacam, o ataque normal acerta um e as **habilidades de área acertam todos**. Cada monstro de grupo é mais fraco e vale menos, então o tempo para subir de nível continua parecido; quem usa área sobe mais rápido.
 - **Habilidade de área no 1º ponto de cada linha da roda de talentos:** Corte Giratório, Bola de Fogo, Círculo Sagrado, Pisão Sísmico, Chuva de Flechas e Leque de Adagas.
 - **Câmera mais de longe** nos mapas, para ver os bandos. A rodinha do mouse aproxima e afasta.
+- **Fase 2 · correria e spam:** o personagem corre mais, as habilidades voltam na metade do tempo (as de área a cada 2,5 s) e aparece "x5 ABATES!" quando você limpa um bando.
+- **Fase 3 · sub-atributos novos nos itens:** velocidade de movimento (botas já vêm com ela), penetração de defesa, dano em área, recarga das habilidades e ataque normal em área.
+- **Fase 4 · mapas maiores:** os mapas de caça ficaram 30% maiores em cada lado, com uns 300 monstros e 6 aventureiros.
 
 ## Novidades da Parte 11
 

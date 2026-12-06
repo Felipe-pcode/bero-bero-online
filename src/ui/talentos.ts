@@ -36,6 +36,10 @@ const NOME_BONUS: Record<keyof BonusTalento, [string, (v: number) => string]> = 
   danoPorVida: ['Ataque extra pela vida máxima', (v) => `+${(v * 100).toFixed(1)}% da vida`],
   precisao: ['Precisão', (v) => `+${v}`],
   esquiva: ['Esquiva', (v) => `+${v}`],
+  velMov: ['Velocidade de movimento', (v) => `+${Math.round(v * 100)}%`],
+  penetracao: ['Penetração de defesa', (v) => `${Math.round(v * 100)}%`],
+  danoArea: ['Dano em área', (v) => `+${Math.round(v * 100)}%`],
+  respingo: ['Ataque normal em área', (v) => `${Math.round(v * 100)}% no bando`],
 };
 
 /**

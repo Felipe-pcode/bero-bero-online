@@ -18,6 +18,8 @@
     "c": 1.115
   },
   "jogador": {
+    "_velocidadeAndar": "Quadros por segundo andando (modo ARPG: corre de bando em bando). Velocidade de movimento dos itens soma em cima.",
+    "velocidadeAndar": 4.6,
     "hpBase": 120,
     "hpPorNivel": 18,
     "hpPorVit": 14,
@@ -48,7 +50,11 @@
     "velAtaque": 3,
     "reducaoRecarga": 0.4,
     "resistenciaElemental": 0.6,
-    "rouboVida": 0.15
+    "rouboVida": 0.15,
+    "velMov": 0.6,
+    "penetracao": 0.5,
+    "danoArea": 1.5,
+    "respingo": 0.6
   },
   "acerto": {
     "base": 0.85,
@@ -118,14 +124,14 @@
     "max": 7,
     "vida": 0.3,
     "ataque": 0.25,
-    "xp": 0.3,
+    "xp": 0.28,
     "zeny": 0.3,
     "drop": 0.3,
     "junta": 2.6,
     "maxNaLuta": 10,
     "escalonar": 0.18,
     "_ataquePorRegiao": "Ajuste fino do ataque dos bandos em cada região (só bandos; chefes não). A Região 1 é para quem ainda não tem talentos.",
-    "ataquePorRegiao": [0.65, 1, 0.9, 1.06, 1]
+    "ataquePorRegiao": [0.65, 1, 0.95, 1.1, 1]
   },
   "_loot": "Drops de equipamento por monstro derrotado (chance de cair UM item daquela raridade, sorteado entre os itens da faixa do monstro). Raro ou melhor cai NÃO IDENTIFICADO. Pity: depois de 'pityInicio' monstros sem raro+, a chance de raro+ cresce até garantir um raro em 'pityGarantido'.",
   "loot": {
@@ -183,6 +189,11 @@
     "velAtaque": 60,
     "chanceCritico": 300,
     "danoCritico": 50,
+    "velMov": 80,
+    "penetracao": 250,
+    "danoArea": 120,
+    "reducaoRecarga": 200,
+    "respingo": 200,
     "nivel": 5,
     "_nota": "ataque = o maior entre físico e mágico"
   },
@@ -371,6 +382,26 @@
       "SOR": [
         1,
         0.08
+      ],
+      "velMov": [
+        0.02,
+        0.0003
+      ],
+      "penetracao": [
+        0.02,
+        0.0003
+      ],
+      "danoArea": [
+        0.04,
+        0.0006
+      ],
+      "reducaoRecarga": [
+        0.015,
+        0.0002
+      ],
+      "respingo": [
+        0.03,
+        0.0004
       ]
     },
     "porRaridade": {

@@ -11,7 +11,7 @@
     "reserva": "assets/mapas/oasis_das_palmeiras.jpg",
     "matiz": 0,
     "brilho": 1,
-    "escala": 0.8,
+    "escala": 1.04,
     "centro": [
       0.55,
       0.5
@@ -47,9 +47,9 @@
     }
   ],
   "grande": {
-    "largura": 2675,
-    "altura": 1506,
-    "monstros": 36,
+    "largura": 3478,
+    "altura": 1958,
+    "monstros": 61,
     "covil": [
       0.6,
       0.3

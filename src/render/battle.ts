@@ -255,6 +255,10 @@ export class BattleView {
   podeChefe: () => boolean = () => true;
   /** Vida do chefe (0..1) enquanto a luta de grupo acontece, para a barra dele. */
   vidaChefe: () => number | null = () => null;
+  /** Velocidade de andar do personagem (quadros/s), com a velocidade de movimento dos itens. */
+  velAndar: () => number = () => B.jogador.velocidadeAndar;
+  /** Abates seguidos (para o "x5 abates!"). */
+  private combo = { n: 0, t: 0 };
   /** Monstro em que o jogador clicou (o próximo alvo). */
   preferido: Slime | null = null;
   /** Quando o jogador mandou andar pela última vez (performance.now). */
@@ -323,7 +327,7 @@ export class BattleView {
     }
     const far = Math.hypot(ti - hero.i, tj - hero.j);
     // Mapa grande: anda de verdade até o monstro (a luta espera ele chegar)
-    if (this.map.area) hero.walkTo(ti, tj, 3.4);
+    if (this.map.area) hero.walkTo(ti, tj, this.velAndar());
     else hero.walkTo(ti, tj, Math.max(2.4, far / 1.0)); // chega dentro do tempo de aproximação
   }
 
@@ -370,6 +374,19 @@ export class BattleView {
         if (!s) return;
         const sp = s.screenPos;
         const hp = hero.screenPos;
+        if (ev.de === 'jogador' && ev.respingo) {
+          // Ataque normal em área: um número menor em cada um do bando, junto com o golpe
+          this.golpesNoAr++;
+          this.esperaT = 1.2;
+          window.setTimeout(() => {
+            const p = s.screenPos;
+            if (s.alive) s.hit(hero.i, hero.j);
+            this.fx.damage(p.x, p.y - 10, ev.dano, 'normal');
+            this.fx.burst(p.x, p.y - 8, 0xffe6a0, 3, 0.7);
+            this.golpeChegou();
+          }, hero.aDistancia ? 380 : 220);
+          break;
+        }
         if (ev.de === 'jogador') {
           // O efeito do acerto acontece quando o golpe chega (não na hora do clique do motor)
           const acerto = () => {
@@ -484,8 +501,18 @@ export class BattleView {
         if (ev.monstro.def.chefe) this.gritar(s, 'Bero… bero…');
         this.ultimaMorte = { x: sp.x, y: sp.y };
         this.pilhaItens = 0;
-        this.fx.burst(sp.x, sp.y - 6, 0xfff6d0, 14, 1.2);
+        // Morte em massa: estouro maior e o contador de abates seguidos
+        this.fx.burst(sp.x, sp.y - 6, 0xfff6d0, 18, 1.5);
+        this.fx.burst(sp.x, sp.y - 10, COR_ELEMENTO[MONSTROS[s.monsterId]?.elemento ?? 'neutro'] ?? 0xfff6d0, 8, 1.1);
         this.fx.damage(sp.x, sp.y - 4, ev.xp, 'xp');
+        const agora = performance.now();
+        this.combo.n = agora - this.combo.t < 1600 ? this.combo.n + 1 : 1;
+        this.combo.t = agora;
+        if (this.combo.n >= 3 && (this.combo.n <= 5 || this.combo.n % 5 === 0)) {
+          const h = hero.screenPos;
+          this.fx.damage(h.x, h.y - 62, `x${this.combo.n} ABATES!`, 'critico');
+          if (this.combo.n === 5 || this.combo.n === 10) tremer(this.world, this.combo.n === 10 ? 4 : 2);
+        }
         if (s === this.chefe) this.aoMorrerChefe();
         else this.morreu(s, this.map.area ? 4 : 2.5);
         if (this.rng.chance(0.06)) this.emotes.show('jogador', this.rng.pick(['feliz', 'risada', 'estrela'] as const), this.heroHead);

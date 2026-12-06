@@ -11,7 +11,7 @@
     "reserva": "assets/mapas/bosque_sussurrante.jpg",
     "matiz": 55,
     "brilho": 0.92,
-    "escala": 0.8,
+    "escala": 1.04,
     "centro": [
       0.55,
       0.5
@@ -47,9 +47,9 @@
     }
   ],
   "grande": {
-    "largura": 2675,
-    "altura": 1506,
-    "monstros": 34,
+    "largura": 3478,
+    "altura": 1958,
+    "monstros": 57,
     "covil": [
       0.5047,
       0.3862

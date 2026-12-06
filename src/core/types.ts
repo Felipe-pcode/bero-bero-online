@@ -130,6 +130,16 @@ export interface Bonus {
   DES?: number;
   INT?: number;
   SOR?: number;
+  /** Velocidade de movimento (0.1 = +10%). */
+  velMov?: number;
+  /** Parte da defesa do monstro que o golpe ignora (0.1 = 10%). */
+  penetracao?: number;
+  /** Dano a mais das habilidades de área (0.1 = +10%). */
+  danoArea?: number;
+  /** Recarga das habilidades mais curta (0.05 = −5%). */
+  reducaoRecarga?: number;
+  /** O ataque normal também acerta o resto do bando com esta parte do dano. */
+  respingo?: number;
 }
 
 /** Modelo de item (vem de src/data/items.json). */
@@ -206,6 +216,14 @@ export interface Status {
   resistencia: number;
   /** Que ataque a classe usa (sem classe: o maior). */
   tipoDano: 'fisico' | 'magico' | 'maior';
+  /** Velocidade de movimento a mais (0..teto). */
+  velMov: number;
+  /** Parte da defesa do monstro ignorada (0..teto). */
+  penetracao: number;
+  /** Dano a mais das habilidades de área. */
+  danoArea: number;
+  /** Parte do dano do ataque normal que acerta o resto do bando (0..teto). */
+  respingo: number;
 }
 
 export type Elemento = 'neutro' | 'fogo' | 'agua' | 'terra' | 'vento' | 'sagrado' | 'sombrio';

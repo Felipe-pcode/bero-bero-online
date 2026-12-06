@@ -8,7 +8,7 @@
   "semente": 7,
   "pintado": {
     "imagem": "assets/mapas/prado_costeiro.jpg",
-    "escala": 0.8,
+    "escala": 1.04,
     "centro": [
       0.55,
       0.5
@@ -44,9 +44,9 @@
     }
   ],
   "grande": {
-    "largura": 2675,
-    "altura": 1506,
-    "monstros": 30,
+    "largura": 3478,
+    "altura": 1958,
+    "monstros": 51,
     "covil": [
       0.5823,
       0.4828

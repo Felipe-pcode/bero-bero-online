@@ -171,6 +171,11 @@ const BONUS_INFO: [keyof Bonus, string, (v: number) => string][] = [
   ['esquiva', 'Esquiva', (v) => `+${v}`],
   ['chanceCritico', 'Chance de crítico', (v) => `+${(v * 100).toFixed(1).replace('.0', '')}%`],
   ['danoCritico', 'Dano crítico', (v) => `+${Math.round(v * 100)}%`],
+  ['velMov', 'Velocidade de movimento', (v) => `+${(v * 100).toFixed(1).replace('.0', '')}%`],
+  ['penetracao', 'Penetração de defesa', (v) => `${(v * 100).toFixed(1).replace('.0', '')}%`],
+  ['danoArea', 'Dano em área', (v) => `+${(v * 100).toFixed(1).replace('.0', '')}%`],
+  ['reducaoRecarga', 'Recarga das habilidades', (v) => `−${(v * 100).toFixed(1).replace('.0', '')}%`],
+  ['respingo', 'Ataque normal em área', (v) => `${(v * 100).toFixed(1).replace('.0', '')}% no bando`],
   ['FOR', 'FOR', (v) => `+${v}`],
   ['VIT', 'VIT', (v) => `+${v}`],
   ['AGI', 'AGI', (v) => `+${v}`],
@@ -1036,6 +1041,11 @@ export class Hud {
       ['Vel. de ataque', `${s.velAtaque.toFixed(2)}/s (teto ${t.velAtaque})`],
       ['Chance de crítico', `${pct(s.chanceCritico)} (teto ${pct(t.chanceCritico)})`],
       ['Dano crítico', `${pct(s.danoCritico)} (teto ${pct(t.danoCritico)})`],
+      ['Vel. de movimento', `+${pct(s.velMov)} (teto ${pct(t.velMov)})`],
+      ['Recarga', `−${pct(s.reducaoRecarga)} (teto ${pct(t.reducaoRecarga)})`],
+      ['Penetração', `${pct(s.penetracao)} (teto ${pct(t.penetracao)})`],
+      ['Dano em área', `+${pct(s.danoArea)}`],
+      ['Ataque normal em área', `${pct(s.respingo)} (teto ${pct(t.respingo)})`],
     ];
     sheet.querySelector('.derived')!.innerHTML =
       items.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('') +

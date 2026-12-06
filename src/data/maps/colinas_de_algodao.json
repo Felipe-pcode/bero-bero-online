@@ -11,7 +11,7 @@
     "reserva": "assets/mapas/prado_costeiro.jpg",
     "matiz": -45,
     "brilho": 1.06,
-    "escala": 0.8,
+    "escala": 1.04,
     "centro": [
       0.55,
       0.5
@@ -51,9 +51,9 @@
     "chance": 0.005
   },
   "grande": {
-    "largura": 2675,
-    "altura": 1506,
-    "monstros": 36,
+    "largura": 3478,
+    "altura": 1958,
+    "monstros": 61,
     "covil": [
       0.8152,
       0.2621
