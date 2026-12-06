@@ -12,11 +12,16 @@
  * resumo de cada imagem que ele usa (calculados no build, vite.config.ts).
  * Mudou uma imagem, só o que usa aquela imagem é refeito; mudou o código, tudo.
  * No "npm run dev" o cache fica desligado.
+ *
+ * ARTE PRONTA NO SITE (public/assets/pronto/): o mesmo registro, já feito
+ * antes (npm run dev + exportarArte(), ver exportarArte.ts). Quem abre o jogo
+ * pela 1ª vez baixa essas imagens pequenas em vez das grandes. Só é usada se a
+ * versão bater (o build confere); senão o jogo faz a partir das grandes.
  */
+import { nomeDoPronto, versaoCom, type ArquivoPronto } from './versaoArte';
 
 const ARTE = typeof __VERSAO_ARTE__ === 'object' ? __VERSAO_ARTE__ : null;
 const CODIGO = ARTE ? ARTE.codigo + ':' : '';
-const LISTA = ARTE ? Object.keys(ARTE.arquivos) : [];
 
 /**
  * Endereço da imagem com o resumo do conteúdo dela (?v=...): imagem nova,
@@ -27,21 +32,6 @@ export function endereco(url: string): string {
   return k ? `${url}?v=${k}` : url;
 }
 
-/** Resumo curto de um texto (FNV-1a). */
-function resumo(t: string): string {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193);
-  return (h >>> 0).toString(36);
-}
-
-/**
- * Versão de um registro: o código + o resumo de cada imagem cujo caminho
- * (a partir de assets/) começa com um dos "usa" + "extra" (ex.: a altura).
- */
-function versaoDe(usa: string[], extra: string): string {
-  const partes = LISTA.filter((p) => usa.some((u) => p.startsWith(u))).map((p) => p + '=' + ARTE!.arquivos[p]);
-  return CODIGO + resumo(partes.join('|') + '#' + extra);
-}
 const BANCO = 'bero-arte';
 const LOJA = 'pronta';
 
@@ -184,9 +174,16 @@ async function deBlob(b: Blob): Promise<HTMLCanvasElement> {
  * ex.: ['monstros/slime_']. "extra": o que mais muda o resultado (ex.: altura).
  */
 export async function comCache<T>(chave: string, usa: string[], fazer: () => Promise<T>, extra = ''): Promise<T> {
-  if (!ARTE) return fazer();
-  const versao = versaoDe(usa, extra);
-  const r = await ler(chave, versao);
+  if (!ARTE) {
+    if (import.meta.env.DEV) PEDIDOS.set(chave, { usa, fazer, extra });
+    return fazer();
+  }
+  const versao = versaoCom(ARTE, usa, extra);
+  let r = await ler(chave, versao);
+  if (!r && ARTE.prontos?.[chave] === versao) {
+    r = await lerPronto(chave, versao);
+    if (r) gravar(r);
+  }
   if (r) {
     try {
       const arquivos = new Set(r.arquivos ?? []);
@@ -207,4 +204,44 @@ export async function comCache<T>(chave: string, usa: string[], fazer: () => Pro
     gravar({ k: chave, v: versao, json, blobs: blobs as Blob[], arquivos });
   })();
   return valor;
+}
+
+/** Arte pronta do site (public/assets/pronto/), no formato do registro do cache. */
+async function lerPronto(chave: string, versao: string): Promise<Registro | null> {
+  try {
+    const base = `assets/pronto/${nomeDoPronto(chave)}`;
+    const v = encodeURIComponent(versao);
+    const resp = await fetch(`${base}.json?v=${v}`);
+    if (!resp.ok) return null;
+    const d = (await resp.json()) as ArquivoPronto;
+    if (d.v !== versao) return null;
+    const blobs = await Promise.all(
+      d.ext.map((ext, n) =>
+        fetch(`${base}_${n}.${ext}?v=${v}`).then((x) => {
+          if (!x.ok) throw new Error('faltou parte');
+          return x.blob();
+        }),
+      ),
+    );
+    return { k: chave, v: versao, json: d.json, blobs, arquivos: d.arquivos };
+  } catch {
+    return null;
+  }
+}
+
+// ------------------------------------------------------------------ exportar (só no npm run dev)
+
+/** Tudo que o jogo pediu ao cache nesta sessão (só no "npm run dev"): para exportar a arte pronta. */
+export const PEDIDOS = new Map<string, { usa: string[]; fazer: () => Promise<unknown>; extra: string }>();
+
+/** Faz de novo e devolve as partes de um pedido, prontas para virar arquivos. */
+export async function prepararParaExportar(chave: string): Promise<{ json: string; arquivos: number[]; blobs: Blob[] } | null> {
+  const p = PEDIDOS.get(chave);
+  if (!p) return null;
+  const valor = await p.fazer();
+  const partes: Parte[] = [];
+  const json = JSON.stringify(desmontar(valor, partes) ?? null);
+  const blobs = await Promise.all(partes.map((x) => (x instanceof Blob ? x : paraBlob(x))));
+  if (blobs.some((b) => !b)) return null;
+  return { json, arquivos: partes.flatMap((x, n) => (x instanceof Blob ? [n] : [])), blobs: blobs as Blob[] };
 }

@@ -82,6 +82,8 @@ async function start() {
   const teste = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
   const map: MapDef = structuredClone(mapaPorId(teste?.get('mapa') ?? save?.mapa));
   // Só a arte dos monstros deste mapa (os outros vêm quando aparecem)
+  // Só no npm run dev: exportarArte() no console grava a arte pronta do site (src/render/exportarArte.ts)
+  if (import.meta.env.DEV) (window as unknown as { exportarArte: () => Promise<string> }).exportarArte = () => import('./render/exportarArte').then((x) => x.exportarArte());
   await Promise.all([loadAssets([...map.monstros.map((m) => m.id), ...(map.miniBoss ? [map.miniBoss.id] : [])]), carregarEmotes()]);
   prepararArea(map); // mapa grande: a câmera mostra parte por parte
 

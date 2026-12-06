@@ -24,6 +24,7 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - `npm run ajustar:classes` corrige sozinho a força de cada classe em `src/data/talentos.json` para chegar na meta.
 - `npm run sim:refino` mostra quantas tentativas, zeny e materiais custam o +10, +15, +20 e o despertar.
 - `npm run arte` reduz a arte nova dos monstros para o tamanho que o jogo usa (os originais grandes vão para `arte-original/`). Rode sempre que chegar imagem nova de monstro ou mudar a `alturaArte`.
+- Arte pronta do site: com o `npm run dev` aberto, rode `await exportarArte()` no console do navegador. Faça isso quando mudar arte de personagem, roupa, monstro ou interface (o `npm run build` avisa quando há arte pronta desatualizada).
 - `npm run sim:aventuras` faz grupos lutarem na masmorra (3 dificuldades), na Torre e na Mítica+ e mostra quantas vezes venceram.
 
 ## Novidades da Parte 11
