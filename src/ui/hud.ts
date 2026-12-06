@@ -40,7 +40,6 @@ import {
 } from '../core/items';
 import type { EventoDrop } from '../core/loot';
 import { MONSTROS } from '../core/farm';
-import { modoTeste } from '../core/teste';
 import { custoRuna, encaixesRuna, engatarRuna, motivoNaoEngata, runasNoEstoque, tirarRuna } from '../core/runas';
 import { carregarIcones, icone } from './icones';
 import { retratoDoMonstro } from '../render/assets';
@@ -664,14 +663,6 @@ export class Hud {
       const t = input.value.trim();
       input.value = '';
       if (!t) return;
-      // Comando de teste: deixa o personagem pronto para todos os mapas
-      if (t.toLowerCase() === '/teste') {
-        this.log(modoTeste(this.ctx.personagem), 'tal');
-        this.ctx.onDescansar?.();
-        this.ctx.onChange();
-        if (this.open) this.toggle(this.open);
-        return;
-      }
       // Na aba Exp não se conversa: a mensagem vai para a Geral
       const c: Canal = this.canal === 'exp' ? 'geral' : this.canal;
       if (c === 'geral') this.chat('geral', `${this.ctx.personagem.nome}: ${t}`, 'eu');
