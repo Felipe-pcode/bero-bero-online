@@ -1631,7 +1631,7 @@ export class Hud {
         const enc = Array.from({ length: encaixesRuna(it) }, (_, k) => {
           const r = it.runas?.[k];
           return r
-            ? `<div class="runa-enc r-${ITENS[r].raridade}"><span>🔮</span><b>${ITENS[r].nome}<br><small>${this.textoBonus(ITENS[r].bonus)}</small></b><button class="btn-claro tirar-runa" data-k="${k}">Tirar (ela se desfaz)</button></div>`
+            ? `<div class="runa-enc r-${ITENS[r].raridade}"><span>🔮</span><b>${ITENS[r].nome}<br><small>${this.textoBonus(ITENS[r].bonus)}</small></b><button class="btn-claro tirar-runa" data-k="${k}">Tirar (volta ao estoque)</button></div>`
             : `<div class="runa-enc vazio"><span>◯</span><b>Encaixe vazio</b></div>`;
         }).join('');
         corpo = `<div class="runa-encaixes">${enc}</div>
@@ -1640,7 +1640,7 @@ export class Hud {
             const motivo = motivoNaoEngata(p, it, r.id);
             return `<div class="runa-item r-${r.raridade}"><span>🔮</span><div><b>${r.nome} <small>×${qtd}</small></b><small><span class="r-${r.raridade}">${NOME_RARIDADE[r.raridade]}</span> · ${this.textoBonus(r.bonus)}</small></div><button class="btn-verde engatar-runa" data-id="${r.id}" ${motivo ? `disabled title="${motivo}"` : ''}>Engatar · ${fmt(custoRuna(r.id))} z</button></div>`;
           }).join('') || '<p class="help">Você ainda não tem runas. Todo monstro derruba a runa dele (as raras são bem difíceis!).</p>'}</div>
-          ${livres <= 0 ? '<p class="help">Os 2 encaixes estão ocupados. Tire uma runa para colocar outra.</p>' : ''}`;
+          ${livres <= 0 ? '<p class="help">Os 2 encaixes estão ocupados. Tire uma runa (ela volta para o estoque) para colocar outra.</p>' : ''}`;
       } else if (this.forjaAba === 'refino') {
         const c = custoRefino(it);
         const ch = chanceRefino(it, this.forjaTrevo && tem(ID_TREVO) > 0);
@@ -1731,7 +1731,7 @@ export class Hud {
       b.addEventListener('click', () => {
         const nome = ITENS[it!.runas?.[Number(b.dataset.k)] ?? '']?.nome ?? 'A runa';
         const err = tirarRuna(p, it!.uid, Number(b.dataset.k));
-        salvar(err ?? `${nome} se desfez.`, err ? 'bad' : 'info');
+        salvar(err ?? `${nome} voltou para o estoque.`, err ? 'bad' : 'info');
       }),
     );
     sh.querySelector('.consertar')?.addEventListener('click', () => {

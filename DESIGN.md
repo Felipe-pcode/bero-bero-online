@@ -168,7 +168,7 @@ Nomes como *zeny*, *runa* e *Vela da Verdade* são **provisórios** e ficam nos 
 - A raridade de cada runa foi **sorteada**, sem olhar nível nem região: um monstro do começo pode ter uma Lendária e um da Região 5 uma Comum. Assim o jogador volta a mapas antigos atrás da runa da build dele, e um jogador de nível baixo com sorte pode achar algo valioso para vender ou guardar.
 - O valor da runa **não depende do nível**: serve igual no Nv 1 e no 99. As runas comuns a lendárias só complementam a build (1 bônus pequeno).
 - **Míticas:** só caem de Mini Boss e Boss (1% por vitória). São as mais fortes do jogo, com 3 a 4 bônus grandes.
-- **Todo equipamento tem 2 encaixes.** A **Encantadora Runa**, na Capital, engata (custa zeny pela raridade). Tirar uma runa a destrói. Refino e despertar não mexem na runa.
+- **Todo equipamento tem 2 encaixes.** A **Encantadora Runa**, na Capital, engata (custa zeny pela raridade). Tirar uma runa na Encantadora devolve ela ao estoque, para usar em outro item. Refino e despertar não mexem na runa.
 - Lista completa em ITENS.md (seção 9). Números em `balance.json → runas`.
 
 ## 8. Aventuras: masmorra, Torre e Mítica+ (Etapas 6 e 7)

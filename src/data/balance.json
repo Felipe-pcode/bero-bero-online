@@ -396,7 +396,7 @@
       }
     ]
   },
-  "_runas": "RUNAS (Capital, Encantadora Runa). Todo monstro derruba a runa dele. A raridade da runa é fixa por monstro (comum a lendário nos monstros normais; mítico só nos Mini Boss e Boss) e quanto mais rara, menor a chance (chance[raridade]). O valor NÃO depende do nível do monstro: uma runa do Prado serve igual no Nv 99. Todo equipamento tem 'encaixes' encaixes. Refino e despertar não mexem na runa. Tirar a runa a destrói. Custo para engatar: custo[raridade] zeny.",
+  "_runas": "RUNAS (Capital, Encantadora Runa). Todo monstro derruba a runa dele. A raridade da runa é fixa por monstro (comum a lendário nos monstros normais; mítico só nos Mini Boss e Boss) e quanto mais rara, menor a chance (chance[raridade]). O valor NÃO depende do nível do monstro: uma runa do Prado serve igual no Nv 99. Todo equipamento tem 'encaixes' encaixes. Refino e despertar não mexem na runa. Tirar a runa na Encantadora devolve ela ao estoque. Custo para engatar: custo[raridade] zeny.",
   "runas": {
     "encaixes": 2,
     "chance": {

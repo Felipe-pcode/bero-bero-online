@@ -150,7 +150,7 @@ p('⚔️ = ataca sozinho.');
 p();
 p('## 9. Runas (uma por monstro)');
 p();
-p(`Todo monstro derruba a runa dele. A raridade é fixa por monstro: nos monstros comuns vai de Comum a Lendário (os mais fortes da região têm as mais raras); as **Míticas** só caem de Mini Boss e Boss. O valor **não depende do nível**: a runa de um monstro do Prado serve igual no Nv 99. Todo equipamento tem **${B.runas.encaixes} encaixes**; a Encantadora Runa (Capital) engata. Tirar uma runa a destrói.`);
+p(`Todo monstro derruba a runa dele. A raridade é fixa por monstro: nos monstros comuns vai de Comum a Lendário (os mais fortes da região têm as mais raras); as **Míticas** só caem de Mini Boss e Boss. O valor **não depende do nível**: a runa de um monstro do Prado serve igual no Nv 99. Todo equipamento tem **${B.runas.encaixes} encaixes**; a Encantadora Runa (Capital) engata. Tirar uma runa na Encantadora devolve ela ao estoque.`);
 p();
 p('| Raridade | Chance por monstro | Custo para engatar |');
 p('|---|---|---|');

@@ -567,7 +567,7 @@ Cada monstro comum derruba o seu material com 30% de chance. O refino de um item
 
 ## 9. Runas (uma por monstro)
 
-Todo monstro derruba a runa dele. A raridade é fixa por monstro: nos monstros comuns vai de Comum a Lendário (os mais fortes da região têm as mais raras); as **Míticas** só caem de Mini Boss e Boss. O valor **não depende do nível**: a runa de um monstro do Prado serve igual no Nv 99. Todo equipamento tem **2 encaixes**; a Encantadora Runa (Capital) engata. Tirar uma runa a destrói.
+Todo monstro derruba a runa dele. A raridade é fixa por monstro: nos monstros comuns vai de Comum a Lendário (os mais fortes da região têm as mais raras); as **Míticas** só caem de Mini Boss e Boss. O valor **não depende do nível**: a runa de um monstro do Prado serve igual no Nv 99. Todo equipamento tem **2 encaixes**; a Encantadora Runa (Capital) engata. Tirar uma runa na Encantadora devolve ela ao estoque.
 
 | Raridade | Chance por monstro | Custo para engatar |
 |---|---|---|

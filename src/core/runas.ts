@@ -8,10 +8,10 @@
  * - Na Capital, a Encantadora Runa engata a runa num equipamento. Todo item
  *   tem 2 encaixes (balance.json → runas.encaixes).
  * - A runa soma o bônus dela ao item. Refino e despertar não mexem na runa.
- * - Tirar uma runa a destrói (o encaixe fica livre).
+ * - Tirar uma runa (na Encantadora) devolve ela ao estoque, para usar em outro item.
  */
 import { B } from './formulas.ts';
-import { ITENS, tirarEstoque } from './items.ts';
+import { ITENS, adicionarEstoque, tirarEstoque } from './items.ts';
 import { acharItem } from './refino.ts';
 import { RARIDADES, type ItemDef, type ItemInst, type Personagem } from './types.ts';
 
@@ -40,7 +40,7 @@ export function motivoNaoEngata(p: Personagem, it: ItemInst, runaId: string): st
   if (!(p.estoque[runaId] > 0)) return 'Você não tem essa runa.';
   if (!it.identificado) return 'Identifique o item primeiro.';
   if (it.quebrado) return 'Conserte o item primeiro.';
-  if ((it.runas?.length ?? 0) >= encaixesRuna(it)) return 'Todos os encaixes estão ocupados. Tire uma runa antes (ela se desfaz).';
+  if ((it.runas?.length ?? 0) >= encaixesRuna(it)) return 'Os 2 encaixes estão ocupados. Tire uma runa antes (ela volta para o estoque).';
   if (p.zeny < custoRuna(runaId)) return `Faltam ${custoRuna(runaId) - p.zeny} zeny.`;
   return null;
 }
@@ -57,11 +57,12 @@ export function engatarRuna(p: Personagem, uid: number, runaId: string): string 
   return null;
 }
 
-/** Tira (e destrói) a runa do encaixe k. */
+/** Tira a runa do encaixe k e devolve ao estoque. */
 export function tirarRuna(p: Personagem, uid: number, k: number): string | null {
   const achado = acharItem(p, uid);
   if (!achado?.it.runas?.[k]) return 'Não há runa nesse encaixe.';
-  achado.it.runas.splice(k, 1);
+  const [runa] = achado.it.runas.splice(k, 1);
+  adicionarEstoque(p, runa);
   if (!achado.it.runas.length) delete achado.it.runas;
   return null;
 }

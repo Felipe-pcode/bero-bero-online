@@ -300,10 +300,16 @@ export function identificar(p: Personagem, uid: number): string | null {
   return null;
 }
 
+/** Item que sai do jogo (venda): as runas dele voltam para o estoque. */
+function devolverRunas(p: Personagem, it: ItemInst): void {
+  for (const r of it.runas ?? []) adicionarEstoque(p, r);
+}
+
 export function vender(p: Personagem, uid: number): number {
   const idx = p.mochila.findIndex((i) => i.uid === uid);
   if (idx < 0 || p.mochila[idx].travado) return 0;
   const z = precoVenda(p.mochila[idx]);
+  devolverRunas(p, p.mochila[idx]);
   p.mochila.splice(idx, 1);
   p.zeny += z;
   return z;
@@ -316,6 +322,7 @@ export function venderAte(p: Personagem, ate: Raridade): { qtd: number; zeny: nu
   p.mochila = p.mochila.filter((it) => {
     if (it.travado || rank(ITENS[it.id].raridade) > rank(ate)) return true;
     zeny += precoVenda(it);
+    devolverRunas(p, it);
     qtd++;
     return false;
   });
