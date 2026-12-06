@@ -61,7 +61,7 @@ p(`3. **Extras de qualquer monstro:** Fragmento Mítico ${pct(L.fragmentoChance)
 p();
 p(`**Contador de azar (pity):** cada monstro sem item Raro ou melhor soma 1. Depois de ${L.pityInicio} monstros, a chance de Raro e Épico vai subindo até ×${L.pityMultMax}. Em ${L.pityGarantido} monstros cai um Raro com certeza.`);
 p();
-p('**Raro, Épico e Mítico** caem *não identificados*: use uma Vela da Verdade para ver os status.');
+p('**Raro, Épico, Lendário e Mítico** caem *não identificados*: use uma Vela da Verdade para ver os status. Há 1 Lendário por faixa.');
 p();
 p(`**Míticos:** não caem de monstros. Junte ${L.fragmentosParaMitico} Fragmentos Míticos na Mochila para formar um, sorteado na geração mais alta que você já pode usar (Nv 1–10, 40, 70 ou 95).`);
 p();
@@ -76,7 +76,7 @@ p('|---|---|---|---|');
 F.forEach((nv, k) => {
   const f = k + 1;
   const n = I.filter((x) => x.tipo === 'equip' && !x.exclusivo && x.nivelMin === nv);
-  const cont = ['comum', 'incomum', 'raro', 'epico'].map((r) => `${n.filter((x) => x.raridade === r).length} ${RAR[r].toLowerCase()}`).join(', ');
+  const cont = ['comum', 'incomum', 'raro', 'epico', 'lendario'].map((r) => `${n.filter((x) => x.raridade === r).length} ${RAR[r].toLowerCase()}`).join(', ');
   p(`| ${f} | ${nv} | ${faixaTxt(f)} | ${cont} |`);
 });
 p();
@@ -94,12 +94,12 @@ for (const nv of F) {
   for (const x of lista) p(`| ${x.icone} ${x.nome} | ${tipoDe(x)} | ${bonus(x.bonus)} | ${x.compra?.toLocaleString('pt-BR') ?? '—'} z | ${x.venda.toLocaleString('pt-BR')} z |`);
   p();
 }
-p('## 4. Equipamentos especiais (Incomum, Raro e Épico)');
+p('## 4. Equipamentos especiais (Incomum, Raro, Épico e Lendário)');
 p();
 p('Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chance própria maior, do **monstro dono** do item. Não são vendidos na loja.');
 p();
 for (const nv of F) {
-  const lista = I.filter((x) => x.tipo === 'equip' && !x.exclusivo && ['incomum', 'raro', 'epico'].includes(x.raridade) && x.nivelMin === nv);
+  const lista = I.filter((x) => x.tipo === 'equip' && !x.exclusivo && ['incomum', 'raro', 'epico', 'lendario'].includes(x.raridade) && x.nivelMin === nv);
   if (!lista.length) continue;
   p(`### Nível ${nv}`);
   p();

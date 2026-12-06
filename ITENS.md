@@ -15,12 +15,13 @@ A cada monstro derrotado, o jogo sorteia, nesta ordem:
 | Incomum | 0,6% | 1 a cada 167 monstros |
 | Raro | 0,06% | 1 a cada 1.667 monstros |
 | Épico | 0,005% | 1 a cada 20.000 monstros |
+| Lendário | 0,002% | 1 a cada 59.880 monstros |
 
 3. **Extras de qualquer monstro:** Fragmento Mítico 0,05%, Vela da Verdade 0,08% e uma poção 1%. A poção acompanha o nível do monstro: Pequena até o Nv 19, Média do 20 ao 39, Grande do 40 ao 69 e Enorme do 70 em diante.
 
 **Contador de azar (pity):** cada monstro sem item Raro ou melhor soma 1. Depois de 400 monstros, a chance de Raro e Épico vai subindo até ×6. Em 1500 monstros cai um Raro com certeza.
 
-**Raro, Épico e Mítico** caem *não identificados*: use uma Vela da Verdade para ver os status.
+**Raro, Épico, Lendário e Mítico** caem *não identificados*: use uma Vela da Verdade para ver os status. Há 1 Lendário por faixa.
 
 **Míticos:** não caem de monstros. Junte 50 Fragmentos Míticos na Mochila para formar um, sorteado na geração mais alta que você já pode usar (Nv 1–10, 40, 70 ou 95).
 
@@ -32,17 +33,17 @@ Cada monstro derruba os equipamentos de **uma faixa**. Acima do nível 40, é a 
 
 | Faixa | Nível dos itens | Monstros que derrubam | Itens da faixa |
 |---|---|---|---|
-| 1 | 1 | Nv 1 a 8 (6 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico |
-| 2 | 8 | Nv 9 a 16 (6 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico |
-| 3 | 15 | Nv 17 a 24 (6 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico |
-| 4 | 25 | Nv 25 a 32 (6 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico |
-| 5 | 35 | Nv 33 a 42 (8 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico |
-| 6 | 45 | Nv 44 a 52 (7 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico |
-| 7 | 55 | Nv 53 a 62 (8 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico |
-| 8 | 65 | Nv 64 a 72 (7 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico |
-| 9 | 75 | Nv 73 a 82 (8 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico |
-| 10 | 85 | Nv 84 a 92 (7 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico |
-| 11 | 95 | Nv 93 a 99 (6 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico |
+| 1 | 1 | Nv 1 a 8 (6 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico, 1 lendário |
+| 2 | 8 | Nv 9 a 16 (6 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico, 1 lendário |
+| 3 | 15 | Nv 17 a 24 (6 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico, 1 lendário |
+| 4 | 25 | Nv 25 a 32 (6 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico, 1 lendário |
+| 5 | 35 | Nv 33 a 42 (8 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico, 1 lendário |
+| 6 | 45 | Nv 44 a 52 (7 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico, 1 lendário |
+| 7 | 55 | Nv 53 a 62 (8 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico, 1 lendário |
+| 8 | 65 | Nv 64 a 72 (7 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico, 1 lendário |
+| 9 | 75 | Nv 73 a 82 (8 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico, 1 lendário |
+| 10 | 85 | Nv 84 a 92 (7 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico, 1 lendário |
+| 11 | 95 | Nv 93 a 99 (6 monstros) | 14 comum, 4 incomum, 3 raro, 2 épico, 1 lendário |
 
 ## 3. Equipamentos comuns (loja e drop)
 
@@ -257,7 +258,7 @@ Os comuns caem de **qualquer monstro da faixa** e também são **vendidos na loj
 | 💍 Anel da Aurora | Acessório | FOR +16 · INT +16 | 1.560 z | 312 z |
 | 📿 Colar Estelar | Acessório | Vida +495 · SOR +14 | 1.560 z | 312 z |
 
-## 4. Equipamentos especiais (Incomum, Raro e Épico)
+## 4. Equipamentos especiais (Incomum, Raro, Épico e Lendário)
 
 Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chance própria maior, do **monstro dono** do item. Não são vendidos na loja.
 
@@ -274,6 +275,7 @@ Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chan
 | 🛡️ Escudo Gelatina | Raro | Escudo | Def +7 · Vida +84 · VIT +3 | Slime de Mel (Nv 4), 0,1% (1 em 1.000) |
 | ⛑️ Coroa do Slime Rei | Épico | Cabeça | Def +5 · Def.Mág +4 · FOR +3 · VIT +3 · AGI +3 · DES +3 · INT +3 · SOR +3 | Cogumelo Saltitante (Nv 5), 0,04% (1 em 2.500) |
 | 🗡️ Espada Aurora | Épico | Montante (2 mãos) | Atq +20 · FOR +4 · Crít +4% | Raposa do Musgo (Nv 6), 0,04% (1 em 2.500) |
+| 🪓 Machado do Primeiro Lenhador | Lendário | Machado (2 mãos) | Atq +27 · Dano Crít +15,9% · FOR +3 · VIT +3 | Slime do Musgo (Nv 8), 0,015% (1 em 6.667) |
 
 ### Nível 8
 
@@ -288,6 +290,7 @@ Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chan
 | 👕 Manto da Raposa | Raro | Armadura | Def +21 · Vida +77 · AGI +5 · Esquiva +8 | Raposa do Musgo (Nv 6), 0,1% (1 em 1.000) |
 | 🔮 Cajado Sussurro do Bosque | Épico | Cajado (2 mãos) | Atq.Mág +44 · INT +8 · Vida +80 | Libélula Vitral (Nv 14), 0,04% (1 em 2.500) |
 | 👢 Botas do Vento Verde | Épico | Botas | Def +10 · Esquiva +15 · AGI +11 | Slime de Lodo (Nv 16), 0,04% (1 em 2.500) |
+| 🔔 Maça do Sino da Floresta | Lendário | Maça | Atq +32 · Atq.Mág +25 · INT +3 · VIT +3 | Slime de Lodo (Nv 16), 0,015% (1 em 6.667) |
 
 ### Nível 15
 
@@ -302,6 +305,7 @@ Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chan
 | 💍 Anel Tridente | Raro | Acessório | FOR +8 · INT +8 · DES +3 | Slime de Areia (Nv 21), 0,1% (1 em 1.000) |
 | 🔪 Lâmina Abissal | Épico | Adaga | Atq +50 · Crít +11% · AGI +6 · SOR +6 | Lagartixa da Duna (Nv 22), 0,04% (1 em 2.500) |
 | 🛡️ Égide de Coral | Épico | Escudo | Def +36 · Vida +120 · VIT +8 · Def.Mág +12 | Cacto Saltitante (Nv 24), 0,04% (1 em 2.500) |
+| 🗡️ Sabre das Marés | Lendário | Espada | Atq +61 · FOR +4 · AGI +4 | Cacto Saltitante (Nv 24), 0,015% (1 em 6.667) |
 
 ### Nível 25
 
@@ -316,6 +320,7 @@ Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chan
 | ⛑️ Turbante do Deserto | Incomum | Cabeça | Def +18 · Def.Mág +15 · INT +5 | Pássaro Tâmara (Nv 26), 0,4% (1 em 250) |
 | 🪓 Machado do Sol Poente | Raro | Machado (2 mãos) | Atq +78 · Dano Crít +28,9% · FOR +6 | Escaravelho Rubi (Nv 32), 0,1% (1 em 1.000) |
 | 🪄 Cajado da Miragem | Épico | Cajado (2 mãos) | Atq.Mág +101 · INT +10 · Vida +120 | Abutre da Poeira (Nv 30), 0,04% (1 em 2.500) |
+| 🧣 Capa da Miragem Dourada | Lendário | Capa | Def +29 · Esquiva +22 · AGI +6 · SOR +6 | Escaravelho Rubi (Nv 32), 0,015% (1 em 6.667) |
 
 ### Nível 35
 
@@ -330,6 +335,7 @@ Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chan
 | 🦺 Peitoral de Escaravelho | Incomum | Armadura | Def +54 · Vida +195 · VIT +5 | Slime de Neve (Nv 41), 0,4% (1 em 250) |
 | 🪄 Cajado do Oásis | Raro | Cajado (2 mãos) | Atq.Mág +104 · INT +7 · Def.Mág +10 | Slime de Âmbar (Nv 40), 0,1% (1 em 1.000) |
 | 🛡️ Escudo Solar | Épico | Escudo | Def +74 · Vida +246 · VIT +10 · Def.Mág +14 | Cobrinha do Cesto (Nv 34), 0,04% (1 em 2.500) |
+| 🛡️ Armadura do Sol Nascente | Lendário | Armadura | Def +108 · Vida +382 · VIT +9 · FOR +9 | Coelho Floco (Nv 42), 0,015% (1 em 6.667) |
 
 ### Nível 45
 
@@ -344,6 +350,7 @@ Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chan
 | 👢 Botas de Patinador | Raro | Botas | Def +31 · Esquiva +26 · AGI +17 | Foca Bolinha (Nv 50), 0,1% (1 em 1.000) |
 | 🔪 Adaga Presa de Gelo | Épico | Adaga | Atq +125 · Crít +18,3% · AGI +8 · SOR +8 | Pinheirinho Vivo (Nv 48), 0,04% (1 em 2.500) |
 | 🦺 Armadura do Mamute | Épico | Armadura | Def +113 · Vida +662 · VIT +12 | Slime de Gelo (Nv 52), 0,04% (1 em 2.500) |
+| 🏹 Arco da Aurora Boreal | Lendário | Arco (2 mãos) | Atq +201 · Precisão +49 · DES +11 · AGI +11 | Slime de Gelo (Nv 52), 0,015% (1 em 6.667) |
 
 ### Nível 55
 
@@ -353,11 +360,12 @@ Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chan
 | 🛡️ Escudo de Iglu | Incomum | Escudo | Def +66 · Vida +221 · VIT +6 | Slime de Cinza (Nv 61), 0,4% (1 em 250) |
 | 💍 Anel de Pinguim | Incomum | Acessório | FOR +12 · INT +12 · AGI +6 | Morcego de Cristal (Nv 53), 0,4% (1 em 250) |
 | 👢 Botas de Raquete | Incomum | Botas | Def +30 · Esquiva +15 · AGI +15 | Cristal Vivo (Nv 54), 0,4% (1 em 250) |
-| 🏹 Arco da Aurora Boreal | Raro | Arco (2 mãos) | Atq +156 · Precisão +38 · DES +9 · Crít +3% | Golem de Gelo (Nv 56), 0,1% (1 em 1.000) |
+| 🏹 Arco da Aurora Boreal | Raro | Arco (2 mãos) | Atq +156 · Precisão +38 · DES +9 · Crít +3% | Slime de Gelo (Nv 52), 0,015% (1 em 6.667) |
 | 🔨 Maça do Golem de Gelo | Raro | Maça | Atq +92 · Atq.Mág +69 · VIT +8 · Def +10 | Slime Aurora (Nv 60), 0,1% (1 em 1.000) |
 | 📿 Colar da Nevasca | Raro | Acessório | Vida +472 · SOR +13 · AGI +8 · Esquiva +10 | Espírito da Nevasca (Nv 57), 0,1% (1 em 1.000) |
 | 🪄 Cajado Coração de Cristal | Épico | Cajado (2 mãos) | Atq.Mág +203 · INT +14 · Vida +200 | Corvo Fuligem (Nv 62), 0,04% (1 em 2.500) |
 | ⛑️ Elmo do Cume | Épico | Cabeça | Def +62 · Def.Mág +70 · VIT +10 | Golem de Gelo (Nv 56), 0,04% (1 em 2.500) |
+| 💍 Anel do Coração de Gelo | Lendário | Acessório | FOR +22 · INT +35 · VIT +13 | Corvo Fuligem (Nv 62), 0,015% (1 em 6.667) |
 
 ### Nível 65
 
@@ -372,6 +380,7 @@ Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chan
 | 💍 Anel de Lava | Raro | Acessório | FOR +18 · INT +18 · Crít +3% | Engrenagem de Bronze (Nv 72), 0,1% (1 em 1.000) |
 | 🗡️ Montante Rio Ardente | Épico | Montante (2 mãos) | Atq +237 · FOR +12 · Crít +6% · Dano Crít +20% | Toupeira Brasa (Nv 64), 0,04% (1 em 2.500) |
 | 👢 Botas de Brasa Viva | Épico | Botas | Def +58 · Esquiva +45 · AGI +30 | Tartaruga Brasa (Nv 68), 0,04% (1 em 2.500) |
+| 🔥 Cajado do Magma Eterno | Lendário | Cajado (2 mãos) | Atq.Mág +279 · INT +15 · DES +15 | Engrenagem de Bronze (Nv 72), 0,015% (1 em 6.667) |
 
 ### Nível 75
 
@@ -386,6 +395,7 @@ Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chan
 | 🦺 Armadura de Escamas de Dragãozinho | Raro | Armadura | Def +139 · Vida +506 · VIT +10 · Def.Mág +14 | Fênix Filhote (Nv 77), 0,1% (1 em 1.000) |
 | 🏹 Arco Asa Flamejante | Épico | Arco (2 mãos) | Atq +271 · Precisão +66 · DES +14 · Crít +6% | Pássaro Brisa (Nv 82), 0,04% (1 em 2.500) |
 | 💍 Anel do Coração do Vulcão | Épico | Acessório | FOR +27 · INT +27 · SOR +8 · Vida +200 | Caranguejo de Obsidiana (Nv 76), 0,04% (1 em 2.500) |
+| 👢 Botas do Passo de Fênix | Lendário | Botas | Def +78 · Esquiva +39 · AGI +39 · SOR +17 | Pássaro Brisa (Nv 82), 0,015% (1 em 6.667) |
 
 ### Nível 85
 
@@ -400,6 +410,7 @@ Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chan
 | 🧣 Capa da Borboleta Aurora | Raro | Capa | Def +57 · Esquiva +63 · AGI +8 | Armadura Vazia (Nv 92), 0,1% (1 em 1.000) |
 | 🛡️ Égide Celestial | Épico | Escudo | Def +168 · Vida +561 · VIT +14 · Def.Mág +24 | Potrinho Alado (Nv 84), 0,04% (1 em 2.500) |
 | 📿 Colar Lunar | Épico | Acessório | Vida +935 · SOR +38 · INT +12 | Golem Jardineiro (Nv 88), 0,04% (1 em 2.500) |
+| 👑 Coroa das Nuvens | Lendário | Cabeça | Def +110 · Def.Mág +88 · INT +20 · SOR +20 | Armadura Vazia (Nv 92), 0,015% (1 em 6.667) |
 
 ### Nível 95
 
@@ -414,6 +425,7 @@ Caem de **qualquer monstro da faixa** pelas chances da seção 1 e, com uma chan
 | 🦺 Armadura de Cristal Celeste | Raro | Armadura | Def +174 · Vida +634 · VIT +12 · Def.Mág +18 | Slime Prisma (Nv 96), 0,1% (1 em 1.000) |
 | 🗡️ Montante do Topo do Mundo | Épico | Montante (2 mãos) | Atq +339 · FOR +16 · Crít +7% · Dano Crít +25% | Slime Arco-Íris (Nv 99), 0,04% (1 em 2.500) |
 | 🔪 Adaga Cauda de Cometa | Épico | Adaga | Atq +251 · Crít +30,8% · AGI +14 · SOR +14 | Fada de Cristal (Nv 94), 0,04% (1 em 2.500) |
+| ⚔️ Lâmina do Amanhecer Final | Lendário | Montante (2 mãos) | Atq +399 · FOR +22 · DES +22 | Slime Arco-Íris (Nv 99), 0,015% (1 em 6.667) |
 
 ## 5. Itens exclusivos dos chefes
 
@@ -665,4 +677,4 @@ Todo monstro derruba a runa dele. A raridade é fixa por monstro: nos monstros c
 | 🔮 Runa Slime Arco-Íris | Comum | VIT +2 | Slime Arco-Íris (Nv 99) | Trono da Aurora |
 | 🔮 Runa Guardião da Aurora | Mítico | Atq +60 · Atq.Mág +60 · AGI +10 · DES +10 | Guardião da Aurora (Nv 99, Boss) | Trono da Aurora |
 
-**Total:** 283 equipamentos, 10 consumíveis, 85 materiais e 84 runas.
+**Total:** 294 equipamentos, 10 consumíveis, 85 materiais e 84 runas.

@@ -6598,6 +6598,199 @@
       },
       "venda": 5000,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "machado_do_primeiro_lenhador",
+      "nome": "Machado do Primeiro Lenhador",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "🪓",
+      "encaixe": "arma",
+      "arma": "machado",
+      "duasMaos": true,
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 27,
+        "danoCritico": 0.159,
+        "FOR": 3,
+        "VIT": 3
+      },
+      "venda": 419,
+      "descricao": "Derrubou a primeira árvore do reino. A árvore pediu desculpas."
+    },
+    {
+      "id": "maca_do_sino_da_floresta",
+      "nome": "Maça do Sino da Floresta",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "🔔",
+      "encaixe": "arma",
+      "arma": "maca",
+      "nivelMin": 8,
+      "bonus": {
+        "ataque": 32,
+        "ataqueMagico": 25,
+        "INT": 3,
+        "VIT": 3
+      },
+      "venda": 1250,
+      "descricao": "Cada golpe toca uma nota que acalma os amigos."
+    },
+    {
+      "id": "sabre_das_mares",
+      "nome": "Sabre das Marés",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "🗡️",
+      "encaixe": "arma",
+      "arma": "espada1m",
+      "nivelMin": 15,
+      "bonus": {
+        "ataque": 61,
+        "FOR": 4,
+        "AGI": 4
+      },
+      "venda": 2222,
+      "descricao": "Sobe e desce como a maré, sem nunca errar o tempo."
+    },
+    {
+      "id": "capa_da_miragem_dourada",
+      "nome": "Capa da Miragem Dourada",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "🧣",
+      "encaixe": "capa",
+      "nivelMin": 25,
+      "bonus": {
+        "defesa": 29,
+        "esquiva": 22,
+        "AGI": 6,
+        "SOR": 6
+      },
+      "venda": 3696,
+      "descricao": "Quem tenta acertar você acerta só a miragem."
+    },
+    {
+      "id": "armadura_do_sol_nascente",
+      "nome": "Armadura do Sol Nascente",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "🛡️",
+      "encaixe": "corpo",
+      "nivelMin": 35,
+      "bonus": {
+        "defesa": 108,
+        "hp": 382,
+        "VIT": 9,
+        "FOR": 9
+      },
+      "venda": 5096,
+      "descricao": "Brilha mais forte a cada manhã."
+    },
+    {
+      "id": "arco_da_aurora_boreal",
+      "nome": "Arco da Aurora Boreal",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "🏹",
+      "encaixe": "arma",
+      "arma": "arco",
+      "duasMaos": true,
+      "nivelMin": 45,
+      "bonus": {
+        "ataque": 201,
+        "precisao": 49,
+        "DES": 11,
+        "AGI": 11
+      },
+      "venda": 7260,
+      "descricao": "As flechas deixam um rastro de luz verde no céu."
+    },
+    {
+      "id": "anel_do_coracao_de_gelo",
+      "nome": "Anel do Coração de Gelo",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "💍",
+      "encaixe": "acessorio",
+      "nivelMin": 55,
+      "bonus": {
+        "FOR": 22,
+        "INT": 35,
+        "VIT": 13
+      },
+      "venda": 9157,
+      "descricao": "Frio por fora, quentinho por dentro."
+    },
+    {
+      "id": "cajado_do_magma_eterno",
+      "nome": "Cajado do Magma Eterno",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "🔥",
+      "encaixe": "arma",
+      "arma": "cajado",
+      "duasMaos": true,
+      "nivelMin": 65,
+      "bonus": {
+        "ataqueMagico": 279,
+        "INT": 15,
+        "DES": 15
+      },
+      "venda": 11137,
+      "descricao": "Nunca esfria. Cuidado ao guardar na mochila."
+    },
+    {
+      "id": "botas_do_passo_de_fenix",
+      "nome": "Botas do Passo de Fênix",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "👢",
+      "encaixe": "botas",
+      "nivelMin": 75,
+      "bonus": {
+        "defesa": 78,
+        "esquiva": 39,
+        "AGI": 39,
+        "SOR": 17
+      },
+      "venda": 13189,
+      "descricao": "Cada passo deixa uma faísca que renasce."
+    },
+    {
+      "id": "coroa_das_nuvens",
+      "nome": "Coroa das Nuvens",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "👑",
+      "encaixe": "cabeca",
+      "nivelMin": 85,
+      "bonus": {
+        "defesa": 110,
+        "defesaMagica": 88,
+        "INT": 20,
+        "SOR": 20
+      },
+      "venda": 15308,
+      "descricao": "Leve como uma nuvem, pesada de responsabilidade."
+    },
+    {
+      "id": "lamina_do_amanhecer_final",
+      "nome": "Lâmina do Amanhecer Final",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "⚔️",
+      "encaixe": "arma",
+      "arma": "espada2m",
+      "duasMaos": true,
+      "nivelMin": 95,
+      "bonus": {
+        "ataque": 399,
+        "FOR": 22,
+        "DES": 22
+      },
+      "venda": 17487,
+      "descricao": "Forjada com a última luz do Trono da Aurora."
     }
   ]
 }

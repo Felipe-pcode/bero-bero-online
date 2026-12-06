@@ -118,7 +118,8 @@
       "comum": 0.02,
       "incomum": 0.006,
       "raro": 0.0006,
-      "epico": 0.00005
+      "epico": 0.00005,
+      "lendario": 0.0000167
     },
     "pityInicio": 400,
     "pityGarantido": 1500,
@@ -278,6 +279,10 @@
         2,
         3
       ],
+      "lendario": [
+        3,
+        3
+      ],
       "mitico": [
         3,
         4
@@ -358,6 +363,7 @@
       "incomum": 1.1,
       "raro": 1.25,
       "epico": 1.45,
+      "lendario": 1.58,
       "mitico": 1.7
     }
   },

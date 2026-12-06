@@ -208,6 +208,10 @@
         {
           "item": "runa_slime_musgo",
           "chance": 0.002
+        },
+        {
+          "item": "machado_do_primeiro_lenhador",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 30,
@@ -432,6 +436,10 @@
         {
           "item": "runa_slime_lodo",
           "chance": 0.002
+        },
+        {
+          "item": "maca_do_sino_da_floresta",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 30,
@@ -684,6 +692,10 @@
         {
           "item": "runa_cacto_saltitante",
           "chance": 0.002
+        },
+        {
+          "item": "sabre_das_mares",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
@@ -880,6 +892,10 @@
         {
           "item": "runa_escaravelho_rubi",
           "chance": 0.0004
+        },
+        {
+          "item": "capa_da_miragem_dourada",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
@@ -1206,6 +1222,10 @@
         {
           "item": "runa_coelho_floco",
           "chance": 0.002
+        },
+        {
+          "item": "armadura_do_sol_nascente",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
@@ -1444,6 +1464,10 @@
         {
           "item": "runa_slime_gelo",
           "chance": 0.001
+        },
+        {
+          "item": "arco_da_aurora_boreal",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
@@ -1535,10 +1559,6 @@
         {
           "item": "bloco_de_gelo",
           "chance": 0.3
-        },
-        {
-          "item": "arco_da_aurora_boreal",
-          "chance": 0.001
         },
         {
           "item": "elmo_do_cume",
@@ -1785,6 +1805,10 @@
         {
           "item": "runa_corvo_fuligem",
           "chance": 0.002
+        },
+        {
+          "item": "anel_do_coracao_de_gelo",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
@@ -2025,6 +2049,10 @@
         {
           "item": "runa_engrenagem_bronze",
           "chance": 0.001
+        },
+        {
+          "item": "cajado_do_magma_eterno",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
@@ -2366,6 +2394,10 @@
         {
           "item": "runa_passaro_brisa",
           "chance": 0.00015
+        },
+        {
+          "item": "botas_do_passo_de_fenix",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
@@ -2608,6 +2640,10 @@
         {
           "item": "runa_armadura_vazia",
           "chance": 0.0004
+        },
+        {
+          "item": "coroa_das_nuvens",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
@@ -2820,6 +2856,10 @@
         {
           "item": "runa_slime_arco_iris",
           "chance": 0.002
+        },
+        {
+          "item": "lamina_do_amanhecer_final",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,

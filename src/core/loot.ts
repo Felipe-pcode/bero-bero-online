@@ -4,7 +4,8 @@
  * 1. Itens próprios do monstro (lista "drops" em monsters.json): materiais e,
  *    às vezes, um equipamento especial.
  * 2. Um equipamento da FAIXA do monstro, com chance por raridade
- *    (balance.json → loot.chances). No máximo um por monstro.
+ *    (balance.json → loot.chances: comum, incomum, raro, épico e lendário).
+ *    No máximo um por monstro.
  * 3. Extras de qualquer monstro: Fragmento Mítico, Vela da Verdade e uma poção
  *    do tamanho certo para o nível do monstro (Pequena até o 19, Média até o 39,
  *    Grande até o 69, Enorme do 70 em diante).
@@ -77,7 +78,7 @@ export function rolarDrops(p: Personagem, m: MonstroDef, rng: Rng): EventoDrop[]
     const lista = pool(m.faixa, 'raro');
     if (lista.length) darEquip(rng.pick(lista).id, true);
   } else {
-    const ordem: Raridade[] = ['epico', 'raro', 'incomum', 'comum'];
+    const ordem: Raridade[] = ['lendario', 'epico', 'raro', 'incomum', 'comum'];
     for (const r of ordem) {
       const base = L.chances[r as keyof typeof L.chances] ?? 0;
       const chance = rank(r) >= rank('raro') ? base * mult : base;
