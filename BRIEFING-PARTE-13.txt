@@ -1,0 +1,162 @@
+ART BRIEFING FOR AN IMAGE-GENERATION AI  —  PART 13
+(REGION 3 "PICOS GELADOS": 5 connected maps, the snow village and its NPCs, 15 monsters + Mini Boss + Boss)
+=================================================================================================================
+
+READ THIS WHOLE FILE BEFORE GENERATING ANYTHING.
+
+THE GAME IS CALLED:  Bero Bero Online  (same game, same style as Parts 1–12 in this conversation)
+
+THIS TIME: NO PAUSES, ONE FILE
+- Part 12 was perfect. You already know the style, the sizes and the rules. So this time:
+  generate ALL 64 images of section 8, in order, WITHOUT stopping to ask "próxima" and WITHOUT waiting for approval.
+- Do NOT stop for tests. Do NOT show each image for approval. Just keep going until item 64.
+- If you hit a usage or time limit, stop where you are and say in Portuguese: "Parei na imagem N de 64. Diga
+  'continue' para seguir." When the person says "continue", go on from the next image.
+- At the END, deliver ONE single ZIP named  Bero_Bero_Online_Parte_13_Regiao_3.zip  with all 64 files, keeping the
+  folder paths (public/assets/mapas/..., public/assets/npcs/..., public/assets/monstros/...), every file with
+  EXACTLY the name of the list. Only if the ZIP is too big for one download, split it into
+  Bero_Bero_Online_Parte_13_Regiao_3_parte1.zip and ..._parte2.zip.
+- Under the ZIP, write in Portuguese a SHORT checklist: "64 de 64 arquivos" (or which ones are missing), and the size
+  of the maps.
+- ALWAYS answer in Brazilian Portuguese (pt-BR), short and simple sentences.
+
+REFERENCE IMAGES. The person sends, with this file (ARTE-PARTE-13.zip, folder ref/) — all APPROVED in Part 12:
+  ref/dunas_douradas.jpg         = an approved map (camera, scale, wide open fighting area, path in and out).
+  ref/templo_soterrado.jpg       = the approved BOSS map (end of the road, boss lair at the top-right).
+  ref/oasis_de_ambar.jpg         = the approved town (layout, buildings with picture signs, free space in front).
+  ref/slime_areia.png, ref/slime_areia_anim.png
+                                 = an approved monster and its 4-pose strip.
+  ref/escorpiao_ambar.png        = the approved MINI BOSS (size and detail).
+  ref/farao_escaravelho.png      = the approved BOSS (size, detail, crown/halo element).
+  ref/npc_r2_loja.png, ref/npc_r2_loja_retrato.png, ref/npc_r2_loja_vida.png
+                                 = an approved NPC: full body, portrait and 4-pose "life" strip.
+Everything must look like it was made by the SAME ARTIST as the approved images, with the SAME sizes.
+
+--------------------------------------------------------------------
+1. THE GAME
+--------------------------------------------------------------------
+Bero Bero Online is an original, cozy idle fantasy MMORPG in the web browser. Chibi adventurers fight cute monsters
+automatically on big painted maps. Warm, cheerful, adventurous. ORIGINAL game: do not copy any character, design,
+logo, emblem or interface from any existing game, movie or anime. No religious or holiday symbols.
+
+--------------------------------------------------------------------
+2. WHAT IS NEW (why Part 13)
+--------------------------------------------------------------------
+The game goes from level 1 to 99 through 5 REGIONS of 5 maps each. Regions 1 and 2 are done.
+This part makes REGION 3: "Picos Gelados" (Frozen Peaks), levels 40–60, with its TOWN, a MINI BOSS on map 2 and a
+BOSS at the end of map 5.
+
+The 5 maps must feel CONNECTED, like one road climbing the snowy mountain up to the Boss:
+- each map has a path that ENTERS on the left/bottom-left and LEAVES on the right/top-right;
+- the RIGHT edge of map N and the LEFT edge of map N+1 use the same ground and scenery, so walking on feels continuous;
+- the landscape changes gradually and gets higher and colder: snowy trail → pine forest → frozen lake → ice crystal
+  cave → windy summit (the Boss).
+
+--------------------------------------------------------------------
+3. STYLE (same as all approved parts)
+--------------------------------------------------------------------
+- Illustrated HD pixel art: small crisp pixels, soft painterly shading, thin dark outlines tinted by color
+  (never pure black). Pastel but saturated palette. Light from the top-left.
+- Snow palette: soft white-blue snow with lilac shadows, ice blue and turquoise, deep pine green, warm wood brown,
+  cozy orange lantern light, pink cheeks. Cold but FRIENDLY and cozy, never dark or scary.
+
+--------------------------------------------------------------------
+4. TECHNICAL RULES (identical to Part 12)
+--------------------------------------------------------------------
+a) Background PLAIN PURE WHITE (#FFFFFF), perfectly flat, EXCEPT maps and the town.
+b) Do not use pure white on the outer edge of a subject; use cream or light blue-gray (important on snow creatures!).
+c) No text inside images. No ground shadows under characters/monsters (the game draws them).
+d) MAPS and TOWN: landscape 3344 x 1882 (16:9), same three-quarter top-down camera and same scale as
+   ref/dunas_douradas.jpg. Wide open flat walkable area (at least 60% of the image), scenery mostly around the edges,
+   the SHAPE of the open area different on each map. No characters, no monsters, no text.
+e) NPCs: 1184 x 1328, SAME chibi proportions and SAME ground line as ref/npc_r2_loja.png, facing bottom-left.
+   Portrait 512 x 512 like ref/npc_r2_loja_retrato.png. Life strip 4736 x 1328: 4 poses in one row, same scale, like
+   ref/npc_r2_loja_vida.png (breathe, blink, a gesture of the job, back to calm). Winter clothes, rosy cheeks.
+f) MONSTERS: 1254 x 1254 like ref/slime_areia.png (one monster, centered, white background, cute, plush/toy-like,
+   never gory, facing LEFT). Strip "_anim" 5016 x 1254: 4 poses of the SAME monster, same scale, one row, like
+   ref/slime_areia_anim.png: pose 1 IDLE · pose 2 CROUCH (ready) · pose 3 ATTACK (lunging forward, or shooting for
+   the "longe" ones: mouth/hand/crystal glowing) · pose 4 HURT (eyes shut like > <, leaning back, a sweat drop).
+   MINI BOSS: 2006 x 2006 canvas (strip 8024 x 2006), like ref/escorpiao_ambar.png.
+   BOSS: 2759 x 2759 canvas (strip 11036 x 2759), like ref/farao_escaravelho.png, with a crown/halo-like element.
+
+--------------------------------------------------------------------
+5. THE MAPS — folder public/assets/mapas/
+--------------------------------------------------------------------
+- trilha_nevada (Nv 40–44): the first snow. A trail climbing between rocks and the first snowy bushes, wooden fence
+  posts half buried, a little stone cairn, footprints in the snow. The path comes in from the left where there is
+  still some bare rocky ground.
+- bosque_de_pinheiros (Nv 44–48, MINI BOSS): a calm pine forest clearing with snow on the branches, big fallen logs,
+  mushrooms with snow caps, a woodcutter's stump with an axe stuck in it; in the top-right corner a den under the
+  roots of a giant pine for the Mini Boss (Lobo da Geada), with blue frost around it.
+- lago_congelado (Nv 48–52): a wide frozen lake (the thick ice is the open walkable area), a few round ice-fishing
+  holes near the edges, a small wooden pier, snowy reeds, a cozy fishing hut. Ground: ice and snow.
+- caverna_cristal_gelo (Nv 52–56): inside a big ice cave lit by glowing blue and lilac crystals, icicles hanging
+  around the edges, a frozen waterfall, a wide flat icy floor. Light comes from the crystals (still bright and clear).
+- cume_da_nevasca (Nv 56–60, BOSS): the windy summit plateau, light snow swirls, stone pillars with frost, colorful
+  triangle bunting flags on ropes, a big ice-and-stone gate/throne at the top-right where the Boss lives. It must feel
+  like the end of the road and the top of the world.
+
+THE TOWN — aldeia_floco_de_neve (no monsters): a cozy mountain village in the snow, same camera/scale/size as the
+maps. Wooden chalets with thick snow roofs and smoking chimneys, warm orange windows, lanterns, a small frozen pond
+in the middle with a giant snowflake-shaped lantern (no letters), stacked firewood. Buildings easy to recognize by
+shape and sign PICTURE (no letters): an INN (moon sign), a WEAPON SHOP (sword-and-shield sign, anvil), an ITEM SHOP
+(potion sign), a HUNT BOARD, a small WAREHOUSE (chest sign), a SLED STOP with a big wooden sled (travel). A town gate
+on the right with the road to the Trilha Nevada. Free space in front of each building for an NPC.
+
+--------------------------------------------------------------------
+6. THE TOWN NPCs — folder public/assets/npcs/  — same jobs as the other towns, NEW people (names only for you):
+--------------------------------------------------------------------
+- npc_r3_loja           "Vovô Cacau": cheerful old shopkeeper with a knitted hat, scarf, an apron with potion bottles,
+                        holding a steaming mug of cocoa.
+- npc_r3_armeiro        "Mestra Geada": strong smith with a fur cloak, an ice-blue hammer, a round wooden shield.
+- npc_r3_estalajadeira  "Neve": young innkeeper with mittens, a ladle and a bowl of steaming soup.
+- npc_r3_quadro_de_caca "Caçador Pinho": mountain ranger with snowshoes on the back, a lantern and a rolled map.
+- npc_r3_guarda_bau     "Guardião Iglu": calm big man with a fur hat, holding a big key and a frosty chest.
+- npc_r3_cocheiro       "Trenó-Mestre Bóris": smiling sled driver with goggles on the hat, reins and a little bell.
+- npc_r3_mestre         "Ancião Floquinho": wise old mentor with a long white beard and a staff topped by a snowflake.
+- npc_r3_crianca        "Bia": a small kid in a puffy coat and earmuffs hugging a plush penguin.
+For each: <name>.png (full body), <name>_retrato.png (portrait), <name>_vida.png (4-pose life strip).
+
+--------------------------------------------------------------------
+7. THE MONSTERS — folder public/assets/monstros/  — cute, plush/toy-like, clearly snow/ice themed.
+   "longe" = attacks from a distance (its pose 3 shows it shooting), "perto" = walks up and hits.
+--------------------------------------------------------------------
+Map 1 trilha_nevada:        slime_neve (perto) a fluffy snow slime with a tiny knitted hat;
+                            coelho_floco (perto) a round snow bunny with long ears and a scarf;
+                            boneco_de_neve (longe, throws snowballs) a happy little snowman with a carrot nose.
+Map 2 bosque_de_pinheiros:  esquilo_pinha (longe, throws pinecones) a puffy squirrel hugging a pinecone;
+                            ourico_geada (perto) a round hedgehog whose spines are little icicles;
+                            pinheirinho_vivo (perto) a small walking pine tree with snow on its head and a smile.
+Map 3 lago_congelado:       pinguim_patinador (perto) a chubby penguin on tiny skates;
+                            foca_bolinha (longe, spits ice bubbles) a round baby seal;
+                            slime_gelo (perto) a clear ice-blue slime with a snowflake inside.
+Map 4 caverna_cristal_gelo: morcego_cristal (longe, shoots crystal shards) a tiny bat with crystal wings;
+                            golem_gelo (perto) a chubby ice-block golem with a frosty mossy top;
+                            cristal_vivo (longe, shoots a frost beam) a floating crystal cluster with cute eyes.
+Map 5 cume_da_nevasca:      mamute_pelucia (perto) a plush baby mammoth with a striped scarf;
+                            espirito_nevasca (longe, blows icy wind) a little swirl-of-snow spirit with a smile;
+                            slime_aurora (perto) a slime shining with soft aurora colors (green, pink, lilac).
+MINI BOSS (map 2): lobo_da_geada — a big fluffy frost wolf, cute but proud, icy blue mane, frosty breath.
+BOSS (map 5):      yeti_anciao — a huge round old yeti, very fluffy, long white beard, a crown of ice crystals with a
+                   soft aurora glow behind it, kind eyes but imposing.
+
+--------------------------------------------------------------------
+8. THE LIST (64 images, in this order)
+--------------------------------------------------------------------
+MAPS AND TOWN (6)                                             folder: public/assets/mapas/
+  1 trilha_nevada.png   2 bosque_de_pinheiros.png   3 lago_congelado.png   4 caverna_cristal_gelo.png
+  5 cume_da_nevasca.png   6 aldeia_floco_de_neve.png
+TOWN NPCs (24)                                                folder: public/assets/npcs/
+  7–9   npc_r3_loja.png, npc_r3_loja_retrato.png, npc_r3_loja_vida.png
+ 10–12 npc_r3_armeiro (same 3)         13–15 npc_r3_estalajadeira (same 3)   16–18 npc_r3_quadro_de_caca (same 3)
+ 19–21 npc_r3_guarda_bau (same 3)      22–24 npc_r3_cocheiro (same 3)        25–27 npc_r3_mestre (same 3)
+ 28–30 npc_r3_crianca (same 3)
+MONSTERS (17)                                                 folder: public/assets/monstros/
+ 31 slime_neve  32 coelho_floco  33 boneco_de_neve  34 esquilo_pinha  35 ourico_geada  36 pinheirinho_vivo
+ 37 pinguim_patinador  38 foca_bolinha  39 slime_gelo  40 morcego_cristal  41 golem_gelo  42 cristal_vivo
+ 43 mamute_pelucia  44 espirito_nevasca  45 slime_aurora  46 lobo_da_geada (MINI BOSS)  47 yeti_anciao (BOSS)
+ (each saved as <name>.png)
+MONSTER STRIPS (17)                                           folder: public/assets/monstros/
+ 48–64 <name>_anim.png for items 31–47, in the same order.
+
+Then: ONE ZIP with everything (see "THIS TIME: NO PAUSES, ONE FILE").
