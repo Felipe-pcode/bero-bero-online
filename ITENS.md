@@ -421,8 +421,8 @@ Só caem do chefe indicado (nunca de outros monstros nem de baús).
 
 | Item | Raridade | Tipo | Nv | Status | Quem derruba |
 |---|---|---|---|---|---|
-| 🦖 Capuz do Berossauro | Raro | Cabeça | 35 | Def +28 · Def.Mág +22 · VIT +4 · AGI +4 · SOR +4 | Berossauro (Nv 23, Mini Boss), 4% (1 em 25) |
-| 🦕 Cauda de Pelúcia | Incomum | Acessório | 35 | Vida +200 · AGI +3 · SOR +4 | Berossauro (Nv 23, Mini Boss), 12% (1 em 8) |
+| 🦖 Capuz do Berossauro | Raro | Cabeça | 20 | Def +19 · Def.Mág +15 · VIT +3 · AGI +3 · SOR +3 | Berossauro (Nv 23, Mini Boss), 4% (1 em 25) |
+| 🦕 Cauda de Pelúcia | Incomum | Acessório | 20 | Vida +150 · AGI +3 · SOR +3 | Berossauro (Nv 23, Mini Boss), 12% (1 em 8) |
 | 💍 Anel de Âmbar | Raro | Acessório | 25 | FOR +6 · AGI +6 · Crít +3% | Escorpião de Âmbar (Nv 35, Mini Boss), 6% (1 em 17) |
 | 👑 Coroa do Faraó | Raro | Cabeça | 35 | Def +32 · Def.Mág +26 · INT +5 · VIT +5 · SOR +5 | Faraó Escaravelho (Nv 42, Boss), 5% (1 em 20) |
 | 🪲 Amuleto do Escaravelho | Épico | Acessório | 35 | Vida +300 · FOR +8 · INT +8 · SOR +6 | Faraó Escaravelho (Nv 42, Boss), 2% (1 em 50) |

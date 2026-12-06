@@ -145,7 +145,7 @@ E também:
    - ✅ briefing de arte enviado (Parte 12) e arte recebida (chat, 5 mapas, vila, 8 moradores, 17 monstros);
    - ✅ montar os 5 mapas, a vila Oásis de Âmbar, os monstros (Nv 21–40), o Mini Boss (Escorpião de Âmbar, Nv 35, Cânion) e o Boss (Faraó Escaravelho, Nv 42, Templo);
    - ✅ agressivos da Região 2: Raposinha Feneco (mapa 3), Múmia de Pelúcia (mapa 4), Gato Esfinge (mapa 5);
-   - ✅ renivelar a Região 1 para 1–20 (Berossauro Nv 23). Os itens exclusivos dos monstros da Região 1 continuam pedindo o nível antigo.
+   - ✅ renivelar a Região 1 para 1–20 (Berossauro Nv 23). Os itens do Berossauro (Capuz e Cauda de Pelúcia) passaram para o Nv 20, com status de nível 20.
 4. **Etapa C, Região 3:**
    - ✅ arte recebida num ZIP só (Parte 13): 5 mapas, vila, 8 moradores, 17 monstros;
    - ✅ montar os 5 mapas, a Aldeia Floco de Neve, os monstros (Nv 41–60), o Mini Boss (Lobo da Geada, Nv 51, Bosque de Pinheiros) e o Boss (Yeti Ancião, Nv 62, Cume da Nevasca);

@@ -1788,13 +1788,13 @@
       "raridade": "raro",
       "icone": "🦖",
       "encaixe": "cabeca",
-      "nivelMin": 35,
+      "nivelMin": 20,
       "bonus": {
-        "defesa": 28,
-        "defesaMagica": 22,
-        "VIT": 4,
-        "AGI": 4,
-        "SOR": 4
+        "defesa": 19,
+        "defesaMagica": 15,
+        "VIT": 3,
+        "AGI": 3,
+        "SOR": 3
       },
       "venda": 910,
       "descricao": "Um capuz de pelúcia com chifrinhos vermelhos. Só cai do Berossauro.",
@@ -1808,11 +1808,11 @@
       "raridade": "incomum",
       "icone": "🦕",
       "encaixe": "acessorio",
-      "nivelMin": 35,
+      "nivelMin": 20,
       "bonus": {
-        "hp": 200,
+        "hp": 150,
         "AGI": 3,
-        "SOR": 4
+        "SOR": 3
       },
       "venda": 273,
       "descricao": "Uma caudinha fofa com espinhos de pano. Só cai do Berossauro.",
