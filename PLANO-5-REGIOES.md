@@ -167,5 +167,6 @@ E também:
    - ✅ arte recebida em 2 ZIPs (Parte 15): 5 mapas, a Capital, 15 moradores, 17 monstros;
    - ✅ montar os 5 mapas, a Cidade Aurora, os monstros (Nv 81–99, todos agressivos), o Mini Boss (Quimera Estelar, Nv 95, Ruínas Estelares) e o Boss final (Guardião da Aurora, Nv 99, Trono da Aurora);
    - ✅ moradores só da Capital: Leiloeiro (mercado), Mestra das Guildas, Campeão da Arena (abre Masmorra/Torre/Mítica+), Mestre das Classes, Estilista, Encantadora de Runas, Relojoeiro;
-   - falta: as funções novas da Capital (mercado, guildas, classes, estilista, runas, eventos) .
+   - ✅ runas (Encantadora Runa): todo monstro derruba a sua, 2 encaixes por item;
+   - falta: as outras funções da Capital (mercado/leilão, guildas, classes, estilista, banco, eventos).
 7. **Etapa F, itens do 1 ao 99:** ✅ 11 faixas (1 a 95), cada uma com 14 comuns (loja), 4 incomuns, 3 raros e 2 épicos, todos com um monstro dono; míticos novos nos níveis 40, 70 e 95; Poção Enorme e Elixir da Aurora. Tabela em ITENS.md.
