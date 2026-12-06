@@ -21,7 +21,7 @@ for (const f of fs.readdirSync(pasta)) {
   if (m.miniBoss) (ONDE[m.miniBoss.id] ??= []).push(m.nome);
 }
 
-const RAR = { comum: 'Comum', incomum: 'Incomum', raro: 'Raro', epico: 'Épico', mitico: 'Mítico' };
+const RAR = { comum: 'Comum', incomum: 'Incomum', raro: 'Raro', epico: 'Épico', lendario: 'Lendário', mitico: 'Mítico' };
 const TIPO = { espada2m: 'Montante (2 mãos)', machado: 'Machado (2 mãos)', cajado: 'Cajado (2 mãos)', maca: 'Maça', espada1m: 'Espada', arco: 'Arco (2 mãos)', adaga: 'Adaga', secundaria: 'Escudo', cabeca: 'Cabeça', corpo: 'Armadura', capa: 'Capa', botas: 'Botas', acessorio: 'Acessório' };
 const NOME_B = { ataque: 'Atq', ataqueMagico: 'Atq.Mág', defesa: 'Def', defesaMagica: 'Def.Mág', hp: 'Vida', precisao: 'Precisão', esquiva: 'Esquiva', chanceCritico: 'Crít', danoCritico: 'Dano Crít', FOR: 'FOR', VIT: 'VIT', AGI: 'AGI', DES: 'DES', INT: 'INT', SOR: 'SOR' };
 const pct = (x) => `${(x * 100).toLocaleString('pt-BR', { maximumFractionDigits: 3 })}%`;
@@ -148,7 +148,22 @@ for (const m of [...M].sort((a, b) => a.nivel - b.nivel)) {
 p();
 p('⚔️ = ataca sozinho.');
 p();
-const total = { equip: I.filter((x) => x.tipo === 'equip').length, consumivel: I.filter((x) => x.tipo === 'consumivel').length, material: I.filter((x) => x.tipo === 'material').length };
-p(`**Total:** ${total.equip} equipamentos, ${total.consumivel} consumíveis e ${total.material} materiais.`);
+p('## 9. Runas (uma por monstro)');
+p();
+p(`Todo monstro derruba a runa dele. A raridade é fixa por monstro: nos monstros comuns vai de Comum a Lendário (os mais fortes da região têm as mais raras); as **Míticas** só caem de Mini Boss e Boss. O valor **não depende do nível**: a runa de um monstro do Prado serve igual no Nv 99. Todo equipamento tem **${B.runas.encaixes} encaixes**; a Encantadora Runa (Capital) engata. Tirar uma runa a destrói.`);
+p();
+p('| Raridade | Chance por monstro | Custo para engatar |');
+p('|---|---|---|');
+for (const [r, c] of Object.entries(B.runas.chance)) p(`| ${RAR[r]} | ${fmtChance(c)} | ${B.runas.custo[r].toLocaleString('pt-BR')} z |`);
+p();
+p('| Runa | Raridade | Bônus | Monstro | Onde |');
+p('|---|---|---|---|---|');
+for (const x of I.filter((x) => x.tipo === 'runa')) {
+  const m = M.find((y) => 'runa_' + y.id === x.id);
+  p(`| ${x.icone} ${x.nome} | ${RAR[x.raridade]} | ${bonus(x.bonus)} | ${m ? nomeMonstro(m) : ''} | ${m ? (ONDE[m.id] ?? []).join(', ') : ''} |`);
+}
+p();
+const total = { runa: I.filter((x) => x.tipo === 'runa').length, equip: I.filter((x) => x.tipo === 'equip').length, consumivel: I.filter((x) => x.tipo === 'consumivel').length, material: I.filter((x) => x.tipo === 'material').length };
+p(`**Total:** ${total.equip} equipamentos, ${total.consumivel} consumíveis, ${total.material} materiais e ${total.runa} runas.`);
 fs.writeFileSync(path.join(raiz, 'ITENS.md'), out.join('\n') + '\n');
 console.log('ITENS.md:', out.length, 'linhas', total);

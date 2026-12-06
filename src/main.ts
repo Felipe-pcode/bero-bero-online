@@ -590,15 +590,29 @@ async function start() {
   // Cursor em cima do mapa: espada no monstro, balão no morador (chave no baú, quando houver)
   const jogoEl = document.getElementById('game')!;
   app.renderer.events.cursorStyles.default = 'inherit';
+  // Nome e nível do monstro embaixo do cursor ("vamos matar o Berossauro!")
+  const mobDica = document.createElement('div');
+  mobDica.className = 'mob-dica hidden';
+  jogoEl.appendChild(mobDica);
   app.canvas.addEventListener('pointermove', (e) => {
     const r = app.canvas.getBoundingClientRect();
     const w = world.toLocal({ x: e.clientX - r.left, y: e.clientY - r.top });
     let c: Cursor = 'normal';
+    const mob = cidade ? null : monstroEm(w.x, w.y);
     if (cidade?.npcEm(w.x, w.y)) c = 'falar';
-    else if (!cidade && monstroEm(w.x, w.y)) c = 'atacar';
+    else if (mob) c = 'atacar';
     cursorNoMapa(jogoEl, c);
+    const def = mob ? MONSTROS[mob.monsterId] : null;
+    if (def) {
+      const tipo = def.chefe === 'boss' ? 'Boss · ' : def.chefe === 'mini' ? 'Mini Boss · ' : '';
+      mobDica.innerHTML = `<b>${def.nome}</b><small>${tipo}Nv. ${def.nivel}${def.agressivo ? ' · ⚔️ ataca sozinho' : ''}</small>`;
+      mobDica.className = `mob-dica${def.chefe ? ' chefe' : ''}`;
+      const jr = jogoEl.getBoundingClientRect();
+      mobDica.style.left = `${e.clientX - jr.left + 18}px`;
+      mobDica.style.top = `${e.clientY - jr.top + 14}px`;
+    } else mobDica.classList.add('hidden');
   });
-  app.canvas.addEventListener('pointerleave', () => cursorNoMapa(jogoEl, 'normal'));
+  app.canvas.addEventListener('pointerleave', () => { cursorNoMapa(jogoEl, 'normal'); mobDica.classList.add('hidden'); });
   const npcPerto = (): Npc | null => {
     if (!cidade) return null;
     let melhor: Npc | null = null;
@@ -707,6 +721,7 @@ async function start() {
       if (ev.tipo === 'drop') hud.onDrop(ev);
       if (p.opcoes.autoEquipar && ((ev.tipo === 'drop' && ev.guardado) || ev.tipo === 'nivel')) hud.autoEquiparAgora();
       if (ev.tipo === 'estoque' && ev.id === 'fragmento_mitico') hud.log('✨ Fragmento Mítico!', 'tal');
+      if (ev.tipo === 'estoque' && ev.id.startsWith('runa_')) hud.onRuna(ev.id);
     }
     h.setEquip({ arma: p.equipado.arma?.id, secundaria: p.equipado.secundaria?.id, cabeca: p.equipado.cabeca?.id });
     hud.tickXp(gdt);

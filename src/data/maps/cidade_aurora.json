@@ -372,12 +372,12 @@
     {
       "id": "cap_runas",
       "nome": "Encantadora Runa",
-      "papel": "conversa",
+      "papel": "runas",
       "pos": [
         0.61,
         0.28
       ],
-      "fala": "As runas guardam poderes antigos. A oficina abre em breve!",
+      "fala": "Toda criatura deixa uma runa. Me traga as suas e eu encaixo no seu equipamento: dois encaixes por item!",
       "look": {
         "sex": "F",
         "hairStyle": 1,
@@ -391,8 +391,9 @@
       "retrato": "assets/npcs/npc_cap_runas_retrato.png",
       "conversa": [
         "Está vendo como elas flutuam? São runas felizes.",
-        "Em breve: encantar seus equipamentos com runas.",
-        "Nunca encante com fome. Dá errado."
+        "A runa de um slime do Prado vale tanto no nível 1 quanto no 99.",
+        "As runas míticas só caem de Mini Boss e Boss. São as mais raras do reino!",
+        "Tirar uma runa? Pode, mas ela se desfaz. Runa é ciumenta."
       ]
     },
     {

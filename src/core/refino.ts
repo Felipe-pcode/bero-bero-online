@@ -192,7 +192,7 @@ export function chanceDespertar(it: ItemInst): number {
 /** Cópias que podem ser gastas: o mesmo item, na mochila, identificado, sem trava, não quebrado. Os mais fracos primeiro. */
 export function copiasDisponiveis(p: Personagem, it: ItemInst): ItemInst[] {
   return p.mochila
-    .filter((c) => c.uid !== it.uid && c.id === it.id && c.identificado && !c.travado && !c.quebrado)
+    .filter((c) => c.uid !== it.uid && c.id === it.id && c.identificado && !c.travado && !c.quebrado && !c.runas?.length)
     .sort((a, b) => a.refino + a.despertar - (b.refino + b.despertar));
 }
 

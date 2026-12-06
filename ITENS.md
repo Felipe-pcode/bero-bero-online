@@ -565,4 +565,104 @@ Cada monstro comum derruba o seu material com 30% de chance. O refino de um item
 
 ⚔️ = ataca sozinho.
 
-**Total:** 283 equipamentos, 10 consumíveis e 85 materiais.
+## 9. Runas (uma por monstro)
+
+Todo monstro derruba a runa dele. A raridade é fixa por monstro: nos monstros comuns vai de Comum a Lendário (os mais fortes da região têm as mais raras); as **Míticas** só caem de Mini Boss e Boss. O valor **não depende do nível**: a runa de um monstro do Prado serve igual no Nv 99. Todo equipamento tem **2 encaixes**; a Encantadora Runa (Capital) engata. Tirar uma runa a destrói.
+
+| Raridade | Chance por monstro | Custo para engatar |
+|---|---|---|
+| Comum | 0,2% (1 em 500) | 200 z |
+| Incomum | 0,1% (1 em 1.000) | 500 z |
+| Raro | 0,04% (1 em 2.500) | 1.200 z |
+| Épico | 0,015% (1 em 6.667) | 3.000 z |
+| Lendário | 0,005% (1 em 20.000) | 8.000 z |
+| Mítico | 1% (1 em 100) | 20.000 z |
+
+| Runa | Raridade | Bônus | Monstro | Onde |
+|---|---|---|---|---|
+| 🔮 Runa Slime d'Água | Raro | VIT +5 | Slime d'Água (Nv 1) | Prado das Flores |
+| 🔮 Runa Slime Rosa | Épico | Atq +27 | Slime Rosa (Nv 2) | Prado das Flores |
+| 🔮 Runa Slime de Mel | Incomum | Esquiva +10 | Slime de Mel (Nv 4) | Prado das Flores |
+| 🔮 Runa Cogumelo Saltitante | Comum | Vida +80 | Cogumelo Saltitante (Nv 5) | Bosque Sussurrante |
+| 🔮 Runa Raposa do Musgo | Épico | Def +20 | Raposa do Musgo (Nv 6) | Bosque Sussurrante |
+| 🔮 Runa Slime do Musgo | Comum | Def.Mág +6 | Slime do Musgo (Nv 8) | Bosque Sussurrante |
+| 🔮 Runa Caranguejo Ermitão | Incomum | Vida +128 | Caranguejo Ermitão (Nv 9) | Costa das Conchas |
+| 🔮 Runa Água-viva Bolha | Raro | Atq +19 | Água-viva Bolha (Nv 10) | Costa das Conchas |
+| 🔮 Runa Slime Coral | Raro | Def +14 | Slime Coral (Nv 12) | Costa das Conchas |
+| 🔮 Runa Sapo Ninfeia | Incomum | FOR +3 | Sapo Ninfeia (Nv 13) | Pântano das Ninfeias |
+| 🔮 Runa Libélula Vitral | Raro | Atq.Mág +19 | Libélula Vitral (Nv 14) | Pântano das Ninfeias |
+| 🔮 Runa Slime de Lodo | Comum | Crít +0,6% | Slime de Lodo (Nv 16) | Pântano das Ninfeias |
+| 🔮 Runa Carneirinho de Algodão | Lendário | Precisão +28 | Carneirinho de Algodão (Nv 17) | Colinas de Algodão |
+| 🔮 Runa Abelha de Pelúcia | Incomum | Precisão +10 | Abelha de Pelúcia (Nv 18) | Colinas de Algodão |
+| 🔮 Runa Slime Nuvem | Incomum | Esquiva +10 | Slime Nuvem (Nv 20) | Colinas de Algodão |
+| 🔮 Runa Berossauro | Mítico | Vida +600 · Def +45 · VIT +12 | Berossauro (Nv 23, Mini Boss) | Colinas de Algodão |
+| 🔮 Runa Slime de Areia | Incomum | Atq +13 | Slime de Areia (Nv 21) | Dunas Douradas |
+| 🔮 Runa Lagartixa da Duna | Comum | Atq +8 | Lagartixa da Duna (Nv 22) | Dunas Douradas |
+| 🔮 Runa Cacto Saltitante | Comum | Def +6 | Cacto Saltitante (Nv 24) | Dunas Douradas |
+| 🔮 Runa Tartaruga Palmeira | Comum | INT +2 | Tartaruga Palmeira (Nv 25) | Oásis das Palmeiras |
+| 🔮 Runa Pássaro Tâmara | Incomum | INT +3 | Pássaro Tâmara (Nv 26) | Oásis das Palmeiras |
+| 🔮 Runa Slime do Oásis | Raro | Esquiva +14 | Slime do Oásis (Nv 28) | Oásis das Palmeiras |
+| 🔮 Runa Raposinha Feneco | Épico | Vida +272 | Raposinha Feneco (Nv 29) | Cânion Vermelho |
+| 🔮 Runa Abutre da Poeira | Comum | Crít +0,6% | Abutre da Poeira (Nv 30) | Cânion Vermelho |
+| 🔮 Runa Escaravelho Rubi | Raro | Vida +192 | Escaravelho Rubi (Nv 32) | Cânion Vermelho |
+| 🔮 Runa Múmia de Pelúcia | Incomum | Crít +1% | Múmia de Pelúcia (Nv 33) | Ruínas do Sol |
+| 🔮 Runa Cobrinha do Cesto | Comum | DES +2 | Cobrinha do Cesto (Nv 34) | Ruínas do Sol |
+| 🔮 Runa Escorpião de Âmbar | Mítico | Esquiva +45 · AGI +12 · Crít +3% | Escorpião de Âmbar (Nv 35, Mini Boss) | Cânion Vermelho |
+| 🔮 Runa Golem de Arenito | Comum | Precisão +6 | Golem de Arenito (Nv 36) | Ruínas do Sol |
+| 🔮 Runa Gato Esfinge | Incomum | AGI +3 | Gato Esfinge (Nv 37) | Templo Soterrado |
+| 🔮 Runa Escaravelho Dourado | Épico | INT +7 | Escaravelho Dourado (Nv 38) | Templo Soterrado |
+| 🔮 Runa Slime de Âmbar | Lendário | SOR +9 | Slime de Âmbar (Nv 40) | Templo Soterrado |
+| 🔮 Runa Faraó Escaravelho | Mítico | Atq +70 · Atq.Mág +70 · Crít +3% | Faraó Escaravelho (Nv 42, Boss) | Templo Soterrado |
+| 🔮 Runa Slime de Neve | Comum | FOR +2 | Slime de Neve (Nv 41) | Trilha Nevada |
+| 🔮 Runa Coelho Floco | Comum | AGI +2 | Coelho Floco (Nv 42) | Trilha Nevada |
+| 🔮 Runa Boneco de Neve | Incomum | Def.Mág +10 | Boneco de Neve (Nv 44) | Trilha Nevada |
+| 🔮 Runa Ouriço da Geada | Comum | Atq.Mág +8 | Ouriço da Geada (Nv 45) | Bosque de Pinheiros |
+| 🔮 Runa Esquilo Pinha | Incomum | Atq.Mág +13 | Esquilo Pinha (Nv 46) | Bosque de Pinheiros |
+| 🔮 Runa Pinheirinho Vivo | Comum | VIT +2 | Pinheirinho Vivo (Nv 48) | Bosque de Pinheiros |
+| 🔮 Runa Pinguim Patinador | Épico | AGI +7 | Pinguim Patinador (Nv 49) | Lago Congelado |
+| 🔮 Runa Foca Bolinha | Raro | Dano Crít +4,8% | Foca Bolinha (Nv 50) | Lago Congelado |
+| 🔮 Runa Lobo da Geada | Mítico | Precisão +45 · DES +12 · Dano Crít +10% | Lobo da Geada (Nv 51, Mini Boss) | Bosque de Pinheiros |
+| 🔮 Runa Slime de Gelo | Incomum | Dano Crít +3,2% | Slime de Gelo (Nv 52) | Lago Congelado |
+| 🔮 Runa Morcego de Cristal | Lendário | Dano Crít +9,2% | Morcego de Cristal (Nv 53) | Caverna de Cristal de Gelo |
+| 🔮 Runa Cristal Vivo | Raro | Precisão +14 | Cristal Vivo (Nv 54) | Caverna de Cristal de Gelo |
+| 🔮 Runa Golem de Gelo | Incomum | SOR +3 | Golem de Gelo (Nv 56) | Caverna de Cristal de Gelo |
+| 🔮 Runa Espírito da Nevasca | Comum | Def +6 | Espírito da Nevasca (Nv 57) | Cume da Nevasca |
+| 🔮 Runa Mamute de Pelúcia | Raro | Def.Mág +14 | Mamute de Pelúcia (Nv 58) | Cume da Nevasca |
+| 🔮 Runa Slime Aurora | Épico | Atq.Mág +27 | Slime Aurora (Nv 60) | Cume da Nevasca |
+| 🔮 Runa Yeti Ancião | Mítico | Vida +800 · Def +50 · Def.Mág +50 | Yeti Ancião (Nv 62, Boss) | Cume da Nevasca |
+| 🔮 Runa Slime de Cinza | Incomum | Def +10 | Slime de Cinza (Nv 61) | Campos de Cinza |
+| 🔮 Runa Corvo Fuligem | Comum | Dano Crít +2% | Corvo Fuligem (Nv 62) | Campos de Cinza |
+| 🔮 Runa Toupeira Brasa | Épico | Crít +2% | Toupeira Brasa (Nv 64) | Campos de Cinza |
+| 🔮 Runa Salamandra de Fogo | Raro | Crít +1,4% | Salamandra de Fogo (Nv 65) | Rio de Lava |
+| 🔮 Runa Peixe de Magma | Raro | DES +5 | Peixe de Magma (Nv 66) | Rio de Lava |
+| 🔮 Runa Tartaruga Brasa | Comum | FOR +2 | Tartaruga Brasa (Nv 68) | Rio de Lava |
+| 🔮 Runa Martelinho Vivo | Incomum | Dano Crít +3,2% | Martelinho Vivo (Nv 69) | Forjas Esquecidas |
+| 🔮 Runa Lampião Vivo | Comum | AGI +2 | Lampião Vivo (Nv 70) | Forjas Esquecidas |
+| 🔮 Runa Engrenagem de Bronze | Incomum | SOR +3 | Engrenagem de Bronze (Nv 72) | Forjas Esquecidas |
+| 🔮 Runa Slime de Magma | Raro | AGI +5 | Slime de Magma (Nv 73) | Cratera Fumegante |
+| 🔮 Runa Fumacinha | Incomum | Def.Mág +10 | Fumacinha (Nv 74) | Cratera Fumegante |
+| 🔮 Runa Caranguejo de Obsidiana | Lendário | Def.Mág +28 | Caranguejo de Obsidiana (Nv 76) | Cratera Fumegante |
+| 🔮 Runa Fênix Filhote | Épico | FOR +7 | Fênix Filhote (Nv 77) | Coração do Vulcão |
+| 🔮 Runa Dragãozinho Brasa | Comum | Atq +8 | Dragãozinho Brasa (Nv 78) | Coração do Vulcão |
+| 🔮 Runa Golem de Obsidiana | Mítico | Def.Mág +45 · INT +12 · Vida +400 | Golem de Obsidiana (Nv 79, Mini Boss) | Cratera Fumegante |
+| 🔮 Runa Slime Rubi | Comum | Vida +80 | Slime Rubi (Nv 80) | Coração do Vulcão |
+| 🔮 Runa Dragão de Magma | Mítico | FOR +14 · INT +14 · Dano Crít +12% | Dragão de Magma (Nv 82, Boss) | Coração do Vulcão |
+| 🔮 Runa Slime Celeste | Comum | SOR +2 | Slime Celeste (Nv 81) | Pontes de Nuvem |
+| 🔮 Runa Pássaro Brisa | Épico | DES +7 | Pássaro Brisa (Nv 82) | Pontes de Nuvem |
+| 🔮 Runa Potrinho Alado | Incomum | VIT +3 | Potrinho Alado (Nv 84) | Pontes de Nuvem |
+| 🔮 Runa Borboleta Aurora | Comum | Esquiva +6 | Borboleta Aurora (Nv 85) | Jardins Suspensos |
+| 🔮 Runa Flor Estelar | Incomum | Precisão +10 | Flor Estelar (Nv 86) | Jardins Suspensos |
+| 🔮 Runa Golem Jardineiro | Épico | VIT +7 | Golem Jardineiro (Nv 88) | Jardins Suspensos |
+| 🔮 Runa Coruja Lunar | Raro | FOR +5 | Coruja Lunar (Nv 89) | Ruínas Estelares |
+| 🔮 Runa Estrelinha Viva | Lendário | Esquiva +28 | Estrelinha Viva (Nv 90) | Ruínas Estelares |
+| 🔮 Runa Armadura Vazia | Raro | SOR +5 | Armadura Vazia (Nv 92) | Ruínas Estelares |
+| 🔮 Runa Veado de Cristal | Comum | DES +2 | Veado de Cristal (Nv 93) | Bosque de Cristal |
+| 🔮 Runa Fada de Cristal | Comum | INT +2 | Fada de Cristal (Nv 94) | Bosque de Cristal |
+| 🔮 Runa Quimera Estelar | Mítico | Atq +50 · FOR +12 · Vida +400 | Quimera Estelar (Nv 95, Mini Boss) | Ruínas Estelares |
+| 🔮 Runa Slime Prisma | Comum | Atq.Mág +8 | Slime Prisma (Nv 96) | Bosque de Cristal |
+| 🔮 Runa Leãozinho Celeste | Raro | INT +5 | Leãozinho Celeste (Nv 97) | Trono da Aurora |
+| 🔮 Runa Cometa Vivo | Incomum | DES +3 | Cometa Vivo (Nv 98) | Trono da Aurora |
+| 🔮 Runa Slime Arco-Íris | Comum | VIT +2 | Slime Arco-Íris (Nv 99) | Trono da Aurora |
+| 🔮 Runa Guardião da Aurora | Mítico | Atq +60 · Atq.Mág +60 · AGI +10 · DES +10 | Guardião da Aurora (Nv 99, Boss) | Trono da Aurora |
+
+**Total:** 283 equipamentos, 10 consumíveis, 85 materiais e 84 runas.

@@ -99,7 +99,7 @@ export interface Personagem {
 
 // ------------------------------------------------------------------ Itens
 
-export const RARIDADES = ['comum', 'incomum', 'raro', 'epico', 'mitico'] as const;
+export const RARIDADES = ['comum', 'incomum', 'raro', 'epico', 'lendario', 'mitico'] as const;
 export type Raridade = (typeof RARIDADES)[number];
 
 /** Encaixes de equipamento. Acessório tem dois espaços. */
@@ -134,7 +134,7 @@ export interface Bonus {
 export interface ItemDef {
   id: string;
   nome: string;
-  tipo: 'equip' | 'consumivel' | 'material';
+  tipo: 'equip' | 'consumivel' | 'material' | 'runa';
   raridade: Raridade;
   icone: string;
   encaixe?: 'arma' | 'secundaria' | 'cabeca' | 'corpo' | 'capa' | 'botas' | 'acessorio';
@@ -179,6 +179,8 @@ export interface ItemInst {
   subs?: SubStatus[];
   /** Travado com o cadeado: não pode ser vendido (nem pelo vender tudo). */
   travado?: boolean;
+  /** Runas engatadas (ids), uma por encaixe. */
+  runas?: string[];
 }
 
 /** Status calculados a partir de nível, atributos (e, no futuro, equipamentos e talentos). */
@@ -231,6 +233,8 @@ export interface MonstroDef {
   escala?: number;
   /** Faixa de equipamentos que derruba (1, 2, 3...). */
   faixa: number;
+  /** Região (1 a 5) onde vive: a força dele é multiplicada por balance.json → regioes. */
+  regiao?: number;
   drops: { item: string; chance: number }[];
   mult: { hp: number; ataque: number; defesa: number; xp: number; zeny: number };
 }

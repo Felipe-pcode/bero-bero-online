@@ -40,6 +40,7 @@ import {
 } from '../core/items';
 import type { EventoDrop } from '../core/loot';
 import { MONSTROS } from '../core/farm';
+import { custoRuna, encaixesRuna, engatarRuna, motivoNaoEngata, runasNoEstoque, tirarRuna } from '../core/runas';
 import { carregarIcones, icone } from './icones';
 import { retratoDoMonstro } from '../render/assets';
 import { retratoDoHeroi } from '../render/heroPack';
@@ -131,7 +132,7 @@ const DOCK: [Exclude<Panel, null> | 'sentar', string, string][] = [
   ['opcoes', '⚙️', 'Opções'],
 ];
 
-type FiltroMochila = 'todos' | 'armas' | 'armaduras' | 'acessorios' | 'consumiveis' | 'materiais';
+type FiltroMochila = 'todos' | 'armas' | 'armaduras' | 'acessorios' | 'consumiveis' | 'materiais' | 'runas';
 const FILTROS_MOCHILA: [FiltroMochila, string][] = [
   ['todos', 'Tudo'],
   ['armas', 'Armas'],
@@ -139,6 +140,7 @@ const FILTROS_MOCHILA: [FiltroMochila, string][] = [
   ['acessorios', 'Acessórios'],
   ['consumiveis', 'Consumíveis'],
   ['materiais', 'Materiais'],
+  ['runas', 'Runas'],
 ];
 
 export type Canal = 'geral' | 'exp' | 'grupo' | 'guild' | 'mercado' | 'privado';
@@ -580,11 +582,12 @@ export class Hud {
     const acoes: [string, () => void][] = [];
     const fechar = () => this.el.modal.classList.add('hidden');
     if (def.papel === 'loja' || def.papel === 'armas') acoes.push([def.papel === 'loja' ? `${uic('ic_loja', '🧪')} Ver a loja` : `${uic('ic_armas', '⚔️')} Ver armas e escudos`, () => { fechar(); if (this.open !== 'loja') this.toggle('loja'); }]);
-    if (def.papel === 'armas') acoes.push([`${uic('ic_forja', '🔨')} Refinar, despertar e consertar`, () => { fechar(); this.abrir('forja'); }]);
+    if (def.papel === 'armas') acoes.push([`${uic('ic_forja', '🔨')} Refinar, despertar e consertar`, () => { fechar(); this.abrirForja(); }]);
     if (def.papel === 'mestre') {
       acoes.push([`🌀 Ver a roda de talentos`, () => { fechar(); this.abrir('talentos'); }]);
       acoes.push([`💪 Devolver os pontos de atributo (${fmt(custoResetAtributos(ctx.personagem))} z)`, () => { fechar(); this.abrir('atributos'); }]);
     }
+    if (def.papel === 'runas') acoes.push([`🔮 Engatar runas nos equipamentos`, () => { fechar(); this.abrirRunas(); }]);
     if (def.papel === 'caca' || def.papel === 'arena') acoes.push([`🏰 Masmorra, Torre sem Fim e Mítica+`, () => { fechar(); this.abrir('aventuras'); }]);
     if (def.papel === 'inn')
       acoes.push([`${uic('ic_descansar', '🛏️')} Descansar (grátis)`, () => { ctx.onDescansar?.(); this.log(`Você descansou com ${def.nome}: vida cheia!`, 'info'); fechar(); }]);
@@ -1226,6 +1229,18 @@ export class Hud {
 
   // ------------------------------------------------------------ Drops e offline
 
+  /** Bônus em texto curto ("Ataque +19 · Vida +80"). */
+  textoBonus(b: Bonus | undefined): string {
+    return BONUS_INFO.filter(([k]) => (b?.[k] ?? 0) !== 0).map(([k, n, f]) => `${n} ${f(b![k]!)}`).join(' · ');
+  }
+
+  /** Caiu uma runa: registro sempre; banner da épica para cima. */
+  onRuna(id: string): void {
+    const d = ITENS[id];
+    this.log(`🔮 ${d.nome} (${NOME_RARIDADE[d.raridade]}): ${this.textoBonus(d.bonus)}`, `r-${d.raridade}`);
+    if (rank(d.raridade) >= rank('epico')) this.flash(`🔮 ${NOME_RARIDADE[d.raridade].toUpperCase()}! ${d.nome}`, d.raridade);
+  }
+
   /** Avisos de item que caiu (no registro e, se for raro, no banner). */
   onDrop(ev: Extract<EventoDrop, { tipo: 'drop' }>): void {
     const d = ITENS[ev.item.id];
@@ -1467,6 +1482,7 @@ export class Hud {
       ${d.descricao ? `<p class="help">${d.descricao}</p>` : ''}
       <div class="derived">${this.linhasBonus(bonusDoItem(it), atual ? bonusDoItem(atual) : vestido ? undefined : {})}</div>
       ${subs ? `<h4 class="serifa det-sec">Sub-status <small>(já somados acima)</small></h4>${subs}` : ''}
+      <h4 class="serifa det-sec">🔮 Runas <small>(${it.runas?.length ?? 0}/${encaixesRuna(it)}, já somadas acima)</small></h4>${(it.runas ?? []).map((r) => `<p class="help"><span class="r-${ITENS[r].raridade}">${ITENS[r].nome}</span>: ${this.textoBonus(ITENS[r].bonus)}</p>`).join('') || '<p class="help">Encaixes vazios. A Encantadora Runa, na Capital, engata as runas que caem dos monstros.</p>'}
       ${it.refino || it.despertar ? `<p class="help">Refino +${it.refino} e despertar ✦${it.despertar}: status do item ×${multItem(it).toFixed(2)}.</p>` : ''}
       ${it.quebrado ? `<p class="aviso">Quebrado no refino: não conta até ser consertado na Forja (Kit de Reparo).</p>` : ''}
       ${atual ? `<p class="help">Comparando com o que está vestido: ${nomeItem(atual)}.</p>` : ''}
@@ -1570,7 +1586,26 @@ export class Hud {
 
   /** Item escolhido na forja e a aba. */
   private forjaSel: number | null = null;
-  private forjaAba: 'refino' | 'despertar' = 'refino';
+  private forjaAba: 'refino' | 'despertar' | 'runas' = 'refino';
+  /** Forja aberta pela Encantadora Runa (só a aba de runas). */
+  private forjaRunas = false;
+
+  /** Abre a Forja do Armeiro (refino e despertar). */
+  abrirForja(): void {
+    this.forjaRunas = false;
+    if (this.forjaAba === 'runas') this.forjaAba = 'refino';
+    if (this.open === 'forja') this.renderForja();
+    else this.abrir('forja');
+  }
+
+  /** Abre a oficina de runas (Encantadora Runa, na Capital). */
+  abrirRunas(): void {
+    this.forjaRunas = true;
+    this.forjaAba = 'runas';
+    this.forjaMsg = '';
+    if (this.open === 'forja') this.renderForja();
+    else this.abrir('forja');
+  }
   private forjaTrevo = false;
   private forjaSelo = false;
   private forjaMsg = '';
@@ -1590,6 +1625,22 @@ export class Hud {
       if (it.quebrado) {
         corpo = `<p class="aviso">Este item quebrou no refino. Ele não conta até ser consertado (mantém o +${it.refino} e o ✦${it.despertar}).</p>
           <button class="btn-verde wide consertar" ${tem(ID_REPARO) ? '' : 'disabled'}>🧰 Consertar com Kit de Reparo (você tem ${tem(ID_REPARO)})</button>`;
+      } else if (this.forjaAba === 'runas') {
+        const livres = encaixesRuna(it) - (it.runas?.length ?? 0);
+        const minhas = runasNoEstoque(p);
+        const enc = Array.from({ length: encaixesRuna(it) }, (_, k) => {
+          const r = it.runas?.[k];
+          return r
+            ? `<div class="runa-enc r-${ITENS[r].raridade}"><span>🔮</span><b>${ITENS[r].nome}<br><small>${this.textoBonus(ITENS[r].bonus)}</small></b><button class="btn-claro tirar-runa" data-k="${k}">Tirar (ela se desfaz)</button></div>`
+            : `<div class="runa-enc vazio"><span>◯</span><b>Encaixe vazio</b></div>`;
+        }).join('');
+        corpo = `<div class="runa-encaixes">${enc}</div>
+          <h4 class="serifa det-sec">Suas runas</h4>
+          <div class="runa-lista">${minhas.map(({ def: r, qtd }) => {
+            const motivo = motivoNaoEngata(p, it, r.id);
+            return `<div class="runa-item r-${r.raridade}"><span>🔮</span><div><b>${r.nome} <small>×${qtd}</small></b><small><span class="r-${r.raridade}">${NOME_RARIDADE[r.raridade]}</span> · ${this.textoBonus(r.bonus)}</small></div><button class="btn-verde engatar-runa" data-id="${r.id}" ${motivo ? `disabled title="${motivo}"` : ''}>Engatar · ${fmt(custoRuna(r.id))} z</button></div>`;
+          }).join('') || '<p class="help">Você ainda não tem runas. Todo monstro derruba a runa dele (as raras são bem difíceis!).</p>'}</div>
+          ${livres <= 0 ? '<p class="help">Os 2 encaixes estão ocupados. Tire uma runa para colocar outra.</p>' : ''}`;
       } else if (this.forjaAba === 'refino') {
         const c = custoRefino(it);
         const ch = chanceRefino(it, this.forjaTrevo && tem(ID_TREVO) > 0);
@@ -1627,18 +1678,18 @@ export class Hud {
           <p>${tipo} · ${achado!.vestido ? 'Vestido' : 'Na mochila'}</p><b class="fj-rar r-${d.raridade}">${NOME_RARIDADE[d.raridade]}</b>
         </div>
         <div class="caixa fj-painel">
-          <div class="abas-forja"><button data-a="refino" class="${this.forjaAba === 'refino' ? 'btn-verde' : 'btn-claro'}">Refino (até +${B.refino.maximo})</button><button data-a="despertar" class="${this.forjaAba === 'despertar' ? 'btn-verde' : 'btn-claro'}">Despertar (até ✦${B.despertar.maximo})</button></div>
+          ${this.forjaRunas ? '' : `<div class="abas-forja"><button data-a="refino" class="${this.forjaAba === 'refino' ? 'btn-verde' : 'btn-claro'}">Refino (até +${B.refino.maximo})</button><button data-a="despertar" class="${this.forjaAba === 'despertar' ? 'btn-verde' : 'btn-claro'}">Despertar (até ✦${B.despertar.maximo})</button></div>`}
           ${this.forjaMsg ? `<div class="forja-msg">${this.forjaMsg}</div>` : ''}
           ${corpo}
         </div>
       </div>`;
     }
     this.el.sheet.innerHTML = `
-      ${this.sheetHeader(`${uic('ic_forja', '🔨')} Forja do Armeiro Bruno <span class="tal-livres">${fmt(p.zeny)} zeny</span>`)}
+      ${this.sheetHeader(this.forjaRunas ? `🔮 Oficina de Runas <span class="tal-livres">${fmt(p.zeny)} zeny</span>` : `${uic('ic_forja', '🔨')} Forja do Armeiro Bruno <span class="tal-livres">${fmt(p.zeny)} zeny</span>`)}
       ${corpo}
       <h3 class="fj-escolha">Escolha o item</h3>
       <div class="grade forja-grade">${todos.map((i) => this.iconeItem(i, i.uid === this.forjaSel ? 'sel' : '')).join('')}</div>
-      <p class="help">Trevo, Selo e Kit de Reparo estão na loja da Tia Marta. Materiais caem dos monstros.</p>`;
+      <p class="help">${this.forjaRunas ? 'Cada equipamento tem 2 encaixes de runa. A runa não depende do nível: a de um monstro do começo continua boa no fim.' : 'Trevo, Selo e Kit de Reparo estão na loja da Tia Marta. Materiais caem dos monstros.'}</p>`;
     this.bindClose();
     const sh = this.el.sheet;
     const salvar = (msg: string, cls: string) => {
@@ -1669,6 +1720,20 @@ export class Hud {
       this.forjaSelo = (e.target as HTMLInputElement).checked;
       this.renderForja();
     });
+    sh.querySelectorAll<HTMLButtonElement>('.engatar-runa').forEach((b) =>
+      b.addEventListener('click', () => {
+        const id = b.dataset.id!;
+        const err = engatarRuna(p, it!.uid, id);
+        salvar(err ?? `🔮 ${ITENS[id].nome} engatada em ${ITENS[it!.id].nome}!`, err ? 'bad' : 'up');
+      }),
+    );
+    sh.querySelectorAll<HTMLButtonElement>('.tirar-runa').forEach((b) =>
+      b.addEventListener('click', () => {
+        const nome = ITENS[it!.runas?.[Number(b.dataset.k)] ?? '']?.nome ?? 'A runa';
+        const err = tirarRuna(p, it!.uid, Number(b.dataset.k));
+        salvar(err ?? `${nome} se desfez.`, err ? 'bad' : 'info');
+      }),
+    );
     sh.querySelector('.consertar')?.addEventListener('click', () => {
       const err = reparar(p, it!.uid);
       salvar(err ?? `🧰 ${nomeItem(it!)} foi consertado!`, err ? 'bad' : 'info');
@@ -1708,9 +1773,10 @@ export class Hud {
       return e === 'arma' ? 'armas' : e === 'acessorio' ? 'acessorios' : 'armaduras';
     };
     const verEquip = filtro === 'todos' || filtro === 'armas' || filtro === 'armaduras' || filtro === 'acessorios';
-    const verEstoque = filtro === 'todos' || filtro === 'consumiveis' || filtro === 'materiais';
+    const verEstoque = filtro === 'todos' || filtro === 'consumiveis' || filtro === 'materiais' || filtro === 'runas';
+    const TIPO_FILTRO: Record<string, string> = { consumiveis: 'consumivel', materiais: 'material', runas: 'runa' };
     const estoque = Object.entries(p.estoque)
-      .filter(([id]) => filtro === 'todos' || (filtro === 'consumiveis' ? ITENS[id].tipo === 'consumivel' : ITENS[id].tipo === 'material'))
+      .filter(([id]) => ITENS[id] && (filtro === 'todos' || ITENS[id].tipo === TIPO_FILTRO[filtro]))
       .sort(([a], [b]) => ITENS[a].tipo.localeCompare(ITENS[b].tipo));
     const naoId = p.mochila.filter((i) => !i.identificado).length;
     const velas = p.estoque[ID_VELA] ?? 0;
@@ -1751,12 +1817,12 @@ export class Hud {
       ${naoId ? `<button class="wide ident-todos" ${velas ? '' : 'disabled'}>🕯️ Identificar todos (${Math.min(naoId, velas)} de ${naoId}, você tem ${velas} vela${velas === 1 ? '' : 's'})</button>` : ''}
       ${verEquip ? `<h3>Equipamentos</h3>
       <div class="grade">${ordem.map((it) => this.iconeItem(it)).join('') || '<p class="help">Nada aqui. Os itens caem dos monstros.</p>'}</div>` : ''}
-      ${verEstoque ? `<h3>${filtro === 'consumiveis' ? 'Consumíveis' : filtro === 'materiais' ? 'Materiais' : 'Consumíveis e materiais'}</h3>
+      ${verEstoque ? `<h3>${filtro === 'consumiveis' ? 'Consumíveis' : filtro === 'materiais' ? 'Materiais' : filtro === 'runas' ? 'Runas <small>(engate com a Encantadora Runa, na Capital)</small>' : 'Consumíveis, materiais e runas'}</h3>
       <div class="estoque">${
         estoque
           .map(([id, q]) => {
             const d = ITENS[id];
-            return `<div class="est r-${d.raridade}" title="${d.descricao ?? ''}"><span>${icone(id)}</span><b>${d.nome}</b><small>×${q}</small>${d.tipo === 'material' && d.venda > 0 ? `<button class="vend-est" data-id="${id}">Vender (${d.venda * q} z)</button>` : ''}</div>`;
+            return `<div class="est r-${d.raridade}" title="${d.descricao ?? ''}"><span>${icone(id)}</span><b>${d.nome}</b><small>×${q}${d.tipo === 'runa' ? ` · ${this.textoBonus(d.bonus)}` : ''}</small>${(d.tipo === 'material' || d.tipo === 'runa') && d.venda > 0 ? `<button class="vend-est" data-id="${id}">Vender (${d.venda * q} z)</button>` : ''}</div>`;
           })
           .join('') || '<p class="help">Nada ainda.</p>'
       }</div>` : ''}
@@ -1868,7 +1934,7 @@ export class Hud {
     this.ligarComparar(sheet);
     sheet.querySelector('.forjar')?.addEventListener('click', () => {
       this.forjaSel = it!.uid;
-      this.abrir('forja');
+      this.abrirForja();
     });
     sheet.querySelector('.equipar')?.addEventListener('click', () => {
       const err = equipar(p, it!.uid);

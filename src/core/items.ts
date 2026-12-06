@@ -21,6 +21,7 @@ export const NOME_RARIDADE: Record<Raridade, string> = {
   incomum: 'Incomum',
   raro: 'Raro',
   epico: 'Épico',
+  lendario: 'Lendário',
   mitico: 'Mítico',
 };
 
@@ -111,7 +112,7 @@ export function sortearSubs(id: string, rnd: () => number): SubStatus[] {
   const d = ITENS[id];
   if (d?.tipo !== 'equip') return [];
   const S = B.subs;
-  const [min, max] = S.quantidade[d.raridade];
+  const [min, max] = S.quantidade[d.raridade as keyof typeof S.quantidade] ?? [0, 0];
   const qtd = min + Math.floor(rnd() * (max - min + 1));
   const nv = d.nivelMin ?? 1;
   const livres = Object.keys(S.base) as (keyof Bonus)[];

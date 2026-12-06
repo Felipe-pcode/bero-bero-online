@@ -5487,6 +5487,1117 @@
       },
       "venda": 46842,
       "descricao": "Para quem chegou ao topo do mundo."
+    },
+    {
+      "id": "runa_slime_agua",
+      "nome": "Runa Slime d'Água",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "VIT": 5
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_rosa",
+      "nome": "Runa Slime Rosa",
+      "tipo": "runa",
+      "raridade": "epico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 27
+      },
+      "venda": 500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_mel",
+      "nome": "Runa Slime de Mel",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "esquiva": 10
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_cogumelo_saltitante",
+      "nome": "Runa Cogumelo Saltitante",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "hp": 80
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_raposa_do_musgo",
+      "nome": "Runa Raposa do Musgo",
+      "tipo": "runa",
+      "raridade": "epico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 20
+      },
+      "venda": 500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_musgo",
+      "nome": "Runa Slime do Musgo",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "defesaMagica": 6
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_caranguejo_ermitao",
+      "nome": "Runa Caranguejo Ermitão",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "hp": 128
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_agua_viva_bolha",
+      "nome": "Runa Água-viva Bolha",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 19
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_coral",
+      "nome": "Runa Slime Coral",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 14
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_sapo_ninfeia",
+      "nome": "Runa Sapo Ninfeia",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "FOR": 3
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_libelula_vitral",
+      "nome": "Runa Libélula Vitral",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataqueMagico": 19
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_lodo",
+      "nome": "Runa Slime de Lodo",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "chanceCritico": 0.006
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_carneiro_algodao",
+      "nome": "Runa Carneirinho de Algodão",
+      "tipo": "runa",
+      "raridade": "lendario",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "precisao": 28
+      },
+      "venda": 1500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_abelha_pelucia",
+      "nome": "Runa Abelha de Pelúcia",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "precisao": 10
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_nuvem",
+      "nome": "Runa Slime Nuvem",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "esquiva": 10
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_berossauro",
+      "nome": "Runa Berossauro",
+      "tipo": "runa",
+      "raridade": "mitico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "hp": 600,
+        "defesa": 45,
+        "VIT": 12
+      },
+      "venda": 5000,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_areia",
+      "nome": "Runa Slime de Areia",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 13
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_lagartixa_duna",
+      "nome": "Runa Lagartixa da Duna",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 8
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_cacto_saltitante",
+      "nome": "Runa Cacto Saltitante",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 6
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_tartaruga_palmeira",
+      "nome": "Runa Tartaruga Palmeira",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "INT": 2
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_passaro_tamara",
+      "nome": "Runa Pássaro Tâmara",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "INT": 3
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_oasis",
+      "nome": "Runa Slime do Oásis",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "esquiva": 14
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_raposa_feneco",
+      "nome": "Runa Raposinha Feneco",
+      "tipo": "runa",
+      "raridade": "epico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "hp": 272
+      },
+      "venda": 500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_abutre_poeira",
+      "nome": "Runa Abutre da Poeira",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "chanceCritico": 0.006
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_escaravelho_rubi",
+      "nome": "Runa Escaravelho Rubi",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "hp": 192
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_mumia_pelucia",
+      "nome": "Runa Múmia de Pelúcia",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "chanceCritico": 0.01
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_cobra_cesto",
+      "nome": "Runa Cobrinha do Cesto",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "DES": 2
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_escorpiao_ambar",
+      "nome": "Runa Escorpião de Âmbar",
+      "tipo": "runa",
+      "raridade": "mitico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "esquiva": 45,
+        "AGI": 12,
+        "chanceCritico": 0.03
+      },
+      "venda": 5000,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_golem_arenito",
+      "nome": "Runa Golem de Arenito",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "precisao": 6
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_gato_esfinge",
+      "nome": "Runa Gato Esfinge",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "AGI": 3
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_escaravelho_dourado",
+      "nome": "Runa Escaravelho Dourado",
+      "tipo": "runa",
+      "raridade": "epico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "INT": 7
+      },
+      "venda": 500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_ambar",
+      "nome": "Runa Slime de Âmbar",
+      "tipo": "runa",
+      "raridade": "lendario",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "SOR": 9
+      },
+      "venda": 1500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_farao_escaravelho",
+      "nome": "Runa Faraó Escaravelho",
+      "tipo": "runa",
+      "raridade": "mitico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 70,
+        "ataqueMagico": 70,
+        "chanceCritico": 0.03
+      },
+      "venda": 5000,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_neve",
+      "nome": "Runa Slime de Neve",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "FOR": 2
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_coelho_floco",
+      "nome": "Runa Coelho Floco",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "AGI": 2
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_boneco_de_neve",
+      "nome": "Runa Boneco de Neve",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "defesaMagica": 10
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_ourico_geada",
+      "nome": "Runa Ouriço da Geada",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataqueMagico": 8
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_esquilo_pinha",
+      "nome": "Runa Esquilo Pinha",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataqueMagico": 13
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_pinheirinho_vivo",
+      "nome": "Runa Pinheirinho Vivo",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "VIT": 2
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_pinguim_patinador",
+      "nome": "Runa Pinguim Patinador",
+      "tipo": "runa",
+      "raridade": "epico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "AGI": 7
+      },
+      "venda": 500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_foca_bolinha",
+      "nome": "Runa Foca Bolinha",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "danoCritico": 0.048
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_lobo_da_geada",
+      "nome": "Runa Lobo da Geada",
+      "tipo": "runa",
+      "raridade": "mitico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "precisao": 45,
+        "DES": 12,
+        "danoCritico": 0.1
+      },
+      "venda": 5000,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_gelo",
+      "nome": "Runa Slime de Gelo",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "danoCritico": 0.032
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_morcego_cristal",
+      "nome": "Runa Morcego de Cristal",
+      "tipo": "runa",
+      "raridade": "lendario",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "danoCritico": 0.092
+      },
+      "venda": 1500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_cristal_vivo",
+      "nome": "Runa Cristal Vivo",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "precisao": 14
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_golem_gelo",
+      "nome": "Runa Golem de Gelo",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "SOR": 3
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_espirito_nevasca",
+      "nome": "Runa Espírito da Nevasca",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 6
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_mamute_pelucia",
+      "nome": "Runa Mamute de Pelúcia",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "defesaMagica": 14
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_aurora",
+      "nome": "Runa Slime Aurora",
+      "tipo": "runa",
+      "raridade": "epico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataqueMagico": 27
+      },
+      "venda": 500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_yeti_anciao",
+      "nome": "Runa Yeti Ancião",
+      "tipo": "runa",
+      "raridade": "mitico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "hp": 800,
+        "defesa": 50,
+        "defesaMagica": 50
+      },
+      "venda": 5000,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_cinza",
+      "nome": "Runa Slime de Cinza",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "defesa": 10
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_corvo_fuligem",
+      "nome": "Runa Corvo Fuligem",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "danoCritico": 0.02
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_toupeira_brasa",
+      "nome": "Runa Toupeira Brasa",
+      "tipo": "runa",
+      "raridade": "epico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "chanceCritico": 0.02
+      },
+      "venda": 500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_salamandra_fogo",
+      "nome": "Runa Salamandra de Fogo",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "chanceCritico": 0.014
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_peixe_magma",
+      "nome": "Runa Peixe de Magma",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "DES": 5
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_tartaruga_brasa",
+      "nome": "Runa Tartaruga Brasa",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "FOR": 2
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_martelinho_vivo",
+      "nome": "Runa Martelinho Vivo",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "danoCritico": 0.032
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_lampiao_vivo",
+      "nome": "Runa Lampião Vivo",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "AGI": 2
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_engrenagem_bronze",
+      "nome": "Runa Engrenagem de Bronze",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "SOR": 3
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_magma",
+      "nome": "Runa Slime de Magma",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "AGI": 5
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_fumacinha",
+      "nome": "Runa Fumacinha",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "defesaMagica": 10
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_caranguejo_obsidiana",
+      "nome": "Runa Caranguejo de Obsidiana",
+      "tipo": "runa",
+      "raridade": "lendario",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "defesaMagica": 28
+      },
+      "venda": 1500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_fenix_filhote",
+      "nome": "Runa Fênix Filhote",
+      "tipo": "runa",
+      "raridade": "epico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "FOR": 7
+      },
+      "venda": 500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_dragaozinho_brasa",
+      "nome": "Runa Dragãozinho Brasa",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 8
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_golem_obsidiana",
+      "nome": "Runa Golem de Obsidiana",
+      "tipo": "runa",
+      "raridade": "mitico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "defesaMagica": 45,
+        "INT": 12,
+        "hp": 400
+      },
+      "venda": 5000,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_rubi",
+      "nome": "Runa Slime Rubi",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "hp": 80
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_dragao_de_magma",
+      "nome": "Runa Dragão de Magma",
+      "tipo": "runa",
+      "raridade": "mitico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "FOR": 14,
+        "INT": 14,
+        "danoCritico": 0.12
+      },
+      "venda": 5000,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_celeste",
+      "nome": "Runa Slime Celeste",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "SOR": 2
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_passaro_brisa",
+      "nome": "Runa Pássaro Brisa",
+      "tipo": "runa",
+      "raridade": "epico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "DES": 7
+      },
+      "venda": 500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_potrinho_alado",
+      "nome": "Runa Potrinho Alado",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "VIT": 3
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_borboleta_aurora",
+      "nome": "Runa Borboleta Aurora",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "esquiva": 6
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_flor_estelar",
+      "nome": "Runa Flor Estelar",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "precisao": 10
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_golem_jardim",
+      "nome": "Runa Golem Jardineiro",
+      "tipo": "runa",
+      "raridade": "epico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "VIT": 7
+      },
+      "venda": 500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_coruja_lunar",
+      "nome": "Runa Coruja Lunar",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "FOR": 5
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_estrelinha_viva",
+      "nome": "Runa Estrelinha Viva",
+      "tipo": "runa",
+      "raridade": "lendario",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "esquiva": 28
+      },
+      "venda": 1500,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_armadura_vazia",
+      "nome": "Runa Armadura Vazia",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "SOR": 5
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_veado_cristal",
+      "nome": "Runa Veado de Cristal",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "DES": 2
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_fada_cristal",
+      "nome": "Runa Fada de Cristal",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "INT": 2
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_quimera_estelar",
+      "nome": "Runa Quimera Estelar",
+      "tipo": "runa",
+      "raridade": "mitico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 50,
+        "FOR": 12,
+        "hp": 400
+      },
+      "venda": 5000,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_prisma",
+      "nome": "Runa Slime Prisma",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataqueMagico": 8
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_leao_celeste",
+      "nome": "Runa Leãozinho Celeste",
+      "tipo": "runa",
+      "raridade": "raro",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "INT": 5
+      },
+      "venda": 200,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_cometa_vivo",
+      "nome": "Runa Cometa Vivo",
+      "tipo": "runa",
+      "raridade": "incomum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "DES": 3
+      },
+      "venda": 80,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_slime_arco_iris",
+      "nome": "Runa Slime Arco-Íris",
+      "tipo": "runa",
+      "raridade": "comum",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "VIT": 2
+      },
+      "venda": 30,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
+    },
+    {
+      "id": "runa_guardiao_da_aurora",
+      "nome": "Runa Guardião da Aurora",
+      "tipo": "runa",
+      "raridade": "mitico",
+      "icone": "🔮",
+      "nivelMin": 1,
+      "bonus": {
+        "ataque": 60,
+        "ataqueMagico": 60,
+        "AGI": 10,
+        "DES": 10
+      },
+      "venda": 5000,
+      "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
     }
   ]
 }

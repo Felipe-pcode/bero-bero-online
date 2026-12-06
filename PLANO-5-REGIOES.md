@@ -24,10 +24,14 @@ Plano aprovado pelo criador em 2026-12-05 (temas, curva, e o Berossauro segue co
 - **Mapas:**
   - todos os mapas seguem o padrão atual: mapa grande pintado, com textura, onde o personagem anda de verdade;
   - **Masmorra, Torre e Mítica+** passam a ser assim também (hoje são cenas fixas).
-- **Subir de região:** o equipamento que cai numa região, mais atributos e talentos, basta para entrar na próxima. Refino e despertar deixam mais rápido depois, e as runas vão somar no futuro, mas nenhum deles é obrigatório.
-  - Conferido por `npm run sim:regioes`: as 6 classes no fim de cada região (Nv 20, 40, 60 e 80), com o equipamento comum da região, sem refino e sem poção.
-  - Meta: no primeiro mapa da próxima região, no máximo 1 queda por hora, e cada monstro leva no máximo 30% a mais de tempo que no último mapa da região anterior.
-  - Resultado hoje: todas as passagens passam, com 0 quedas. O monstro leva de 10% a 20% a mais de tempo.
+- **Subir de região:** cada região pede um sistema a mais do jogador.
+  - **Região 1:** só os equipamentos que caem (pontos de atributo espalhados, sem talentos).
+  - **Região 2:** + atributos certos para a arma e os talentos.
+  - **Região 3:** + refino (por volta de +5 nos itens).
+  - **Região 4:** + despertar (por volta de +7 e ✦2).
+  - **Região 5:** + runas (por volta de +9, ✦4 e 2 runas em cada item).
+  - A força dos monstros de cada região fica em `balance.json → regioes`: R1 ataque ×0,75 e vida ×0,9; R2 ×1; R3 ataque ×1,6 e vida ×1,2; R4 ataque ×1,95 e vida ×1,15; R5 ataque ×3,2 e vida ×1,2. Não vale nas aventuras, que têm os próprios multiplicadores.
+  - Conferido por `npm run sim:regioes` (6 classes, sem poção, 1 hora cada). O perfil da região farma com no máximo 1 queda por hora. O perfil da região anterior, no primeiro mapa da próxima, cai 3 vezes ou mais por hora (as classes de defesa e cura aguentam mais; guerreiro, mago e caçador caem). Os chefes de cada região também são vencidos pelo perfil dela.
 - **Monstros:**
   - quem ataca **de longe** solta um projétil que voa até o personagem (cor pelo elemento);
   - quem ataca **de perto** anda até encostar e só então bate (pulinho de ataque);

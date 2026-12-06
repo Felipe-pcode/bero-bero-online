@@ -61,7 +61,7 @@ export function bonusEquipado(p: Personagem): Required<Bonus> {
 }
 
 /** Todos os bônus de um item (base + sub-status), já com refino e despertar. */
-export function bonusDoItem(it: { id: string; refino?: number; despertar?: number; subs?: { k: keyof Bonus; v: number }[] }): Bonus {
+export function bonusDoItem(it: { id: string; refino?: number; despertar?: number; subs?: { k: keyof Bonus; v: number }[]; runas?: string[] }): Bonus {
   const m = multItem(it);
   const t: Bonus = {};
   const b = DEFS[it.id]?.bonus ?? {};
@@ -69,6 +69,8 @@ export function bonusDoItem(it: { id: string; refino?: number; despertar?: numbe
   const arred = (v: number, x: number) => (Number.isInteger(v) ? Math.round(x) : Math.round(x * 1000) / 1000);
   for (const k of Object.keys(b) as (keyof Bonus)[]) t[k] = (t[k] ?? 0) + arred(b[k] ?? 0, (b[k] ?? 0) * m);
   for (const s of it.subs ?? []) t[s.k] = (t[s.k] ?? 0) + arred(s.v, s.v * m);
+  // Runas: somam o bônus delas (refino e despertar não mexem nelas)
+  for (const r of it.runas ?? []) for (const [k, v] of Object.entries(DEFS[r]?.bonus ?? {}) as [keyof Bonus, number][]) t[k] = (t[k] ?? 0) + v;
   for (const k of Object.keys(t) as (keyof Bonus)[]) t[k] = Math.round((t[k] ?? 0) * 1000) / 1000;
   return t;
 }
@@ -152,10 +154,12 @@ export function ataqueBasico(s: Status): number {
 export function statusDoMonstro(m: MonstroDef): MonstroStatus {
   const mb = B.monstroBase;
   const n = m.nivel;
+  // Cada região pede mais do jogador (veja balance.json → regioes)
+  const r = m.regiao ? B.regioes.mult[m.regiao - 1] : undefined;
   return {
-    hpMax: Math.round(porNivel(mb.hp, n) * m.mult.hp),
-    ataque: Math.round(porNivel(mb.ataque, n) * m.mult.ataque),
-    defesa: Math.round(porNivel(mb.defesa, n) * m.mult.defesa),
+    hpMax: Math.round(porNivel(mb.hp, n) * m.mult.hp * (r?.hp ?? 1)),
+    ataque: Math.round(porNivel(mb.ataque, n) * m.mult.ataque * (r?.ataque ?? 1)),
+    defesa: Math.round(porNivel(mb.defesa, n) * m.mult.defesa * (r?.defesa ?? 1)),
     precisao: Math.round(porNivel(mb.precisao, n)),
     esquiva: Math.round(porNivel(mb.esquiva, n)),
     velAtaque: mb.velAtaque,

@@ -216,7 +216,8 @@ export function criarBot(nivel: number, classeId: string, rng: Rng, base: Look, 
 
 function lutadorMonstro(def: MonstroDef, nivel: number, cfg: ConfigArena, k: number, chefe = false): Lutador {
   // Chefes do mundo já vêm fortes (mult de vida/ataque); na aventura quem manda é o chefeHp/chefeAtaque
-  const st = statusDoMonstro({ ...def, nivel, mult: chefe ? { ...def.mult, hp: 1, ataque: 1 } : def.mult });
+  // A força por região não vale nas aventuras (elas têm os próprios multiplicadores)
+  const st = statusDoMonstro({ ...def, nivel, regiao: undefined, mult: chefe ? { ...def.mult, hp: 1, ataque: 1 } : def.mult });
   const grupo = cfg.bots > 0;
   const hpM = (grupo ? G.hpInimigo : 1) * cfg.hpMult * cfg.mult * (chefe ? cfg.chefeHp : 1);
   const atkM = (grupo ? G.ataqueInimigo : 1) * cfg.mult * (chefe ? G.chefeAtaque : 1);

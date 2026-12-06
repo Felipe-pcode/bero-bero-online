@@ -28,8 +28,13 @@
         {
           "item": "anel_de_gosma",
           "chance": 0.004
+        },
+        {
+          "item": "runa_slime_agua",
+          "chance": 0.0004
         }
-      ]
+      ],
+      "regiao": 1
     },
     {
       "id": "slime_rosa",
@@ -58,8 +63,13 @@
         {
           "item": "lamina_de_petala",
           "chance": 0.001
+        },
+        {
+          "item": "runa_slime_rosa",
+          "chance": 0.00015
         }
-      ]
+      ],
+      "regiao": 1
     },
     {
       "id": "slime_mel",
@@ -88,8 +98,13 @@
         {
           "item": "escudo_gelatina",
           "chance": 0.001
+        },
+        {
+          "item": "runa_slime_mel",
+          "chance": 0.001
         }
-      ]
+      ],
+      "regiao": 1
     },
     {
       "id": "cogumelo_saltitante",
@@ -119,9 +134,14 @@
         {
           "item": "coroa_do_slime_rei",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_cogumelo_saltitante",
+          "chance": 0.002
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 1
     },
     {
       "id": "raposa_do_musgo",
@@ -151,9 +171,14 @@
         {
           "item": "espada_aurora",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_raposa_do_musgo",
+          "chance": 0.00015
         }
       ],
-      "alturaArte": 34
+      "alturaArte": 34,
+      "regiao": 1
     },
     {
       "id": "slime_musgo",
@@ -179,9 +204,14 @@
         {
           "item": "botas_saltitantes",
           "chance": 0.004
+        },
+        {
+          "item": "runa_slime_musgo",
+          "chance": 0.002
         }
       ],
-      "alturaArte": 30
+      "alturaArte": 30,
+      "regiao": 1
     },
     {
       "id": "caranguejo_ermitao",
@@ -211,9 +241,14 @@
         {
           "item": "arco_do_bosque",
           "chance": 0.004
+        },
+        {
+          "item": "runa_caranguejo_ermitao",
+          "chance": 0.001
         }
       ],
-      "alturaArte": 28
+      "alturaArte": 28,
+      "regiao": 1
     },
     {
       "id": "agua_viva_bolha",
@@ -243,10 +278,15 @@
         {
           "item": "capa_de_folhas",
           "chance": 0.004
+        },
+        {
+          "item": "runa_agua_viva_bolha",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 36,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 1
     },
     {
       "id": "slime_coral",
@@ -276,9 +316,14 @@
         {
           "item": "montante_raiz_antiga",
           "chance": 0.001
+        },
+        {
+          "item": "runa_slime_coral",
+          "chance": 0.0004
         }
       ],
-      "alturaArte": 30
+      "alturaArte": 30,
+      "regiao": 1
     },
     {
       "id": "sapo_ninfeia",
@@ -308,9 +353,14 @@
         {
           "item": "cajado_lua_musgo",
           "chance": 0.001
+        },
+        {
+          "item": "runa_sapo_ninfeia",
+          "chance": 0.001
         }
       ],
-      "alturaArte": 30
+      "alturaArte": 30,
+      "regiao": 1
     },
     {
       "id": "libelula_vitral",
@@ -340,10 +390,15 @@
         {
           "item": "cajado_sussurro_do_bosque",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_libelula_vitral",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 34,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 1
     },
     {
       "id": "slime_lodo",
@@ -373,9 +428,14 @@
         {
           "item": "botas_do_vento_verde",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_slime_lodo",
+          "chance": 0.002
         }
       ],
-      "alturaArte": 30
+      "alturaArte": 30,
+      "regiao": 1
     },
     {
       "id": "carneiro_algodao",
@@ -401,9 +461,14 @@
         {
           "item": "capa_de_la_de_carneiro",
           "chance": 0.004
+        },
+        {
+          "item": "runa_carneiro_algodao",
+          "chance": 0.00005
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 1
     },
     {
       "id": "abelha_pelucia",
@@ -429,10 +494,15 @@
         {
           "item": "anel_do_favo",
           "chance": 0.001
+        },
+        {
+          "item": "runa_abelha_pelucia",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 1
     },
     {
       "id": "slime_nuvem",
@@ -458,9 +528,14 @@
         {
           "item": "montante_arco_iris",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_slime_nuvem",
+          "chance": 0.001
         }
       ],
-      "alturaArte": 30
+      "alturaArte": 30,
+      "regiao": 1
     },
     {
       "id": "berossauro",
@@ -490,12 +565,17 @@
         {
           "item": "capuz_do_berossauro",
           "chance": 0.04
+        },
+        {
+          "item": "runa_berossauro",
+          "chance": 0.01
         }
       ],
       "alturaArte": 84,
       "chefe": "mini",
       "fala": "Bero Bero!",
-      "escala": 2.3
+      "escala": 2.3,
+      "regiao": 1
     },
     {
       "id": "slime_areia",
@@ -524,9 +604,14 @@
         {
           "item": "anel_tridente",
           "chance": 0.001
+        },
+        {
+          "item": "runa_slime_areia",
+          "chance": 0.001
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 2
     },
     {
       "id": "lagartixa_duna",
@@ -555,9 +640,14 @@
         {
           "item": "lamina_abissal",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_lagartixa_duna",
+          "chance": 0.002
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 2
     },
     {
       "id": "cacto_saltitante",
@@ -590,10 +680,15 @@
         {
           "item": "egide_de_coral",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_cacto_saltitante",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 2
     },
     {
       "id": "tartaruga_palmeira",
@@ -618,9 +713,14 @@
         {
           "item": "cajado_de_junco",
           "chance": 0.004
+        },
+        {
+          "item": "runa_tartaruga_palmeira",
+          "chance": 0.002
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 2
     },
     {
       "id": "passaro_tamara",
@@ -645,10 +745,15 @@
         {
           "item": "turbante_do_deserto",
           "chance": 0.004
+        },
+        {
+          "item": "runa_passaro_tamara",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 2
     },
     {
       "id": "slime_oasis",
@@ -673,9 +778,14 @@
         {
           "item": "arco_orvalho_eterno",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_slime_oasis",
+          "chance": 0.0004
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 2
     },
     {
       "id": "raposa_feneco",
@@ -700,10 +810,15 @@
         {
           "item": "cimitarra_de_areia",
           "chance": 0.004
+        },
+        {
+          "item": "runa_raposa_feneco",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 2
     },
     {
       "id": "abutre_poeira",
@@ -728,10 +843,15 @@
         {
           "item": "cajado_da_miragem",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_abutre_poeira",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 2
     },
     {
       "id": "escaravelho_rubi",
@@ -756,9 +876,14 @@
         {
           "item": "machado_do_sol_poente",
           "chance": 0.001
+        },
+        {
+          "item": "runa_escaravelho_rubi",
+          "chance": 0.0004
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 2
     },
     {
       "id": "mumia_pelucia",
@@ -783,10 +908,15 @@
         {
           "item": "maca_nuvem",
           "chance": 0.004
+        },
+        {
+          "item": "runa_mumia_pelucia",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 2
     },
     {
       "id": "cobra_cesto",
@@ -811,10 +941,15 @@
         {
           "item": "escudo_solar",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_cobra_cesto",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 2
     },
     {
       "id": "golem_arenito",
@@ -839,9 +974,14 @@
         {
           "item": "espada_brisa_doce",
           "chance": 0.001
+        },
+        {
+          "item": "runa_golem_arenito",
+          "chance": 0.002
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 2
     },
     {
       "id": "gato_esfinge",
@@ -862,11 +1002,16 @@
         {
           "item": "coleira_dourada",
           "chance": 0.3
+        },
+        {
+          "item": "runa_gato_esfinge",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 2
     },
     {
       "id": "escaravelho_dourado",
@@ -891,9 +1036,14 @@
         {
           "item": "adaga_de_ambar",
           "chance": 0.004
+        },
+        {
+          "item": "runa_escaravelho_dourado",
+          "chance": 0.00015
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 2
     },
     {
       "id": "slime_ambar",
@@ -918,9 +1068,14 @@
         {
           "item": "cajado_do_oasis",
           "chance": 0.001
+        },
+        {
+          "item": "runa_slime_ambar",
+          "chance": 0.00005
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 2
     },
     {
       "id": "escorpiao_ambar",
@@ -945,12 +1100,17 @@
         {
           "item": "anel_de_ambar",
           "chance": 0.06
+        },
+        {
+          "item": "runa_escorpiao_ambar",
+          "chance": 0.01
         }
       ],
       "alturaArte": 92,
       "chefe": "mini",
       "fala": "Clac clac! Âmbar é meu!",
-      "escala": 2.3
+      "escala": 2.3,
+      "regiao": 2
     },
     {
       "id": "farao_escaravelho",
@@ -979,12 +1139,17 @@
         {
           "item": "amuleto_do_escaravelho",
           "chance": 0.02
+        },
+        {
+          "item": "runa_farao_escaravelho",
+          "chance": 0.01
         }
       ],
       "alturaArte": 135,
       "chefe": "boss",
       "fala": "O sol do deserto é MEU!",
-      "escala": 3
+      "escala": 3,
+      "regiao": 2
     },
     {
       "id": "slime_neve",
@@ -1009,9 +1174,14 @@
         {
           "item": "peitoral_de_escaravelho",
           "chance": 0.004
+        },
+        {
+          "item": "runa_slime_neve",
+          "chance": 0.002
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 3
     },
     {
       "id": "coelho_floco",
@@ -1032,10 +1202,15 @@
         {
           "item": "pompom_de_neve",
           "chance": 0.3
+        },
+        {
+          "item": "runa_coelho_floco",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 3
     },
     {
       "id": "boneco_de_neve",
@@ -1060,10 +1235,15 @@
         {
           "item": "machado_do_lenhador_gelado",
           "chance": 0.004
+        },
+        {
+          "item": "runa_boneco_de_neve",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 3
     },
     {
       "id": "ourico_geada",
@@ -1088,10 +1268,15 @@
         {
           "item": "arco_de_pinho",
           "chance": 0.004
+        },
+        {
+          "item": "runa_ourico_geada",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 3
     },
     {
       "id": "esquilo_pinha",
@@ -1116,10 +1301,15 @@
         {
           "item": "capa_de_pele_de_coelho",
           "chance": 0.004
+        },
+        {
+          "item": "runa_esquilo_pinha",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 3
     },
     {
       "id": "pinheirinho_vivo",
@@ -1148,9 +1338,14 @@
         {
           "item": "adaga_presa_de_gelo",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_pinheirinho_vivo",
+          "chance": 0.002
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 3
     },
     {
       "id": "pinguim_patinador",
@@ -1175,9 +1370,14 @@
         {
           "item": "gorro_de_pompom",
           "chance": 0.004
+        },
+        {
+          "item": "runa_pinguim_patinador",
+          "chance": 0.00015
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 3
     },
     {
       "id": "foca_bolinha",
@@ -1202,11 +1402,16 @@
         {
           "item": "botas_de_patinador",
           "chance": 0.001
+        },
+        {
+          "item": "runa_foca_bolinha",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 3
     },
     {
       "id": "slime_gelo",
@@ -1235,9 +1440,14 @@
         {
           "item": "armadura_do_mamute",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_slime_gelo",
+          "chance": 0.001
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 3
     },
     {
       "id": "morcego_cristal",
@@ -1262,11 +1472,16 @@
         {
           "item": "anel_de_pinguim",
           "chance": 0.004
+        },
+        {
+          "item": "runa_morcego_cristal",
+          "chance": 0.00005
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 3
     },
     {
       "id": "cristal_vivo",
@@ -1291,10 +1506,15 @@
         {
           "item": "botas_de_raquete",
           "chance": 0.004
+        },
+        {
+          "item": "runa_cristal_vivo",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 3
     },
     {
       "id": "golem_gelo",
@@ -1323,9 +1543,14 @@
         {
           "item": "elmo_do_cume",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_golem_gelo",
+          "chance": 0.001
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 3
     },
     {
       "id": "espirito_nevasca",
@@ -1350,10 +1575,15 @@
         {
           "item": "colar_da_nevasca",
           "chance": 0.001
+        },
+        {
+          "item": "runa_espirito_nevasca",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 3
     },
     {
       "id": "mamute_pelucia",
@@ -1378,10 +1608,15 @@
         {
           "item": "espada_de_estalactite",
           "chance": 0.004
+        },
+        {
+          "item": "runa_mamute_pelucia",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 3
     },
     {
       "id": "slime_aurora",
@@ -1406,9 +1641,14 @@
         {
           "item": "maca_do_golem_de_gelo",
           "chance": 0.001
+        },
+        {
+          "item": "runa_slime_aurora",
+          "chance": 0.00015
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 3
     },
     {
       "id": "lobo_da_geada",
@@ -1433,13 +1673,18 @@
         {
           "item": "colar_do_lobo",
           "chance": 0.06
+        },
+        {
+          "item": "runa_lobo_da_geada",
+          "chance": 0.01
         }
       ],
       "alturaArte": 92,
       "chefe": "mini",
       "agressivo": true,
       "fala": "Auuuu! Este bosque é meu!",
-      "escala": 2.3
+      "escala": 2.3,
+      "regiao": 3
     },
     {
       "id": "yeti_anciao",
@@ -1468,12 +1713,17 @@
         {
           "item": "floco_eterno",
           "chance": 0.02
+        },
+        {
+          "item": "runa_yeti_anciao",
+          "chance": 0.01
         }
       ],
       "alturaArte": 135,
       "chefe": "boss",
       "fala": "Quem ousa subir o MEU cume?!",
-      "escala": 3
+      "escala": 3,
+      "regiao": 3
     },
     {
       "id": "slime_cinza",
@@ -1498,10 +1748,15 @@
         {
           "item": "escudo_de_iglu",
           "chance": 0.004
+        },
+        {
+          "item": "runa_slime_cinza",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 4
     },
     {
       "id": "corvo_fuligem",
@@ -1526,11 +1781,16 @@
         {
           "item": "cajado_coracao_de_cristal",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_corvo_fuligem",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 4
     },
     {
       "id": "toupeira_brasa",
@@ -1559,9 +1819,14 @@
         {
           "item": "montante_rio_ardente",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_toupeira_brasa",
+          "chance": 0.00015
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 4
     },
     {
       "id": "salamandra_fogo",
@@ -1586,10 +1851,15 @@
         {
           "item": "machado_de_fuligem",
           "chance": 0.004
+        },
+        {
+          "item": "runa_salamandra_fogo",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 4
     },
     {
       "id": "peixe_magma",
@@ -1614,11 +1884,16 @@
         {
           "item": "adaga_salamandra",
           "chance": 0.004
+        },
+        {
+          "item": "runa_peixe_magma",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 4
     },
     {
       "id": "tartaruga_brasa",
@@ -1647,9 +1922,14 @@
         {
           "item": "botas_de_brasa_viva",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_tartaruga_brasa",
+          "chance": 0.002
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 4
     },
     {
       "id": "martelinho_vivo",
@@ -1674,10 +1954,15 @@
         {
           "item": "capacete_de_mineiro",
           "chance": 0.004
+        },
+        {
+          "item": "runa_martelinho_vivo",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 4
     },
     {
       "id": "lampiao_vivo",
@@ -1702,11 +1987,16 @@
         {
           "item": "capa_de_fumaca",
           "chance": 0.004
+        },
+        {
+          "item": "runa_lampiao_vivo",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 4
     },
     {
       "id": "engrenagem_bronze",
@@ -1731,9 +2021,14 @@
         {
           "item": "anel_de_lava",
           "chance": 0.001
+        },
+        {
+          "item": "runa_engrenagem_bronze",
+          "chance": 0.001
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 4
     },
     {
       "id": "slime_magma",
@@ -1758,10 +2053,15 @@
         {
           "item": "martelo_do_ferreiro",
           "chance": 0.004
+        },
+        {
+          "item": "runa_slime_magma",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 4
     },
     {
       "id": "fumacinha",
@@ -1786,10 +2086,15 @@
         {
           "item": "colar_de_brasa",
           "chance": 0.004
+        },
+        {
+          "item": "runa_fumacinha",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
-      "ataque": "distancia"
+      "ataque": "distancia",
+      "regiao": 4
     },
     {
       "id": "caranguejo_obsidiana",
@@ -1818,10 +2123,15 @@
         {
           "item": "anel_do_coracao_do_vulcao",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_caranguejo_obsidiana",
+          "chance": 0.00005
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 4
     },
     {
       "id": "fenix_filhote",
@@ -1846,11 +2156,16 @@
         {
           "item": "armadura_de_escamas_de_dragaozinho",
           "chance": 0.001
+        },
+        {
+          "item": "runa_fenix_filhote",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 4
     },
     {
       "id": "dragaozinho_brasa",
@@ -1875,10 +2190,15 @@
         {
           "item": "arco_de_bronze",
           "chance": 0.004
+        },
+        {
+          "item": "runa_dragaozinho_brasa",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 4
     },
     {
       "id": "slime_rubi",
@@ -1903,9 +2223,14 @@
         {
           "item": "cajado_do_lampiao",
           "chance": 0.001
+        },
+        {
+          "item": "runa_slime_rubi",
+          "chance": 0.002
         }
       ],
-      "alturaArte": 32
+      "alturaArte": 32,
+      "regiao": 4
     },
     {
       "id": "golem_obsidiana",
@@ -1930,12 +2255,17 @@
         {
           "item": "botas_de_obsidiana",
           "chance": 0.06
+        },
+        {
+          "item": "runa_golem_obsidiana",
+          "chance": 0.01
         }
       ],
       "alturaArte": 92,
       "chefe": "mini",
       "fala": "Grrrom… ninguém mexe na minha cratera!",
-      "escala": 2.3
+      "escala": 2.3,
+      "regiao": 4
     },
     {
       "id": "dragao_de_magma",
@@ -1964,12 +2294,17 @@
         {
           "item": "capa_de_escamas_de_magma",
           "chance": 0.02
+        },
+        {
+          "item": "runa_dragao_de_magma",
+          "chance": 0.01
         }
       ],
       "alturaArte": 135,
       "chefe": "boss",
       "fala": "O fogo do vulcão é MEU!",
-      "escala": 3
+      "escala": 3,
+      "regiao": 4
     },
     {
       "id": "slime_celeste",
@@ -1994,10 +2329,15 @@
         {
           "item": "elmo_de_engrenagem",
           "chance": 0.004
+        },
+        {
+          "item": "runa_slime_celeste",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "passaro_brisa",
@@ -2022,11 +2362,16 @@
         {
           "item": "arco_asa_flamejante",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_passaro_brisa",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "potrinho_alado",
@@ -2055,10 +2400,15 @@
         {
           "item": "egide_celestial",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_potrinho_alado",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "borboleta_aurora",
@@ -2083,10 +2433,15 @@
         {
           "item": "espada_de_pena",
           "chance": 0.004
+        },
+        {
+          "item": "runa_borboleta_aurora",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "flor_estelar",
@@ -2111,11 +2466,16 @@
         {
           "item": "botas_de_nuvem",
           "chance": 0.004
+        },
+        {
+          "item": "runa_flor_estelar",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "golem_jardim",
@@ -2144,10 +2504,15 @@
         {
           "item": "colar_lunar",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_golem_jardim",
+          "chance": 0.00015
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "coruja_lunar",
@@ -2172,10 +2537,15 @@
         {
           "item": "cajado_de_petala",
           "chance": 0.004
+        },
+        {
+          "item": "runa_coruja_lunar",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "estrelinha_viva",
@@ -2200,11 +2570,16 @@
         {
           "item": "anel_de_petala",
           "chance": 0.004
+        },
+        {
+          "item": "runa_estrelinha_viva",
+          "chance": 0.00005
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "armadura_vazia",
@@ -2229,10 +2604,15 @@
         {
           "item": "capa_da_borboleta_aurora",
           "chance": 0.001
+        },
+        {
+          "item": "runa_armadura_vazia",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "veado_cristal",
@@ -2257,10 +2637,15 @@
         {
           "item": "machado_de_prisma",
           "chance": 0.004
+        },
+        {
+          "item": "runa_veado_cristal",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "fada_cristal",
@@ -2289,11 +2674,16 @@
         {
           "item": "adaga_cauda_de_cometa",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_fada_cristal",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "slime_prisma",
@@ -2322,10 +2712,15 @@
         {
           "item": "armadura_de_cristal_celeste",
           "chance": 0.001
+        },
+        {
+          "item": "runa_slime_prisma",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "leao_celeste",
@@ -2350,10 +2745,15 @@
         {
           "item": "maca_arco_iris",
           "chance": 0.004
+        },
+        {
+          "item": "runa_leao_celeste",
+          "chance": 0.0004
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "cometa_vivo",
@@ -2378,11 +2778,16 @@
         {
           "item": "arco_cometa",
           "chance": 0.004
+        },
+        {
+          "item": "runa_cometa_vivo",
+          "chance": 0.001
         }
       ],
       "alturaArte": 32,
       "ataque": "distancia",
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "slime_arco_iris",
@@ -2411,10 +2816,15 @@
         {
           "item": "montante_do_topo_do_mundo",
           "chance": 0.0004
+        },
+        {
+          "item": "runa_slime_arco_iris",
+          "chance": 0.002
         }
       ],
       "alturaArte": 32,
-      "agressivo": true
+      "agressivo": true,
+      "regiao": 5
     },
     {
       "id": "quimera_estelar",
@@ -2439,13 +2849,18 @@
         {
           "item": "anel_estelar",
           "chance": 0.06
+        },
+        {
+          "item": "runa_quimera_estelar",
+          "chance": 0.01
         }
       ],
       "alturaArte": 92,
       "chefe": "mini",
       "agressivo": true,
       "fala": "Rrrawr! As estrelas daqui são minhas!",
-      "escala": 2.3
+      "escala": 2.3,
+      "regiao": 5
     },
     {
       "id": "guardiao_da_aurora",
@@ -2474,12 +2889,17 @@
         {
           "item": "asas_da_aurora",
           "chance": 0.02
+        },
+        {
+          "item": "runa_guardiao_da_aurora",
+          "chance": 0.01
         }
       ],
       "alturaArte": 135,
       "chefe": "boss",
       "fala": "Chegou ao topo do mundo, herói. Mostre o que aprendeu!",
-      "escala": 3
+      "escala": 3,
+      "regiao": 5
     }
   ]
 }

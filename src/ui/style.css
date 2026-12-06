@@ -621,18 +621,21 @@ button:disabled {
   --r-incomum: #4fb35a;
   --r-raro: #3d8fe0;
   --r-epico: #a35be0;
+  --r-lendario: #e0b20a;
   --r-mitico: #f08a1c;
 }
 .r-comum { --r: var(--r-comum); }
 .r-incomum { --r: var(--r-incomum); }
 .r-raro { --r: var(--r-raro); }
 .r-epico { --r: var(--r-epico); }
+.r-lendario { --r: var(--r-lendario); }
 .r-mitico { --r: var(--r-mitico); }
-span.r-comum, span.r-incomum, span.r-raro, span.r-epico, span.r-mitico { color: var(--r); font-weight: 900; }
+span.r-comum, span.r-incomum, span.r-raro, span.r-epico, span.r-lendario, span.r-mitico { color: var(--r); font-weight: 900; }
 .chat .msgs .r-comum { color: #fff; }
 .chat .msgs .r-incomum { color: #a6f0a0; }
 .chat .msgs .r-raro { color: #9fd2ff; }
 .chat .msgs .r-epico { color: #e2b8ff; }
+.chat .msgs .r-lendario { color: #ffe47a; }
 .chat .msgs .r-mitico { color: #ffc86a; }
 .status .poder { font-weight: 900; color: #7a4fc0; }
 .banner.loot {
@@ -664,7 +667,7 @@ span.r-comum, span.r-incomum, span.r-raro, span.r-epico, span.r-mitico { color: 
 .slot.vazio { border-style: dashed; background: rgba(255, 255, 255, 0.4); box-shadow: none; }
 .slot.nid { background: radial-gradient(circle at 50% 40%, #e8e0f4, color-mix(in srgb, var(--r) 35%, #6a5a80)); }
 .slot.sel { outline: 3px solid var(--accent); outline-offset: 1px; }
-.slot.r-epico, .slot.r-mitico { animation: brilho 2s infinite; }
+.slot.r-epico, .slot.r-lendario, .slot.r-mitico { animation: brilho 2s infinite; }
 @keyframes brilho { 50% { box-shadow: 0 0 10px var(--r), inset 0 -3px 0 transparent; } }
 .slot i { position: absolute; right: 2px; bottom: 0; font-size: 11px; font-style: normal; font-weight: 900; color: var(--ink); }
 .equipados { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 4px; margin: 8px 0 4px; }
@@ -1890,3 +1893,21 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
   box-shadow: none;
 }
 .skin-chat .chat .novo { top: -5px; right: -9px; }
+
+/* ---------- Nome do monstro no cursor */
+.mob-dica { position: absolute; z-index: 30; pointer-events: none; background: rgba(43, 33, 66, 0.88); color: #fff; padding: 4px 9px 5px; border-radius: 8px; font-size: 13px; line-height: 1.2; white-space: nowrap; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.mob-dica b { display: block; font-weight: 900; }
+.mob-dica small { opacity: 0.85; font-size: 11px; }
+.mob-dica.chefe { background: linear-gradient(90deg, rgba(120, 60, 10, 0.92), rgba(170, 100, 20, 0.92)); }
+.mob-dica.hidden { display: none; }
+
+/* ---------- Runas */
+.runa-encaixes { display: grid; gap: 6px; margin: 8px 0; }
+.runa-enc { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.55); border: 2px solid color-mix(in srgb, var(--r, #b9ad9a) 70%, transparent); }
+.runa-enc.vazio { border-style: dashed; opacity: 0.75; }
+.runa-enc b { flex: 1; }
+.runa-enc small { opacity: 0.8; }
+.runa-lista { display: grid; gap: 6px; max-height: 260px; overflow: auto; }
+.runa-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.55); border-left: 4px solid var(--r); }
+.runa-item div { flex: 1; display: flex; flex-direction: column; }
+.runa-item small { opacity: 0.8; }

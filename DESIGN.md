@@ -123,7 +123,7 @@ Nomes como *zeny*, *runa* e *Vela da Verdade* são **provisórios** e ficam nos 
 - **Base fixa + sub-status sorteados:** cada item tem sempre os mesmos status base (`src/data/items.json`) e, ao cair, sorteia **sub-status** (comum 0–1, incomum 1–2, raro 2, épico 2–3, mítico 3–4). Cada sub-status tem uma **qualidade**: Fraco (50%), Bom (28%), Ótimo (15%), Excelente (5,5%) e **Lendário** (1,5%, valor ×1,25). O valor cresce com o nível do item e com a raridade (épico ×1,45, mítico ×1,7). Itens da loja não têm sub-status. Sub-status roxo (Excelente) ou Lendário ao identificar mostram uma **revelação com suspense** (vela queimando mais tempo, brilho).
 - Itens **raro ou melhor** caem **não identificados**: não dá para equipar até acender uma **Vela da Verdade** (loja: 120 z). A vela só revela *qual* item é. Não identificado vende por 60% do preço.
 - Faixas de equipamento: nível **1, 8, 15, 25, 35, 45, 55, 65, 75, 85 e 95**. Monstros dropam itens da sua faixa (acima do Nv 40: a faixa mais alta até nível + 2). A tabela completa de itens e drops está em **ITENS.md** (gerada por `node scripts/doc-itens.cjs`).
-- **Regra de progressão:** o equipamento que cai numa região, mais atributos e talentos, basta para entrar na próxima. Refino e despertar entram na soma depois, e as runas no futuro. Conferido por `npm run sim:regioes` (veja PLANO-5-REGIOES.md).
+- **Regra de progressão:** cada região pede um sistema a mais. R1: só os drops. R2: + atributos e talentos. R3: + refino (~+5). R4: + despertar (~+7 ✦2). R5: + runas (~+9 ✦4). Conferido por `npm run sim:regioes` (veja PLANO-5-REGIOES.md).
 - **Mochila:** 60 espaços, só para equipamentos. Poções, velas, fragmentos e materiais ficam no **estoque** (sem limite).
 - **Venda automática:** opção "nada / comuns / comuns e incomuns". Com a mochila cheia, o que cai é vendido sozinho de qualquer jeito.
 - **Poder (⚡):** soma ponderada dos status (pesos em `balance.json → poder`). Serve só para comparar rapidamente.
@@ -163,9 +163,13 @@ Nomes como *zeny*, *runa* e *Vela da Verdade* são **provisórios** e ficam nos 
 
 ## 7. Runas (no lugar de cartas)
 
-- Monstros específicos dropam **runas** próprias (ex.: o Slime dropa a "Runa do Slime").
-- A runa é **engatada num item** e dá um status ou uma habilidade a ele.
-- [A DEFINIR] quantos encaixes de runa cada item tem, se dá para remover a runa e em qual etapa entra no protótipo.
+- **Todo monstro** derruba a runa dele (ex.: "Runa Slime Rosa", "Runa Faraó Escaravelho"). Ela vai para o estoque.
+- **Raridades:** Comum, Incomum, Raro, Épico, Lendário e Mítico. Quanto mais rara, menor a chance (de 1 em 500 a 1 em 20.000).
+- A raridade de cada runa foi **sorteada**, sem olhar nível nem região: um monstro do começo pode ter uma Lendária e um da Região 5 uma Comum. Assim o jogador volta a mapas antigos atrás da runa da build dele, e um jogador de nível baixo com sorte pode achar algo valioso para vender ou guardar.
+- O valor da runa **não depende do nível**: serve igual no Nv 1 e no 99. As runas comuns a lendárias só complementam a build (1 bônus pequeno).
+- **Míticas:** só caem de Mini Boss e Boss (1% por vitória). São as mais fortes do jogo, com 3 a 4 bônus grandes.
+- **Todo equipamento tem 2 encaixes.** A **Encantadora Runa**, na Capital, engata (custa zeny pela raridade). Tirar uma runa a destrói. Refino e despertar não mexem na runa.
+- Lista completa em ITENS.md (seção 9). Números em `balance.json → runas`.
 
 ## 8. Aventuras: masmorra, Torre e Mítica+ (Etapas 6 e 7)
 
