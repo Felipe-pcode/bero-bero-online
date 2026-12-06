@@ -2683,6 +2683,214 @@
       "venda": 4800,
       "descricao": "Escamas vermelhas e douradas que nunca esfriam. Só cai do Dragão de Magma.",
       "exclusivo": true
+    },
+    {
+      "id": "nuvem_fofa",
+      "nome": "Nuvem Fofa",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "☁️",
+      "venda": 140,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "pena_de_brisa",
+      "nome": "Pena de Brisa",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🪶",
+      "venda": 141,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "crina_de_nuvem",
+      "nome": "Crina de Nuvem",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🦄",
+      "venda": 144,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "po_de_asa",
+      "nome": "Pó de Asa",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🦋",
+      "venda": 146,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "polen_estelar",
+      "nome": "Pólen Estelar",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌼",
+      "venda": 148,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "musgo_de_marmore",
+      "nome": "Musgo de Mármore",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌿",
+      "venda": 151,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "pena_lunar",
+      "nome": "Pena Lunar",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌙",
+      "venda": 152,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "poeira_estelar",
+      "nome": "Poeira Estelar",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "✨",
+      "venda": 154,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "placa_dourada",
+      "nome": "Placa Dourada",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🛡️",
+      "venda": 157,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "galho_de_cristal",
+      "nome": "Galho de Cristal",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "💎",
+      "venda": 159,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "asa_de_fada",
+      "nome": "Asa de Fada",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🧚",
+      "venda": 160,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "prisma_puro",
+      "nome": "Prisma Puro",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🔺",
+      "venda": 164,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "juba_de_estrelas",
+      "nome": "Juba de Estrelas",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🦁",
+      "venda": 165,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "cauda_de_cometa",
+      "nome": "Cauda de Cometa",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "☄️",
+      "venda": 167,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "gota_arco_iris",
+      "nome": "Gota de Arco-Íris",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌈",
+      "venda": 168,
+      "descricao": "Material de refino (Forja do Armeiro). Região 5: Reino Celestial."
+    },
+    {
+      "id": "asa_estelar",
+      "nome": "Asa Estelar",
+      "tipo": "material",
+      "raridade": "incomum",
+      "icone": "🌠",
+      "venda": 900,
+      "descricao": "Uma pena azul cheia de estrelinhas. Lembrança da Quimera Estelar."
+    },
+    {
+      "id": "anel_estelar",
+      "nome": "Anel Estelar",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "💍",
+      "encaixe": "acessorio",
+      "nivelMin": 85,
+      "bonus": {
+        "FOR": 12,
+        "AGI": 12,
+        "chanceCritico": 0.05
+      },
+      "venda": 1800,
+      "descricao": "Um anel com uma estrelinha presa dentro. Só cai da Quimera Estelar.",
+      "exclusivo": true
+    },
+    {
+      "id": "estrela_da_aurora",
+      "nome": "Estrela da Aurora",
+      "tipo": "material",
+      "raridade": "raro",
+      "icone": "🌟",
+      "venda": 1800,
+      "descricao": "Uma das estrelas que flutuavam em volta do Guardião da Aurora."
+    },
+    {
+      "id": "coroa_da_aurora",
+      "nome": "Coroa da Aurora",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "👑",
+      "encaixe": "cabeca",
+      "nivelMin": 95,
+      "bonus": {
+        "defesa": 70,
+        "defesaMagica": 58,
+        "INT": 12,
+        "VIT": 12,
+        "SOR": 10
+      },
+      "venda": 3600,
+      "descricao": "Ouro branco e cristais com as cores da aurora. Só cai do Guardião da Aurora.",
+      "exclusivo": true
+    },
+    {
+      "id": "asas_da_aurora",
+      "nome": "Asas da Aurora",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "🪽",
+      "encaixe": "capa",
+      "nivelMin": 95,
+      "bonus": {
+        "hp": 900,
+        "defesa": 40,
+        "FOR": 18,
+        "INT": 18,
+        "AGI": 10
+      },
+      "venda": 7200,
+      "descricao": "Asas pintadas de aurora que brilham de leve. Só caem do Guardião da Aurora.",
+      "exclusivo": true
     }
   ]
 }

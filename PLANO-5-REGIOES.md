@@ -155,4 +155,8 @@ E também:
    - ✅ arte recebida num ZIP só (Parte 14): 5 mapas, vila, 8 moradores, 17 monstros;
    - ✅ montar os 5 mapas, a Vila Brasa, os monstros (Nv 61–80), o Mini Boss (Golem de Obsidiana, Nv 79, Cratera Fumegante) e o Boss (Dragão de Magma, Nv 82, Coração do Vulcão);
    - ✅ agressivos da Região 4: 2 dos 3 tipos em cada mapa (10 de 15).
-6. **Etapa E:** Região 5 + Capital.
+6. **Etapa E, Região 5 + Capital:**
+   - ✅ arte recebida em 2 ZIPs (Parte 15): 5 mapas, a Capital, 15 moradores, 17 monstros;
+   - ✅ montar os 5 mapas, a Cidade Aurora, os monstros (Nv 81–99, todos agressivos), o Mini Boss (Quimera Estelar, Nv 95, Ruínas Estelares) e o Boss final (Guardião da Aurora, Nv 99, Trono da Aurora);
+   - ✅ moradores só da Capital: Leiloeiro (mercado), Mestra das Guildas, Campeão da Arena (abre Masmorra/Torre/Mítica+), Mestre das Classes, Estilista, Encantadora de Runas, Relojoeiro;
+   - falta: as funções novas da Capital (mercado, guildas, classes, estilista, runas, eventos) e os equipamentos comuns acima do nível 35.

@@ -1,0 +1,552 @@
+{
+  "_leia": "Cidade (sem monstros). A pintura inteira é o mapa. Em 'cenario' tudo é marcado em FRAÇÕES DA PINTURA (0 a 1; esquerda→direita, cima→baixo): chao = onde se anda; obstaculos = o que não se atravessa (elipse c/r ou polígono p); frentes = pedaços da pintura que ficam na frente do personagem quando ele passa atrás (base = linha do chão do objeto); saidas = levam a outro mapa. Os NPCs também ficam em frações da pintura (pos) e ninguém passa por cima deles. entrada = onde o jogador aparece.",
+  "id": "cidade_aurora",
+  "nome": "Cidade Aurora",
+  "descricao": "A Capital do reino, numa ilha no céu: a maior e mais bonita cidade, em volta de uma fonte com um cristal de aurora.",
+  "cidade": true,
+  "largura": 20,
+  "altura": 20,
+  "semente": 101,
+  "pintado": {
+    "imagem": "assets/mapas/cidade_aurora.jpg",
+    "reserva": "assets/mapas/cidade_aurora.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.66,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 0,
+    "frequencia": 0,
+    "largura": 0
+  },
+  "decoracao": {},
+  "slimes": 0,
+  "nivelRecomendado": "Capital",
+  "monstros": [],
+  "grande": {
+    "largura": 2100,
+    "altura": 1150,
+    "monstros": 0
+  },
+  "npcs": [
+    {
+      "id": "r5_loja",
+      "nome": "Tia Estrela",
+      "papel": "loja",
+      "pos": [
+        0.43,
+        0.3
+      ],
+      "fala": "Poções brilhantes para heróis do céu! Leve uma de cada.",
+      "look": {
+        "sex": "F",
+        "hairStyle": 3,
+        "hairColor": "#f0d890"
+      },
+      "casa": {
+        "icone": "🧪",
+        "cor": "#e8a0b0"
+      },
+      "imagem": "assets/npcs/npc_r5_loja.png",
+      "retrato": "assets/npcs/npc_r5_loja_retrato.png",
+      "conversa": [
+        "Esse avental tem estrelas de verdade, sabia?",
+        "A poção azul tem gosto de nuvem.",
+        "Na Capital, até as poções são chiques!"
+      ]
+    },
+    {
+      "id": "r5_armeiro",
+      "nome": "Mestre Cometa",
+      "papel": "armas",
+      "pos": [
+        0.3,
+        0.3
+      ],
+      "fala": "As melhores armas do reino, forjadas com pó de estrela!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 2,
+        "hairColor": "#f4e8c8"
+      },
+      "casa": {
+        "icone": "⚔️",
+        "cor": "#a8b4c8"
+      },
+      "imagem": "assets/npcs/npc_r5_armeiro.png",
+      "retrato": "assets/npcs/npc_r5_armeiro_retrato.png",
+      "conversa": [
+        "*tim! tim!* Ouviu? Isso é aço estelar.",
+        "Uma lâmina boa brilha sozinha.",
+        "Já forjei espadas para muitos campeões."
+      ]
+    },
+    {
+      "id": "r5_estalajadeira",
+      "nome": "Lumi",
+      "papel": "inn",
+      "pos": [
+        0.16,
+        0.32
+      ],
+      "fala": "Bem-vindo à Estalagem da Lua! Travesseiros de nuvem e você sai novinho.",
+      "look": {
+        "sex": "F",
+        "hairStyle": 1,
+        "hairColor": "#b8d8f8"
+      },
+      "casa": {
+        "icone": "🛏️",
+        "cor": "#f0c890"
+      },
+      "imagem": "assets/npcs/npc_r5_estalajadeira.png",
+      "retrato": "assets/npcs/npc_r5_estalajadeira_retrato.png",
+      "conversa": [
+        "Os travesseiros são de nuvem de verdade!",
+        "*plim plim* Esse sininho chama o café.",
+        "Daqui dá para ver a aurora inteirinha."
+      ]
+    },
+    {
+      "id": "r5_quadro_de_caca",
+      "nome": "Capitã Celeste",
+      "papel": "caca",
+      "pos": [
+        0.76,
+        0.36
+      ],
+      "fala": "Os pedidos de caça do reino ficam aqui. E as masmorras também!",
+      "look": {
+        "sex": "F",
+        "hairStyle": 0,
+        "hairColor": "#c86a3a"
+      },
+      "casa": {
+        "icone": "📜",
+        "cor": "#c8a070"
+      },
+      "imagem": "assets/npcs/npc_r5_quadro_de_caca.png",
+      "retrato": "assets/npcs/npc_r5_quadro_de_caca_retrato.png",
+      "conversa": [
+        "A Quimera Estelar anda rugindo nas ruínas.",
+        "O Guardião da Aurora só luta com quem chega ao topo.",
+        "Minha luneta vê até a Vila do Amanhecer!"
+      ]
+    },
+    {
+      "id": "r5_guarda_bau",
+      "nome": "Banqueiro Dobrão",
+      "papel": "bau",
+      "pos": [
+        0.24,
+        0.42
+      ],
+      "fala": "Bem-vindo ao Banco da Aurora! Seus tesouros ficam seguros no cofre.",
+      "look": {
+        "sex": "M",
+        "hairStyle": 3,
+        "hairColor": "#8a6a4a"
+      },
+      "casa": {
+        "icone": "🏦",
+        "cor": "#b8a0d8"
+      },
+      "imagem": "assets/npcs/npc_r5_guarda_bau.png",
+      "retrato": "assets/npcs/npc_r5_guarda_bau_retrato.png",
+      "conversa": [
+        "Um dobrão aqui, um dobrão ali…",
+        "Este cofre nunca foi aberto por ladrão nenhum.",
+        "Juros? Hmm, em breve, em breve."
+      ]
+    },
+    {
+      "id": "r5_cocheiro",
+      "nome": "Teleportadora Íris",
+      "papel": "viagem",
+      "pos": [
+        0.74,
+        0.52
+      ],
+      "fala": "O círculo de teleporte leva você para qualquer mapa ou vila. Para onde vamos?",
+      "look": {
+        "sex": "F",
+        "hairStyle": 5,
+        "hairColor": "#b48be8"
+      },
+      "casa": {
+        "icone": "🌀",
+        "cor": "#a0c8e8"
+      },
+      "imagem": "assets/npcs/npc_r5_cocheiro.png",
+      "retrato": "assets/npcs/npc_r5_cocheiro_retrato.png",
+      "conversa": [
+        "*vuuush* Pronto, chegou!",
+        "Feche os olhos se ficar tontinho.",
+        "Os anéis giram mais rápido quando estou feliz."
+      ]
+    },
+    {
+      "id": "r5_mestre",
+      "nome": "Arquimaga Nébula",
+      "papel": "mestre",
+      "pos": [
+        0.3,
+        0.5
+      ],
+      "fala": "Você veio de tão longe… Quer rever seus talentos?",
+      "look": {
+        "sex": "F",
+        "hairStyle": 5,
+        "hairColor": "#d8c8f0"
+      },
+      "casa": {
+        "icone": "📖",
+        "cor": "#a0c8e8"
+      },
+      "imagem": "assets/npcs/npc_r5_mestre.png",
+      "retrato": "assets/npcs/npc_r5_mestre_retrato.png",
+      "conversa": [
+        "Há uma galáxia inteira neste cristal.",
+        "Força sem sabedoria é só barulho.",
+        "Hmm… as estrelas falam de você."
+      ]
+    },
+    {
+      "id": "r5_crianca",
+      "nome": "Lili",
+      "papel": "conversa",
+      "pos": [
+        0.62,
+        0.6
+      ],
+      "fala": "Você já viu o Guardião da Aurora?! Ele mora no Trono da Aurora!",
+      "look": {
+        "sex": "F",
+        "hairStyle": 1,
+        "hairColor": "#f0c890"
+      },
+      "casa": null,
+      "imagem": "assets/npcs/npc_r5_crianca.png",
+      "retrato": "assets/npcs/npc_r5_crianca_retrato.png",
+      "conversa": [
+        "Essa é a Brilhinha, minha estrela de pelúcia!",
+        "Quando eu crescer vou ser aventureira!",
+        "Dá pra ver a minha casa lá de cima!"
+      ],
+      "passeia": 3
+    },
+    {
+      "id": "cap_mercado",
+      "nome": "Leiloeiro Pepe",
+      "papel": "conversa",
+      "pos": [
+        0.7,
+        0.64
+      ],
+      "fala": "Dou-lhe uma, dou-lhe duas… O Mercado abre quando o reino tiver mais aventureiros! Em breve!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 2,
+        "hairColor": "#3a2a20"
+      },
+      "casa": {
+        "icone": "🔨",
+        "cor": "#e8c890"
+      },
+      "imagem": "assets/npcs/npc_cap_mercado.png",
+      "retrato": "assets/npcs/npc_cap_mercado_retrato.png",
+      "conversa": [
+        "Em breve: comprar e vender com outros jogadores.",
+        "*toc!* Vendido! …Brincadeira, ainda não.",
+        "Guarde seus itens raros, eles vão valer muito!"
+      ]
+    },
+    {
+      "id": "cap_guildas",
+      "nome": "Mestra Aurélia",
+      "papel": "conversa",
+      "pos": [
+        0.4,
+        0.59
+      ],
+      "fala": "Aqui é a Casa das Guildas. Em breve você poderá fundar a sua!",
+      "look": {
+        "sex": "F",
+        "hairStyle": 4,
+        "hairColor": "#e0a040"
+      },
+      "casa": {
+        "icone": "🏰",
+        "cor": "#a8b4c8"
+      },
+      "imagem": "assets/npcs/npc_cap_guildas.png",
+      "retrato": "assets/npcs/npc_cap_guildas_retrato.png",
+      "conversa": [
+        "Uma guilda é uma família de aventureiros.",
+        "Já pensou no nome e na bandeira da sua?",
+        "Juntos, até o Guardião da Aurora fica fácil."
+      ]
+    },
+    {
+      "id": "cap_arena",
+      "nome": "Campeão Rocco",
+      "papel": "arena",
+      "pos": [
+        0.26,
+        0.65
+      ],
+      "fala": "Quer testar sua força? Masmorra, Torre sem Fim e Mítica+ começam comigo!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 0,
+        "hairColor": "#2a2a2a"
+      },
+      "casa": {
+        "icone": "🏆",
+        "cor": "#f0c060"
+      },
+      "imagem": "assets/npcs/npc_cap_arena.png",
+      "retrato": "assets/npcs/npc_cap_arena_retrato.png",
+      "conversa": [
+        "Esse cinturão? Ganhei na Torre sem Fim!",
+        "Treine todo dia e um dia você me alcança.",
+        "Grupo bom é grupo que se cura!"
+      ]
+    },
+    {
+      "id": "cap_classes",
+      "nome": "Mestre Sólon",
+      "papel": "conversa",
+      "pos": [
+        0.24,
+        0.55
+      ],
+      "fala": "No Salão das Classes, cada herói descobre seu caminho. Em breve, aqui!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 5,
+        "hairColor": "#e8e4dc"
+      },
+      "casa": {
+        "icone": "📘",
+        "cor": "#a0c8e8"
+      },
+      "imagem": "assets/npcs/npc_cap_classes.png",
+      "retrato": "assets/npcs/npc_cap_classes_retrato.png",
+      "conversa": [
+        "Espada, cajado ou arco: todos são bonitos.",
+        "Este livro guarda o segredo de cada classe.",
+        "Em breve: trocar e mostrar sua classe."
+      ]
+    },
+    {
+      "id": "cap_estilista",
+      "nome": "Estilista Fifi",
+      "papel": "conversa",
+      "pos": [
+        0.72,
+        0.29
+      ],
+      "fala": "Querido, esse cabelo pede um trato! O Salão de Estilo abre em breve!",
+      "look": {
+        "sex": "F",
+        "hairStyle": 3,
+        "hairColor": "#f29bb6"
+      },
+      "casa": {
+        "icone": "✂️",
+        "cor": "#f0b0d0"
+      },
+      "imagem": "assets/npcs/npc_cap_estilista.png",
+      "retrato": "assets/npcs/npc_cap_estilista_retrato.png",
+      "conversa": [
+        "Rosa, azul, lilás… qual cor combina com você?",
+        "Em breve: trocar cabelo, cor e visual.",
+        "Beleza também é poder!"
+      ]
+    },
+    {
+      "id": "cap_runas",
+      "nome": "Encantadora Runa",
+      "papel": "conversa",
+      "pos": [
+        0.61,
+        0.28
+      ],
+      "fala": "As runas guardam poderes antigos. A oficina abre em breve!",
+      "look": {
+        "sex": "F",
+        "hairStyle": 1,
+        "hairColor": "#6ad0c8"
+      },
+      "casa": {
+        "icone": "🔮",
+        "cor": "#b8a0d8"
+      },
+      "imagem": "assets/npcs/npc_cap_runas.png",
+      "retrato": "assets/npcs/npc_cap_runas_retrato.png",
+      "conversa": [
+        "Está vendo como elas flutuam? São runas felizes.",
+        "Em breve: encantar seus equipamentos com runas.",
+        "Nunca encante com fome. Dá errado."
+      ]
+    },
+    {
+      "id": "cap_relogio",
+      "nome": "Relojoeiro Tic",
+      "papel": "conversa",
+      "pos": [
+        0.5,
+        0.27
+      ],
+      "fala": "Tic-tac! A Torre do Relógio vai anunciar os eventos do reino. Em breve!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 4,
+        "hairColor": "#f4f4f4"
+      },
+      "casa": {
+        "icone": "🕰️",
+        "cor": "#d0b080"
+      },
+      "imagem": "assets/npcs/npc_cap_relogio.png",
+      "retrato": "assets/npcs/npc_cap_relogio_retrato.png",
+      "conversa": [
+        "Este relógio nunca atrasou um segundo.",
+        "Em breve: eventos especiais na hora certa.",
+        "Tic… tac… tic… Hehe."
+      ]
+    }
+  ],
+  "entrada": [
+    0.9,
+    0.26
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0.04,
+        0.27
+      ],
+      [
+        0.3,
+        0.26
+      ],
+      [
+        0.6,
+        0.26
+      ],
+      [
+        0.82,
+        0.26
+      ],
+      [
+        0.87,
+        0.2
+      ],
+      [
+        0.88,
+        0.12
+      ],
+      [
+        0.96,
+        0.12
+      ],
+      [
+        0.96,
+        0.24
+      ],
+      [
+        0.9,
+        0.27
+      ],
+      [
+        0.8,
+        0.3
+      ],
+      [
+        0.78,
+        0.44
+      ],
+      [
+        0.76,
+        0.62
+      ],
+      [
+        0.66,
+        0.68
+      ],
+      [
+        0.63,
+        0.62
+      ],
+      [
+        0.33,
+        0.62
+      ],
+      [
+        0.31,
+        0.68
+      ],
+      [
+        0.16,
+        0.69
+      ],
+      [
+        0.21,
+        0.66
+      ],
+      [
+        0.21,
+        0.5
+      ],
+      [
+        0.21,
+        0.34
+      ],
+      [
+        0.04,
+        0.33
+      ]
+    ],
+    "obstaculos": [
+      {
+        "c": [
+          0.485,
+          0.43
+        ],
+        "r": [
+          0.13,
+          0.11
+        ]
+      }
+    ],
+    "saidas": [
+      {
+        "p": [
+          [
+            0.88,
+            0.1
+          ],
+          [
+            0.96,
+            0.1
+          ],
+          [
+            0.96,
+            0.18
+          ],
+          [
+            0.88,
+            0.2
+          ]
+        ],
+        "mapa": "pontes_de_nuvem"
+      }
+    ]
+  }
+}

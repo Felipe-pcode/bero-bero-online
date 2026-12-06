@@ -1,0 +1,171 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "ruinas_estelares",
+  "nome": "Ruínas Estelares",
+  "descricao": "Observatórios de mármore e ouro, com mapas de estrelas no chão. Sob a cúpula quebrada mora a Quimera Estelar.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 197,
+  "pintado": {
+    "imagem": "assets/mapas/ruinas_estelares.jpg",
+    "reserva": "assets/mapas/ruinas_estelares.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "88 a 92",
+  "monstros": [
+    {
+      "id": "coruja_lunar",
+      "peso": 5
+    },
+    {
+      "id": "estrelinha_viva",
+      "peso": 3
+    },
+    {
+      "id": "armadura_vazia",
+      "peso": 2
+    }
+  ],
+  "miniBoss": {
+    "id": "quimera_estelar",
+    "chance": 0.005
+  },
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.73,
+      0.28
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.05,
+    0.88
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.95
+      ],
+      [
+        0.08,
+        0.92
+      ],
+      [
+        0.15,
+        0.8
+      ],
+      [
+        0.28,
+        0.8
+      ],
+      [
+        0.38,
+        0.86
+      ],
+      [
+        0.65,
+        0.86
+      ],
+      [
+        0.72,
+        0.8
+      ],
+      [
+        0.8,
+        0.75
+      ],
+      [
+        0.82,
+        0.6
+      ],
+      [
+        0.88,
+        0.45
+      ],
+      [
+        0.92,
+        0.3
+      ],
+      [
+        0.97,
+        0.15
+      ],
+      [
+        0.92,
+        0.1
+      ],
+      [
+        0.86,
+        0.22
+      ],
+      [
+        0.75,
+        0.25
+      ],
+      [
+        0.62,
+        0.26
+      ],
+      [
+        0.5,
+        0.2
+      ],
+      [
+        0.42,
+        0.28
+      ],
+      [
+        0.3,
+        0.3
+      ],
+      [
+        0.22,
+        0.35
+      ],
+      [
+        0.2,
+        0.48
+      ],
+      [
+        0.12,
+        0.55
+      ],
+      [
+        0.08,
+        0.65
+      ],
+      [
+        0.03,
+        0.75
+      ],
+      [
+        0,
+        0.8
+      ]
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "bosque_de_cristal",
+  "nome": "Bosque de Cristal",
+  "descricao": "Árvores de cristal que brilham em azul, rosa e lilás em volta de uma clareira.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 199,
+  "pintado": {
+    "imagem": "assets/mapas/bosque_de_cristal.jpg",
+    "reserva": "assets/mapas/bosque_de_cristal.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "92 a 96",
+  "monstros": [
+    {
+      "id": "veado_cristal",
+      "peso": 5
+    },
+    {
+      "id": "fada_cristal",
+      "peso": 3
+    },
+    {
+      "id": "slime_prisma",
+      "peso": 2
+    }
+  ],
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.5,
+      0.5
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.04,
+    0.62
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.58
+      ],
+      [
+        0,
+        0.66
+      ],
+      [
+        0.1,
+        0.7
+      ],
+      [
+        0.08,
+        0.85
+      ],
+      [
+        0,
+        0.92
+      ],
+      [
+        0.08,
+        0.95
+      ],
+      [
+        0.15,
+        0.86
+      ],
+      [
+        0.3,
+        0.88
+      ],
+      [
+        0.6,
+        0.88
+      ],
+      [
+        0.72,
+        0.85
+      ],
+      [
+        0.78,
+        0.75
+      ],
+      [
+        0.8,
+        0.62
+      ],
+      [
+        0.85,
+        0.42
+      ],
+      [
+        0.92,
+        0.32
+      ],
+      [
+        0.92,
+        0.15
+      ],
+      [
+        0.97,
+        0.03
+      ],
+      [
+        0.9,
+        0.01
+      ],
+      [
+        0.85,
+        0.12
+      ],
+      [
+        0.7,
+        0.12
+      ],
+      [
+        0.5,
+        0.12
+      ],
+      [
+        0.38,
+        0.15
+      ],
+      [
+        0.3,
+        0.25
+      ],
+      [
+        0.22,
+        0.33
+      ],
+      [
+        0.12,
+        0.38
+      ],
+      [
+        0.1,
+        0.5
+      ],
+      [
+        0.04,
+        0.56
+      ]
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "trono_da_aurora",
+  "nome": "Trono da Aurora",
+  "descricao": "O topo do mundo: uma praça de mármore sob a aurora. O Guardião da Aurora espera no portão do trono.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 211,
+  "pintado": {
+    "imagem": "assets/mapas/trono_da_aurora.jpg",
+    "reserva": "assets/mapas/trono_da_aurora.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "96 a 99",
+  "monstros": [
+    {
+      "id": "leao_celeste",
+      "peso": 5
+    },
+    {
+      "id": "cometa_vivo",
+      "peso": 3
+    },
+    {
+      "id": "slime_arco_iris",
+      "peso": 2
+    }
+  ],
+  "miniBoss": {
+    "id": "guardiao_da_aurora",
+    "chance": 0.004
+  },
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.79,
+      0.3
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.05,
+    0.94
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.97
+      ],
+      [
+        0.08,
+        0.97
+      ],
+      [
+        0.2,
+        0.84
+      ],
+      [
+        0.3,
+        0.88
+      ],
+      [
+        0.5,
+        0.9
+      ],
+      [
+        0.7,
+        0.88
+      ],
+      [
+        0.8,
+        0.82
+      ],
+      [
+        0.88,
+        0.72
+      ],
+      [
+        0.93,
+        0.62
+      ],
+      [
+        0.94,
+        0.52
+      ],
+      [
+        0.9,
+        0.42
+      ],
+      [
+        0.86,
+        0.38
+      ],
+      [
+        0.86,
+        0.3
+      ],
+      [
+        0.88,
+        0.22
+      ],
+      [
+        0.84,
+        0.17
+      ],
+      [
+        0.74,
+        0.18
+      ],
+      [
+        0.7,
+        0.3
+      ],
+      [
+        0.62,
+        0.22
+      ],
+      [
+        0.5,
+        0.2
+      ],
+      [
+        0.38,
+        0.21
+      ],
+      [
+        0.25,
+        0.27
+      ],
+      [
+        0.15,
+        0.35
+      ],
+      [
+        0.08,
+        0.45
+      ],
+      [
+        0.06,
+        0.55
+      ],
+      [
+        0.08,
+        0.66
+      ],
+      [
+        0.13,
+        0.76
+      ],
+      [
+        0.04,
+        0.86
+      ],
+      [
+        0,
+        0.9
+      ]
+    ]
+  }
+}

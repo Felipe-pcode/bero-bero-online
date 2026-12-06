@@ -585,7 +585,7 @@ export class Hud {
       acoes.push([`🌀 Ver a roda de talentos`, () => { fechar(); this.abrir('talentos'); }]);
       acoes.push([`💪 Devolver os pontos de atributo (${fmt(custoResetAtributos(ctx.personagem))} z)`, () => { fechar(); this.abrir('atributos'); }]);
     }
-    if (def.papel === 'caca') acoes.push([`🏰 Masmorra, Torre sem Fim e Mítica+`, () => { fechar(); this.abrir('aventuras'); }]);
+    if (def.papel === 'caca' || def.papel === 'arena') acoes.push([`🏰 Masmorra, Torre sem Fim e Mítica+`, () => { fechar(); this.abrir('aventuras'); }]);
     if (def.papel === 'inn')
       acoes.push([`${uic('ic_descansar', '🛏️')} Descansar (grátis)`, () => { ctx.onDescansar?.(); this.log(`Você descansou com ${def.nome}: vida cheia!`, 'info'); fechar(); }]);
     if (def.papel === 'viagem')
@@ -2019,7 +2019,7 @@ export class Hud {
         <div><b>Região ${regiao.numero} · ${regiao.nome}</b><small>Mapas ${(regiao.numero - 1) * MAPAS_POR_REGIAO + 1} a ${regiao.numero * MAPAS_POR_REGIAO}${regiao.mapas.some((q) => q.miniBoss && MONSTROS[q.miniBoss.id]?.chefe === 'boss') ? ' · Boss no fim do caminho' : ''}</small></div>
         <button class="reg-seta" data-r="${regiao.numero}" ${regiao.numero < nReg + REGIOES_FUTURAS.length ? '' : 'disabled'} aria-label="Próxima região">▶</button>
       </div>
-      ${[regiao.cidade].map((c) => `<button class="no no-cidade ${c.id === this.ctx.mapaAtual ? 'aqui' : ''} ${c.id === this.mapaVisto ? 'sel' : ''}" data-id="${c.id}">${uic('ic_cidade', '🏘️')} <b>${c.nome}</b><small>Vila: lojas, pousada e quadro de caça · o caminho começa aqui</small>${c.id === this.ctx.mapaAtual ? '<i class="voce">Você</i>' : ''}</button>`).join('')}
+      ${[regiao.cidade].map((c) => `<button class="no no-cidade ${c.id === this.ctx.mapaAtual ? 'aqui' : ''} ${c.id === this.mapaVisto ? 'sel' : ''}" data-id="${c.id}">${uic('ic_cidade', '🏘️')} <b>${c.nome}</b><small>${c.nivelRecomendado === 'Capital' ? 'Capital do reino: lojas, banco, arena e muito mais' : 'Vila: lojas, pousada e quadro de caça'} · o caminho começa aqui</small>${c.id === this.ctx.mapaAtual ? '<i class="voce">Você</i>' : ''}</button>`).join('')}
       ${regiao.numero === nReg && REGIOES_FUTURAS[0] ? `<p class="reg-breve">Depois daqui: <b>Região ${nReg + 1} · ${REGIOES_FUTURAS[0].nome}</b> — em breve (use a seta ▶ para espiar).</p>` : ''}`;
     const m = mapas.find((mm) => mm.id === this.mapaVisto) ?? mapas[0];
     const aqui = m.id === this.ctx.mapaAtual;

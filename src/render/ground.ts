@@ -73,7 +73,7 @@ export interface NpcDef {
   id: string;
   nome: string;
   /** O que acontece ao conversar. */
-  papel: "loja" | "armas" | "inn" | "caca" | "bau" | "viagem" | "mestre" | "conversa";
+  papel: "loja" | "armas" | "inn" | "caca" | "bau" | "viagem" | "mestre" | "arena" | "conversa";
   /** Posição na área (0..1). */
   pos: [number, number];
   fala: string;

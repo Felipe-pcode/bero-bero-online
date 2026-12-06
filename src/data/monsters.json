@@ -1698,6 +1698,436 @@
       "chefe": "boss",
       "fala": "O fogo do vulcão é MEU!",
       "escala": 3
+    },
+    {
+      "id": "slime_celeste",
+      "nome": "Slime Celeste",
+      "nivel": 81,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "nuvem_fofa",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "passaro_brisa",
+      "nome": "Pássaro Brisa",
+      "nivel": 82,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "pena_de_brisa",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "potrinho_alado",
+      "nome": "Potrinho Alado",
+      "nivel": 84,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "crina_de_nuvem",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "borboleta_aurora",
+      "nome": "Borboleta Aurora",
+      "nivel": 85,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "po_de_asa",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "flor_estelar",
+      "nome": "Flor Estelar",
+      "nivel": 86,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "polen_estelar",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "golem_jardim",
+      "nome": "Golem Jardineiro",
+      "nivel": 88,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "musgo_de_marmore",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "coruja_lunar",
+      "nome": "Coruja Lunar",
+      "nivel": 89,
+      "elemento": "sombrio",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "pena_lunar",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "estrelinha_viva",
+      "nome": "Estrelinha Viva",
+      "nivel": 90,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "poeira_estelar",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "armadura_vazia",
+      "nome": "Armadura Vazia",
+      "nivel": 92,
+      "elemento": "neutro",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "placa_dourada",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "veado_cristal",
+      "nome": "Veado de Cristal",
+      "nivel": 93,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "galho_de_cristal",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "fada_cristal",
+      "nome": "Fada de Cristal",
+      "nivel": 94,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "asa_de_fada",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "slime_prisma",
+      "nome": "Slime Prisma",
+      "nivel": 96,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "prisma_puro",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "leao_celeste",
+      "nome": "Leãozinho Celeste",
+      "nivel": 97,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "juba_de_estrelas",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "cometa_vivo",
+      "nome": "Cometa Vivo",
+      "nivel": 98,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "cauda_de_cometa",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "slime_arco_iris",
+      "nome": "Slime Arco-Íris",
+      "nivel": 99,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "gota_arco_iris",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "quimera_estelar",
+      "nome": "Quimera Estelar",
+      "nivel": 95,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 8,
+        "ataque": 3,
+        "defesa": 1.3,
+        "xp": 15,
+        "zeny": 20
+      },
+      "drops": [
+        {
+          "item": "asa_estelar",
+          "chance": 1
+        },
+        {
+          "item": "anel_estelar",
+          "chance": 0.06
+        }
+      ],
+      "alturaArte": 92,
+      "chefe": "mini",
+      "agressivo": true,
+      "fala": "Rrrawr! As estrelas daqui são minhas!",
+      "escala": 2.3
+    },
+    {
+      "id": "guardiao_da_aurora",
+      "nome": "Guardião da Aurora",
+      "nivel": 99,
+      "elemento": "sagrado",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 16,
+        "ataque": 3.8,
+        "defesa": 1.6,
+        "xp": 40,
+        "zeny": 60
+      },
+      "drops": [
+        {
+          "item": "estrela_da_aurora",
+          "chance": 1
+        },
+        {
+          "item": "coroa_da_aurora",
+          "chance": 0.05
+        },
+        {
+          "item": "asas_da_aurora",
+          "chance": 0.02
+        }
+      ],
+      "alturaArte": 135,
+      "chefe": "boss",
+      "fala": "Chegou ao topo do mundo, herói. Mostre o que aprendeu!",
+      "escala": 3
     }
   ]
 }

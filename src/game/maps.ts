@@ -31,12 +31,18 @@ import forjas from '../data/maps/forjas_esquecidas.json';
 import cratera from '../data/maps/cratera_fumegante.json';
 import coracaoVulcao from '../data/maps/coracao_do_vulcao.json';
 import vilaBrasa from '../data/maps/vila_brasa.json';
+import pontesNuvem from '../data/maps/pontes_de_nuvem.json';
+import jardins from '../data/maps/jardins_suspensos.json';
+import ruinasEstelares from '../data/maps/ruinas_estelares.json';
+import bosqueCristal from '../data/maps/bosque_de_cristal.json';
+import tronoAurora from '../data/maps/trono_da_aurora.json';
+import cidadeAurora from '../data/maps/cidade_aurora.json';
 import type { MapDef } from '../render/ground';
 
-export const MAPAS: MapDef[] = [prado, bosque, costa, pantano, colinas, dunas, oasisPalmeiras, canion, ruinas, templo, trilhaNevada, bosquePinheiros, lagoCongelado, cavernaGelo, cumeNevasca, camposCinza, rioLava, forjas, cratera, coracaoVulcao] as unknown as MapDef[];
+export const MAPAS: MapDef[] = [prado, bosque, costa, pantano, colinas, dunas, oasisPalmeiras, canion, ruinas, templo, trilhaNevada, bosquePinheiros, lagoCongelado, cavernaGelo, cumeNevasca, camposCinza, rioLava, forjas, cratera, coracaoVulcao, pontesNuvem, jardins, ruinasEstelares, bosqueCristal, tronoAurora] as unknown as MapDef[];
 
 /** As vilas (sem monstros), uma por região, na ordem das regiões. */
-export const CIDADES: MapDef[] = [vila, oasisAmbar, aldeiaNeve, vilaBrasa] as unknown as MapDef[];
+export const CIDADES: MapDef[] = [vila, oasisAmbar, aldeiaNeve, vilaBrasa, cidadeAurora] as unknown as MapDef[];
 
 /** A primeira cidade (onde o jogo começa). */
 export const CIDADE: MapDef = CIDADES[0];
@@ -44,7 +50,7 @@ export const CIDADE: MapDef = CIDADES[0];
 export const MAPAS_POR_REGIAO = 5;
 
 /** Nomes das regiões, na ordem. */
-const NOMES_REGIAO = ['Terras do Amanhecer', 'Deserto de Âmbar', 'Picos Gelados', 'Terras Vulcânicas'];
+const NOMES_REGIAO = ['Terras do Amanhecer', 'Deserto de Âmbar', 'Picos Gelados', 'Terras Vulcânicas', 'Reino Celestial'];
 
 export interface Regiao {
   numero: number;
