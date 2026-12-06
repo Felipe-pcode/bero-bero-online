@@ -56,7 +56,7 @@ function reduzirPara(c: HTMLCanvasElement, lado: number): HTMLCanvasElement {
  * baixar nem recortar a imagem grande de novo.
  */
 function pronta(nome: string, lado: number, recortar = true, tipo = 'image/png', qualidade?: number): Promise<{ url: string; largura: number } | null> {
-  return comCache(`ui:${nome}:${lado}:${recortar ? 1 : 0}:${tipo}:${qualidade ?? ''}`, async () => {
+  return comCache(`ui:${nome}:${lado}:${recortar ? 1 : 0}:${tipo}:${qualidade ?? ''}`, [`ui/${nome}.`], async () => {
     const c = await preparar(nome, recortar);
     if (!c) return null;
     const r = reduzirPara(c, lado);

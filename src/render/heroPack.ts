@@ -21,7 +21,7 @@
  */
 import { ART_H, FEET_Y, drawHeroPixel, POSES } from './heroArt';
 import type { Look } from '../core/types';
-import { comCache } from './cacheArte';
+import { comCache, endereco } from './cacheArte';
 
 const PASTA = 'assets/personagem/';
 /** Altura do personagem depois de reduzido (em pixels da imagem). */
@@ -235,14 +235,14 @@ export function carregarImagem(url: string): Promise<HTMLImageElement | null> {
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
-    img.src = url;
+    img.src = endereco(url);
   });
 }
 
 /** Procura as 12 imagens (e as sentadas). As que faltarem são ignoradas. */
 export async function carregarPacoteHeroi(): Promise<void> {
   try {
-    const resp = await fetch(`${PASTA}ancoras-das-maos.json`);
+    const resp = await fetch(endereco(`${PASTA}ancoras-das-maos.json`));
     if (resp.ok) ANCORAS = await resp.json();
   } catch {
     /* sem âncoras: as marcas são achadas pela cor */
@@ -252,7 +252,7 @@ export async function carregarPacoteHeroi(): Promise<void> {
     for (let estilo = 0; estilo < 6; estilo++) {
       const nome = `${sexo}_${estilo}`;
       tarefas.push(
-        comCache(`heroi:${nome}`, () => montarEntrada(nome, (pose) => `${PASTA}${nome}${pose ? '_' + pose : ''}.png`)).then((e) => {
+        comCache(`heroi:${nome}`, [`personagem/${nome}.`, `personagem/${nome}_`, 'personagem/ancoras-das-maos.json'], () => montarEntrada(nome, (pose) => `${PASTA}${nome}${pose ? '_' + pose : ''}.png`)).then((e) => {
           if (e) pack.set(nome, e);
         }),
       );
@@ -740,7 +740,7 @@ const ROUPA_PRONTA = new Map<string, Entrada | null>();
 export function carregarRoupa(classe: string): Promise<boolean> {
   let p = ROUPAS.get(classe);
   if (!p) {
-    p = comCache(`roupa:${classe}`, () =>
+    p = comCache(`roupa:${classe}`, [`classes/${classe}_`, 'personagem/ancoras-das-maos.json'], () =>
       montarEntrada(`roupa_${classe}`, (pose) =>
         pose === '' ? `assets/classes/${classe}_frente.png` : POSES_ROUPA.includes(pose) ? `assets/classes/${classe}_${pose}.png` : '',
       ),

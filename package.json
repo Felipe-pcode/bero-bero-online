@@ -15,13 +15,15 @@
     "sim:refino": "node scripts/sim-refino.ts",
     "ajustar:classes": "node scripts/ajustar-classes.ts",
     "sim:aventuras": "node scripts/sim-aventuras.ts",
-    "sim:regioes": "node scripts/sim-regioes.ts"
+    "sim:regioes": "node scripts/sim-regioes.ts",
+    "arte": "node scripts/reduzir-arte.mjs"
   },
   "dependencies": {
     "pixi-filters": "^6.1.5",
     "pixi.js": "^8.23.0"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"
   }

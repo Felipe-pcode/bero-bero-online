@@ -8,12 +8,40 @@
  * em PNG, que não perde nada: na próxima vez o jogo usa exatamente os mesmos
  * pixels, sem baixar nem processar as imagens grandes de novo.
  *
- * A chave inclui a VERSÃO DA ARTE (resumo do conteúdo das imagens e do código
- * que as prepara, calculado no build): mudou uma imagem ou o código, o cache
- * antigo é ignorado e apagado. No "npm run dev" o cache fica desligado.
+ * Cada registro tem a sua VERSÃO: o resumo do código que prepara a arte mais o
+ * resumo de cada imagem que ele usa (calculados no build, vite.config.ts).
+ * Mudou uma imagem, só o que usa aquela imagem é refeito; mudou o código, tudo.
+ * No "npm run dev" o cache fica desligado.
  */
 
-const VERSAO: string = typeof __VERSAO_ARTE__ === 'string' ? __VERSAO_ARTE__ : '';
+const ARTE = typeof __VERSAO_ARTE__ === 'object' ? __VERSAO_ARTE__ : null;
+const CODIGO = ARTE ? ARTE.codigo + ':' : '';
+const LISTA = ARTE ? Object.keys(ARTE.arquivos) : [];
+
+/**
+ * Endereço da imagem com o resumo do conteúdo dela (?v=...): imagem nova,
+ * endereço novo, então o navegador não usa uma cópia velha guardada.
+ */
+export function endereco(url: string): string {
+  const k = url.startsWith('assets/') ? ARTE?.arquivos[url.slice(7)] : undefined;
+  return k ? `${url}?v=${k}` : url;
+}
+
+/** Resumo curto de um texto (FNV-1a). */
+function resumo(t: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(36);
+}
+
+/**
+ * Versão de um registro: o código + o resumo de cada imagem cujo caminho
+ * (a partir de assets/) começa com um dos "usa" + "extra" (ex.: a altura).
+ */
+function versaoDe(usa: string[], extra: string): string {
+  const partes = LISTA.filter((p) => usa.some((u) => p.startsWith(u))).map((p) => p + '=' + ARTE!.arquivos[p]);
+  return CODIGO + resumo(partes.join('|') + '#' + extra);
+}
 const BANCO = 'bero-arte';
 const LOJA = 'pronta';
 
@@ -42,7 +70,7 @@ function abrir(): Promise<IDBDatabase | null> {
   return banco;
 }
 
-/** Apaga o que for de outra versão da arte (não cresce sem limite). */
+/** Apaga o que foi feito por outra versão do código (não cresce sem limite). */
 function limparVelhos(db: IDBDatabase): Promise<void> {
   return new Promise((resolve) => {
     try {
@@ -51,7 +79,7 @@ function limparVelhos(db: IDBDatabase): Promise<void> {
       req.onsuccess = () => {
         const c = req.result;
         if (!c) return;
-        if ((c.value as Registro).v !== VERSAO) c.delete();
+        if (!String((c.value as Registro).v).startsWith(CODIGO)) c.delete();
         c.continue();
       };
       tx.oncomplete = () => resolve();
@@ -62,7 +90,7 @@ function limparVelhos(db: IDBDatabase): Promise<void> {
   });
 }
 
-function ler(chave: string): Promise<Registro | null> {
+function ler(chave: string, versao: string): Promise<Registro | null> {
   return abrir().then(
     (db) =>
       new Promise((resolve) => {
@@ -71,7 +99,7 @@ function ler(chave: string): Promise<Registro | null> {
           const req = db.transaction(LOJA, 'readonly').objectStore(LOJA).get(chave);
           req.onsuccess = () => {
             const r = req.result as Registro | undefined;
-            resolve(r && r.v === VERSAO ? r : null);
+            resolve(r && r.v === versao ? r : null);
           };
           req.onerror = () => resolve(null);
         } catch {
@@ -151,10 +179,14 @@ async function deBlob(b: Blob): Promise<HTMLCanvasElement> {
  * objetos), números e textos. Canvas guardados aqui precisam ter cada pixel
  * totalmente opaco ou transparente (é o caso de tudo que passa por reduzir());
  * para os outros, guarde o arquivo pronto (Blob), que volta byte a byte.
+ *
+ * "usa": começo do caminho (a partir de assets/) das imagens que "fazer" usa,
+ * ex.: ['monstros/slime_']. "extra": o que mais muda o resultado (ex.: altura).
  */
-export async function comCache<T>(chave: string, fazer: () => Promise<T>): Promise<T> {
-  if (!VERSAO) return fazer();
-  const r = await ler(chave);
+export async function comCache<T>(chave: string, usa: string[], fazer: () => Promise<T>, extra = ''): Promise<T> {
+  if (!ARTE) return fazer();
+  const versao = versaoDe(usa, extra);
+  const r = await ler(chave, versao);
   if (r) {
     try {
       const arquivos = new Set(r.arquivos ?? []);
@@ -172,7 +204,7 @@ export async function comCache<T>(chave: string, fazer: () => Promise<T>): Promi
     const blobs = await Promise.all(partes.map((p) => (p instanceof Blob ? p : paraBlob(p))));
     if (blobs.some((b) => !b)) return;
     const arquivos = partes.flatMap((p, n) => (p instanceof Blob ? [n] : []));
-    gravar({ k: chave, v: VERSAO, json, blobs: blobs as Blob[], arquivos });
+    gravar({ k: chave, v: versao, json, blobs: blobs as Blob[], arquivos });
   })();
   return valor;
 }

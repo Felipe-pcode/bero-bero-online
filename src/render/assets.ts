@@ -58,7 +58,7 @@ async function carregarPorNome(): Promise<void> {
   await Promise.all(
     Object.entries(POR_NOME).map(async ([key, o]) => {
       // Imagens já reduzidas (guardadas no navegador depois da 1ª vez: mesmos pixels)
-      const prontas = await comCache(`nome:${key}`, async () => {
+      const prontas = await comCache(`nome:${key}`, [`${o.arquivo}_`], async () => {
         const lista: HTMLCanvasElement[] = [];
         for (let n = 1; n <= o.max; n++) {
           const img = await carregarImagem(`assets/${o.arquivo}_${n}.png`);
@@ -66,7 +66,7 @@ async function carregarPorNome(): Promise<void> {
           lista.push(reduzir(tirarFundoERecortar(img), Math.round(o.altura / HERO_PIXEL)));
         }
         return lista;
-      });
+      }, String(o.altura));
       const achadas = prontas.map(texturaHD);
       if (key === 'mob.slime') SLIME_CANVAS.push(...prontas);
       if (achadas.length) cache.set(key, achadas);
@@ -86,6 +86,11 @@ export function retratoDoMonstro(id: string): string | null {
   if (pronto) return pronto;
   const m = MONSTROS[id];
   if (!m) return null;
+  if (m.alturaArte && !PRONTOS.has(id)) {
+    // Arte ainda não carregada (é carregada só quando precisa): busca e avisa
+    void garantirMonstros([id]).then(() => aoCarregarRetrato?.());
+    return null;
+  }
   const propria = MONSTRO_CANVAS.get(id);
   const base = propria ?? SLIME_CANVAS[m.variante % Math.max(1, SLIME_CANVAS.length)];
   if (!base) return null;
@@ -117,17 +122,45 @@ const MONSTRO_ARTE = new Map<string, Texture>();
  * a lado: parado, agachado (antes e depois do pulo), no ar, machucado.
  */
 const MONSTRO_ANIM = new Map<string, Texture[]>();
-async function carregarMonstros(): Promise<void> {
-  await Promise.all(
-    Object.values(MONSTROS).map(async (m) => {
-      // Imagens já reduzidas (guardadas no navegador depois da 1ª vez: mesmos pixels)
-      const pronto = await comCache(`monstro:${m.id}`, () => prepararMonstro(m));
-      if (!pronto) return;
-      if (pronto.arte) MONSTRO_ARTE.set(m.id, texturaHD(pronto.arte));
-      if (pronto.painel) MONSTRO_CANVAS.set(m.id, pronto.painel);
-      if (pronto.anim) MONSTRO_ANIM.set(m.id, pronto.anim.map(texturaHD));
+/** Monstros cuja arte já foi buscada (com ou sem arte própria). */
+const PRONTOS = new Set<string>();
+const BUSCANDO = new Map<string, Promise<void>>();
+/** Chamado quando chega a arte de um monstro que um painel pediu (para redesenhar o painel). */
+let aoCarregarRetrato: (() => void) | null = null;
+export function quandoChegarRetrato(f: () => void): void {
+  aoCarregarRetrato = f;
+}
+
+/** A arte do monstro já foi buscada? */
+export function monstroPronto(id: string): boolean {
+  return PRONTOS.has(id);
+}
+
+/**
+ * Busca a arte dos monstros pedidos (só os que faltam). A arte é carregada só
+ * quando precisa: os do mapa atual na abertura, os outros quando aparecem.
+ */
+export function garantirMonstros(ids: string[]): Promise<void> {
+  return Promise.all(
+    [...new Set(ids)].map((id) => {
+      let p = BUSCANDO.get(id);
+      if (!p) {
+        const m = MONSTROS[id];
+        p = m ? carregarMonstro(m).catch(() => undefined).then(() => void PRONTOS.add(id)) : Promise.resolve(void PRONTOS.add(id));
+        BUSCANDO.set(id, p);
+      }
+      return p;
     }),
-  );
+  ).then(() => undefined);
+}
+
+async function carregarMonstro(m: (typeof MONSTROS)[string]): Promise<void> {
+  // Imagens já reduzidas (guardadas no navegador depois da 1ª vez: mesmos pixels)
+  const pronto = await comCache(`monstro:${m.id}`, [`monstros/${m.id}.`, `monstros/${m.id}_anim.`], () => prepararMonstro(m), String(m.alturaArte ?? ''));
+  if (!pronto) return;
+  if (pronto.arte) MONSTRO_ARTE.set(m.id, texturaHD(pronto.arte));
+  if (pronto.painel) MONSTRO_CANVAS.set(m.id, pronto.painel);
+  if (pronto.anim) MONSTRO_ANIM.set(m.id, pronto.anim.map(texturaHD));
 }
 
 /** Recorta e reduz a arte de um monstro (parado, painel e as 4 poses). null se faltar a imagem. */
@@ -171,9 +204,12 @@ export function arteDoMonstro(id: string): Texture | undefined {
 
 const files = manifest as unknown as Record<string, string | string[]>;
 
-/** Carrega os PNGs que substituem a arte procedural (se houver algum). */
-export async function loadAssets(): Promise<void> {
-  await Promise.all([carregarPacoteHeroi(), carregarPorNome(), carregarMonstros()]);
+/**
+ * Carrega as imagens da abertura: personagens, slimes e a arte dos monstros
+ * pedidos (os do mapa atual). Os outros monstros vêm depois (garantirMonstros).
+ */
+export async function loadAssets(monstros: string[] = []): Promise<void> {
+  await Promise.all([carregarPacoteHeroi(), carregarPorNome(), garantirMonstros(monstros)]);
   for (const [key, value] of Object.entries(files)) {
     if (key.startsWith('_') || value === 'procedural') continue;
     const list = Array.isArray(value) ? value : [value];

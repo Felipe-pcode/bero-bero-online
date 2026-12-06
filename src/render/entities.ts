@@ -5,7 +5,7 @@
  */
 import { Container, Sprite, Texture } from 'pixi.js';
 import { Rng } from '../core/rng';
-import { arteDoMonstro, tex, posesDoMonstro } from './assets';
+import { arteDoMonstro, tex, posesDoMonstro, monstroPronto, garantirMonstros } from './assets';
 import { MONSTROS } from '../core/farm';
 import { toScreen } from './iso';
 import { isOnPath, type MapDef } from './ground';
@@ -250,6 +250,18 @@ export class Slime extends Walker {
     this.rng = new Rng(seed);
     this.wait = this.rng.range(0.3, 2.5);
     this.sync();
+    // Arte ainda não carregada (monstro de outro mapa, ex.: masmorra): usa o
+    // slime até ela chegar e então troca, mantendo o aumento de chefe
+    if (!monstroPronto(monsterId)) {
+      const base = this.tamanho;
+      void garantirMonstros([monsterId]).then(() => {
+        if (this.sprite.destroyed || this.monsterId !== monsterId) return;
+        const k = this.tamanho / base;
+        this.setMonster(monsterId, variant);
+        this.tamanho *= k;
+        this.sombra *= k;
+      });
+    }
   }
 
   /** Deixa o monstro maior (chefe da masmorra). */

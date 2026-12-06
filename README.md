@@ -23,6 +23,7 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - `npm run sim:classes` mede o dano por segundo das 12 classes nos níveis 20, 50 e 90 (meta: todas a ±10% da média).
 - `npm run ajustar:classes` corrige sozinho a força de cada classe em `src/data/talentos.json` para chegar na meta.
 - `npm run sim:refino` mostra quantas tentativas, zeny e materiais custam o +10, +15, +20 e o despertar.
+- `npm run arte` reduz a arte nova dos monstros para o tamanho que o jogo usa (os originais grandes vão para `arte-original/`). Rode sempre que chegar imagem nova de monstro ou mudar a `alturaArte`.
 - `npm run sim:aventuras` faz grupos lutarem na masmorra (3 dificuldades), na Torre e na Mítica+ e mostra quantas vezes venceram.
 
 ## Novidades da Parte 11

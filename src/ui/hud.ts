@@ -42,7 +42,7 @@ import type { EventoDrop } from '../core/loot';
 import { MONSTROS } from '../core/farm';
 import { custoRuna, encaixesRuna, engatarRuna, motivoNaoEngata, runasNoEstoque, tirarRuna } from '../core/runas';
 import { carregarIcones, icone } from './icones';
-import { retratoDoMonstro } from '../render/assets';
+import { quandoChegarRetrato, retratoDoMonstro } from '../render/assets';
 import { retratoDoHeroi } from '../render/heroPack';
 import { iconesDaBarra, imagensUi, uic } from './skin';
 import { BarraAtalhos } from './atalhos';
@@ -248,6 +248,12 @@ export class Hud {
   private el: Record<string, HTMLElement> = {};
 
   constructor(private ctx: HudCtx) {
+    // Retrato de monstro que chegou depois (a arte é carregada só quando precisa): redesenha o painel aberto
+    let espera = 0;
+    quandoChegarRetrato(() => {
+      clearTimeout(espera);
+      espera = window.setTimeout(() => this.redesenhar(), 150);
+    });
     if (ctx.aventuras)
       ctx.aventuras.barra = (usar, rec) => {
         this.habilidadeNaAventura = usar;

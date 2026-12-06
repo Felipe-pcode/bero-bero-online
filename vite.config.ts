@@ -4,37 +4,31 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * Versão da arte pronta (src/render/cacheArte.ts): resumo do conteúdo das
- * imagens que o jogo recorta e do código que recorta. Mudou algo, o cache
- * guardado no navegador dos jogadores deixa de valer sozinho.
+ * Versão da arte (src/render/cacheArte.ts), calculada no build:
+ *  - "codigo": resumo do código que recorta e reduz as imagens. Mudou o código,
+ *    toda a arte guardada no navegador dos jogadores é refeita;
+ *  - "arquivos": resumo do conteúdo de CADA imagem de public/assets. Mudou uma
+ *    imagem, só o que usa aquela imagem é refeito (e baixado de novo: o
+ *    endereço da imagem leva esse resumo, ?v=...).
  */
-function versaoDaArte(): string {
-  const h = createHash('sha1');
-  const arquivos = (pasta: string): string[] => {
-    try {
-      return readdirSync(pasta).sort().flatMap((n) => {
-        const p = join(pasta, n);
-        return statSync(p).isDirectory() ? arquivos(p) : [p];
-      });
-    } catch {
-      return [];
+function versaoDaArte(): { codigo: string; arquivos: Record<string, string> } {
+  const resumo = (b: Buffer | string) => createHash('sha1').update(b).digest('hex').slice(0, 10);
+  const arquivos: Record<string, string> = {};
+  const raiz = join('public', 'assets');
+  const varrer = (pasta: string): void => {
+    for (const n of readdirSync(pasta).sort()) {
+      const p = join(pasta, n);
+      if (statSync(p).isDirectory()) {
+        if (n !== 'previas') varrer(p);
+      } else arquivos[p.slice(raiz.length + 1).split('\\').join('/')] = resumo(readFileSync(p));
     }
   };
-  const lista = [
-    ...['personagem', 'classes', 'monstros', 'cenario'].flatMap((p) => arquivos(join('public', 'assets', p))),
-    ...['heroPack.ts', 'assets.ts', 'heroArt.ts', 'cacheArte.ts'].map((n) => join('src', 'render', n)),
-    join('src', 'data', 'monsters.json'),
-    join('src', 'data', 'assets.json'),
-  ];
-  for (const p of lista) {
-    h.update(p.split('\\').join('/'));
-    try {
-      h.update(readFileSync(p));
-    } catch {
-      /* arquivo que não existe: só o nome entra */
-    }
-  }
-  return h.digest('hex').slice(0, 16);
+  varrer(raiz);
+  // Arte de monstro grande demais: esqueceram de rodar "npm run arte"
+  for (const n of readdirSync(join(raiz, 'monstros')))
+    if (statSync(join(raiz, 'monstros', n)).size > 3e6) console.warn(`\n⚠️  public/assets/monstros/${n} é grande (original da IA?). Rode "npm run arte".\n`);
+  const codigo = resumo(['heroPack.ts', 'assets.ts', 'heroArt.ts', 'cacheArte.ts'].map((n) => readFileSync(join('src', 'render', n), 'utf8')).join('\n'));
+  return { codigo, arquivos };
 }
 
 /**
@@ -56,7 +50,7 @@ const pixiDoCdn = (): Plugin => ({
 export default defineConfig(({ command }) => ({
   plugins: [pixiDoCdn()],
   // No "npm run dev" fica vazio: o cache da arte não é usado (a arte muda toda hora)
-  define: { __VERSAO_ARTE__: JSON.stringify(command === 'build' ? versaoDaArte() : '') },
+  define: { __VERSAO_ARTE__: JSON.stringify(command === 'build' ? versaoDaArte() : null) },
   build: {
     rolldownOptions: { external: ['pixi.js'] },
   },

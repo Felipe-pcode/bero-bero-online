@@ -76,13 +76,13 @@ async function start() {
     resolution: Math.min(2, window.devicePixelRatio || 1),
   });
   document.getElementById('game')!.appendChild(app.canvas);
-  await Promise.all([loadAssets(), carregarEmotes()]);
-
   // O save é lido antes de montar o mapa (o mapa salvo é o que aparece)
   let save: Save | null = carregar();
   // Só no modo de desenvolvimento: ?mapa=<id> abre outro mapa e ?visual=F_0 troca o visual (para testes, sem mexer no save)
   const teste = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
   const map: MapDef = structuredClone(mapaPorId(teste?.get('mapa') ?? save?.mapa));
+  // Só a arte dos monstros deste mapa (os outros vêm quando aparecem)
+  await Promise.all([loadAssets([...map.monstros.map((m) => m.id), ...(map.miniBoss ? [map.miniBoss.id] : [])]), carregarEmotes()]);
   prepararArea(map); // mapa grande: a câmera mostra parte por parte
 
   // --- Camadas

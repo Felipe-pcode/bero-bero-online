@@ -44,7 +44,7 @@ export function abrirTitulo(aviso = 'Carregando o mundo…'): Titulo {
     if (img) root.style.backgroundImage = `url("${img.src}")`;
   });
   // Tira o fundo branco do logo (a IA entrega com fundo branco). Pronto, fica guardado no navegador (mesmos bytes).
-  void comCache('titulo:logo', async () => {
+  void comCache('titulo:logo', ['ui/logo.'], async () => {
     const img = await carregarImagem('assets/ui/logo.png');
     return img ? await new Promise<Blob | null>((r) => tirarFundoERecortar(img, true).toBlob(r)) : null;
   }).then((b) => {
