@@ -25,12 +25,18 @@ import lagoCongelado from '../data/maps/lago_congelado.json';
 import cavernaGelo from '../data/maps/caverna_cristal_gelo.json';
 import cumeNevasca from '../data/maps/cume_da_nevasca.json';
 import aldeiaNeve from '../data/maps/aldeia_floco_de_neve.json';
+import camposCinza from '../data/maps/campos_de_cinza.json';
+import rioLava from '../data/maps/rio_de_lava.json';
+import forjas from '../data/maps/forjas_esquecidas.json';
+import cratera from '../data/maps/cratera_fumegante.json';
+import coracaoVulcao from '../data/maps/coracao_do_vulcao.json';
+import vilaBrasa from '../data/maps/vila_brasa.json';
 import type { MapDef } from '../render/ground';
 
-export const MAPAS: MapDef[] = [prado, bosque, costa, pantano, colinas, dunas, oasisPalmeiras, canion, ruinas, templo, trilhaNevada, bosquePinheiros, lagoCongelado, cavernaGelo, cumeNevasca] as unknown as MapDef[];
+export const MAPAS: MapDef[] = [prado, bosque, costa, pantano, colinas, dunas, oasisPalmeiras, canion, ruinas, templo, trilhaNevada, bosquePinheiros, lagoCongelado, cavernaGelo, cumeNevasca, camposCinza, rioLava, forjas, cratera, coracaoVulcao] as unknown as MapDef[];
 
 /** As vilas (sem monstros), uma por região, na ordem das regiões. */
-export const CIDADES: MapDef[] = [vila, oasisAmbar, aldeiaNeve] as unknown as MapDef[];
+export const CIDADES: MapDef[] = [vila, oasisAmbar, aldeiaNeve, vilaBrasa] as unknown as MapDef[];
 
 /** A primeira cidade (onde o jogo começa). */
 export const CIDADE: MapDef = CIDADES[0];
@@ -38,7 +44,7 @@ export const CIDADE: MapDef = CIDADES[0];
 export const MAPAS_POR_REGIAO = 5;
 
 /** Nomes das regiões, na ordem. */
-const NOMES_REGIAO = ['Terras do Amanhecer', 'Deserto de Âmbar', 'Picos Gelados'];
+const NOMES_REGIAO = ['Terras do Amanhecer', 'Deserto de Âmbar', 'Picos Gelados', 'Terras Vulcânicas'];
 
 export interface Regiao {
   numero: number;

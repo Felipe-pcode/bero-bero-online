@@ -151,5 +151,8 @@ E também:
    - ✅ montar os 5 mapas, a Aldeia Floco de Neve, os monstros (Nv 41–60), o Mini Boss (Lobo da Geada, Nv 51, Bosque de Pinheiros) e o Boss (Yeti Ancião, Nv 62, Cume da Nevasca);
    - ✅ agressivos da Região 3: Coelho Floco, Ouriço da Geada, Foca Bolinha, Morcego de Cristal, Mamute de Pelúcia (1 por mapa);
    - falta: equipamentos comuns acima do nível 35 (as faixas de loot param no 35).
-5. **Etapa D:** Região 4.
+5. **Etapa D, Região 4:**
+   - ✅ arte recebida num ZIP só (Parte 14): 5 mapas, vila, 8 moradores, 17 monstros;
+   - ✅ montar os 5 mapas, a Vila Brasa, os monstros (Nv 61–80), o Mini Boss (Golem de Obsidiana, Nv 79, Cratera Fumegante) e o Boss (Dragão de Magma, Nv 82, Coração do Vulcão);
+   - ✅ agressivos da Região 4: 2 dos 3 tipos em cada mapa (10 de 15).
 6. **Etapa E:** Região 5 + Capital.

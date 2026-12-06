@@ -1,0 +1,159 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "rio_de_lava",
+  "nome": "Rio de Lava",
+  "descricao": "Uma margem de pedra ao lado de um rio de lava lento e brilhante, com pontes de corrente.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 167,
+  "pintado": {
+    "imagem": "assets/mapas/rio_de_lava.jpg",
+    "reserva": "assets/mapas/rio_de_lava.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "64 a 68",
+  "monstros": [
+    {
+      "id": "salamandra_fogo",
+      "peso": 5
+    },
+    {
+      "id": "peixe_magma",
+      "peso": 3
+    },
+    {
+      "id": "tartaruga_brasa",
+      "peso": 2
+    }
+  ],
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.5,
+      0.5
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.04,
+    0.84
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.92
+      ],
+      [
+        0.08,
+        0.86
+      ],
+      [
+        0.25,
+        0.82
+      ],
+      [
+        0.55,
+        0.82
+      ],
+      [
+        0.75,
+        0.78
+      ],
+      [
+        0.88,
+        0.72
+      ],
+      [
+        0.9,
+        0.6
+      ],
+      [
+        0.88,
+        0.45
+      ],
+      [
+        0.9,
+        0.3
+      ],
+      [
+        0.9,
+        0.15
+      ],
+      [
+        0.95,
+        0.05
+      ],
+      [
+        0.88,
+        0.03
+      ],
+      [
+        0.82,
+        0.08
+      ],
+      [
+        0.6,
+        0.06
+      ],
+      [
+        0.4,
+        0.07
+      ],
+      [
+        0.3,
+        0.1
+      ],
+      [
+        0.2,
+        0.2
+      ],
+      [
+        0.08,
+        0.28
+      ],
+      [
+        0.12,
+        0.4
+      ],
+      [
+        0.12,
+        0.55
+      ],
+      [
+        0.06,
+        0.65
+      ],
+      [
+        0.04,
+        0.75
+      ],
+      [
+        0,
+        0.8
+      ]
+    ]
+  }
+}

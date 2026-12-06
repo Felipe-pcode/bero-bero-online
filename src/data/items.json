@@ -2475,6 +2475,214 @@
       "venda": 3600,
       "descricao": "Um floco de neve que nunca derrete. Só cai do Yeti Ancião.",
       "exclusivo": true
+    },
+    {
+      "id": "cinza_morna",
+      "nome": "Cinza Morna",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🌫️",
+      "venda": 108,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "pena_de_fuligem",
+      "nome": "Pena de Fuligem",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🪶",
+      "venda": 109,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "capacete_de_minerador",
+      "nome": "Capacetinho de Minerador",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "⛑️",
+      "venda": 112,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "cauda_flamejante",
+      "nome": "Cauda Flamejante",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🔥",
+      "venda": 114,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "escama_de_magma",
+      "nome": "Escama de Magma",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🐟",
+      "venda": 116,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "casco_vulcanico",
+      "nome": "Casco Vulcânico",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🐢",
+      "venda": 119,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "cabo_de_martelo",
+      "nome": "Cabo de Martelo",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🔨",
+      "venda": 120,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "pavio_eterno",
+      "nome": "Pavio Eterno",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🕯️",
+      "venda": 122,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "engrenagem_pequena",
+      "nome": "Engrenagem Pequena",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "⚙️",
+      "venda": 125,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "geleia_de_magma",
+      "nome": "Geleia de Magma",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🟠",
+      "venda": 127,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "nuvem_de_vapor",
+      "nome": "Nuvem de Vapor",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "♨️",
+      "venda": 128,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "garra_de_obsidiana",
+      "nome": "Garra de Obsidiana",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🦀",
+      "venda": 132,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "pena_de_fenix",
+      "nome": "Pena de Fênix",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🧡",
+      "venda": 133,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "escama_de_dragaozinho",
+      "nome": "Escama de Dragãozinho",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "🐉",
+      "venda": 135,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "fragmento_de_rubi",
+      "nome": "Fragmento de Rubi",
+      "tipo": "material",
+      "raridade": "comum",
+      "icone": "♦️",
+      "venda": 138,
+      "descricao": "Material de refino (Forja do Armeiro). Região 4: Terras Vulcânicas."
+    },
+    {
+      "id": "nucleo_de_obsidiana",
+      "nome": "Núcleo de Obsidiana",
+      "tipo": "material",
+      "raridade": "incomum",
+      "icone": "🖤",
+      "venda": 600,
+      "descricao": "Uma pedra preta que ainda brilha por dentro. Lembrança do Golem de Obsidiana."
+    },
+    {
+      "id": "botas_de_obsidiana",
+      "nome": "Botas de Obsidiana",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "👢",
+      "encaixe": "botas",
+      "nivelMin": 65,
+      "bonus": {
+        "defesa": 30,
+        "esquiva": 16,
+        "AGI": 9,
+        "VIT": 9
+      },
+      "venda": 1200,
+      "descricao": "Pesadas e brilhantes, com rachaduras de fogo. Só caem do Golem de Obsidiana.",
+      "exclusivo": true
+    },
+    {
+      "id": "coracao_de_magma",
+      "nome": "Coração de Magma",
+      "tipo": "material",
+      "raridade": "raro",
+      "icone": "🔥",
+      "venda": 1200,
+      "descricao": "Um rubi quente que bate como um coração. Do Dragão de Magma."
+    },
+    {
+      "id": "coroa_do_dragao",
+      "nome": "Coroa do Dragão",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "👑",
+      "encaixe": "cabeca",
+      "nivelMin": 75,
+      "bonus": {
+        "defesa": 56,
+        "defesaMagica": 46,
+        "INT": 9,
+        "VIT": 9,
+        "SOR": 8
+      },
+      "venda": 2400,
+      "descricao": "Chifres de obsidiana com brilho de fogo. Só cai do Dragão de Magma.",
+      "exclusivo": true
+    },
+    {
+      "id": "capa_de_escamas_de_magma",
+      "nome": "Capa de Escamas de Magma",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "🐲",
+      "encaixe": "capa",
+      "nivelMin": 75,
+      "bonus": {
+        "hp": 600,
+        "defesa": 30,
+        "FOR": 14,
+        "INT": 14
+      },
+      "venda": 4800,
+      "descricao": "Escamas vermelhas e douradas que nunca esfriam. Só cai do Dragão de Magma.",
+      "exclusivo": true
     }
   ]
 }

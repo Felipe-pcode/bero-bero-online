@@ -1,0 +1,171 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "campos_de_cinza",
+  "nome": "Campos de Cinza",
+  "descricao": "O pé do vulcão: campos de cinza macia, flores de fogo e uma fonte termal soltando vapor.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 161,
+  "pintado": {
+    "imagem": "assets/mapas/campos_de_cinza.jpg",
+    "reserva": "assets/mapas/campos_de_cinza.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "60 a 64",
+  "monstros": [
+    {
+      "id": "slime_cinza",
+      "peso": 5
+    },
+    {
+      "id": "corvo_fuligem",
+      "peso": 3
+    },
+    {
+      "id": "toupeira_brasa",
+      "peso": 2
+    }
+  ],
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.5,
+      0.5
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.06,
+    0.92
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.98
+      ],
+      [
+        0.1,
+        0.98
+      ],
+      [
+        0.13,
+        0.85
+      ],
+      [
+        0.35,
+        0.88
+      ],
+      [
+        0.6,
+        0.88
+      ],
+      [
+        0.75,
+        0.82
+      ],
+      [
+        0.85,
+        0.72
+      ],
+      [
+        0.88,
+        0.55
+      ],
+      [
+        0.87,
+        0.35
+      ],
+      [
+        0.9,
+        0.2
+      ],
+      [
+        0.94,
+        0.08
+      ],
+      [
+        0.97,
+        0.01
+      ],
+      [
+        0.88,
+        0.01
+      ],
+      [
+        0.82,
+        0.1
+      ],
+      [
+        0.7,
+        0.13
+      ],
+      [
+        0.55,
+        0.12
+      ],
+      [
+        0.4,
+        0.1
+      ],
+      [
+        0.3,
+        0.15
+      ],
+      [
+        0.27,
+        0.25
+      ],
+      [
+        0.15,
+        0.28
+      ],
+      [
+        0.1,
+        0.35
+      ],
+      [
+        0.12,
+        0.5
+      ],
+      [
+        0.1,
+        0.62
+      ],
+      [
+        0.06,
+        0.7
+      ],
+      [
+        0.04,
+        0.85
+      ],
+      [
+        0,
+        0.88
+      ]
+    ]
+  }
+}

@@ -1274,6 +1274,430 @@
       "chefe": "boss",
       "fala": "Quem ousa subir o MEU cume?!",
       "escala": 3
+    },
+    {
+      "id": "slime_cinza",
+      "nome": "Slime de Cinza",
+      "nivel": 61,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "cinza_morna",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "corvo_fuligem",
+      "nome": "Corvo Fuligem",
+      "nivel": 62,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "pena_de_fuligem",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "toupeira_brasa",
+      "nome": "Toupeira Brasa",
+      "nivel": 64,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "capacete_de_minerador",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "salamandra_fogo",
+      "nome": "Salamandra de Fogo",
+      "nivel": 65,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "cauda_flamejante",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "peixe_magma",
+      "nome": "Peixe de Magma",
+      "nivel": 66,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "escama_de_magma",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "tartaruga_brasa",
+      "nome": "Tartaruga Brasa",
+      "nivel": 68,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "casco_vulcanico",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "martelinho_vivo",
+      "nome": "Martelinho Vivo",
+      "nivel": 69,
+      "elemento": "neutro",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "cabo_de_martelo",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "lampiao_vivo",
+      "nome": "Lampião Vivo",
+      "nivel": 70,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "pavio_eterno",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "engrenagem_bronze",
+      "nome": "Engrenagem de Bronze",
+      "nivel": 72,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "engrenagem_pequena",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "slime_magma",
+      "nome": "Slime de Magma",
+      "nivel": 73,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "geleia_de_magma",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "fumacinha",
+      "nome": "Fumacinha",
+      "nivel": 74,
+      "elemento": "vento",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "nuvem_de_vapor",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia"
+    },
+    {
+      "id": "caranguejo_obsidiana",
+      "nome": "Caranguejo de Obsidiana",
+      "nivel": 76,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "garra_de_obsidiana",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "fenix_filhote",
+      "nome": "Fênix Filhote",
+      "nivel": 77,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 0.9,
+        "ataque": 1.2,
+        "defesa": 0.9,
+        "xp": 1.05,
+        "zeny": 1.1
+      },
+      "drops": [
+        {
+          "item": "pena_de_fenix",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "ataque": "distancia",
+      "agressivo": true
+    },
+    {
+      "id": "dragaozinho_brasa",
+      "nome": "Dragãozinho Brasa",
+      "nivel": 78,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.1,
+        "ataque": 1,
+        "defesa": 1.1,
+        "xp": 1,
+        "zeny": 1
+      },
+      "drops": [
+        {
+          "item": "escama_de_dragaozinho",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32,
+      "agressivo": true
+    },
+    {
+      "id": "slime_rubi",
+      "nome": "Slime Rubi",
+      "nivel": 80,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 1.35,
+        "ataque": 1.05,
+        "defesa": 1.2,
+        "xp": 1.35,
+        "zeny": 1.5
+      },
+      "drops": [
+        {
+          "item": "fragmento_de_rubi",
+          "chance": 0.3
+        }
+      ],
+      "alturaArte": 32
+    },
+    {
+      "id": "golem_obsidiana",
+      "nome": "Golem de Obsidiana",
+      "nivel": 79,
+      "elemento": "terra",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 8,
+        "ataque": 3,
+        "defesa": 1.3,
+        "xp": 15,
+        "zeny": 20
+      },
+      "drops": [
+        {
+          "item": "nucleo_de_obsidiana",
+          "chance": 1
+        },
+        {
+          "item": "botas_de_obsidiana",
+          "chance": 0.06
+        }
+      ],
+      "alturaArte": 92,
+      "chefe": "mini",
+      "fala": "Grrrom… ninguém mexe na minha cratera!",
+      "escala": 2.3
+    },
+    {
+      "id": "dragao_de_magma",
+      "nome": "Dragão de Magma",
+      "nivel": 82,
+      "elemento": "fogo",
+      "arte": "mob.slime",
+      "variante": 0,
+      "faixa": 5,
+      "mult": {
+        "hp": 14,
+        "ataque": 3.5,
+        "defesa": 1.5,
+        "xp": 30,
+        "zeny": 40
+      },
+      "drops": [
+        {
+          "item": "coracao_de_magma",
+          "chance": 1
+        },
+        {
+          "item": "coroa_do_dragao",
+          "chance": 0.05
+        },
+        {
+          "item": "capa_de_escamas_de_magma",
+          "chance": 0.02
+        }
+      ],
+      "alturaArte": 135,
+      "chefe": "boss",
+      "fala": "O fogo do vulcão é MEU!",
+      "escala": 3
     }
   ]
 }

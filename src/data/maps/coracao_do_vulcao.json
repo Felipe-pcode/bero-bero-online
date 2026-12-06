@@ -1,0 +1,203 @@
+{
+  "_leia": "Mapa. 'pintado.imagem' é a arte do mapa; enquanto ela não existir, usa 'pintado.reserva' recolorida ('matiz' gira as cores, 'brilho' clareia/escurece).",
+  "id": "coracao_do_vulcao",
+  "nome": "Coração do Vulcão",
+  "descricao": "O fim do caminho: uma arena de pedra sobre um lago de lava. O Dragão de Magma guarda o portão de obsidiana.",
+  "largura": 20,
+  "altura": 20,
+  "semente": 181,
+  "pintado": {
+    "imagem": "assets/mapas/coracao_do_vulcao.jpg",
+    "reserva": "assets/mapas/coracao_do_vulcao.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.8,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 2.2,
+    "frequencia": 0.42,
+    "largura": 0.9
+  },
+  "decoracao": {
+    "arvores": 16,
+    "arbustos": 14,
+    "gruposDeFlores": 22,
+    "tufos": 70,
+    "pedras": 7,
+    "cogumelos": 8
+  },
+  "slimes": 6,
+  "nivelRecomendado": "76 a 80",
+  "monstros": [
+    {
+      "id": "fenix_filhote",
+      "peso": 5
+    },
+    {
+      "id": "dragaozinho_brasa",
+      "peso": 3
+    },
+    {
+      "id": "slime_rubi",
+      "peso": 2
+    }
+  ],
+  "miniBoss": {
+    "id": "dragao_de_magma",
+    "chance": 0.004
+  },
+  "grande": {
+    "largura": 2675,
+    "altura": 1506,
+    "monstros": 36,
+    "covil": [
+      0.8,
+      0.3
+    ],
+    "intervaloChefe": 4
+  },
+  "entrada": [
+    0.06,
+    0.94
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0,
+        0.98
+      ],
+      [
+        0.08,
+        0.98
+      ],
+      [
+        0.2,
+        0.84
+      ],
+      [
+        0.3,
+        0.86
+      ],
+      [
+        0.4,
+        0.88
+      ],
+      [
+        0.5,
+        0.89
+      ],
+      [
+        0.6,
+        0.88
+      ],
+      [
+        0.7,
+        0.86
+      ],
+      [
+        0.79,
+        0.8
+      ],
+      [
+        0.86,
+        0.72
+      ],
+      [
+        0.9,
+        0.62
+      ],
+      [
+        0.91,
+        0.53
+      ],
+      [
+        0.89,
+        0.44
+      ],
+      [
+        0.85,
+        0.36
+      ],
+      [
+        0.85,
+        0.3
+      ],
+      [
+        0.88,
+        0.22
+      ],
+      [
+        0.82,
+        0.18
+      ],
+      [
+        0.76,
+        0.2
+      ],
+      [
+        0.72,
+        0.3
+      ],
+      [
+        0.66,
+        0.22
+      ],
+      [
+        0.58,
+        0.19
+      ],
+      [
+        0.5,
+        0.18
+      ],
+      [
+        0.4,
+        0.19
+      ],
+      [
+        0.3,
+        0.22
+      ],
+      [
+        0.22,
+        0.27
+      ],
+      [
+        0.15,
+        0.33
+      ],
+      [
+        0.11,
+        0.42
+      ],
+      [
+        0.09,
+        0.53
+      ],
+      [
+        0.11,
+        0.63
+      ],
+      [
+        0.15,
+        0.72
+      ],
+      [
+        0.12,
+        0.8
+      ],
+      [
+        0.04,
+        0.86
+      ],
+      [
+        0,
+        0.9
+      ]
+    ]
+  }
+}

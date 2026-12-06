@@ -1,0 +1,444 @@
+{
+  "_leia": "Cidade (sem monstros). A pintura inteira é o mapa. Em 'cenario' tudo é marcado em FRAÇÕES DA PINTURA (0 a 1; esquerda→direita, cima→baixo): chao = onde se anda; obstaculos = o que não se atravessa (elipse c/r ou polígono p); frentes = pedaços da pintura que ficam na frente do personagem quando ele passa atrás (base = linha do chão do objeto); saidas = levam a outro mapa. Os NPCs também ficam em frações da pintura (pos) e ninguém passa por cima deles. entrada = onde o jogador aparece.",
+  "id": "vila_brasa",
+  "nome": "Vila Brasa",
+  "descricao": "A vila dos ferreiros, no lado quentinho do vulcão, em volta de uma fonte termal com um cristal de brasa.",
+  "cidade": true,
+  "largura": 20,
+  "altura": 20,
+  "semente": 97,
+  "pintado": {
+    "imagem": "assets/mapas/vila_brasa.jpg",
+    "reserva": "assets/mapas/vila_brasa.jpg",
+    "matiz": 0,
+    "brilho": 1,
+    "escala": 0.66,
+    "centro": [
+      0.5,
+      0.5
+    ]
+  },
+  "caminho": {
+    "amplitude": 0,
+    "frequencia": 0,
+    "largura": 0
+  },
+  "decoracao": {},
+  "slimes": 0,
+  "nivelRecomendado": "Cidade",
+  "monstros": [],
+  "grande": {
+    "largura": 2100,
+    "altura": 1150,
+    "monstros": 0
+  },
+  "npcs": [
+    {
+      "id": "r4_loja",
+      "nome": "Vovó Pimenta",
+      "papel": "loja",
+      "pos": [
+        0.7,
+        0.33
+      ],
+      "fala": "Poções e pimentinhas! Aqui no vulcão, quem não se hidrata, derrete.",
+      "look": {
+        "sex": "F",
+        "hairStyle": 3,
+        "hairColor": "#d8d0c8"
+      },
+      "casa": {
+        "icone": "🧪",
+        "cor": "#e8a0b0"
+      },
+      "imagem": "assets/npcs/npc_r4_loja.png",
+      "retrato": "assets/npcs/npc_r4_loja_retrato.png",
+      "conversa": [
+        "Uma pimenta por dia dá coragem pra subir o vulcão!",
+        "Essa poção vermelha? Esquenta até a alma.",
+        "Leve água. Muita água."
+      ]
+    },
+    {
+      "id": "r4_armeiro",
+      "nome": "Mestre Bigorna",
+      "papel": "armas",
+      "pos": [
+        0.44,
+        0.31
+      ],
+      "fala": "Armas forjadas no fogo do vulcão. As melhores da região!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 2,
+        "hairColor": "#3a2a20"
+      },
+      "casa": {
+        "icone": "⚔️",
+        "cor": "#a8b4c8"
+      },
+      "imagem": "assets/npcs/npc_r4_armeiro.png",
+      "retrato": "assets/npcs/npc_r4_armeiro_retrato.png",
+      "conversa": [
+        "*TUM! TUM!* Essa forja nunca apaga.",
+        "Lâmina amassada? Eu desamasso.",
+        "Esse martelo já foi de um dragãozinho. Ele me deu!"
+      ]
+    },
+    {
+      "id": "r4_estalajadeira",
+      "nome": "Brasinha",
+      "papel": "inn",
+      "pos": [
+        0.21,
+        0.36
+      ],
+      "fala": "Bem-vindo à Estalagem da Lua Quente! Um chá e um banho termal, e você sai novinho.",
+      "look": {
+        "sex": "F",
+        "hairStyle": 0,
+        "hairColor": "#e0603a"
+      },
+      "casa": {
+        "icone": "🛏️",
+        "cor": "#f0c890"
+      },
+      "imagem": "assets/npcs/npc_r4_estalajadeira.png",
+      "retrato": "assets/npcs/npc_r4_estalajadeira_retrato.png",
+      "conversa": [
+        "Chá de canela para quem chega da cinza!",
+        "A fonte termal é de graça, viu?",
+        "De noite a lava ilumina tudo."
+      ]
+    },
+    {
+      "id": "r4_quadro_de_caca",
+      "nome": "Batedor Carvão",
+      "papel": "caca",
+      "pos": [
+        0.83,
+        0.53
+      ],
+      "fala": "Os pedidos de caça do vulcão ficam aqui. E as masmorras também!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 0,
+        "hairColor": "#2a2a2a"
+      },
+      "casa": {
+        "icone": "📜",
+        "cor": "#c8a070"
+      },
+      "imagem": "assets/npcs/npc_r4_quadro_de_caca.png",
+      "retrato": "assets/npcs/npc_r4_quadro_de_caca_retrato.png",
+      "conversa": [
+        "A Cratera Fumegante anda tremendo.",
+        "Dizem que o Dragão de Magma acordou.",
+        "Botas boas: nunca saia sem elas."
+      ]
+    },
+    {
+      "id": "r4_guarda_bau",
+      "nome": "Guardiã Basalta",
+      "papel": "bau",
+      "pos": [
+        0.25,
+        0.62
+      ],
+      "fala": "Seus tesouros ficam seguros no meu baú de pedra.",
+      "look": {
+        "sex": "F",
+        "hairStyle": 4,
+        "hairColor": "#5a4a6a"
+      },
+      "casa": {
+        "icone": "📦",
+        "cor": "#b8a0d8"
+      },
+      "imagem": "assets/npcs/npc_r4_guarda_bau.png",
+      "retrato": "assets/npcs/npc_r4_guarda_bau_retrato.png",
+      "conversa": [
+        "Tudo guardado, tudo contado.",
+        "Esta chave? Não derrete nunca.",
+        "Nem uma faísca entra aqui."
+      ]
+    },
+    {
+      "id": "r4_cocheiro",
+      "nome": "Maquinista Fagulha",
+      "papel": "viagem",
+      "pos": [
+        0.74,
+        0.8
+      ],
+      "fala": "O vagonete leva você para qualquer mapa ou vila. Para onde vamos?",
+      "look": {
+        "sex": "M",
+        "hairStyle": 4,
+        "hairColor": "#c86a3a"
+      },
+      "casa": {
+        "icone": "🚃",
+        "cor": "#d0b080"
+      },
+      "imagem": "assets/npcs/npc_r4_cocheiro.png",
+      "retrato": "assets/npcs/npc_r4_cocheiro_retrato.png",
+      "conversa": [
+        "*piuí!* Esse é o apito do vagonete!",
+        "Segure firme, os trilhos têm curvas!",
+        "Na descida é sempre mais divertido."
+      ]
+    },
+    {
+      "id": "r4_mestre",
+      "nome": "Sábia Obsidiana",
+      "papel": "mestre",
+      "pos": [
+        0.35,
+        0.58
+      ],
+      "fala": "O fogo ensina força e paciência. Quer rever seus talentos?",
+      "look": {
+        "sex": "F",
+        "hairStyle": 5,
+        "hairColor": "#d8d8e0"
+      },
+      "casa": {
+        "icone": "📖",
+        "cor": "#a0c8e8"
+      },
+      "imagem": "assets/npcs/npc_r4_mestre.png",
+      "retrato": "assets/npcs/npc_r4_mestre_retrato.png",
+      "conversa": [
+        "A lava corre devagar, mas chega longe.",
+        "Força sem calma é só fumaça.",
+        "Hmm… o vulcão está de bom humor hoje."
+      ]
+    },
+    {
+      "id": "r4_crianca",
+      "nome": "Tico",
+      "papel": "conversa",
+      "pos": [
+        0.56,
+        0.66
+      ],
+      "fala": "Você já viu o Dragão de Magma?! Ele mora no Coração do Vulcão!",
+      "look": {
+        "sex": "M",
+        "hairStyle": 1,
+        "hairColor": "#3a2a20"
+      },
+      "casa": null,
+      "imagem": "assets/npcs/npc_r4_crianca.png",
+      "retrato": "assets/npcs/npc_r4_crianca_retrato.png",
+      "conversa": [
+        "Esse é o Fofo, meu dragãozinho de pelúcia!",
+        "Quando eu crescer vou ser ferreiro!",
+        "Tenho carvão no nariz? Hehe."
+      ],
+      "passeia": 3
+    }
+  ],
+  "entrada": [
+    0.9,
+    0.28
+  ],
+  "cenario": {
+    "chao": [
+      [
+        0.04,
+        0.32
+      ],
+      [
+        0.25,
+        0.32
+      ],
+      [
+        0.3,
+        0.29
+      ],
+      [
+        0.6,
+        0.28
+      ],
+      [
+        0.65,
+        0.31
+      ],
+      [
+        0.82,
+        0.32
+      ],
+      [
+        0.86,
+        0.25
+      ],
+      [
+        0.88,
+        0.12
+      ],
+      [
+        0.96,
+        0.12
+      ],
+      [
+        0.96,
+        0.28
+      ],
+      [
+        0.92,
+        0.34
+      ],
+      [
+        0.8,
+        0.37
+      ],
+      [
+        0.79,
+        0.55
+      ],
+      [
+        0.93,
+        0.56
+      ],
+      [
+        0.78,
+        0.6
+      ],
+      [
+        0.74,
+        0.7
+      ],
+      [
+        0.78,
+        0.86
+      ],
+      [
+        0.7,
+        0.92
+      ],
+      [
+        0.55,
+        0.88
+      ],
+      [
+        0.4,
+        0.86
+      ],
+      [
+        0.25,
+        0.85
+      ],
+      [
+        0.12,
+        0.83
+      ],
+      [
+        0.05,
+        0.76
+      ],
+      [
+        0.06,
+        0.69
+      ],
+      [
+        0.22,
+        0.68
+      ],
+      [
+        0.23,
+        0.4
+      ],
+      [
+        0.04,
+        0.4
+      ]
+    ],
+    "obstaculos": [
+      {
+        "c": [
+          0.5,
+          0.43
+        ],
+        "r": [
+          0.12,
+          0.09
+        ]
+      },
+      {
+        "c": [
+          0.26,
+          0.71
+        ],
+        "r": [
+          0.03,
+          0.025
+        ]
+      },
+      {
+        "c": [
+          0.32,
+          0.75
+        ],
+        "r": [
+          0.035,
+          0.025
+        ]
+      },
+      {
+        "c": [
+          0.38,
+          0.8
+        ],
+        "r": [
+          0.035,
+          0.025
+        ]
+      },
+      {
+        "c": [
+          0.6,
+          0.84
+        ],
+        "r": [
+          0.035,
+          0.025
+        ]
+      },
+      {
+        "c": [
+          0.68,
+          0.77
+        ],
+        "r": [
+          0.04,
+          0.03
+        ]
+      }
+    ],
+    "saidas": [
+      {
+        "p": [
+          [
+            0.88,
+            0.1
+          ],
+          [
+            0.96,
+            0.1
+          ],
+          [
+            0.96,
+            0.18
+          ],
+          [
+            0.88,
+            0.2
+          ]
+        ],
+        "mapa": "campos_de_cinza"
+      }
+    ]
+  }
+}
