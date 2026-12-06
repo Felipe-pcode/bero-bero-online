@@ -24,6 +24,10 @@ Plano aprovado pelo criador em 2026-12-05 (temas, curva, e o Berossauro segue co
 - **Mapas:**
   - todos os mapas seguem o padrão atual: mapa grande pintado, com textura, onde o personagem anda de verdade;
   - **Masmorra, Torre e Mítica+** passam a ser assim também (hoje são cenas fixas).
+- **Subir de região:** o equipamento que cai numa região, mais atributos e talentos, basta para entrar na próxima. Refino e despertar deixam mais rápido depois, e as runas vão somar no futuro, mas nenhum deles é obrigatório.
+  - Conferido por `npm run sim:regioes`: as 6 classes no fim de cada região (Nv 20, 40, 60 e 80), com o equipamento comum da região, sem refino e sem poção.
+  - Meta: no primeiro mapa da próxima região, no máximo 1 queda por hora, e cada monstro leva no máximo 30% a mais de tempo que no último mapa da região anterior.
+  - Resultado hoje: todas as passagens passam, com 0 quedas. O monstro leva de 10% a 20% a mais de tempo.
 - **Monstros:**
   - quem ataca **de longe** solta um projétil que voa até o personagem (cor pelo elemento);
   - quem ataca **de perto** anda até encostar e só então bate (pulinho de ataque);

@@ -14,7 +14,8 @@
     "sim:classes": "node scripts/sim-classes.ts",
     "sim:refino": "node scripts/sim-refino.ts",
     "ajustar:classes": "node scripts/ajustar-classes.ts",
-    "sim:aventuras": "node scripts/sim-aventuras.ts"
+    "sim:aventuras": "node scripts/sim-aventuras.ts",
+    "sim:regioes": "node scripts/sim-regioes.ts"
   },
   "dependencies": {
     "pixi-filters": "^6.1.5",
