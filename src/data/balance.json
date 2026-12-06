@@ -421,5 +421,17 @@
       "lendario": 8000,
       "mitico": 20000
     }
+  },
+  "_chefeVolta": "Quanto tempo (em minutos, no relógio de verdade) o Boss e o Mini Boss de cada mapa levam para voltar depois de morrer: um sorteio entre min e max. Cada vez nascem num lugar sorteado do mapa. Se o jogador cai lutando, o chefe some e volta em 'fugiuSeg' segundos.",
+  "chefeVolta": {
+    "boss": {
+      "min": 60,
+      "max": 90
+    },
+    "mini": {
+      "min": 25,
+      "max": 35
+    },
+    "fugiuSeg": 60
   }
 }

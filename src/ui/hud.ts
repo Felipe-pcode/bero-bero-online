@@ -113,8 +113,12 @@ export interface DadosMinimapa {
   jogador: Ponto;
   monstros: Ponto[];
   chefe: Ponto | null;
-  /** Segundos até o Mini Boss nascer (null: o mapa não tem, ou ele está vivo). */
+  /** Segundos até o chefe nascer (null: o mapa não tem, ou ele está vivo). */
   chefeEm: number | null;
+  /** Boss ou Mini Boss (null: o mapa não tem chefe). */
+  chefeTipo: 'mini' | 'boss' | null;
+  /** Hora (ms) em que o chefe morreu, se está morto e houve registro. */
+  chefeMorto: number | null;
   bots: Ponto[];
   npcs: Ponto[];
 }
@@ -544,7 +548,7 @@ export class Hud {
     dados.npcs.forEach((q) => ponto(q, 3, '#ffd84a'));
     dados.bots.forEach((q) => ponto(q, 2.6, '#7cc4ff'));
     if (dados.chefe) {
-      // Coroa prateada piscando onde o Mini Boss está
+      // Coroa piscando onde o chefe está: dourada (Boss) ou prateada (Mini Boss)
       const x = dados.chefe.x * W;
       const y = dados.chefe.y * H;
       const k = 1 + Math.abs(Math.sin(performance.now() / 300)) * 0.25;
@@ -558,7 +562,7 @@ export class Hud {
       g.lineTo(x + u * 1.2, y - u * 0.5);
       g.lineTo(x + u * 1.2, y + u * 0.6);
       g.closePath();
-      g.fillStyle = '#e6ebf3';
+      g.fillStyle = dados.chefeTipo === 'boss' ? '#ffc93a' : '#e6ebf3';
       g.fill();
       g.lineWidth = 1.4 * dpr;
       g.strokeStyle = '#3b2f5c';
@@ -566,9 +570,15 @@ export class Hud {
     }
     ponto(dados.jogador, 3.6, '#ffffff', '#ff6fa8');
     const aviso = this.el.mini.querySelector<HTMLElement>('.mm-aviso')!;
-    const qual = this.ctx.mapas.find((q) => q.id === this.ctx.mapaAtual)?.miniBoss;
-    const nomeChefe = qual && MONSTROS[qual.id]?.chefe === 'boss' ? 'Boss' : 'Mini Boss';
-    const txt = dados.chefe ? `${nomeChefe} no mapa!` : dados.chefeEm !== null ? `${nomeChefe} em ${Math.floor(dados.chefeEm / 60)}:${String(Math.floor(dados.chefeEm % 60)).padStart(2, '0')}` : '';
+    const nomeChefe = dados.chefeTipo === 'boss' ? 'Boss' : 'Mini Boss';
+    const hora = (ms: number) => new Date(ms).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    let txt = '';
+    if (dados.chefe) txt = `${nomeChefe} no mapa!`;
+    else if (dados.chefeEm !== null && dados.chefeMorto !== null && dados.chefeTipo) {
+      // Morto: a que horas e a janela em que volta (a hora exata é surpresa)
+      const j = B.chefeVolta[dados.chefeTipo];
+      txt = `${nomeChefe} morto às ${hora(dados.chefeMorto)} · volta entre ${hora(dados.chefeMorto + j.min * 60_000)} e ${hora(dados.chefeMorto + j.max * 60_000)}`;
+    } else if (dados.chefeEm !== null && dados.chefeEm > 0) txt = `${nomeChefe} volta em ${Math.ceil(dados.chefeEm)} s`;
     aviso.textContent = txt;
     aviso.classList.toggle('hidden', !txt);
     aviso.classList.toggle('vivo', !!dados.chefe);

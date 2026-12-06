@@ -28,6 +28,7 @@ import { TALENTOS } from '../src/core/talentos.ts';
 import { ITENS } from '../src/core/items.ts';
 import { B } from '../src/core/formulas.ts';
 import { Rng } from '../src/core/rng.ts';
+import { pocaoDoNivel } from '../src/core/loot.ts';
 // @ts-ignore -- roda só no Node, sem os tipos do Node instalados
 import { readFileSync } from 'node:fs';
 import type { MapaFarm, Personagem } from '../src/core/types.ts';
@@ -119,8 +120,9 @@ const linha = (ok: boolean, txt: string, r: ReturnType<typeof farmar>) => {
   console.log(`${ok ? 'OK  ' : 'RUIM'} ${txt.padEnd(66)} média ${r.quedasH.toFixed(1)} quedas/h\n       ${r.porClasse.join('  ')}`);
 };
 console.log('\n(por classe: segundos por monstro · quedas por hora)');
+const soChefes = process.argv.includes('chefes');
 for (let r = 1; r <= 5; r++) {
-  if (so && so !== r) continue;
+  if ((so && so !== r) || soChefes) continue;
   const f = PERFIL[r]!;
   // Entrar na região r: o perfil r-1 não passa e o perfil r passa
   if (r > 1) {
@@ -137,33 +139,58 @@ for (let r = 1; r <= 5; r++) {
   const fim = farmar(r, nv, ultimo);
   linha(fim.piorQuedas <= 1, `Nv ${nv} ${ultimo.nome}: perfil ${r} (${f.nome}) passa`, fim);
 }
-// Chefes: o perfil da região, no nível do chefe, com 5 poções e poção automática em 40%
+// CHEFES: o perfil da região, no nível em que se chega nele (no máximo o fim
+// da região), com 5 poções do nível e poção automática em 40%.
+// Meta (classes frágeis): Mini Boss vencido em 50% a 85% das lutas; Boss em
+// 30% a 60% (pede preparo: mais refino, poções, a classe certa). Testar ajustes sem mexer no
+// monsters.json:  -- chefes 3 chefe yeti_anciao vidaChefe 20 ataqueChefe 4
+const META: Record<string, [number, number]> = { mini: [50, 85], boss: [30, 60] };
+// A meta vale para as classes frágeis (guerreiro, mago, caçador): as de defesa e cura (guardião, clérigo, ladino) ganham mais.
+const FRAGEIS = ['guerreiro', 'mago', 'cacador'];
+const iChefe = process.argv.indexOf('chefe');
+if (iChefe > 0) {
+  const m = MONSTROS[process.argv[iChefe + 1]];
+  if (!isNaN(arg('vidaChefe'))) m.mult.hp = arg('vidaChefe');
+  if (!isNaN(arg('ataqueChefe'))) m.mult.ataque = arg('ataqueChefe');
+}
 console.log('\nChefes (perfil da região, 5 poções, 20 lutas por classe): % de vitórias por classe');
 for (const m of Object.values(MONSTROS).filter((x) => x.chefe && x.regiao).sort((a, b) => a.nivel - b.nivel)) {
   const r = m.regiao!;
   if (so && so !== r) continue;
+  if (iChefe > 0 && process.argv[iChefe + 1] !== m.id) continue;
+  const nivel = Math.min(m.nivel, r === 5 ? 99 : r * 20);
   const res: string[] = [];
-  let soma = 0;
+  let soma = 0, tempo = 0, pocoes = 0, fragil = 0;
   for (const c of classes) {
     let v = 0;
     for (let k = 0; k < 20; k++) {
-      const p = montar(r, Math.min(99, m.nivel), c, k);
+      const p = montar(r, nivel, c, k);
       p.opcoes.pocaoAuto = 0.4;
-      p.estoque.pocao_grande = 5;
+      const pocao = pocaoDoNivel(nivel);
+      p.estoque[pocao] = 5;
       const rng = new Rng(m.nivel * 977 + k);
       const farm = novoFarm({ id: 'sim', monstros: [{ id: m.id, peso: 1 }] }, p);
       let t = 0, fim = false;
       while (!fim && t < 600) {
         for (const ev of avancarFarm(farm, p, 0.5, rng)) {
-          if (ev.tipo === 'derrotou') { v++; fim = true; }
+          if (ev.tipo === 'derrotou') { v++; tempo += t; fim = true; }
           if (ev.tipo === 'caiu') fim = true;
         }
         t += 0.5;
       }
+      p.nivel = nivel;
+      pocoes += 5 - (p.estoque[pocao] ?? 0);
     }
     soma += v;
+    if (FRAGEIS.includes(c)) fragil += v;
     res.push(`${c} ${v * 5}%`);
   }
-  console.log(`  ${m.chefe === 'boss' ? 'Boss' : 'Mini'} ${m.nome} (Nv ${m.nivel}, perfil ${r}): média ${Math.round((soma * 5) / classes.length)}%  ·  ${res.join('  ')}`);
+  const media = Math.round((soma * 5) / classes.length);
+  const mediaFragil = Math.round((fragil * 5) / FRAGEIS.length);
+  const [min, max] = META[m.chefe!];
+  const ok = mediaFragil >= min && mediaFragil <= max;
+  if (!ok) falhas++;
+  console.log(`${ok ? 'OK  ' : 'RUIM'} ${m.chefe === 'boss' ? 'Boss' : 'Mini'} ${m.nome} (Nv ${m.nivel}, perfil ${r} no Nv ${nivel}): frágeis ${mediaFragil}% (meta ${min}–${max}%) · todas ${media}% · luta ${soma ? Math.round(tempo / soma) : '-'} s · ${(pocoes / (classes.length * 20)).toFixed(1)} poções
+       ${res.join('  ')}`);
 }
 console.log(falhas ? `\n${falhas} teste(s) fora da meta.\n` : '\nTudo dentro da meta.\n');

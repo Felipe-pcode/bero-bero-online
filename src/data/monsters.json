@@ -556,7 +556,7 @@
       "faixa": 3,
       "mult": {
         "hp": 8,
-        "ataque": 3,
+        "ataque": 4.82,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -1103,7 +1103,7 @@
       "faixa": 4,
       "mult": {
         "hp": 8,
-        "ataque": 3,
+        "ataque": 11.26,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -1138,7 +1138,7 @@
       "faixa": 5,
       "mult": {
         "hp": 14,
-        "ataque": 3.5,
+        "ataque": 8.49,
         "defesa": 1.5,
         "xp": 30,
         "zeny": 40
@@ -1680,7 +1680,7 @@
       "faixa": 6,
       "mult": {
         "hp": 8,
-        "ataque": 3,
+        "ataque": 10.79,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -1716,7 +1716,7 @@
       "faixa": 7,
       "mult": {
         "hp": 14,
-        "ataque": 3.5,
+        "ataque": 7.4,
         "defesa": 1.5,
         "xp": 30,
         "zeny": 40
@@ -2270,7 +2270,7 @@
       "faixa": 9,
       "mult": {
         "hp": 8,
-        "ataque": 3,
+        "ataque": 15.25,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -2305,7 +2305,7 @@
       "faixa": 9,
       "mult": {
         "hp": 14,
-        "ataque": 3.5,
+        "ataque": 9.58,
         "defesa": 1.5,
         "xp": 30,
         "zeny": 40
@@ -2876,7 +2876,7 @@
       "faixa": 11,
       "mult": {
         "hp": 8,
-        "ataque": 3,
+        "ataque": 16.3,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -2912,7 +2912,7 @@
       "faixa": 11,
       "mult": {
         "hp": 16,
-        "ataque": 3.8,
+        "ataque": 8.62,
         "defesa": 1.6,
         "xp": 40,
         "zeny": 60

@@ -17,7 +17,7 @@ import { isOnPath } from './ground';
 import { ITENS, nomeItem } from '../core/items';
 import { B } from '../core/formulas';
 import { animarHabilidade, carregarFxHabilidades, tremer } from './habFx';
-import { covilDoChefe, limitar, lugarDeNascer, lugarQualquer, pontoDaArea } from './area';
+import { limitar, lugarDeNascer, lugarQualquer } from './area';
 
 /** Raio do corpo do personagem (em tiles). */
 const RAIO_HEROI = 0.32;
@@ -116,20 +116,27 @@ export class BattleView {
 
   // ---------------------------------------------------------------- Mapa grande: caça e Mini Boss
 
-  /** Mini Boss do mapa (um só, nasce no covil de tempos em tempos). */
+  /** Chefe do mapa (Boss ou Mini Boss, um só): nasce num lugar sorteado quando chega a hora. */
   chefe: Slime | null = null;
-  /** Segundos de jogo até o Mini Boss nascer de novo. */
-  chefeT = 0;
-  private chefeIntervalo = 0;
-  /** Avisos para a interface (o Mini Boss nasceu). */
+  /** Hora (relógio, ms) em que o chefe volta. */
+  chefeVolta = 0;
+  /** Segundos até o chefe voltar (0 = já pode nascer). */
+  get chefeT(): number {
+    return Math.max(0, (this.chefeVolta - Date.now()) / 1000);
+  }
+  set chefeT(seg: number) {
+    this.chefeVolta = Date.now() + seg * 1000;
+  }
+  /** Avisos para a interface (o chefe nasceu). */
   aoSurgirChefe: (nome: string) => void = () => {};
+  /** O chefe morreu (pelo jogador ou por outro aventureiro): quem chama marca a hora e sorteia a volta. */
+  aoMorrerChefe: () => void = () => {};
   /** Monstros que outro aventureiro (bot) já pegou: o jogador não disputa o mesmo. */
   ocupados = new Set<Slime>();
 
-  configurarChefe(s: Slime, intervaloSeg: number, primeiroSeg: number): void {
+  configurarChefe(s: Slime, volta: number): void {
     this.chefe = s;
-    this.chefeIntervalo = intervaloSeg;
-    this.chefeT = primeiroSeg;
+    this.chefeVolta = volta;
     s.die();
   }
 
@@ -139,7 +146,7 @@ export class BattleView {
     s.die();
     this.ocupados.delete(s);
     this.fx.burst(p.x, p.y - 6, 0xfff6d0, 10, 1);
-    if (s === this.chefe) this.chefeT = this.chefeIntervalo;
+    if (s === this.chefe) this.aoMorrerChefe();
     else this.respawns.push({ slime: s, t: 4 });
   }
 
@@ -397,7 +404,7 @@ export class BattleView {
         this.pilhaItens = 0;
         this.fx.burst(sp.x, sp.y - 6, 0xfff6d0, 14, 1.2);
         this.fx.damage(sp.x, sp.y - 4, ev.xp, 'xp');
-        if (s === this.chefe) this.chefeT = this.chefeIntervalo;
+        if (s === this.chefe) this.aoMorrerChefe();
         else this.respawns.push({ slime: s, t: this.map.area ? 4 : 2.5 });
         if (this.rng.chance(0.06)) this.emotes.show('jogador', this.rng.pick(['feliz', 'risada', 'estrela'] as const), this.heroHead);
         break;
@@ -418,7 +425,7 @@ export class BattleView {
         if (s) {
           this.gritar(s, 'Bero bero bero!');
           s.die();
-          if (s === this.chefe) this.chefeT = this.chefeIntervalo;
+          if (s === this.chefe) this.chefeT = B.chefeVolta.fugiuSeg; // fugiu: volta logo, em outro lugar
           else this.respawns.push({ slime: s, t: 2.5 });
         }
         this.target = null;
@@ -521,13 +528,11 @@ export class BattleView {
       }
     }
 
-    // Mini Boss: nasce no covil quando o tempo acaba
+    // Chefe: nasce num lugar sorteado do mapa quando chega a hora
     const ch = this.chefe;
     if (ch && !ch.alive && this.map.miniBoss) {
-      this.chefeT -= dt;
-      if (this.chefeT <= 0) {
-        const c = covilDoChefe(this.map);
-        const q = pontoDaArea(this.map, c.x, c.y);
+      if (Date.now() >= this.chefeVolta) {
+        const q = lugarQualquer(this.map, this.rng);
         const p = limitar(this.map, q.i, q.j, 1);
         ch.respawn(p.i, p.j, this.map.miniBoss.id, MONSTROS[this.map.miniBoss.id].variante);
         this.fx.ring(ch.screenPos.x, ch.screenPos.y);

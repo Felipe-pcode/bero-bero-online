@@ -342,7 +342,19 @@ async function start() {
   if (map.area && !map.cidade) farm.escolher = battle.escolher; // caça o monstro mais perto de verdade
   battle.autoLigado = () => p.opcoes.autoAtaque !== false;
   battle.podeAtacar = (id) => !(p.opcoes.naoAtacar?.[map.id] ?? []).includes(id);
-  if (chefe) battle.configurarChefe(chefe, (map.grande?.intervaloChefe ?? 4) * 60, 90);
+  // Chefe do mapa: volta na hora salva (por mapa); sem registro, já está no mapa
+  const tipoChefe = map.miniBoss ? MONSTROS[map.miniBoss.id]?.chefe ?? 'mini' : 'mini';
+  if (chefe) {
+    battle.configurarChefe(chefe, p.chefes?.[map.id]?.volta ?? 0);
+    battle.aoMorrerChefe = () => {
+      const j = B.chefeVolta[tipoChefe];
+      const agora = Date.now();
+      const volta = agora + (j.min + Math.random() * (j.max - j.min)) * 60_000;
+      (p.chefes ??= {})[map.id] = { morto: agora, volta };
+      battle.chefeVolta = volta;
+      persist();
+    };
+  }
   if (map.cidade) await Cidade.carregarArte(map);
   const cidade = map.cidade ? new Cidade(map, ground, shadows, entities, numbers, world, !!pintura && !recolorir, cenario) : null;
   if (cenario && teste?.get('grade')) ground.addChild(cenario.desenhoDaGrade()); // só para testes: mostra onde se anda
@@ -367,6 +379,8 @@ async function start() {
     monstros: slimes.filter((s) => s.alive && s !== chefe).map((s) => naMoldura(s.i, s.j)),
     chefe: chefe && chefe.alive ? naMoldura(chefe.i, chefe.j) : null,
     chefeEm: chefe && !chefe.alive && map.miniBoss ? Math.max(0, battle.chefeT) : null,
+    chefeTipo: map.miniBoss ? tipoChefe : null,
+    chefeMorto: chefe && !chefe.alive ? p.chefes?.[map.id]?.morto ?? null : null,
     bots: bots ? bots.posicoes.map((b) => naMoldura(b.i, b.j)) : [],
     npcs: cidade ? cidade.npcs.map((n) => naMoldura(n.hero.i, n.hero.j)) : [],
   });
@@ -457,7 +471,7 @@ async function start() {
   });
   hud.log(map.cidade ? `Você está na ${map.nome}. Clique no chão ou use WASD para andar; clique num morador para conversar.` : `Bem-vindo(a), ${p.nome}! O farm é automático.`, 'info');
   battle.aoSurgirChefe = (nome) => {
-    hud.log(`⚠️ O ${map.miniBoss && MONSTROS[map.miniBoss.id]?.chefe === 'boss' ? 'Boss' : 'Mini Boss'} ${nome} apareceu no covil! Veja no minimapa.`, 'tal');
+    hud.log(`⚠️ O ${tipoChefe === 'boss' ? 'Boss' : 'Mini Boss'} ${nome} apareceu em algum lugar do mapa! Procure a coroa no minimapa.`, 'tal');
     hud.chat('geral', `[Aviso] ${nome} apareceu em ${map.nome}!`, 'chefe');
   };
   if (bots) bots.aoAvisar = (msg) => hud.log(msg, 'bad');
@@ -467,7 +481,7 @@ async function start() {
   if (!eraNovo && !map.cidade) {
     const t = tempoOffline(S.ultimoAcesso, Date.now());
     if (t.simular > 0) {
-      const resumo = simularOffline(p, { id: map.id, monstros: map.monstros, miniBoss: map.miniBoss }, t.simular, t.ausente, farmRng);
+      const resumo = simularOffline(p, { id: map.id, monstros: map.monstros }, t.simular, t.ausente, farmRng); // chefes só ao vivo (têm hora para voltar)
       farm.hp = statusDoJogador(p).hpMax;
       persist();
       hud.mostrarOffline(resumo);

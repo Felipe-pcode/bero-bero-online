@@ -58,6 +58,8 @@ export interface Personagem {
   habNaBarra?: string[];
   /** Amigos (Comunidade). */
   amigos?: { nome: string; nivel: number; classe: string }[];
+  /** Chefes de cada mapa: quando morreram e quando voltam (horário do relógio, em ms). */
+  chefes?: Record<string, { morto: number; volta: number }>;
   /** VIP (futuro): libera a forja de qualquer lugar, entre outras coisas. */
   vip?: boolean;
   /** Habilidades que só são usadas quando o jogador aperta (não no automático). */
