@@ -257,7 +257,7 @@ export class BattleView {
   vidaChefe: () => number | null = () => null;
   /** Velocidade de andar do personagem (quadros/s), com a velocidade de movimento dos itens. */
   velAndar: () => number = () => B.jogador.velocidadeAndar;
-  /** Ritmo do jogo para este personagem (1 = sem velocidade de movimento; 2 = no teto): os bandos renascem mais rápido. */
+  /** Ritmo do jogo para este personagem (1 = sem velocidade de movimento; 3 = no teto): os bandos renascem mais rápido. */
   ritmo = (): number => Math.max(1, this.velAndar() / B.jogador.velocidadeAndar);
   /** Abates seguidos (para o "x5 abates!"). */
   private combo = { n: 0, t: 0 };

@@ -51,7 +51,7 @@
     "reducaoRecarga": 0.4,
     "resistenciaElemental": 0.6,
     "rouboVida": 0.15,
-    "velMov": 1,
+    "velMov": 2,
     "penetracao": 0.5,
     "danoArea": 1.5,
     "respingo": 0.6

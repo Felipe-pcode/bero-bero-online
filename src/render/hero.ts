@@ -462,7 +462,7 @@ export class Hero extends Walker {
     this.maosQuadro = this.q.maosParado;
     if (walking) {
       // Passos mais rápidos quando corre mais (a caminhada acompanha a velocidade)
-      this.animTime += dt * Math.min(2.5, Math.max(1, this.speed / Hero.passoBase));
+      this.animTime += dt * Math.min(3.5, Math.max(1, this.speed / Hero.passoBase));
       this.deCostas = subindo && this.q.costas.length > 0;
       if (subindo && this.q.costas.length) {
         const f = Math.floor(this.animTime * 8) % this.q.costas.length;
