@@ -43,6 +43,9 @@ export interface BonusTalento {
   penetracao?: number;
   danoArea?: number;
   respingo?: number;
+  tamanhoArea?: number;
+  /** Dano a mais das habilidades de alvo único (0.1 = +10%). */
+  danoUnico?: number;
 }
 
 export interface NoTalento {
@@ -59,6 +62,8 @@ export interface NoTalento {
   habilidade?: string;
   notavel?: boolean;
   desc?: string;
+  /** Galho que sai do 6º ponto: "area" (bando) ou "unico" (alvo único, chefes). */
+  ramo?: 'area' | 'unico';
 }
 
 export interface Linha {
@@ -96,6 +101,10 @@ export interface Habilidade {
   elemento: string;
   desc: string;
   area?: boolean;
+  /** Lado da área em quadros (2 = 2x2: acerta até 4 monstros). Cresce com o Tamanho da área. */
+  lado?: number;
+  /** Animação emprestada de outra habilidade (enquanto esta não tem a sua). */
+  fx?: string;
   golpes?: number;
   critico?: boolean;
   /** Cura esta fração da vida máxima (de todo o grupo). */
@@ -298,7 +307,7 @@ export function bonusTalentos(p: Personagem): Required<BonusTalento> {
   const t: Required<BonusTalento> = {
     FOR: 0, VIT: 0, AGI: 0, DES: 0, INT: 0, SOR: 0, ataquePct: 0, magicoPct: 0, hpPct: 0, defesaPct: 0, defesaMagicaPct: 0,
     velAtaquePct: 0, chanceCritico: 0, danoCritico: 0, reducaoRecarga: 0, rouboVida: 0, danoPorVida: 0, precisao: 0, esquiva: 0,
-    velMov: 0, penetracao: 0, danoArea: 0, respingo: 0,
+    velMov: 0, penetracao: 0, danoArea: 0, respingo: 0, tamanhoArea: 0, danoUnico: 0,
   };
   const somar = (b: BonusTalento) => {
     for (const k of Object.keys(b) as (keyof BonusTalento)[]) t[k] += b[k] ?? 0;
@@ -330,12 +339,44 @@ export function tipoDeDano(p: Personagem): 'fisico' | 'magico' | 'maior' {
  * combate e, por fora do limite, a primeira de movimento.
  */
 export function habilidadesDe(p: Personagem): Habilidade[] {
-  const todas = (p.talentos ?? [])
+  const mob = mobilidadeDe(p);
+  return [...ativasEscolhidas(p).map((id) => HABILIDADE[id]), ...(mob ? [mob] : [])];
+}
+
+/** Todas as habilidades de combate aprendidas (sem as de movimento), na ordem em que foram aprendidas. */
+export function habilidadesAprendidas(p: Personagem): Habilidade[] {
+  return (p.talentos ?? [])
     .map((id) => NO[id]?.habilidade)
     .filter((h): h is string => !!h)
-    .map((h) => HABILIDADE[h]);
-  const mob = mobilidadeDe(p);
-  return [...todas.filter((h) => !h.mobilidade).slice(0, RG.maxHabilidadesAtivas), ...(mob ? [mob] : [])];
+    .map((h) => HABILIDADE[h])
+    .filter((h) => h && !h.mobilidade);
+}
+
+/**
+ * As ativas (no máximo "maxHabilidadesAtivas"). Enquanto o jogador não escolheu
+ * nenhuma, são as primeiras aprendidas; depois que escolheu, são só as dele
+ * (espaço vago fica vago até ele ligar outra).
+ */
+export function ativasEscolhidas(p: Personagem): string[] {
+  const todas = habilidadesAprendidas(p).map((h) => h.id);
+  const max = RG.maxHabilidadesAtivas;
+  const escolhidas = (p.habAtivas ?? []).filter((id) => todas.includes(id)).slice(0, max);
+  if (p.habAtivas && escolhidas.length) return escolhidas;
+  return todas.slice(0, max);
+}
+
+/** Liga ou desliga uma habilidade aprendida como ativa. Devolve o erro, ou null. */
+export function trocarAtiva(p: Personagem, id: string): string | null {
+  const atuais = ativasEscolhidas(p);
+  if (atuais.includes(id)) {
+    if (atuais.length === 1) return 'Deixe pelo menos uma habilidade ativa.';
+    p.habAtivas = atuais.filter((x) => x !== id);
+    return null;
+  }
+  if (!habilidadesAprendidas(p).some((h) => h.id === id)) return 'Aprenda esta habilidade primeiro.';
+  if (atuais.length >= RG.maxHabilidadesAtivas) return `Já tem ${RG.maxHabilidadesAtivas} ativas. Desligue uma antes.`;
+  p.habAtivas = [...atuais, id];
+  return null;
 }
 
 /** A habilidade de movimento aprendida (a primeira), se houver. */
@@ -396,5 +437,9 @@ export function caminhoDaClasse(classeId: string, pontos: number): string[] {
     ordem = [...a.slice(0, 4), ...ponte, ...b.slice(0, 4)];
     for (let k = 4; k < 10; k++) ordem.push(a[k], b[k]);
   } else ordem = linha(classeId);
-  return ordem.slice(0, pontos);
+  // Depois da linha: o galho do bando (farm) e o do alvo único
+  const ramos = (l: string) => [1, 2, 3, 4, 5].map((k) => `${l}_a${k}`).concat([1, 2, 3, 4, 5].map((k) => `${l}_u${k}`));
+  ordem.push(...ramos(d ? d.de[0] : classeId));
+  if (d) ordem.push(...ramos(d.de[1]));
+  return ordem.filter((id) => NO[id]).slice(0, pontos);
 }

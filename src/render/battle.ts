@@ -17,6 +17,7 @@ import { isOnPath } from './ground';
 import { ITENS, nomeItem } from '../core/items';
 import { B } from '../core/formulas';
 import { animarHabilidade, carregarFxHabilidades, tremer } from './habFx';
+import { HABILIDADE } from '../core/talentos';
 import { limitar, lugarDeNascer, lugarQualquer } from './area';
 
 /** Raio do corpo do personagem (em tiles). */
@@ -197,8 +198,10 @@ export class BattleView {
     }
     // O bando: os companheiros dele e quem mais estiver livre bem perto
     const B2 = B.bando;
+    // Área maior puxa mais gente de perto para a luta
+    const junta = B2.junta * (1 + this.tamArea());
     const perto = this.slimes
-      .filter((s) => s !== r && s !== this.chefe && this.livre(s) && (s.grupo === r.grupo && r.grupo >= 0 ? Math.hypot(s.i - r.i, s.j - r.j) < B2.junta * 2 : Math.hypot(s.i - r.i, s.j - r.j) < B2.junta))
+      .filter((s) => s !== r && s !== this.chefe && this.livre(s) && (s.grupo === r.grupo && r.grupo >= 0 ? Math.hypot(s.i - r.i, s.j - r.j) < junta * 2 : Math.hypot(s.i - r.i, s.j - r.j) < junta))
       .sort((a, b) => Math.hypot(a.i - r.i, a.j - r.j) - Math.hypot(b.i - r.i, b.j - r.j))
       .slice(0, B2.maxNaLuta - 1);
     this.escolhidos = [r, ...perto];
@@ -259,6 +262,13 @@ export class BattleView {
   velAndar: () => number = () => B.jogador.velocidadeAndar;
   /** Ritmo do jogo para este personagem (1 = sem velocidade de movimento; 3 = no teto): os bandos renascem mais rápido. */
   ritmo = (): number => Math.max(1, this.velAndar() / B.jogador.velocidadeAndar);
+  /** Tamanho da área do personagem (0.5 = +50%). */
+  tamArea: () => number = () => 0;
+  /** Tamanho do desenho da habilidade de área (1 = 2x2). */
+  private escalaArea(id: string): number {
+    const h = HABILIDADE[id];
+    return h?.area ? ((h.lado ?? 2) / 2) * (1 + this.tamArea()) : 1;
+  }
   /** Abates seguidos (para o "x5 abates!"). */
   private combo = { n: 0, t: 0 };
   /** Rastro da habilidade de movimento (faíscas atrás do personagem). */
@@ -426,7 +436,7 @@ export class BattleView {
             };
           }
           // Habilidade: animação própria (giro, bola de fogo, chuva de flechas…)
-          if (ev.habId && animarHabilidade(ev.habId, { fx: this.fx, heroi: hero, alvo: () => ({ x: s.screenPos.x, y: s.screenPos.y - Math.min(30, s.altura / 2) }), acerto: chegou, golpeN: ev.golpeN })) break;
+          if (ev.habId && animarHabilidade(ev.habId, { fx: this.fx, heroi: hero, alvo: () => ({ x: s.screenPos.x, y: s.screenPos.y - Math.min(30, s.altura / 2) }), acerto: chegou, golpeN: ev.golpeN, escala: this.escalaArea(ev.habId) })) break;
           if (chegou !== acerto) {
             chegou();
             break;
@@ -609,7 +619,7 @@ export class BattleView {
       case 'habilidade': {
         const p = hero.screenPos;
         this.fx.damage(p.x, p.y - 46, ev.nome, 'critico');
-        if (!ev.id || !animarHabilidade(ev.id, { fx: this.fx, heroi: hero, alvo: () => hero.screenPos, acerto: () => {} })) this.fx.burst(p.x, p.y - 20, 0xc9a8ff, 14, 1.3);
+        if (!ev.id || !animarHabilidade(ev.id, { fx: this.fx, heroi: hero, alvo: () => hero.screenPos, acerto: () => {}, escala: this.escalaArea(ev.id) })) this.fx.burst(p.x, p.y - 20, 0xc9a8ff, 14, 1.3);
         break;
       }
       case 'mobilidade': {

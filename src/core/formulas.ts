@@ -51,7 +51,7 @@ export function bonusEquipado(p: Personagem): Required<Bonus> {
   const t: Required<Bonus> = {
     ataque: 0, ataqueMagico: 0, defesa: 0, defesaMagica: 0, hp: 0, precisao: 0, esquiva: 0,
     chanceCritico: 0, danoCritico: 0, FOR: 0, VIT: 0, AGI: 0, DES: 0, INT: 0, SOR: 0,
-    velMov: 0, penetracao: 0, danoArea: 0, reducaoRecarga: 0, respingo: 0,
+    velMov: 0, penetracao: 0, danoArea: 0, reducaoRecarga: 0, respingo: 0, tamanhoArea: 0,
   };
   for (const it of Object.values(p.equipado ?? {})) {
     if (!it || !it.identificado || it.quebrado) continue;
@@ -119,6 +119,8 @@ export function statusDoJogador(p: Personagem): Status {
     penetracao: Math.min(B.tetos.penetracao, e.penetracao + t.penetracao),
     danoArea: Math.min(B.tetos.danoArea, e.danoArea + t.danoArea),
     respingo: Math.min(B.tetos.respingo, e.respingo + t.respingo),
+    tamanhoArea: Math.min(B.tetos.tamanhoArea, e.tamanhoArea + t.tamanhoArea),
+    danoUnico: t.danoUnico,
   };
 }
 
@@ -146,6 +148,8 @@ export function pontosDePoder(p: Personagem): number {
       w.danoArea * s.danoArea +
       w.reducaoRecarga * s.reducaoRecarga +
       w.respingo * s.respingo +
+      w.tamanhoArea * s.tamanhoArea +
+      w.danoUnico * s.danoUnico +
       w.nivel * p.nivel,
   );
 }

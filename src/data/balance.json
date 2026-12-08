@@ -8,9 +8,9 @@
   "atributoMaximo": 99,
   "_xp": "XP para passar do nível N para o N+1 = a × N^b × c^N. O Nível de Talento usa a mesma XP ganha, com outra curva.",
   "xp": {
-    "a": 17.9,
+    "a": 10.7,
     "b": 2.3,
-    "c": 1.03
+    "c": 1.0566
   },
   "xpTalento": {
     "a": 30,
@@ -54,7 +54,8 @@
     "velMov": 2,
     "penetracao": 0.5,
     "danoArea": 1.5,
-    "respingo": 0.6
+    "respingo": 0.6,
+    "tamanhoArea": 1
   },
   "acerto": {
     "base": 0.85,
@@ -200,6 +201,8 @@
     "danoArea": 120,
     "reducaoRecarga": 200,
     "respingo": 200,
+    "tamanhoArea": 120,
+    "danoUnico": 100,
     "nivel": 5,
     "_nota": "ataque = o maior entre físico e mágico"
   },
@@ -408,6 +411,10 @@
       "respingo": [
         0.03,
         0.0004
+      ],
+      "tamanhoArea": [
+        0.03,
+        0.0008
       ]
     },
     "porRaridade": {
@@ -439,17 +446,17 @@
       },
       {
         "hp": 1.2,
-        "ataque": 1.6,
+        "ataque": 2.2,
         "defesa": 1
       },
       {
         "hp": 1.15,
-        "ataque": 1.95,
+        "ataque": 2.5,
         "defesa": 1
       },
       {
         "hp": 1.2,
-        "ataque": 3.2,
+        "ataque": 4,
         "defesa": 1
       }
     ]

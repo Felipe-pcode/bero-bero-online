@@ -274,3 +274,20 @@ Botão 🏰 do menu (ou o Guarda Tomé, do Quadro de Caça, na Vila). Enquanto a
 - **2026-12-05 (carregamento mais leve, mesma arte):** a arte que o jogo recorta e reduz (personagens, roupas, monstros, ícones e molduras da interface, logo) fica guardada já pronta no navegador do jogador (IndexedDB, `src/render/cacheArte.ts`), com os mesmos pixels (conferido: 250 de 250 imagens idênticas). A versão da arte é um resumo das imagens e do código que as prepara, calculado no build: mudou algo, o cache antigo é apagado. Medido na versão montada, sem cache do navegador: tela de abertura de 30,4 s / 141 MB para 4,1 s / 4,4 MB a partir da 2ª visita (e em toda troca de mapa). A 1ª visita continua baixando as imagens grandes (~24 s / 122 MB no computador; mais na internet). Próximo passo possível: carregar só os personagens e monstros que aparecem.
 - **2026-12-05 (Parte 11):** habilidades ativas vão sozinhas para a barra de atalhos (uso manual + "usar sozinha" ligável por habilidade) e cada uma tem animação própria. Masmorra/Mítica+ viraram um caminho no mapa com monstros surgindo nas paradas; a Torre virou uma sala quadrada por andar com "Subir sozinho". Arte em todos os pontos da roda de talentos. Roupa de classe vestida no personagem: a arte vem no boneco M_0 e o jogo troca a cabeça pela do personagem (cabelo comprido atrás do corpo de frente e por cima de costas). Emotes dentro do chat (ao lado do Enviar) e o novo painel Comunidade (amigos e conversa privada simulados) no menu da direita. Forja só no NPC da cidade; forja de qualquer lugar fica para o VIP. Alcance do arco 5,4 e do cajado 4,6.
 - **2026-12-05 (Parte 10: telas das Etapas 3 a 7 no desenho da outra IA):** 66 artes do ChatGPT integradas (ícones de classe, habilidade, elemento e fraqueza, botões, cenas da forja/masmorra/torre/mítica, velas da revelação, 12 roupas de classe). Forja, Talentos, detalhe do item com sub-status coloridos, revelação, Aventuras e Arena refeitas seguindo `referencias-ui/proposta_*.png`. Na arena: moldura de madeira com a pintura do mapa, cartões do grupo à esquerda, painel do chefe com vida e Quebra, botão redondo DEFENDER!, orbe brilhante e registro com hora.
+
+- **Galhos da roda, área e curva de XP (2026-12-08):**
+  - **Galhos:** do 6º ponto de cada linha saem 2 galhos de 5 pontos.
+    - **Bando:** Tamanho da área, Dano em área e 2 habilidades de área 3x3.
+    - **Alvo único:** Dano em alvo único, penetração e 2 habilidades fortes num alvo só, para chefes.
+    - São 24 habilidades novas, com ícones e animações emprestados por enquanto.
+  - **Ativas:** o jogador escolhe quais 4 ficam ativas no painel de Talentos. Enquanto não escolhe, valem as 4 primeiras aprendidas.
+  - **Tamanho da área (status novo):**
+    - Cada habilidade de área tem um lado: 2 = 2x2, que acerta até 4 monstros.
+    - O lado cresce com o Tamanho da área (+50% → 3x3 = 9 monstros; teto +100%).
+    - Vem de sub-status, de runas (Lagartixa da Duna, Cometa Vivo, Estrelinha Viva) e dos talentos.
+    - Área maior também puxa mais monstros de perto para a luta e aumenta o desenho do golpe.
+  - **Velocidade de movimento:** só vem do atributo principal das botas, de sub-status, de runas (Coelho Floco, Potrinho Alado, Pinguim Patinador, Pássaro Brisa) e dos talentos.
+  - **Curva de XP:** ficou exponencial (a 10,7 · b 2,3 · c 1,0566).
+    - O sim:xp agora mede com o perfil equipado da região.
+    - Resultado: 20 em ~2 h, 40 em ~8 h, 60 em ~2 dias, 80 em ~8 dias e 99 em ~34 dias de farm sem parar (~2 meses jogando 14 h/dia).
+  - **Rebalanceamento:** com os perfis usando os galhos, os monstros das regiões 3–5 batem mais (ataque 2,2 / 2,5 / 4,0) e a vida e o ataque dos chefes foram ajustados.

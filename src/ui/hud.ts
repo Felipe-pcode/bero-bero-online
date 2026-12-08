@@ -176,6 +176,7 @@ const BONUS_INFO: [keyof Bonus, string, (v: number) => string][] = [
   ['danoArea', 'Dano em área', (v) => `+${(v * 100).toFixed(1).replace('.0', '')}%`],
   ['reducaoRecarga', 'Recarga das habilidades', (v) => `−${(v * 100).toFixed(1).replace('.0', '')}%`],
   ['respingo', 'Ataque normal em área', (v) => `${(v * 100).toFixed(1).replace('.0', '')}% no bando`],
+  ['tamanhoArea', 'Tamanho da área', (v) => `+${(v * 100).toFixed(1).replace('.0', '')}%`],
   ['FOR', 'FOR', (v) => `+${v}`],
   ['VIT', 'VIT', (v) => `+${v}`],
   ['AGI', 'AGI', (v) => `+${v}`],
@@ -1046,6 +1047,8 @@ export class Hud {
       ['Penetração', `${pct(s.penetracao)} (teto ${pct(t.penetracao)})`],
       ['Dano em área', `+${pct(s.danoArea)}`],
       ['Ataque normal em área', `${pct(s.respingo)} (teto ${pct(t.respingo)})`],
+      ['Tamanho da área', `+${pct(s.tamanhoArea)} (teto ${pct(t.tamanhoArea)})`],
+      ['Dano em alvo único', `+${pct(s.danoUnico)}`],
     ];
     sheet.querySelector('.derived')!.innerHTML =
       items.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('') +

@@ -280,9 +280,9 @@ function usarHabilidades(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out:
 /** O dano de uma habilidade (no alvo ou, se for de área, no bando todo). Devolve true se alguém caiu. */
 function golpearCom(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out: EventoFarm[], h: Habilidade): boolean {
   const base = h.tipo === 'magico' ? s.ataqueMagico : s.ataqueFisico;
-  const atk = base * s.multDano * h.mult * (h.area ? 1 + s.danoArea : 1);
-  // Área: acerta todos do bando; senão, só o alvo
-  const alvos = h.area ? naLuta(e).slice() : [e.monstro!];
+  const atk = base * s.multDano * h.mult * (h.area ? 1 + s.danoArea : 1 + s.danoUnico);
+  // Área: acerta quem cabe nela (2x2 = até 4 do bando, maior com o Tamanho da área); senão, só o alvo
+  const alvos = h.area ? naLuta(e).slice(0, alvosDaArea(h, s)) : [e.monstro!];
   let caiu = false;
   alvos.forEach((m, n) => {
     for (let k = 0; k < (h.golpes ?? 1); k++) {
@@ -300,6 +300,12 @@ function golpearCom(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out: Even
   });
   if (h.atordoa && !caiu) e.atordoado = h.atordoa;
   return caiu;
+}
+
+/** Quantos monstros a área acerta: lado × lado quadros (o lado cresce com o Tamanho da área). */
+export function alvosDaArea(h: Habilidade, s: Status): number {
+  const lado = (h.lado ?? 2) * (1 + s.tamanhoArea);
+  return Math.max(1, Math.floor(lado * lado + 1e-9));
 }
 
 /** Recarga da habilidade de movimento e o buff de velocidade (contam sempre, até fora de luta). */

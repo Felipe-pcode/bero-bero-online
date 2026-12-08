@@ -10,6 +10,7 @@
  */
 import { Assets, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import type { Effects } from './fx';
+import { HABILIDADE } from '../core/talentos';
 import type { Hero } from './hero';
 
 const NOMES = [
@@ -47,12 +48,15 @@ export function carregarFxHabilidades(): Promise<void> {
 type P = { x: number; y: number };
 
 /** Imagem do efeito (se houver), já centrada e no tamanho "largura" em pixels do mundo. */
+/** Tamanho da área da habilidade da vez (1 = 2x2; cresce com o Tamanho da área). */
+let escala = 1;
+
 function imagem(nome: string, largura: number): Sprite | null {
   const t = TEX.get(nome);
   if (!t) return null;
   const s = new Sprite(t);
   s.anchor.set(0.5);
-  s.scale.set(largura / t.width);
+  s.scale.set((largura * escala) / t.width);
   return s;
 }
 
@@ -84,6 +88,7 @@ function projetil(fx: Effects, node: Container, de: P, para: () => P, vel: numbe
 
 /** Anel que cresce e some (choque, cura, explosão desenhada). */
 function anel(fx: Effects, c: P, cor: number, raio: number, life: number, noChao = true, grossura = 3): void {
+  raio *= escala;
   const g = new Graphics();
   g.position.set(c.x, c.y);
   fx.animar(
@@ -120,6 +125,8 @@ export interface CtxHabilidade {
   acerto: () => void;
   /** Golpe número n de uma habilidade de vários golpes (Lâminas Rápidas). */
   golpeN?: number;
+  /** Tamanho da área (1 = 2x2). */
+  escala?: number;
 }
 
 /**
@@ -128,6 +135,9 @@ export interface CtxHabilidade {
  */
 export function animarHabilidade(id: string, c: CtxHabilidade): boolean {
   const { fx, heroi } = c;
+  escala = c.escala ?? 1;
+  // Habilidade nova sem animação própria: usa a de outra
+  id = HABILIDADE[id]?.fx ?? id;
   const h = heroi.screenPos;
   const meio = { x: h.x, y: h.y - 22 };
   const mao = () => heroi.pontaDaArma();

@@ -1466,7 +1466,9 @@ input[type='checkbox'], input[type='radio'] { cursor: var(--cur-mao, pointer); }
 .tal-ponto .aviso { display: block; margin-top: 4px; }
 .tal-sec { margin: 2px 0 0 !important; border: 0 !important; font-size: 16px !important; }
 .tal-habs { display: flex; flex-direction: column; gap: 6px; }
-.tal-habs .hab { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.tal-habs .hab { display: flex; align-items: center; gap: 10px; font-size: 15px; text-align: left; background: rgba(255, 255, 255, 0.35); border: 2px solid transparent; border-radius: 10px; padding: 3px 8px; opacity: 0.6; }
+.tal-habs .hab.on { opacity: 1; border-color: #c98a3e; background: rgba(255, 236, 190, 0.7); }
+.tal-habs .hab small { display: block; font-size: 11px; color: #8a6a50; }
 .tal-habs .hab .uic { width: 34px; height: 34px; font-size: 22px; }
 .tal-habs .hab span { flex: 1; }
 .tal-habs .hab b { color: #7a5a40; }

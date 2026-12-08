@@ -21,9 +21,9 @@
       "dano": "fisico",
       "cor": "#e0674f",
       "icone": "⚔️",
-      "multDano": 1.205,
+      "multDano": 1.154,
       "roupa": "Roupa de Guerreiro",
-      "ajusteInicio": -0.184
+      "ajusteInicio": -0.144
     },
     {
       "id": "mago",
@@ -35,9 +35,9 @@
       "dano": "magico",
       "cor": "#6f8cff",
       "icone": "🔮",
-      "multDano": 1.094,
+      "multDano": 1.081,
       "roupa": "Roupa de Mago",
-      "ajusteInicio": -0.192
+      "ajusteInicio": -0.174
     },
     {
       "id": "clerigo",
@@ -49,9 +49,9 @@
       "dano": "magico",
       "cor": "#f2d36b",
       "icone": "✨",
-      "multDano": 1.466,
+      "multDano": 1.574,
       "roupa": "Roupa de Clérigo",
-      "ajusteInicio": -0.182
+      "ajusteInicio": -0.254
     },
     {
       "id": "guardiao",
@@ -63,9 +63,9 @@
       "dano": "fisico",
       "cor": "#7fbf6a",
       "icone": "🛡️",
-      "multDano": 1.449,
+      "multDano": 1.561,
       "roupa": "Roupa de Guardião",
-      "ajusteInicio": 0.104
+      "ajusteInicio": 0.017
     },
     {
       "id": "cacador",
@@ -77,9 +77,9 @@
       "dano": "fisico",
       "cor": "#5fb8a0",
       "icone": "🏹",
-      "multDano": 0.934,
+      "multDano": 0.938,
       "roupa": "Roupa de Caçador",
-      "ajusteInicio": 0.266
+      "ajusteInicio": 0.256
     },
     {
       "id": "ladino",
@@ -91,9 +91,9 @@
       "dano": "fisico",
       "cor": "#b07ad6",
       "icone": "🗡️",
-      "multDano": 0.827,
+      "multDano": 0.872,
       "roupa": "Roupa de Ladino",
-      "ajusteInicio": 0.289
+      "ajusteInicio": 0.215
     }
   ],
   "duais": [
@@ -104,7 +104,7 @@
         "guerreiro",
         "mago"
       ],
-      "multDano": 0.959,
+      "multDano": 1.061,
       "icone": "⚡",
       "roupa": "Roupa de Cavaleiro Arcano",
       "ajusteInicio": 0
@@ -116,7 +116,7 @@
         "mago",
         "clerigo"
       ],
-      "multDano": 0.822,
+      "multDano": 0.93,
       "icone": "🌿",
       "roupa": "Roupa de Druida",
       "ajusteInicio": 0
@@ -128,7 +128,7 @@
         "clerigo",
         "guardiao"
       ],
-      "multDano": 1.475,
+      "multDano": 1.671,
       "icone": "🔆",
       "roupa": "Roupa de Paladino",
       "ajusteInicio": 0
@@ -140,7 +140,7 @@
         "guardiao",
         "cacador"
       ],
-      "multDano": 0.746,
+      "multDano": 0.819,
       "icone": "🐾",
       "roupa": "Roupa de Mestre das Feras",
       "ajusteInicio": 0
@@ -152,7 +152,7 @@
         "cacador",
         "ladino"
       ],
-      "multDano": 0.517,
+      "multDano": 0.566,
       "icone": "🍃",
       "roupa": "Roupa de Patrulheiro",
       "ajusteInicio": 0
@@ -164,7 +164,7 @@
         "ladino",
         "guerreiro"
       ],
-      "multDano": 0.561,
+      "multDano": 0.618,
       "icone": "🤺",
       "roupa": "Roupa de Duelista",
       "ajusteInicio": 0
@@ -272,7 +272,9 @@
       "y": -54,
       "liga": [
         "guerreiro_5",
-        "guerreiro_7"
+        "guerreiro_7",
+        "guerreiro_a1",
+        "guerreiro_u1"
       ],
       "nome": "Investida Brutal",
       "bonus": {},
@@ -339,6 +341,170 @@
         "ataquePct": 0.12,
         "danoCritico": 0.15
       },
+      "notavel": true
+    },
+    {
+      "id": "guerreiro_a1",
+      "nome": "Alcance",
+      "x": 16,
+      "y": -63,
+      "liga": [
+        "guerreiro_6",
+        "guerreiro_a2"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "guerreiro",
+      "anel": 7,
+      "ramo": "area"
+    },
+    {
+      "id": "guerreiro_a2",
+      "nome": "Redemoinho de Aço",
+      "x": 16,
+      "y": -72,
+      "liga": [
+        "guerreiro_a1",
+        "guerreiro_a3"
+      ],
+      "bonus": {},
+      "linha": "guerreiro",
+      "anel": 8,
+      "ramo": "area",
+      "habilidade": "redemoinho_de_aco"
+    },
+    {
+      "id": "guerreiro_a3",
+      "nome": "Fúria do Bando",
+      "x": 16,
+      "y": -81,
+      "liga": [
+        "guerreiro_a2",
+        "guerreiro_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.08,
+        "tamanhoArea": 0.06
+      },
+      "linha": "guerreiro",
+      "anel": 9,
+      "ramo": "area"
+    },
+    {
+      "id": "guerreiro_a4",
+      "nome": "Alcance Maior",
+      "x": 16,
+      "y": -90,
+      "liga": [
+        "guerreiro_a3",
+        "guerreiro_a5"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "guerreiro",
+      "anel": 10,
+      "ramo": "area"
+    },
+    {
+      "id": "guerreiro_a5",
+      "nome": "Terremoto",
+      "x": 16,
+      "y": -99,
+      "liga": [
+        "guerreiro_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.12,
+        "tamanhoArea": 0.1
+      },
+      "linha": "guerreiro",
+      "anel": 11,
+      "ramo": "area",
+      "habilidade": "terremoto",
+      "notavel": true
+    },
+    {
+      "id": "guerreiro_u1",
+      "nome": "Foco",
+      "x": -16,
+      "y": -63,
+      "liga": [
+        "guerreiro_6",
+        "guerreiro_u2"
+      ],
+      "bonus": {
+        "danoUnico": 0.08
+      },
+      "linha": "guerreiro",
+      "anel": 7,
+      "ramo": "unico"
+    },
+    {
+      "id": "guerreiro_u2",
+      "nome": "Golpe Executor",
+      "x": -16,
+      "y": -72,
+      "liga": [
+        "guerreiro_u1",
+        "guerreiro_u3"
+      ],
+      "bonus": {},
+      "linha": "guerreiro",
+      "anel": 8,
+      "ramo": "unico",
+      "habilidade": "golpe_executor"
+    },
+    {
+      "id": "guerreiro_u3",
+      "nome": "Golpe Preciso",
+      "x": -16,
+      "y": -81,
+      "liga": [
+        "guerreiro_u2",
+        "guerreiro_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.08,
+        "penetracao": 0.04
+      },
+      "linha": "guerreiro",
+      "anel": 9,
+      "ramo": "unico"
+    },
+    {
+      "id": "guerreiro_u4",
+      "nome": "Foco Total",
+      "x": -16,
+      "y": -90,
+      "liga": [
+        "guerreiro_u3",
+        "guerreiro_u5"
+      ],
+      "bonus": {
+        "danoUnico": 0.1
+      },
+      "linha": "guerreiro",
+      "anel": 10,
+      "ramo": "unico"
+    },
+    {
+      "id": "guerreiro_u5",
+      "nome": "Lâmina do Rei",
+      "x": -16,
+      "y": -99,
+      "liga": [
+        "guerreiro_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.15,
+        "danoCritico": 0.1
+      },
+      "linha": "guerreiro",
+      "anel": 11,
+      "ramo": "unico",
+      "habilidade": "lamina_do_rei",
       "notavel": true
     },
     {
@@ -426,7 +592,9 @@
       "y": -27,
       "liga": [
         "mago_5",
-        "mago_7"
+        "mago_7",
+        "mago_a1",
+        "mago_u1"
       ],
       "nome": "Lança de Gelo",
       "bonus": {},
@@ -493,6 +661,170 @@
         "magicoPct": 0.12,
         "reducaoRecarga": 0.08
       },
+      "notavel": true
+    },
+    {
+      "id": "mago_a1",
+      "nome": "Alcance",
+      "x": 62.6,
+      "y": -17.6,
+      "liga": [
+        "mago_6",
+        "mago_a2"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "mago",
+      "anel": 7,
+      "ramo": "area"
+    },
+    {
+      "id": "mago_a2",
+      "nome": "Nevasca",
+      "x": 70.4,
+      "y": -22.1,
+      "liga": [
+        "mago_a1",
+        "mago_a3"
+      ],
+      "bonus": {},
+      "linha": "mago",
+      "anel": 8,
+      "ramo": "area",
+      "habilidade": "nevasca"
+    },
+    {
+      "id": "mago_a3",
+      "nome": "Fúria do Bando",
+      "x": 78.1,
+      "y": -26.6,
+      "liga": [
+        "mago_a2",
+        "mago_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.08,
+        "tamanhoArea": 0.06
+      },
+      "linha": "mago",
+      "anel": 9,
+      "ramo": "area"
+    },
+    {
+      "id": "mago_a4",
+      "nome": "Alcance Maior",
+      "x": 85.9,
+      "y": -31.1,
+      "liga": [
+        "mago_a3",
+        "mago_a5"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "mago",
+      "anel": 10,
+      "ramo": "area"
+    },
+    {
+      "id": "mago_a5",
+      "nome": "Meteoro",
+      "x": 93.7,
+      "y": -35.6,
+      "liga": [
+        "mago_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.12,
+        "tamanhoArea": 0.1
+      },
+      "linha": "mago",
+      "anel": 11,
+      "ramo": "area",
+      "habilidade": "meteoro",
+      "notavel": true
+    },
+    {
+      "id": "mago_u1",
+      "nome": "Foco",
+      "x": 46.6,
+      "y": -45.4,
+      "liga": [
+        "mago_6",
+        "mago_u2"
+      ],
+      "bonus": {
+        "danoUnico": 0.08
+      },
+      "linha": "mago",
+      "anel": 7,
+      "ramo": "unico"
+    },
+    {
+      "id": "mago_u2",
+      "nome": "Raio Arcano",
+      "x": 54.4,
+      "y": -49.9,
+      "liga": [
+        "mago_u1",
+        "mago_u3"
+      ],
+      "bonus": {},
+      "linha": "mago",
+      "anel": 8,
+      "ramo": "unico",
+      "habilidade": "raio_arcano"
+    },
+    {
+      "id": "mago_u3",
+      "nome": "Golpe Preciso",
+      "x": 62.1,
+      "y": -54.4,
+      "liga": [
+        "mago_u2",
+        "mago_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.08,
+        "penetracao": 0.04
+      },
+      "linha": "mago",
+      "anel": 9,
+      "ramo": "unico"
+    },
+    {
+      "id": "mago_u4",
+      "nome": "Foco Total",
+      "x": 69.9,
+      "y": -58.9,
+      "liga": [
+        "mago_u3",
+        "mago_u5"
+      ],
+      "bonus": {
+        "danoUnico": 0.1
+      },
+      "linha": "mago",
+      "anel": 10,
+      "ramo": "unico"
+    },
+    {
+      "id": "mago_u5",
+      "nome": "Lança do Cometa",
+      "x": 77.7,
+      "y": -63.4,
+      "liga": [
+        "mago_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.15,
+        "danoCritico": 0.1
+      },
+      "linha": "mago",
+      "anel": 11,
+      "ramo": "unico",
+      "habilidade": "lanca_do_cometa",
       "notavel": true
     },
     {
@@ -580,7 +912,9 @@
       "y": 27,
       "liga": [
         "clerigo_5",
-        "clerigo_7"
+        "clerigo_7",
+        "clerigo_a1",
+        "clerigo_u1"
       ],
       "nome": "Julgamento",
       "bonus": {},
@@ -648,6 +982,170 @@
         "magicoPct": 0.08,
         "hpPct": 0.06
       },
+      "notavel": true
+    },
+    {
+      "id": "clerigo_a1",
+      "nome": "Alcance",
+      "x": 46.6,
+      "y": 45.4,
+      "liga": [
+        "clerigo_6",
+        "clerigo_a2"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "clerigo",
+      "anel": 7,
+      "ramo": "area"
+    },
+    {
+      "id": "clerigo_a2",
+      "nome": "Coro Celestial",
+      "x": 54.4,
+      "y": 49.9,
+      "liga": [
+        "clerigo_a1",
+        "clerigo_a3"
+      ],
+      "bonus": {},
+      "linha": "clerigo",
+      "anel": 8,
+      "ramo": "area",
+      "habilidade": "coro_celestial"
+    },
+    {
+      "id": "clerigo_a3",
+      "nome": "Fúria do Bando",
+      "x": 62.1,
+      "y": 54.4,
+      "liga": [
+        "clerigo_a2",
+        "clerigo_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.08,
+        "tamanhoArea": 0.06
+      },
+      "linha": "clerigo",
+      "anel": 9,
+      "ramo": "area"
+    },
+    {
+      "id": "clerigo_a4",
+      "nome": "Alcance Maior",
+      "x": 69.9,
+      "y": 58.9,
+      "liga": [
+        "clerigo_a3",
+        "clerigo_a5"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "clerigo",
+      "anel": 10,
+      "ramo": "area"
+    },
+    {
+      "id": "clerigo_a5",
+      "nome": "Juízo Final",
+      "x": 77.7,
+      "y": 63.4,
+      "liga": [
+        "clerigo_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.12,
+        "tamanhoArea": 0.1
+      },
+      "linha": "clerigo",
+      "anel": 11,
+      "ramo": "area",
+      "habilidade": "juizo_final",
+      "notavel": true
+    },
+    {
+      "id": "clerigo_u1",
+      "nome": "Foco",
+      "x": 62.6,
+      "y": 17.6,
+      "liga": [
+        "clerigo_6",
+        "clerigo_u2"
+      ],
+      "bonus": {
+        "danoUnico": 0.08
+      },
+      "linha": "clerigo",
+      "anel": 7,
+      "ramo": "unico"
+    },
+    {
+      "id": "clerigo_u2",
+      "nome": "Martelo Sagrado",
+      "x": 70.4,
+      "y": 22.1,
+      "liga": [
+        "clerigo_u1",
+        "clerigo_u3"
+      ],
+      "bonus": {},
+      "linha": "clerigo",
+      "anel": 8,
+      "ramo": "unico",
+      "habilidade": "martelo_sagrado"
+    },
+    {
+      "id": "clerigo_u3",
+      "nome": "Golpe Preciso",
+      "x": 78.1,
+      "y": 26.6,
+      "liga": [
+        "clerigo_u2",
+        "clerigo_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.08,
+        "penetracao": 0.04
+      },
+      "linha": "clerigo",
+      "anel": 9,
+      "ramo": "unico"
+    },
+    {
+      "id": "clerigo_u4",
+      "nome": "Foco Total",
+      "x": 85.9,
+      "y": 31.1,
+      "liga": [
+        "clerigo_u3",
+        "clerigo_u5"
+      ],
+      "bonus": {
+        "danoUnico": 0.1
+      },
+      "linha": "clerigo",
+      "anel": 10,
+      "ramo": "unico"
+    },
+    {
+      "id": "clerigo_u5",
+      "nome": "Lança da Aurora",
+      "x": 93.7,
+      "y": 35.6,
+      "liga": [
+        "clerigo_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.15,
+        "danoCritico": 0.1
+      },
+      "linha": "clerigo",
+      "anel": 11,
+      "ramo": "unico",
+      "habilidade": "lanca_da_aurora",
       "notavel": true
     },
     {
@@ -735,7 +1233,9 @@
       "y": 54,
       "liga": [
         "guardiao_5",
-        "guardiao_7"
+        "guardiao_7",
+        "guardiao_a1",
+        "guardiao_u1"
       ],
       "nome": "Muralha",
       "bonus": {},
@@ -802,6 +1302,170 @@
         "danoPorVida": 0.012,
         "defesaPct": 0.1
       },
+      "notavel": true
+    },
+    {
+      "id": "guardiao_a1",
+      "nome": "Alcance",
+      "x": -16,
+      "y": 63,
+      "liga": [
+        "guardiao_6",
+        "guardiao_a2"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "guardiao",
+      "anel": 7,
+      "ramo": "area"
+    },
+    {
+      "id": "guardiao_a2",
+      "nome": "Onda de Choque",
+      "x": -16,
+      "y": 72,
+      "liga": [
+        "guardiao_a1",
+        "guardiao_a3"
+      ],
+      "bonus": {},
+      "linha": "guardiao",
+      "anel": 8,
+      "ramo": "area",
+      "habilidade": "onda_de_choque"
+    },
+    {
+      "id": "guardiao_a3",
+      "nome": "Fúria do Bando",
+      "x": -16,
+      "y": 81,
+      "liga": [
+        "guardiao_a2",
+        "guardiao_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.08,
+        "tamanhoArea": 0.06
+      },
+      "linha": "guardiao",
+      "anel": 9,
+      "ramo": "area"
+    },
+    {
+      "id": "guardiao_a4",
+      "nome": "Alcance Maior",
+      "x": -16,
+      "y": 90,
+      "liga": [
+        "guardiao_a3",
+        "guardiao_a5"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "guardiao",
+      "anel": 10,
+      "ramo": "area"
+    },
+    {
+      "id": "guardiao_a5",
+      "nome": "Fenda Sísmica",
+      "x": -16,
+      "y": 99,
+      "liga": [
+        "guardiao_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.12,
+        "tamanhoArea": 0.1
+      },
+      "linha": "guardiao",
+      "anel": 11,
+      "ramo": "area",
+      "habilidade": "fenda_sismica",
+      "notavel": true
+    },
+    {
+      "id": "guardiao_u1",
+      "nome": "Foco",
+      "x": 16,
+      "y": 63,
+      "liga": [
+        "guardiao_6",
+        "guardiao_u2"
+      ],
+      "bonus": {
+        "danoUnico": 0.08
+      },
+      "linha": "guardiao",
+      "anel": 7,
+      "ramo": "unico"
+    },
+    {
+      "id": "guardiao_u2",
+      "nome": "Esmagar com Escudo",
+      "x": 16,
+      "y": 72,
+      "liga": [
+        "guardiao_u1",
+        "guardiao_u3"
+      ],
+      "bonus": {},
+      "linha": "guardiao",
+      "anel": 8,
+      "ramo": "unico",
+      "habilidade": "esmagar_escudo"
+    },
+    {
+      "id": "guardiao_u3",
+      "nome": "Golpe Preciso",
+      "x": 16,
+      "y": 81,
+      "liga": [
+        "guardiao_u2",
+        "guardiao_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.08,
+        "penetracao": 0.04
+      },
+      "linha": "guardiao",
+      "anel": 9,
+      "ramo": "unico"
+    },
+    {
+      "id": "guardiao_u4",
+      "nome": "Foco Total",
+      "x": 16,
+      "y": 90,
+      "liga": [
+        "guardiao_u3",
+        "guardiao_u5"
+      ],
+      "bonus": {
+        "danoUnico": 0.1
+      },
+      "linha": "guardiao",
+      "anel": 10,
+      "ramo": "unico"
+    },
+    {
+      "id": "guardiao_u5",
+      "nome": "Martelo do Bastião",
+      "x": 16,
+      "y": 99,
+      "liga": [
+        "guardiao_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.15,
+        "danoCritico": 0.1
+      },
+      "linha": "guardiao",
+      "anel": 11,
+      "ramo": "unico",
+      "habilidade": "martelo_do_bastiao",
       "notavel": true
     },
     {
@@ -888,7 +1552,9 @@
       "y": 27,
       "liga": [
         "cacador_5",
-        "cacador_7"
+        "cacador_7",
+        "cacador_a1",
+        "cacador_u1"
       ],
       "nome": "+3 DES",
       "bonus": {
@@ -956,6 +1622,170 @@
         "ataquePct": 0.1,
         "chanceCritico": 0.05
       },
+      "notavel": true
+    },
+    {
+      "id": "cacador_a1",
+      "nome": "Alcance",
+      "x": -62.6,
+      "y": 17.6,
+      "liga": [
+        "cacador_6",
+        "cacador_a2"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "cacador",
+      "anel": 7,
+      "ramo": "area"
+    },
+    {
+      "id": "cacador_a2",
+      "nome": "Saraivada",
+      "x": -70.4,
+      "y": 22.1,
+      "liga": [
+        "cacador_a1",
+        "cacador_a3"
+      ],
+      "bonus": {},
+      "linha": "cacador",
+      "anel": 8,
+      "ramo": "area",
+      "habilidade": "saraivada"
+    },
+    {
+      "id": "cacador_a3",
+      "nome": "Fúria do Bando",
+      "x": -78.1,
+      "y": 26.6,
+      "liga": [
+        "cacador_a2",
+        "cacador_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.08,
+        "tamanhoArea": 0.06
+      },
+      "linha": "cacador",
+      "anel": 9,
+      "ramo": "area"
+    },
+    {
+      "id": "cacador_a4",
+      "nome": "Alcance Maior",
+      "x": -85.9,
+      "y": 31.1,
+      "liga": [
+        "cacador_a3",
+        "cacador_a5"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "cacador",
+      "anel": 10,
+      "ramo": "area"
+    },
+    {
+      "id": "cacador_a5",
+      "nome": "Tempestade de Flechas",
+      "x": -93.7,
+      "y": 35.6,
+      "liga": [
+        "cacador_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.12,
+        "tamanhoArea": 0.1
+      },
+      "linha": "cacador",
+      "anel": 11,
+      "ramo": "area",
+      "habilidade": "tempestade_de_flechas",
+      "notavel": true
+    },
+    {
+      "id": "cacador_u1",
+      "nome": "Foco",
+      "x": -46.6,
+      "y": 45.4,
+      "liga": [
+        "cacador_6",
+        "cacador_u2"
+      ],
+      "bonus": {
+        "danoUnico": 0.08
+      },
+      "linha": "cacador",
+      "anel": 7,
+      "ramo": "unico"
+    },
+    {
+      "id": "cacador_u2",
+      "nome": "Flecha Perfurante",
+      "x": -54.4,
+      "y": 49.9,
+      "liga": [
+        "cacador_u1",
+        "cacador_u3"
+      ],
+      "bonus": {},
+      "linha": "cacador",
+      "anel": 8,
+      "ramo": "unico",
+      "habilidade": "flecha_perfurante"
+    },
+    {
+      "id": "cacador_u3",
+      "nome": "Golpe Preciso",
+      "x": -62.1,
+      "y": 54.4,
+      "liga": [
+        "cacador_u2",
+        "cacador_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.08,
+        "penetracao": 0.04
+      },
+      "linha": "cacador",
+      "anel": 9,
+      "ramo": "unico"
+    },
+    {
+      "id": "cacador_u4",
+      "nome": "Foco Total",
+      "x": -69.9,
+      "y": 58.9,
+      "liga": [
+        "cacador_u3",
+        "cacador_u5"
+      ],
+      "bonus": {
+        "danoUnico": 0.1
+      },
+      "linha": "cacador",
+      "anel": 10,
+      "ramo": "unico"
+    },
+    {
+      "id": "cacador_u5",
+      "nome": "Tiro do Falcão",
+      "x": -77.7,
+      "y": 63.4,
+      "liga": [
+        "cacador_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.15,
+        "danoCritico": 0.1
+      },
+      "linha": "cacador",
+      "anel": 11,
+      "ramo": "unico",
+      "habilidade": "tiro_do_falcao",
       "notavel": true
     },
     {
@@ -1043,7 +1873,9 @@
       "y": -27,
       "liga": [
         "ladino_5",
-        "ladino_7"
+        "ladino_7",
+        "ladino_a1",
+        "ladino_u1"
       ],
       "nome": "Lâminas Rápidas",
       "bonus": {},
@@ -1110,6 +1942,170 @@
         "velAtaquePct": 0.1,
         "danoCritico": 0.2
       },
+      "notavel": true
+    },
+    {
+      "id": "ladino_a1",
+      "nome": "Alcance",
+      "x": -46.6,
+      "y": -45.4,
+      "liga": [
+        "ladino_6",
+        "ladino_a2"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "ladino",
+      "anel": 7,
+      "ramo": "area"
+    },
+    {
+      "id": "ladino_a2",
+      "nome": "Dança das Lâminas",
+      "x": -54.4,
+      "y": -49.9,
+      "liga": [
+        "ladino_a1",
+        "ladino_a3"
+      ],
+      "bonus": {},
+      "linha": "ladino",
+      "anel": 8,
+      "ramo": "area",
+      "habilidade": "danca_das_laminas"
+    },
+    {
+      "id": "ladino_a3",
+      "nome": "Fúria do Bando",
+      "x": -62.1,
+      "y": -54.4,
+      "liga": [
+        "ladino_a2",
+        "ladino_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.08,
+        "tamanhoArea": 0.06
+      },
+      "linha": "ladino",
+      "anel": 9,
+      "ramo": "area"
+    },
+    {
+      "id": "ladino_a4",
+      "nome": "Alcance Maior",
+      "x": -69.9,
+      "y": -58.9,
+      "liga": [
+        "ladino_a3",
+        "ladino_a5"
+      ],
+      "bonus": {
+        "tamanhoArea": 0.08
+      },
+      "linha": "ladino",
+      "anel": 10,
+      "ramo": "area"
+    },
+    {
+      "id": "ladino_a5",
+      "nome": "Tempestade de Adagas",
+      "x": -77.7,
+      "y": -63.4,
+      "liga": [
+        "ladino_a4"
+      ],
+      "bonus": {
+        "danoArea": 0.12,
+        "tamanhoArea": 0.1
+      },
+      "linha": "ladino",
+      "anel": 11,
+      "ramo": "area",
+      "habilidade": "tempestade_de_adagas",
+      "notavel": true
+    },
+    {
+      "id": "ladino_u1",
+      "nome": "Foco",
+      "x": -62.6,
+      "y": -17.6,
+      "liga": [
+        "ladino_6",
+        "ladino_u2"
+      ],
+      "bonus": {
+        "danoUnico": 0.08
+      },
+      "linha": "ladino",
+      "anel": 7,
+      "ramo": "unico"
+    },
+    {
+      "id": "ladino_u2",
+      "nome": "Golpe Fatal",
+      "x": -70.4,
+      "y": -22.1,
+      "liga": [
+        "ladino_u1",
+        "ladino_u3"
+      ],
+      "bonus": {},
+      "linha": "ladino",
+      "anel": 8,
+      "ramo": "unico",
+      "habilidade": "golpe_fatal"
+    },
+    {
+      "id": "ladino_u3",
+      "nome": "Golpe Preciso",
+      "x": -78.1,
+      "y": -26.6,
+      "liga": [
+        "ladino_u2",
+        "ladino_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.08,
+        "penetracao": 0.04
+      },
+      "linha": "ladino",
+      "anel": 9,
+      "ramo": "unico"
+    },
+    {
+      "id": "ladino_u4",
+      "nome": "Foco Total",
+      "x": -85.9,
+      "y": -31.1,
+      "liga": [
+        "ladino_u3",
+        "ladino_u5"
+      ],
+      "bonus": {
+        "danoUnico": 0.1
+      },
+      "linha": "ladino",
+      "anel": 10,
+      "ramo": "unico"
+    },
+    {
+      "id": "ladino_u5",
+      "nome": "Assassinar",
+      "x": -93.7,
+      "y": -35.6,
+      "liga": [
+        "ladino_u4"
+      ],
+      "bonus": {
+        "danoUnico": 0.15,
+        "danoCritico": 0.1
+      },
+      "linha": "ladino",
+      "anel": 11,
+      "ramo": "unico",
+      "habilidade": "assassinar",
       "notavel": true
     },
     {
@@ -1647,6 +2643,300 @@
       },
       "desc": "Some nas sombras e surge atrás do alvo com um golpe crítico.",
       "linha": "ladino"
+    },
+    {
+      "id": "redemoinho_de_aco",
+      "nome": "Redemoinho de Aço",
+      "linha": "guerreiro",
+      "tipo": "fisico",
+      "mult": 0.9,
+      "recarga": 6,
+      "elemento": "neutro",
+      "desc": "Gira com a arma em volta de si, numa área 3x3.",
+      "fx": "corte_giratorio",
+      "area": true,
+      "lado": 3
+    },
+    {
+      "id": "terremoto",
+      "nome": "Terremoto",
+      "linha": "guerreiro",
+      "tipo": "fisico",
+      "mult": 1.6,
+      "recarga": 10,
+      "elemento": "neutro",
+      "desc": "Crava a arma no chão e racha a terra numa área 3x3.",
+      "fx": "pisao_sismico",
+      "area": true,
+      "lado": 3
+    },
+    {
+      "id": "golpe_executor",
+      "nome": "Golpe Executor",
+      "linha": "guerreiro",
+      "tipo": "fisico",
+      "mult": 2.6,
+      "recarga": 8,
+      "elemento": "neutro",
+      "desc": "Um golpe pesado num alvo só.",
+      "fx": "investida_brutal"
+    },
+    {
+      "id": "lamina_do_rei",
+      "nome": "Lâmina do Rei",
+      "linha": "guerreiro",
+      "tipo": "fisico",
+      "mult": 4,
+      "recarga": 14,
+      "elemento": "neutro",
+      "desc": "O golpe mais forte do Guerreiro, num alvo só. Sempre crítico.",
+      "fx": "investida_brutal",
+      "critico": true
+    },
+    {
+      "id": "nevasca",
+      "nome": "Nevasca",
+      "linha": "mago",
+      "tipo": "magico",
+      "mult": 0.85,
+      "recarga": 6,
+      "elemento": "agua",
+      "desc": "Uma tempestade de gelo numa área 3x3.",
+      "fx": "bola_de_fogo",
+      "area": true,
+      "lado": 3
+    },
+    {
+      "id": "meteoro",
+      "nome": "Meteoro",
+      "linha": "mago",
+      "tipo": "magico",
+      "mult": 1.6,
+      "recarga": 10,
+      "elemento": "fogo",
+      "desc": "Chama um meteoro que explode numa área 3x3.",
+      "fx": "bola_de_fogo",
+      "area": true,
+      "lado": 3
+    },
+    {
+      "id": "raio_arcano",
+      "nome": "Raio Arcano",
+      "linha": "mago",
+      "tipo": "magico",
+      "mult": 2.4,
+      "recarga": 7,
+      "elemento": "neutro",
+      "desc": "Um raio de energia pura num alvo só.",
+      "fx": "lanca_de_gelo"
+    },
+    {
+      "id": "lanca_do_cometa",
+      "nome": "Lança do Cometa",
+      "linha": "mago",
+      "tipo": "magico",
+      "mult": 3.8,
+      "recarga": 14,
+      "elemento": "agua",
+      "desc": "Uma lança de gelo gigante, num alvo só.",
+      "fx": "lanca_de_gelo"
+    },
+    {
+      "id": "coro_celestial",
+      "nome": "Coro Celestial",
+      "linha": "clerigo",
+      "tipo": "magico",
+      "mult": 0.7,
+      "recarga": 6,
+      "elemento": "sagrado",
+      "desc": "Luz sagrada que explode numa área 3x3.",
+      "fx": "circulo_sagrado",
+      "area": true,
+      "lado": 3
+    },
+    {
+      "id": "juizo_final",
+      "nome": "Juízo Final",
+      "linha": "clerigo",
+      "tipo": "magico",
+      "mult": 1.4,
+      "recarga": 10,
+      "elemento": "sagrado",
+      "desc": "Colunas de luz caem numa área 3x3.",
+      "fx": "circulo_sagrado",
+      "area": true,
+      "lado": 3
+    },
+    {
+      "id": "martelo_sagrado",
+      "nome": "Martelo Sagrado",
+      "linha": "clerigo",
+      "tipo": "magico",
+      "mult": 2.2,
+      "recarga": 7,
+      "elemento": "sagrado",
+      "desc": "Um martelo de luz num alvo só.",
+      "fx": "julgamento"
+    },
+    {
+      "id": "lanca_da_aurora",
+      "nome": "Lança da Aurora",
+      "linha": "clerigo",
+      "tipo": "magico",
+      "mult": 3.5,
+      "recarga": 14,
+      "elemento": "sagrado",
+      "desc": "O castigo da aurora, num alvo só.",
+      "fx": "julgamento"
+    },
+    {
+      "id": "onda_de_choque",
+      "nome": "Onda de Choque",
+      "linha": "guardiao",
+      "tipo": "fisico",
+      "mult": 0.7,
+      "recarga": 6,
+      "elemento": "terra",
+      "desc": "Bate o escudo no chão: onda numa área 3x3 que atordoa.",
+      "fx": "pisao_sismico",
+      "area": true,
+      "lado": 3,
+      "atordoa": 0.5
+    },
+    {
+      "id": "fenda_sismica",
+      "nome": "Fenda Sísmica",
+      "linha": "guardiao",
+      "tipo": "fisico",
+      "mult": 1.3,
+      "recarga": 10,
+      "elemento": "terra",
+      "desc": "Abre uma fenda no chão numa área 3x3.",
+      "fx": "pisao_sismico",
+      "area": true,
+      "lado": 3
+    },
+    {
+      "id": "esmagar_escudo",
+      "nome": "Esmagar com Escudo",
+      "linha": "guardiao",
+      "tipo": "fisico",
+      "mult": 2.2,
+      "recarga": 7,
+      "elemento": "neutro",
+      "desc": "Esmaga um alvo com o escudo e o atordoa.",
+      "fx": "golpe_de_escudo",
+      "atordoa": 1
+    },
+    {
+      "id": "martelo_do_bastiao",
+      "nome": "Martelo do Bastião",
+      "linha": "guardiao",
+      "tipo": "fisico",
+      "mult": 3.5,
+      "recarga": 14,
+      "elemento": "neutro",
+      "desc": "O golpe mais forte do Guardião, num alvo só.",
+      "fx": "golpe_de_escudo"
+    },
+    {
+      "id": "saraivada",
+      "nome": "Saraivada",
+      "linha": "cacador",
+      "tipo": "fisico",
+      "mult": 0.8,
+      "recarga": 6,
+      "elemento": "vento",
+      "desc": "Uma saraivada de flechas numa área 3x3.",
+      "fx": "chuva_de_flechas",
+      "area": true,
+      "lado": 3
+    },
+    {
+      "id": "tempestade_de_flechas",
+      "nome": "Tempestade de Flechas",
+      "linha": "cacador",
+      "tipo": "fisico",
+      "mult": 1.5,
+      "recarga": 10,
+      "elemento": "vento",
+      "desc": "Céu coberto de flechas numa área 3x3.",
+      "fx": "chuva_de_flechas",
+      "area": true,
+      "lado": 3
+    },
+    {
+      "id": "flecha_perfurante",
+      "nome": "Flecha Perfurante",
+      "linha": "cacador",
+      "tipo": "fisico",
+      "mult": 2.4,
+      "recarga": 7,
+      "elemento": "neutro",
+      "desc": "Uma flecha que atravessa a armadura de um alvo.",
+      "fx": "tiro_certeiro"
+    },
+    {
+      "id": "tiro_do_falcao",
+      "nome": "Tiro do Falcão",
+      "linha": "cacador",
+      "tipo": "fisico",
+      "mult": 3.8,
+      "recarga": 14,
+      "elemento": "neutro",
+      "desc": "Mira longa num alvo só. Sempre crítico.",
+      "fx": "tiro_certeiro",
+      "critico": true
+    },
+    {
+      "id": "danca_das_laminas",
+      "nome": "Dança das Lâminas",
+      "linha": "ladino",
+      "tipo": "fisico",
+      "mult": 0.8,
+      "recarga": 6,
+      "elemento": "neutro",
+      "desc": "Gira entre os inimigos cortando numa área 3x3.",
+      "fx": "leque_de_adagas",
+      "area": true,
+      "lado": 3
+    },
+    {
+      "id": "tempestade_de_adagas",
+      "nome": "Tempestade de Adagas",
+      "linha": "ladino",
+      "tipo": "fisico",
+      "mult": 1.5,
+      "recarga": 10,
+      "elemento": "neutro",
+      "desc": "Adagas para todo lado numa área 3x3.",
+      "fx": "leque_de_adagas",
+      "area": true,
+      "lado": 3
+    },
+    {
+      "id": "golpe_fatal",
+      "nome": "Golpe Fatal",
+      "linha": "ladino",
+      "tipo": "fisico",
+      "mult": 2.2,
+      "recarga": 7,
+      "elemento": "sombrio",
+      "desc": "Um golpe nas costas de um alvo. Sempre crítico.",
+      "fx": "golpe_sombrio",
+      "critico": true
+    },
+    {
+      "id": "assassinar",
+      "nome": "Assassinar",
+      "linha": "ladino",
+      "tipo": "fisico",
+      "mult": 3.6,
+      "recarga": 14,
+      "elemento": "sombrio",
+      "desc": "O golpe mortal do Ladino, num alvo só. Sempre crítico.",
+      "fx": "golpe_sombrio",
+      "critico": true
     }
   ],
   "ascensao": {

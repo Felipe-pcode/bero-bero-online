@@ -64,6 +64,8 @@ export interface Personagem {
   vip?: boolean;
   /** Habilidades que só são usadas quando o jogador aperta (não no automático). */
   habManual?: string[];
+  /** Habilidades ativas escolhidas pelo jogador (no máximo 4). */
+  habAtivas?: string[];
   // ---- Etapa 4: talentos e classes
   /** Nós da roda de talentos aprendidos (o centro não conta). */
   talentos?: string[];
@@ -140,6 +142,8 @@ export interface Bonus {
   reducaoRecarga?: number;
   /** O ataque normal também acerta o resto do bando com esta parte do dano. */
   respingo?: number;
+  /** Tamanho da área das habilidades (0.5 = +50% no lado: uma área 2x2 vira 3x3). */
+  tamanhoArea?: number;
 }
 
 /** Modelo de item (vem de src/data/items.json). */
@@ -224,6 +228,10 @@ export interface Status {
   danoArea: number;
   /** Parte do dano do ataque normal que acerta o resto do bando (0..teto). */
   respingo: number;
+  /** Tamanho da área das habilidades a mais (0..teto). */
+  tamanhoArea: number;
+  /** Dano a mais das habilidades de alvo único. */
+  danoUnico: number;
 }
 
 export type Elemento = 'neutro' | 'fogo' | 'agua' | 'terra' | 'vento' | 'sagrado' | 'sombrio';

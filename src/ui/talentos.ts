@@ -7,7 +7,7 @@ import type { Personagem } from '../core/types';
 import { uic } from './skin';
 import { carregarRoupa, corpoDoHeroi, roupaCarregada } from '../render/heroPack';
 import {
-  HABILIDADE, LINHA, NO, TALENTOS, aprender, aprenderAscensao, aprendidos, ascensaoAtiva, classeDe, custoReset, habilidadesDe,
+  HABILIDADE, LINHA, NO, TALENTOS, aprender, aprenderAscensao, aprendidos, ascensaoAtiva, ativasEscolhidas, classeDe, custoReset, habilidadesAprendidas, habilidadesDe, sincronizarAtalhos, trocarAtiva,
   nomeRoupa, podeAprender, podeRemover, pontosAscensaoTotal, pontosPorLinha, removerComPena, resetarTalentos, type BonusTalento, type NoTalento,
 } from '../core/talentos';
 
@@ -40,6 +40,8 @@ const NOME_BONUS: Record<keyof BonusTalento, [string, (v: number) => string]> = 
   penetracao: ['Penetração de defesa', (v) => `${Math.round(v * 100)}%`],
   danoArea: ['Dano em área', (v) => `+${Math.round(v * 100)}%`],
   respingo: ['Ataque normal em área', (v) => `${Math.round(v * 100)}% no bando`],
+  tamanhoArea: ['Tamanho da área', (v) => `+${Math.round(v * 100)}%`],
+  danoUnico: ['Dano em alvo único', (v) => `+${Math.round(v * 100)}%`],
 };
 
 /**
@@ -76,7 +78,7 @@ export function textoBonus(b: BonusTalento): string {
 let selecionado: string | null = null;
 /** Zoom da roda (1 = inteira) e o centro da vista; fica igual ao redesenhar. */
 const vista = { s: 1, x: 0, y: 0 };
-const RAIO_VISTA = 114;
+const RAIO_VISTA = 126;
 /** Zoom ao abrir a tela: o miolo da roda, com os ícones grandes. */
 const ZOOM_INICIAL = 1.9;
 /** Ao abrir a tela: começa aproximada no meio da roda (redesenhar mantém o zoom do jogador). */
@@ -120,6 +122,7 @@ function corDoNo(id: string): string {
 /** "Ponto 3 · Mago" ou "Trilha · Cavaleiro Arcano". */
 function ondeFica(id: string): string {
   const n = NO[id];
+  if (n.ramo) return `${n.ramo === 'area' ? 'Galho do bando' : 'Galho do alvo único'} · ponto ${id.slice(-1)} · ${LINHA[n.linha!].nome}`;
   if (n.linha) return `Ponto ${id.split('_').pop()} · ${LINHA[n.linha].nome}`;
   if (n.ponte) return `Trilha ${id.split('_').pop()}/3 · ${TALENTOS.duais.find((d) => d.id === n.ponte)!.nome}`;
   return 'Centro da roda';
@@ -176,7 +179,7 @@ export function renderTalentos(c: PainelCtx): void {
   const rotulos = TALENTOS.linhas
     .map((l, k) => {
       const a = ((-90 + 60 * k) * Math.PI) / 180;
-      const r = 101;
+      const r = 113;
       return `<text x="${(Math.cos(a) * r).toFixed(1)}" y="${(Math.sin(a) * r + 3).toFixed(1)}" fill="${l.cor}">${l.nome}</text>`;
     })
     .join('');
@@ -208,7 +211,9 @@ export function renderTalentos(c: PainelCtx): void {
   const asc = TALENTOS.ascensao[classe.id] ?? [];
   const ascTem = ascensaoAtiva(p);
   const ascTotal = pontosAscensaoTotal(p);
-  const habs = habilidadesDe(p);
+  const todasHabs = habilidadesAprendidas(p);
+  const ativas = ativasEscolhidas(p);
+  const mob = habilidadesDe(p).find((h) => h.mobilidade);
   const nomeTipo = classe.tipo === 'principal' ? 'Classe principal' : classe.tipo === 'dual' ? 'Classe dual' : null;
   const roupas = p.roupas ?? [];
   let extra = '';
@@ -245,7 +250,7 @@ export function renderTalentos(c: PainelCtx): void {
         <div class="tal-barras">${TALENTOS.linhas.map((l) => `<div><span>${l.nome}</span><i><b style="width:${Math.min(100, (pts[l.id] / 10) * 100)}%;background:${l.cor}"></b></i></div>`).join('')}</div>
         ${detalhe}
         <h3 class="tal-sec">Habilidades ativas</h3>
-        <div class="tal-habs">${habs.map((h) => `<div class="hab">${uic(`hab_${h.id}`, '◆')}<span>${h.nome}</span><b>${h.recarga} s</b></div>`).join('') || '<p class="help">Nenhuma ainda. Os losangos da roda dão habilidades.</p>'}</div>
+        <div class="tal-habs">${todasHabs.length ? `<p class="help">Ativas ${ativas.length}/${TALENTOS.regras.maxHabilidadesAtivas}: toque para ligar ou desligar.</p>` : ''}${todasHabs.map((h) => `<button class="hab ${ativas.includes(h.id) ? 'on' : ''}" data-ativa="${h.id}">${uic(`hab_${h.id}`, '◆')}<span>${h.nome}<small>${h.area ? `área ${h.lado ?? 2}x${h.lado ?? 2}` : h.mult > 0 ? 'alvo único' : 'apoio'}</small></span><b>${ativas.includes(h.id) ? 'ativa' : 'desligada'} · ${h.recarga} s</b></button>`).join('')}${mob ? `<div class="hab on">${uic(`hab_${mob.id}`, '◆')}<span>${mob.nome}<small>movimento (sempre ligada)</small></span><b>${mob.recarga} s</b></div>` : ''}${!todasHabs.length && !mob ? '<p class="help">Nenhuma ainda. Os losangos da roda dão habilidades.</p>' : ''}</div>
         <div class="tal-botoes">
           <button class="btn-claro aba ${aba === 'asc' ? 'on' : ''}" data-aba="asc">Ascensão ${ascTem.length}/${ascTotal}</button>
           <button class="btn-claro aba ${aba === 'roupas' ? 'on' : ''}" data-aba="roupas">Roupas</button>
@@ -342,6 +347,15 @@ export function renderTalentos(c: PainelCtx): void {
   sh.querySelectorAll<HTMLButtonElement>('.aba').forEach((b) =>
     b.addEventListener('click', () => {
       aba = aba === b.dataset.aba ? 'nada' : (b.dataset.aba as typeof aba);
+      c.rerender();
+    }),
+  );
+  sh.querySelectorAll<HTMLButtonElement>('[data-ativa]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const erro = trocarAtiva(c.p, b.dataset.ativa!);
+      if (erro) c.log(erro, "bad");
+      sincronizarAtalhos(c.p);
+      c.onChange();
       c.rerender();
     }),
   );
