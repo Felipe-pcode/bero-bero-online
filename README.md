@@ -35,6 +35,7 @@ Enquanto o `npm run dev` estiver rodando, qualquer mudança nos arquivos aparece
 - **Fase 2 · correria e spam:** o personagem corre mais, as habilidades voltam na metade do tempo (as de área a cada 2,5 s) e aparece "x5 ABATES!" quando você limpa um bando.
 - **Fase 3 · sub-atributos novos nos itens:** velocidade de movimento (botas já vêm com ela), penetração de defesa, dano em área, recarga das habilidades e ataque normal em área.
 - **Fase 4 · mapas maiores:** os mapas de caça ficaram 30% maiores em cada lado, com uns 300 monstros e 6 aventureiros.
+- **Velocidade de movimento:** personagem mais rápido desde o início, bota com velocidade de movimento como atributo principal, passivas de velocidade na roda e uma habilidade de movimento por classe (salto, teleporte, asas, investida, rolamento, passo sombrio).
 
 ## Novidades da Parte 11
 

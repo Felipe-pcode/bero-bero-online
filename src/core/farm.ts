@@ -21,7 +21,7 @@ import { rolarDrops, type EventoDrop } from './loot.ts';
 import { melhorPocao, tirarEstoque } from './items.ts';
 import type { LinhaPlacar, MapaFarm, MonstroDef, MonstroStatus, Personagem, Status } from './types.ts';
 import { classeDe, LINHA } from './talentos.ts';
-import { habilidadesDe } from './talentos.ts';
+import { HABILIDADE, habilidadesDe, mobilidadeDe, type Habilidade } from './talentos.ts';
 import type { Rng } from './rng.ts';
 import monstersData from '../data/monsters.json' with { type: 'json' };
 
@@ -68,6 +68,10 @@ export interface EstadoFarm {
   recargas?: Record<string, number>;
   /** Buff de defesa (Muralha): quanto e por quanto tempo. */
   buff?: { defesaPct: number; t: number };
+  /** Velocidade de movimento a mais por um tempo (Asas da Luz). */
+  velBuff?: { pct: number; t: number };
+  /** Habilidade de movimento com dano: acerta quando o jogador chega no bando. */
+  aoChegar?: string;
   /** Monstro atordoado (segundos sem atacar). */
   atordoado?: number;
   /** Luta contra o chefe do mapa (todos que estão no mapa podem entrar). */
@@ -120,6 +124,8 @@ export type EventoFarm =
   | { tipo: 'golpe'; de: 'jogador' | 'monstro'; acertou: boolean; critico: boolean; dano: number; habilidade?: string; habId?: string; golpeN?: number; alvo?: MonstroVivo; areaN?: number; respingo?: boolean }
   /** Habilidade sem dano (buff, cura): só o nome aparece na tela. */
   | { tipo: 'habilidade'; nome: string; id?: string }
+  /** Habilidade de movimento: o jogador avança rápido, salta ou some até o bando. */
+  | { tipo: 'mobilidade'; nome: string; id: string; mov: 'dash' | 'salto' | 'blink' | 'veloz' }
   | { tipo: 'derrotou'; monstro: MonstroVivo; xp: number; zeny: number }
   | { tipo: 'caiu' }
   /** O jogador caiu lutando com um chefe: ele vai embora (volta a aparecer depois). */
@@ -171,6 +177,7 @@ export function naLuta(e: EstadoFarm): MonstroVivo[] {
 
 /** Larga a luta da vez (o jogador sentou, andou ou entrou numa aventura). */
 export function largarLuta(e: EstadoFarm): void {
+  e.aoChegar = undefined;
   e.monstro = null;
   e.bando = undefined;
   e.aproximar = 0;
@@ -247,6 +254,7 @@ function usarHabilidades(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out:
   const r = (e.recargas ??= {});
   const manual = p.habManual ?? [];
   for (const h of habilidadesDe(p)) {
+    if (h.mobilidade) continue; // a de movimento conta o tempo em tickMobilidade
     r[h.id] = Math.max(-1, (r[h.id] ?? h.recarga * 0.4) - TICK);
     if (r[h.id] > 0) continue;
     if (manual.includes(h.id) && e.fila !== h.id) continue;
@@ -264,29 +272,67 @@ function usarHabilidades(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out:
       out.push({ tipo: 'habilidade', nome: h.nome, id: h.id });
       return false;
     }
-    const base = h.tipo === 'magico' ? s.ataqueMagico : s.ataqueFisico;
-    const atk = base * s.multDano * h.mult * (h.area ? 1 + s.danoArea : 1);
-    // Área: acerta todos do bando; senão, só o alvo
-    const alvos = h.area ? naLuta(e).slice() : [e.monstro!];
-    let caiu = false;
-    alvos.forEach((m, n) => {
-      for (let k = 0; k < (h.golpes ?? 1); k++) {
-        const g = golpe(rng, atk, s.precisao + (h.id === 'tiro_certeiro' ? 999 : 0), h.critico ? 1 : s.chanceCritico, s.danoCritico, m.status.defesa * (1 - s.penetracao), m.status.esquiva);
-        contar(e, m, g.dano);
-        m.hp -= g.dano;
-        if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida * (n ? 0.3 : 1));
-        out.push({ tipo: 'golpe', de: 'jogador', ...g, habilidade: h.nome, habId: h.id, golpeN: k, alvo: m, areaN: h.area ? n : undefined });
-        if (m.hp <= 0) {
-          derrotar(e, p, rng, out, m);
-          caiu = true;
-          break;
-        }
-      }
-    });
-    if (h.atordoa && !caiu) e.atordoado = h.atordoa;
-    return caiu;
+    return golpearCom(e, p, s, rng, out, h);
   }
   return false;
+}
+
+/** O dano de uma habilidade (no alvo ou, se for de área, no bando todo). Devolve true se alguém caiu. */
+function golpearCom(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out: EventoFarm[], h: Habilidade): boolean {
+  const base = h.tipo === 'magico' ? s.ataqueMagico : s.ataqueFisico;
+  const atk = base * s.multDano * h.mult * (h.area ? 1 + s.danoArea : 1);
+  // Área: acerta todos do bando; senão, só o alvo
+  const alvos = h.area ? naLuta(e).slice() : [e.monstro!];
+  let caiu = false;
+  alvos.forEach((m, n) => {
+    for (let k = 0; k < (h.golpes ?? 1); k++) {
+      const g = golpe(rng, atk, s.precisao + (h.id === 'tiro_certeiro' ? 999 : 0), h.critico ? 1 : s.chanceCritico, s.danoCritico, m.status.defesa * (1 - s.penetracao), m.status.esquiva);
+      contar(e, m, g.dano);
+      m.hp -= g.dano;
+      if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida * (n ? 0.3 : 1));
+      out.push({ tipo: 'golpe', de: 'jogador', ...g, habilidade: h.nome, habId: h.id, golpeN: k, alvo: m, areaN: h.area ? n : undefined });
+      if (m.hp <= 0) {
+        derrotar(e, p, rng, out, m);
+        caiu = true;
+        break;
+      }
+    }
+  });
+  if (h.atordoa && !caiu) e.atordoado = h.atordoa;
+  return caiu;
+}
+
+/** Recarga da habilidade de movimento e o buff de velocidade (contam sempre, até fora de luta). */
+function tickMobilidade(e: EstadoFarm, p: Personagem): void {
+  if (e.velBuff) {
+    e.velBuff.t -= TICK;
+    if (e.velBuff.t <= 0) e.velBuff = undefined;
+  }
+  const h = mobilidadeDe(p);
+  if (!h) return;
+  const r = (e.recargas ??= {});
+  r[h.id] = Math.max(-1, (r[h.id] ?? 0) - TICK);
+}
+
+/**
+ * Indo até um bando novo: usa a habilidade de movimento, se estiver pronta.
+ * Investida/salto/teleporte encurtam o caminho; Asas da Luz dá velocidade.
+ */
+function usarMobilidade(e: EstadoFarm, p: Personagem, s: Status, out: EventoFarm[]): void {
+  const h = mobilidadeDe(p);
+  if (!h?.mobilidade) return;
+  const r = (e.recargas ??= {});
+  if ((r[h.id] ?? 0) > 0) return;
+  if ((p.habManual ?? []).includes(h.id) && e.fila !== h.id) return;
+  if (e.fila === h.id) e.fila = undefined;
+  r[h.id] = h.recarga * (1 - s.reducaoRecarga);
+  const mov = h.mobilidade;
+  if (mov.tipo === 'veloz') {
+    e.velBuff = { pct: mov.velMov ?? 0.5, t: mov.dur ?? 5 };
+    e.aproximar = B.combate.tempoAproximar / (1 + s.velMov + e.velBuff.pct);
+  } else e.aproximar *= mov.tipo === 'blink' ? 0.5 : 0.65; // no mapa quem manda é a corrida de verdade
+  if (h.mult > 0) e.aoChegar = h.id;
+  out.push({ tipo: 'mobilidade', nome: h.nome, id: h.id, mov: mov.tipo });
 }
 
 /** Soma o dano no chefe (só o que tirou de vida de verdade). */
@@ -298,6 +344,7 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
   if (e.pausado) return;
   const s = statusDoJogador(p);
   const j = B.jogador;
+  tickMobilidade(e, p);
 
   // 1. Caído: espera e revive com vida cheia
   if (e.morto > 0) {
@@ -356,9 +403,10 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
         return m;
       });
       e.monstro = e.bando[0];
-      e.aproximar = B.combate.tempoAproximar / (1 + s.velMov);
+      e.aproximar = B.combate.tempoAproximar / (1 + s.velMov + (e.velBuff?.pct ?? 0));
       e.timerJogador = 0;
       out.push({ tipo: 'surgiu', monstro: e.monstro, bando: e.bando });
+      usarMobilidade(e, p, s, out);
     }
     return;
   }
@@ -367,6 +415,15 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
   if (e.aproximar > 0) {
     e.aproximar -= TICK;
     return;
+  }
+
+  // Chegou com a habilidade de movimento que bate (salto, investida, passo sombrio)
+  if (e.aoChegar) {
+    const h = HABILIDADE[e.aoChegar];
+    e.aoChegar = undefined;
+    if (h) {
+      if (golpearCom(e, p, s, rng, out, h) || !e.monstro) return;
+    }
   }
 
   const m = e.monstro;

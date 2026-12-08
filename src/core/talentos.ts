@@ -102,6 +102,8 @@ export interface Habilidade {
   cura?: number;
   buff?: { defesaPct?: number; dur: number };
   atordoa?: number;
+  /** Habilidade de movimento: usada sozinha ao correr até o próximo bando (não conta no limite de ativas). */
+  mobilidade?: { tipo: 'dash' | 'salto' | 'blink' | 'veloz'; velMov?: number; dur?: number };
 }
 
 export interface NoAscensao {
@@ -323,13 +325,26 @@ export function tipoDeDano(p: Personagem): 'fisico' | 'magico' | 'maior' {
   return 'maior';
 }
 
-/** Habilidades ativas aprendidas (as primeiras "maxHabilidadesAtivas"). */
+/**
+ * Habilidades ativas aprendidas: as primeiras "maxHabilidadesAtivas" de
+ * combate e, por fora do limite, a primeira de movimento.
+ */
 export function habilidadesDe(p: Personagem): Habilidade[] {
-  return (p.talentos ?? [])
+  const todas = (p.talentos ?? [])
     .map((id) => NO[id]?.habilidade)
     .filter((h): h is string => !!h)
-    .map((h) => HABILIDADE[h])
-    .slice(0, RG.maxHabilidadesAtivas);
+    .map((h) => HABILIDADE[h]);
+  const mob = mobilidadeDe(p);
+  return [...todas.filter((h) => !h.mobilidade).slice(0, RG.maxHabilidadesAtivas), ...(mob ? [mob] : [])];
+}
+
+/** A habilidade de movimento aprendida (a primeira), se houver. */
+export function mobilidadeDe(p: Personagem): Habilidade | undefined {
+  for (const id of p.talentos ?? []) {
+    const h = NO[id]?.habilidade ? HABILIDADE[NO[id].habilidade!] : undefined;
+    if (h?.mobilidade) return h;
+  }
+  return undefined;
 }
 
 /**

@@ -174,6 +174,20 @@ export function animarHabilidade(id: string, c: CtxHabilidade): boolean {
       }, 200);
       return true;
     }
+    case 'salto_brutal':
+    case 'investida_de_escudo': {
+      // Chegou no bando com tudo: onda de impacto em volta (sem pulo a mais: ele já veio pulando)
+      const q = heroi.screenPos;
+      const cor = id === 'salto_brutal' ? 0xc89a5a : 0x9fc6ff;
+      anel(fx, q, cor, 84, 0.5, true, 7);
+      anel(fx, q, 0xffffff, 50, 0.35, true, 3);
+      for (let k = 0; k < 14; k++) {
+        const a = (k / 14) * Math.PI * 2;
+        fx.burst(q.x + Math.cos(a) * 38, q.y + Math.sin(a) * 19, cor, 3, 1.1);
+      }
+      window.setTimeout(c.acerto, 60);
+      return true;
+    }
     case 'pisao_sismico': {
       // Pulo e pisão: onda de terra em volta
       heroi.especial('salto');
@@ -379,6 +393,7 @@ export function animarHabilidade(id: string, c: CtxHabilidade): boolean {
       }
       return true;
     }
+    case 'passo_sombrio':
     case 'golpe_sombrio': {
       const a = c.alvo();
       heroi.especial('investida', a);

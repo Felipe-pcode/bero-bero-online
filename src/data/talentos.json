@@ -21,9 +21,9 @@
       "dano": "fisico",
       "cor": "#e0674f",
       "icone": "⚔️",
-      "multDano": 1.211,
+      "multDano": 1.205,
       "roupa": "Roupa de Guerreiro",
-      "ajusteInicio": -0.193
+      "ajusteInicio": -0.184
     },
     {
       "id": "mago",
@@ -35,9 +35,9 @@
       "dano": "magico",
       "cor": "#6f8cff",
       "icone": "🔮",
-      "multDano": 1.113,
+      "multDano": 1.094,
       "roupa": "Roupa de Mago",
-      "ajusteInicio": -0.202
+      "ajusteInicio": -0.192
     },
     {
       "id": "clerigo",
@@ -49,9 +49,9 @@
       "dano": "magico",
       "cor": "#f2d36b",
       "icone": "✨",
-      "multDano": 1.505,
+      "multDano": 1.466,
       "roupa": "Roupa de Clérigo",
-      "ajusteInicio": -0.202
+      "ajusteInicio": -0.182
     },
     {
       "id": "guardiao",
@@ -63,9 +63,9 @@
       "dano": "fisico",
       "cor": "#7fbf6a",
       "icone": "🛡️",
-      "multDano": 1.493,
+      "multDano": 1.449,
       "roupa": "Roupa de Guardião",
-      "ajusteInicio": 0.067
+      "ajusteInicio": 0.104
     },
     {
       "id": "cacador",
@@ -77,9 +77,9 @@
       "dano": "fisico",
       "cor": "#5fb8a0",
       "icone": "🏹",
-      "multDano": 0.928,
+      "multDano": 0.934,
       "roupa": "Roupa de Caçador",
-      "ajusteInicio": 0.264
+      "ajusteInicio": 0.266
     },
     {
       "id": "ladino",
@@ -91,9 +91,9 @@
       "dano": "fisico",
       "cor": "#b07ad6",
       "icone": "🗡️",
-      "multDano": 0.814,
+      "multDano": 0.827,
       "roupa": "Roupa de Ladino",
-      "ajusteInicio": 0.319
+      "ajusteInicio": 0.289
     }
   ],
   "duais": [
@@ -116,7 +116,7 @@
         "mago",
         "clerigo"
       ],
-      "multDano": 0.826,
+      "multDano": 0.822,
       "icone": "🌿",
       "roupa": "Roupa de Druida",
       "ajusteInicio": 0
@@ -128,7 +128,7 @@
         "clerigo",
         "guardiao"
       ],
-      "multDano": 1.496,
+      "multDano": 1.475,
       "icone": "🔆",
       "roupa": "Roupa de Paladino",
       "ajusteInicio": 0
@@ -140,7 +140,7 @@
         "guardiao",
         "cacador"
       ],
-      "multDano": 0.745,
+      "multDano": 0.746,
       "icone": "🐾",
       "roupa": "Roupa de Mestre das Feras",
       "ajusteInicio": 0
@@ -152,7 +152,7 @@
         "cacador",
         "ladino"
       ],
-      "multDano": 0.521,
+      "multDano": 0.517,
       "icone": "🍃",
       "roupa": "Roupa de Patrulheiro",
       "ajusteInicio": 0
@@ -164,7 +164,7 @@
         "ladino",
         "guerreiro"
       ],
-      "multDano": 0.559,
+      "multDano": 0.561,
       "icone": "🤺",
       "roupa": "Roupa de Duelista",
       "ajusteInicio": 0
@@ -213,7 +213,8 @@
       ],
       "nome": "Ataque",
       "bonus": {
-        "ataquePct": 0.04
+        "ataquePct": 0.04,
+        "velMov": 0.04
       }
     },
     {
@@ -243,10 +244,9 @@
         "ponte_cavaleiro_arcano_1",
         "ponte_duelista_3"
       ],
-      "nome": "+3 FOR",
-      "bonus": {
-        "FOR": 3
-      }
+      "nome": "Salto Brutal",
+      "bonus": {},
+      "habilidade": "salto_brutal"
     },
     {
       "id": "guerreiro_5",
@@ -260,6 +260,7 @@
       ],
       "nome": "Dano crítico",
       "bonus": {
+        "FOR": 3,
         "danoCritico": 0.06
       }
     },
@@ -289,7 +290,8 @@
       ],
       "nome": "Ataque",
       "bonus": {
-        "ataquePct": 0.04
+        "ataquePct": 0.04,
+        "velMov": 0.04
       }
     },
     {
@@ -365,7 +367,8 @@
       ],
       "nome": "Ataque mágico",
       "bonus": {
-        "magicoPct": 0.04
+        "magicoPct": 0.04,
+        "velMov": 0.04
       }
     },
     {
@@ -395,10 +398,9 @@
         "ponte_cavaleiro_arcano_3",
         "ponte_druida_1"
       ],
-      "nome": "+3 INT",
-      "bonus": {
-        "INT": 3
-      }
+      "nome": "Teleporte",
+      "bonus": {},
+      "habilidade": "teleporte"
     },
     {
       "id": "mago_5",
@@ -412,6 +414,7 @@
       ],
       "nome": "Recarga",
       "bonus": {
+        "INT": 3,
         "reducaoRecarga": 0.04
       }
     },
@@ -441,7 +444,8 @@
       ],
       "nome": "Ataque mágico",
       "bonus": {
-        "magicoPct": 0.04
+        "magicoPct": 0.04,
+        "velMov": 0.04
       }
     },
     {
@@ -518,7 +522,8 @@
       "nome": "Ataque mágico e +3 INT",
       "bonus": {
         "magicoPct": 0.03,
-        "INT": 3
+        "INT": 3,
+        "velMov": 0.04
       }
     },
     {
@@ -547,10 +552,9 @@
         "ponte_druida_3",
         "ponte_paladino_1"
       ],
-      "nome": "+3 INT",
-      "bonus": {
-        "INT": 3
-      }
+      "nome": "Asas da Luz",
+      "bonus": {},
+      "habilidade": "asas_da_luz"
     },
     {
       "id": "clerigo_5",
@@ -564,6 +568,7 @@
       ],
       "nome": "Roubo de vida",
       "bonus": {
+        "INT": 3,
         "rouboVida": 0.02
       }
     },
@@ -593,7 +598,8 @@
       ],
       "nome": "Ataque mágico",
       "bonus": {
-        "magicoPct": 0.03
+        "magicoPct": 0.03,
+        "velMov": 0.04
       }
     },
     {
@@ -671,7 +677,8 @@
       "nome": "Vida e +3 VIT",
       "bonus": {
         "hpPct": 0.05,
-        "VIT": 3
+        "VIT": 3,
+        "velMov": 0.04
       }
     },
     {
@@ -700,10 +707,9 @@
         "ponte_paladino_3",
         "ponte_mestre_das_feras_1"
       ],
-      "nome": "+3 VIT",
-      "bonus": {
-        "VIT": 3
-      }
+      "nome": "Investida de Escudo",
+      "bonus": {},
+      "habilidade": "investida_de_escudo"
     },
     {
       "id": "guardiao_5",
@@ -717,6 +723,7 @@
       ],
       "nome": "Defesa",
       "bonus": {
+        "VIT": 3,
         "defesaPct": 0.06
       }
     },
@@ -746,7 +753,8 @@
       ],
       "nome": "Vida",
       "bonus": {
-        "hpPct": 0.05
+        "hpPct": 0.05,
+        "velMov": 0.04
       }
     },
     {
@@ -822,7 +830,8 @@
       ],
       "nome": "Ataque",
       "bonus": {
-        "ataquePct": 0.03
+        "ataquePct": 0.03,
+        "velMov": 0.04
       }
     },
     {
@@ -851,10 +860,9 @@
         "ponte_mestre_das_feras_3",
         "ponte_patrulheiro_1"
       ],
-      "nome": "+3 DES",
-      "bonus": {
-        "DES": 3
-      }
+      "nome": "Rolamento",
+      "bonus": {},
+      "habilidade": "rolamento"
     },
     {
       "id": "cacador_5",
@@ -868,6 +876,7 @@
       ],
       "nome": "Chance de crítico",
       "bonus": {
+        "DES": 3,
         "chanceCritico": 0.02
       }
     },
@@ -898,7 +907,8 @@
       ],
       "nome": "Ataque",
       "bonus": {
-        "ataquePct": 0.03
+        "ataquePct": 0.03,
+        "velMov": 0.06
       }
     },
     {
@@ -975,7 +985,8 @@
       "nome": "Vel. de ataque e +3 AGI",
       "bonus": {
         "velAtaquePct": 0.04,
-        "AGI": 3
+        "AGI": 3,
+        "velMov": 0.04
       }
     },
     {
@@ -1004,10 +1015,9 @@
         "ponte_patrulheiro_3",
         "ponte_duelista_1"
       ],
-      "nome": "+3 AGI",
-      "bonus": {
-        "AGI": 3
-      }
+      "nome": "Passo Sombrio",
+      "bonus": {},
+      "habilidade": "passo_sombrio"
     },
     {
       "id": "ladino_5",
@@ -1021,6 +1031,7 @@
       ],
       "nome": "Chance de crítico",
       "bonus": {
+        "AGI": 3,
         "chanceCritico": 0.025
       }
     },
@@ -1050,7 +1061,8 @@
       ],
       "nome": "Velocidade de ataque",
       "bonus": {
-        "velAtaquePct": 0.04
+        "velAtaquePct": 0.04,
+        "velMov": 0.06
       }
     },
     {
@@ -1550,6 +1562,90 @@
       "recarga": 5.5,
       "elemento": "neutro",
       "desc": "Três golpes rápidos.",
+      "linha": "ladino"
+    },
+    {
+      "id": "salto_brutal",
+      "nome": "Salto Brutal",
+      "tipo": "fisico",
+      "mult": 0.6,
+      "recarga": 5,
+      "area": true,
+      "elemento": "neutro",
+      "mobilidade": {
+        "tipo": "salto"
+      },
+      "desc": "Salta até o próximo bando e cai esmagando todos em volta.",
+      "linha": "guerreiro"
+    },
+    {
+      "id": "teleporte",
+      "nome": "Teleporte",
+      "tipo": "magico",
+      "mult": 0,
+      "recarga": 3,
+      "elemento": "neutro",
+      "mobilidade": {
+        "tipo": "blink"
+      },
+      "desc": "Some e reaparece ao lado do próximo bando.",
+      "linha": "mago"
+    },
+    {
+      "id": "asas_da_luz",
+      "nome": "Asas da Luz",
+      "tipo": "magico",
+      "mult": 0,
+      "recarga": 10,
+      "elemento": "sagrado",
+      "mobilidade": {
+        "tipo": "veloz",
+        "velMov": 0.6,
+        "dur": 6
+      },
+      "desc": "Asas de luz: +60% de velocidade de movimento por 6 s.",
+      "linha": "clerigo"
+    },
+    {
+      "id": "investida_de_escudo",
+      "nome": "Investida de Escudo",
+      "tipo": "fisico",
+      "mult": 0.4,
+      "recarga": 6,
+      "area": true,
+      "atordoa": 1,
+      "elemento": "neutro",
+      "mobilidade": {
+        "tipo": "dash"
+      },
+      "desc": "Avança com o escudo até o bando, acerta e atordoa todos.",
+      "linha": "guardiao"
+    },
+    {
+      "id": "rolamento",
+      "nome": "Rolamento",
+      "tipo": "fisico",
+      "mult": 0,
+      "recarga": 3,
+      "elemento": "neutro",
+      "mobilidade": {
+        "tipo": "dash"
+      },
+      "desc": "Rola rápido até a próxima posição de tiro.",
+      "linha": "cacador"
+    },
+    {
+      "id": "passo_sombrio",
+      "nome": "Passo Sombrio",
+      "tipo": "fisico",
+      "mult": 1,
+      "recarga": 5,
+      "critico": true,
+      "elemento": "sombrio",
+      "mobilidade": {
+        "tipo": "blink"
+      },
+      "desc": "Some nas sombras e surge atrás do alvo com um golpe crítico.",
       "linha": "ladino"
     }
   ],

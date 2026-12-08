@@ -259,6 +259,8 @@ export class BattleView {
   velAndar: () => number = () => B.jogador.velocidadeAndar;
   /** Abates seguidos (para o "x5 abates!"). */
   private combo = { n: 0, t: 0 };
+  /** Rastro da habilidade de movimento (faíscas atrás do personagem). */
+  private rastro: { t: number; cor: number; mov: string } | null = null;
   /** Monstro em que o jogador clicou (o próximo alvo). */
   preferido: Slime | null = null;
   /** Quando o jogador mandou andar pela última vez (performance.now). */
@@ -608,6 +610,23 @@ export class BattleView {
         if (!ev.id || !animarHabilidade(ev.id, { fx: this.fx, heroi: hero, alvo: () => hero.screenPos, acerto: () => {} })) this.fx.burst(p.x, p.y - 20, 0xc9a8ff, 14, 1.3);
         break;
       }
+      case 'mobilidade': {
+        const p = hero.screenPos;
+        this.fx.damage(p.x, p.y - 46, ev.nome, 'critico');
+        const cor = { salto: 0xffb36a, dash: 0xbfe3ff, blink: 0xc9a8ff, veloz: 0xfff3a0 }[ev.mov];
+        this.rastro = { t: ev.mov === 'veloz' ? 6 : 2, cor, mov: ev.mov };
+        if (ev.mov === 'veloz') {
+          this.fx.burst(p.x, p.y - 20, cor, 24, 1.6);
+          if (this.target) this.irAte(this.target, this.target === this.chefe); // já corre mais rápido
+          break;
+        }
+        if (ev.mov === 'blink') {
+          // Some num estouro e aparece no bando quase na hora
+          this.fx.burst(p.x, p.y - 18, cor, 22, 1.5);
+          hero.impulsionar('blink', 40);
+        } else hero.impulsionar(ev.mov, ev.mov === 'salto' ? 3.2 : 4.5);
+        break;
+      }
       case 'pocao': {
         const p = hero.screenPos;
         this.fx.damage(p.x, p.y - 40, ev.cura, 'cura');
@@ -626,6 +645,20 @@ export class BattleView {
 
   /** hpFrac: vida do jogador (0..1). monsterFrac: vida do alvo (ou null). */
   update(dt: number, hpFrac: number, monsterFrac: number | null): void {
+    // Rastro da habilidade de movimento; na chegada, um estouro (e um tranco no salto)
+    if (this.rastro) {
+      const r = this.rastro;
+      r.t -= dt;
+      const hp0 = this.hero.screenPos;
+      if (this.hero.impulso || (r.mov === 'veloz' && this.hero.moving)) {
+        if (r.mov !== 'blink' && Math.random() < 0.8) this.fx.burst(hp0.x + (Math.random() - 0.5) * 8, hp0.y - 6 - Math.random() * 20, r.cor, 1, 0.35);
+      } else if (r.mov !== 'veloz') {
+        this.fx.burst(hp0.x, hp0.y - 14, r.cor, r.mov === 'blink' ? 22 : 12, 1.3);
+        if (r.mov === 'salto') tremer(this.world, 3);
+        r.t = 0;
+      }
+      if (r.t <= 0) this.rastro = null;
+    }
     // Flechas e magias voando
     for (let k = this.projeteis.length - 1; k >= 0; k--) {
       const pr = this.projeteis[k];

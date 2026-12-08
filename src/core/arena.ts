@@ -157,7 +157,7 @@ function lutadorDe(p: Personagem, id: string, nome: string, extra: Partial<Lutad
     precisao: s.precisao, esquiva: s.esquiva, defesa: s.defesa, vel: s.velAtaque, critico: s.chanceCritico, danoCritico: s.danoCritico,
     roubo: s.rouboVida, recarga: s.reducaoRecarga, fisico: arma ? FISICO_DA_ARMA[arma] : 'impacto',
     equip: { arma: p.equipado.arma?.id, secundaria: p.equipado.secundaria?.id, cabeca: p.equipado.cabeca?.id },
-    habilidades: habilidadesDe(p), recargas: {}, timer: 0.3 + Math.random() * 0.4, buffDef: 0, buffT: 0, atordoado: 0,
+    habilidades: habilidadesDe(p).filter((h) => !h.mobilidade), recargas: {}, timer: 0.3 + Math.random() * 0.4, buffDef: 0, buffT: 0, atordoado: 0,
     ...extra,
   };
 }

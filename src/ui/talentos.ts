@@ -196,7 +196,7 @@ export function renderTalentos(c: PainelCtx): void {
     detalhe = `<div class="tal-ponto">
       <div class="tal-ponto-topo">
         ${hab ? uic(`hab_${hab.id}`, '◆') : iconeDoNo(sel) ? `<img class="tal-ic" src="${iconeDoNo(sel)}" alt="" onerror="this.remove()">` : ''}
-        <div><h3 style="--c:${corDoNo(sel.id)}">${hab ? hab.nome : sel.nome}</h3><small>${ondeFica(sel.id)}${hab ? ' · habilidade ativa' : sel.notavel ? ' · notável' : ''}</small></div>
+        <div><h3 style="--c:${corDoNo(sel.id)}">${hab ? hab.nome : sel.nome}</h3><small>${ondeFica(sel.id)}${hab ? (hab.mobilidade ? ' · movimento (fora do limite de ativas)' : ' · habilidade ativa') : sel.notavel ? ' · notável' : ''}</small></div>
         ${ok
           ? `<button class="btn-claro tirar-pena" ${podeRemover(p, sel.id) ? '' : 'disabled'} title="Devolve o ponto (só da ponta do caminho)">🪶 Tirar (${p.estoque['pena_do_recomeco'] ?? 0})</button>`
           : `<button class="btn-verde aprender" ${err ? 'disabled' : ''}>Aprender</button>`}

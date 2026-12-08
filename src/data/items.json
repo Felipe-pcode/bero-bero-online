@@ -183,10 +183,10 @@
       "encaixe": "botas",
       "nivelMin": 1,
       "bonus": {
+        "velMov": 0.102,
         "defesa": 2,
         "esquiva": 1,
-        "AGI": 1,
-        "velMov": 0.041
+        "AGI": 1
       },
       "venda": 7,
       "compra": 35
@@ -403,10 +403,10 @@
       "encaixe": "botas",
       "nivelMin": 8,
       "bonus": {
+        "velMov": 0.11,
         "defesa": 5,
         "esquiva": 2,
-        "AGI": 1,
-        "velMov": 0.045
+        "AGI": 1
       },
       "venda": 22,
       "compra": 110
@@ -623,10 +623,10 @@
       "encaixe": "botas",
       "nivelMin": 15,
       "bonus": {
+        "velMov": 0.118,
         "defesa": 8,
         "esquiva": 4,
-        "AGI": 2,
-        "velMov": 0.049
+        "AGI": 2
       },
       "venda": 40,
       "compra": 200
@@ -701,10 +701,10 @@
       "encaixe": "botas",
       "nivelMin": 1,
       "bonus": {
+        "velMov": 0.112,
         "defesa": 3,
         "esquiva": 1,
-        "AGI": 3,
-        "velMov": 0.045
+        "AGI": 3
       },
       "venda": 22
     },
@@ -1066,10 +1066,10 @@
       "encaixe": "botas",
       "nivelMin": 8,
       "bonus": {
+        "velMov": 0.159,
         "defesa": 10,
         "esquiva": 15,
-        "AGI": 11,
-        "velMov": 0.065
+        "AGI": 11
       },
       "venda": 893,
       "descricao": "Cada passo leva um pouco mais longe."
@@ -1367,10 +1367,10 @@
       "encaixe": "botas",
       "nivelMin": 25,
       "bonus": {
+        "velMov": 0.13,
         "defesa": 12,
         "esquiva": 7,
-        "AGI": 3,
-        "velMov": 0.055
+        "AGI": 3
       },
       "venda": 66,
       "compra": 330
@@ -1587,10 +1587,10 @@
       "encaixe": "botas",
       "nivelMin": 35,
       "bonus": {
+        "velMov": 0.142,
         "defesa": 17,
         "esquiva": 10,
-        "AGI": 5,
-        "velMov": 0.061
+        "AGI": 5
       },
       "venda": 91,
       "compra": 455
@@ -1634,10 +1634,10 @@
       "encaixe": "botas",
       "nivelMin": 25,
       "bonus": {
+        "velMov": 0.144,
         "defesa": 13,
         "esquiva": 9,
-        "AGI": 5,
-        "velMov": 0.061
+        "AGI": 5
       },
       "venda": 198
     },
@@ -2665,11 +2665,11 @@
       "encaixe": "botas",
       "nivelMin": 65,
       "bonus": {
+        "velMov": 0.223,
         "defesa": 30,
         "esquiva": 16,
         "AGI": 9,
-        "VIT": 9,
-        "velMov": 0.099
+        "VIT": 9
       },
       "venda": 1200,
       "descricao": "Pesadas e brilhantes, com rachaduras de fogo. Só caem do Golem de Obsidiana.",
@@ -3111,10 +3111,10 @@
       "encaixe": "botas",
       "nivelMin": 45,
       "bonus": {
+        "velMov": 0.154,
         "defesa": 20,
         "esquiva": 10,
-        "AGI": 6,
-        "velMov": 0.067
+        "AGI": 6
       },
       "venda": 130,
       "compra": 650
@@ -3331,10 +3331,10 @@
       "encaixe": "botas",
       "nivelMin": 55,
       "bonus": {
+        "velMov": 0.166,
         "defesa": 24,
         "esquiva": 12,
-        "AGI": 7,
-        "velMov": 0.073
+        "AGI": 7
       },
       "venda": 164,
       "compra": 820
@@ -3551,10 +3551,10 @@
       "encaixe": "botas",
       "nivelMin": 65,
       "bonus": {
+        "velMov": 0.178,
         "defesa": 28,
         "esquiva": 14,
-        "AGI": 8,
-        "velMov": 0.079
+        "AGI": 8
       },
       "venda": 199,
       "compra": 995
@@ -3771,10 +3771,10 @@
       "encaixe": "botas",
       "nivelMin": 75,
       "bonus": {
+        "velMov": 0.19,
         "defesa": 32,
         "esquiva": 16,
-        "AGI": 9,
-        "velMov": 0.085
+        "AGI": 9
       },
       "venda": 236,
       "compra": 1180
@@ -3991,10 +3991,10 @@
       "encaixe": "botas",
       "nivelMin": 85,
       "bonus": {
+        "velMov": 0.202,
         "defesa": 36,
         "esquiva": 18,
-        "AGI": 11,
-        "velMov": 0.091
+        "AGI": 11
       },
       "venda": 273,
       "compra": 1365
@@ -4211,10 +4211,10 @@
       "encaixe": "botas",
       "nivelMin": 95,
       "bonus": {
+        "velMov": 0.214,
         "defesa": 40,
         "esquiva": 20,
-        "AGI": 12,
-        "velMov": 0.097
+        "AGI": 12
       },
       "venda": 312,
       "compra": 1560
@@ -4489,10 +4489,10 @@
       "encaixe": "botas",
       "nivelMin": 45,
       "bonus": {
+        "velMov": 0.193,
         "defesa": 31,
         "esquiva": 26,
-        "AGI": 17,
-        "velMov": 0.084
+        "AGI": 17
       },
       "venda": 1296,
       "descricao": "Deslizam até em chão de pedra."
@@ -4585,10 +4585,10 @@
       "encaixe": "botas",
       "nivelMin": 55,
       "bonus": {
+        "velMov": 0.182,
         "defesa": 30,
         "esquiva": 15,
-        "AGI": 15,
-        "velMov": 0.08
+        "AGI": 15
       },
       "venda": 491
     },
@@ -4820,10 +4820,10 @@
       "encaixe": "botas",
       "nivelMin": 65,
       "bonus": {
+        "velMov": 0.259,
         "defesa": 58,
         "esquiva": 45,
-        "AGI": 30,
-        "velMov": 0.115
+        "AGI": 30
       },
       "venda": 7955,
       "descricao": "Deixam pegadas de fagulhas."
@@ -5019,10 +5019,10 @@
       "encaixe": "botas",
       "nivelMin": 85,
       "bonus": {
+        "velMov": 0.222,
         "defesa": 45,
         "esquiva": 22,
-        "AGI": 22,
-        "velMov": 0.1
+        "AGI": 22
       },
       "venda": 820
     },
@@ -6768,11 +6768,11 @@
       "encaixe": "botas",
       "nivelMin": 75,
       "bonus": {
+        "velMov": 0.3,
         "defesa": 78,
         "esquiva": 39,
         "AGI": 39,
-        "SOR": 17,
-        "velMov": 0.134
+        "SOR": 17
       },
       "venda": 13189,
       "descricao": "Cada passo deixa uma faísca que renasce."

@@ -130,6 +130,14 @@ export class Hero extends Walker {
   private animTime = 0;
   private idleTime = 0;
   private speed = 2.4;
+  /** Habilidade de movimento em curso: anda várias vezes mais rápido (salto: pulando; blink: some e aparece). */
+  impulso: { tipo: 'dash' | 'salto' | 'blink'; mult: number; d0: number } | null = null;
+
+  /** Começa a investida/salto/teleporte até onde já está indo. */
+  impulsionar(tipo: 'dash' | 'salto' | 'blink', mult = 5): void {
+    const d = this.destino;
+    this.impulso = { tipo, mult, d0: Math.max(0.01, Math.hypot(d.i - this.i, d.j - this.j)) };
+  }
   private flashT = 0;
   sitting = false;
   down = false;
@@ -440,7 +448,9 @@ export class Hero extends Walker {
     let escalaY = 1;
     // Subindo na tela (i + j diminuindo): usa a caminhada de costas, se houver a arte
     const subindo = this.targetI + this.targetJ < this.i + this.j - 0.02;
-    const walking = this.step(dt, this.speed);
+    const imp = this.impulso;
+    const walking = this.step(dt, this.speed * (imp ? imp.mult : 1));
+    if (imp && !this.moving) this.impulso = null;
     if (!super.moving && this.rota.length) {
       const n = this.rota.shift()!;
       this.targetI = n.i;
@@ -497,6 +507,15 @@ export class Hero extends Walker {
     const cg = this.corpoNoGolpe();
     this.sprite.rotation = giro + cg.incl * (pose ? 0.4 : 1);
     this.sprite.scale.y = escalaY * (1 - cg.esmaga);
+    if (this.impulso) {
+      // Progresso da investida (0 no começo, 1 na chegada)
+      const d = this.destino;
+      const pr = 1 - Math.min(1, Math.hypot(d.i - this.i, d.j - this.j) / this.impulso.d0);
+      if (this.impulso.tipo === 'salto') {
+        lift += Math.sin(pr * Math.PI) * Math.min(46, 10 + this.impulso.d0 * 4);
+        this.sprite.rotation += Math.sin(pr * Math.PI) * 0.12 * this.lado;
+      } else if (this.impulso.tipo === 'dash') this.sprite.rotation += 0.18 * this.lado;
+    }
     this.sync(lift, dt);
     this.sprite.x += Math.round(cg.ox);
     this.sprite.y += Math.round(cg.oy);
