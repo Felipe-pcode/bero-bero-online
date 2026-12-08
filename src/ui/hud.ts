@@ -1110,7 +1110,7 @@ export class Hud {
       </section>
       <section class="op-cartao">
         <h3>Velocidade do jogo <small>(só para testes)</small></h3>
-        <div class="seg speed">${[1, 5, 20, 100].map((x) => `<button data-x="${x}" class="${x === this.speed ? 'on' : ''}">${x}×</button>`).join('')}</div>
+        <div class="seg speed">${[1, 1.5, 2, 3, 5, 20, 100].map((x) => `<button data-x="${x}" class="${x === this.speed ? 'on' : ''}">${String(x).replace('.', ',')}×</button>`).join('')}</div>
         <p class="help">Acelera o farm para testar a evolução. Não vai existir no jogo final.</p>
       </section>
       <section class="op-cartao">
