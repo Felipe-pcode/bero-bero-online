@@ -1,5 +1,5 @@
 {
-  "_leia": "Itens do jogo. Cada item tem status FIXOS (estilo Ragnarok). 'bonus' soma no personagem: ataque, ataqueMagico, defesa, defesaMagica, hp, precisao, esquiva, chanceCritico (0.03 = +3%), danoCritico (0.2 = +20%) e atributos (FOR, VIT, AGI, DES, INT, SOR). 'nivelMin' = nível para equipar. 'venda' = zeny ao vender ao NPC; 'compra' = preço na loja (só itens que a loja vende). 'duasMaos' ocupa também a mão secundária. Raro, épico e mítico caem NÃO IDENTIFICADOS. O 'icone' é provisório (vira imagem na arte final). 'exclusivo' = só cai do monstro que o lista (não entra no sorteio da faixa).",
+  "_leia": "Itens do jogo. Cada item tem status FIXOS (estilo Ragnarok). 'bonus' soma no personagem: ataque, ataqueMagico, defesa, defesaMagica, hp, velAtaque (0.1 = +10% de velocidade de ataque: luvas e armas leves), chanceCritico (0.03 = +3%), danoCritico (0.2 = +20%) e atributos (FOR, VIT, AGI, DES, INT, SOR). 'nivelMin' = nível para equipar. 'venda' = zeny ao vender ao NPC; 'compra' = preço na loja (só itens que a loja vende). 'duasMaos' ocupa também a mão secundária. Raro, épico e mítico caem NÃO IDENTIFICADOS. O 'icone' é provisório (vira imagem na arte final). 'exclusivo' = só cai do monstro que o lista (não entra no sorteio da faixa).",
   "lista": [
     {
       "id": "espada_longa_de_madeira",
@@ -76,7 +76,8 @@
       "arma": "espada1m",
       "nivelMin": 1,
       "bonus": {
-        "ataque": 8
+        "ataque": 8,
+        "velAtaque": 0.021
       },
       "venda": 7,
       "compra": 35
@@ -93,7 +94,7 @@
       "nivelMin": 1,
       "bonus": {
         "ataque": 11,
-        "precisao": 2
+        "velAtaque": 0.031
       },
       "venda": 7,
       "compra": 35
@@ -109,7 +110,8 @@
       "nivelMin": 1,
       "bonus": {
         "ataque": 8,
-        "chanceCritico": 0.025
+        "chanceCritico": 0.025,
+        "velAtaque": 0.051
       },
       "venda": 7,
       "compra": 35
@@ -168,8 +170,7 @@
       "encaixe": "capa",
       "nivelMin": 1,
       "bonus": {
-        "defesa": 2,
-        "esquiva": 2
+        "defesa": 2
       },
       "venda": 7,
       "compra": 35
@@ -185,8 +186,23 @@
       "bonus": {
         "velMov": 0.085,
         "defesa": 2,
-        "esquiva": 1,
         "AGI": 1
+      },
+      "venda": 7,
+      "compra": 35
+    },
+    {
+      "id": "luvas_de_couro",
+      "nome": "Luvas de Couro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 1,
+      "bonus": {
+        "velAtaque": 0.031,
+        "defesa": 1,
+        "DES": 1
       },
       "venda": 7,
       "compra": 35
@@ -296,7 +312,8 @@
       "arma": "espada1m",
       "nivelMin": 8,
       "bonus": {
-        "ataque": 16
+        "ataque": 16,
+        "velAtaque": 0.026
       },
       "venda": 22,
       "compra": 110
@@ -313,7 +330,7 @@
       "nivelMin": 8,
       "bonus": {
         "ataque": 22,
-        "precisao": 5
+        "velAtaque": 0.037
       },
       "venda": 22,
       "compra": 110
@@ -329,7 +346,8 @@
       "nivelMin": 8,
       "bonus": {
         "ataque": 16,
-        "chanceCritico": 0.032
+        "chanceCritico": 0.032,
+        "velAtaque": 0.06
       },
       "venda": 22,
       "compra": 110
@@ -388,8 +406,7 @@
       "encaixe": "capa",
       "nivelMin": 8,
       "bonus": {
-        "defesa": 5,
-        "esquiva": 4
+        "defesa": 5
       },
       "venda": 22,
       "compra": 110
@@ -405,8 +422,23 @@
       "bonus": {
         "velMov": 0.114,
         "defesa": 5,
-        "esquiva": 2,
         "AGI": 1
+      },
+      "venda": 22,
+      "compra": 110
+    },
+    {
+      "id": "manoplas_de_ferro",
+      "nome": "Manoplas de Ferro",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 8,
+      "bonus": {
+        "velAtaque": 0.04,
+        "defesa": 3,
+        "DES": 1
       },
       "venda": 22,
       "compra": 110
@@ -516,7 +548,8 @@
       "arma": "espada1m",
       "nivelMin": 15,
       "bonus": {
-        "ataque": 25
+        "ataque": 25,
+        "velAtaque": 0.031
       },
       "venda": 40,
       "compra": 200
@@ -533,7 +566,7 @@
       "nivelMin": 15,
       "bonus": {
         "ataque": 33,
-        "precisao": 8
+        "velAtaque": 0.044
       },
       "venda": 40,
       "compra": 200
@@ -549,7 +582,8 @@
       "nivelMin": 15,
       "bonus": {
         "ataque": 25,
-        "chanceCritico": 0.039
+        "chanceCritico": 0.039,
+        "velAtaque": 0.068
       },
       "venda": 40,
       "compra": 200
@@ -608,8 +642,7 @@
       "encaixe": "capa",
       "nivelMin": 15,
       "bonus": {
-        "defesa": 8,
-        "esquiva": 6
+        "defesa": 8
       },
       "venda": 40,
       "compra": 200
@@ -625,8 +658,23 @@
       "bonus": {
         "velMov": 0.143,
         "defesa": 8,
-        "esquiva": 4,
         "AGI": 2
+      },
+      "venda": 40,
+      "compra": 200
+    },
+    {
+      "id": "manoplas_de_aco",
+      "nome": "Manoplas de Aço",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 15,
+      "bonus": {
+        "velAtaque": 0.048,
+        "defesa": 5,
+        "DES": 2
       },
       "venda": 40,
       "compra": 200
@@ -672,7 +720,8 @@
       "nivelMin": 1,
       "bonus": {
         "ataque": 10,
-        "DES": 2
+        "DES": 2,
+        "velAtaque": 0.023
       },
       "venda": 22
     },
@@ -703,8 +752,22 @@
       "bonus": {
         "velMov": 0.093,
         "defesa": 3,
-        "esquiva": 1,
         "AGI": 3
+      },
+      "venda": 22
+    },
+    {
+      "id": "luvas_saltitantes",
+      "nome": "Luvas Saltitantes",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 1,
+      "bonus": {
+        "velAtaque": 0.034,
+        "defesa": 2,
+        "DES": 3
       },
       "venda": 22
     },
@@ -752,8 +815,8 @@
       "nivelMin": 8,
       "bonus": {
         "ataque": 27,
-        "precisao": 6,
-        "DES": 3
+        "DES": 3,
+        "velAtaque": 0.041
       },
       "venda": 67
     },
@@ -781,8 +844,7 @@
       "encaixe": "capa",
       "nivelMin": 8,
       "bonus": {
-        "defesa": 6,
-        "esquiva": 11
+        "defesa": 6
       },
       "venda": 67
     },
@@ -798,7 +860,8 @@
       "bonus": {
         "ataque": 31,
         "chanceCritico": 0.044,
-        "AGI": 4
+        "AGI": 4,
+        "velAtaque": 0.075
       },
       "venda": 119
     },
@@ -858,7 +921,8 @@
       "bonus": {
         "ataque": 12,
         "chanceCritico": 0.058,
-        "SOR": 3
+        "SOR": 3,
+        "velAtaque": 0.064
       },
       "venda": 75,
       "descricao": "Leve como uma pétala, corta como o vento."
@@ -942,8 +1006,7 @@
       "bonus": {
         "defesa": 21,
         "hp": 77,
-        "AGI": 5,
-        "esquiva": 8
+        "AGI": 5
       },
       "venda": 223,
       "descricao": "Quem veste fica difícil de alcançar."
@@ -960,9 +1023,9 @@
       "nivelMin": 15,
       "bonus": {
         "ataque": 52,
-        "precisao": 12,
         "DES": 6,
-        "chanceCritico": 0.03
+        "chanceCritico": 0.03,
+        "velAtaque": 0.054
       },
       "venda": 397,
       "descricao": "A corda soa como o mar."
@@ -1068,8 +1131,23 @@
       "bonus": {
         "velMov": 0.165,
         "defesa": 10,
-        "esquiva": 15,
         "AGI": 11
+      },
+      "venda": 893,
+      "descricao": "Cada passo leva um pouco mais longe."
+    },
+    {
+      "id": "luvas_do_vento_verde",
+      "nome": "Luvas do Vento Verde",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 8,
+      "bonus": {
+        "velAtaque": 0.058,
+        "defesa": 6,
+        "DES": 11
       },
       "venda": 893,
       "descricao": "Cada passo leva um pouco mais longe."
@@ -1087,7 +1165,8 @@
         "ataque": 50,
         "chanceCritico": 0.11,
         "AGI": 6,
-        "SOR": 6
+        "SOR": 6,
+        "velAtaque": 0.099
       },
       "venda": 1587,
       "descricao": "Veio do fundo, onde a luz não chega."
@@ -1158,9 +1237,9 @@
       "nivelMin": 10,
       "bonus": {
         "ataque": 66,
-        "precisao": 16,
         "DES": 10,
-        "AGI": 5
+        "AGI": 5,
+        "velAtaque": 0.066
       },
       "venda": 4062,
       "descricao": "As flechas deixam um rastro de brasa."
@@ -1260,7 +1339,8 @@
       "arma": "espada1m",
       "nivelMin": 25,
       "bonus": {
-        "ataque": 38
+        "ataque": 38,
+        "velAtaque": 0.038
       },
       "venda": 66,
       "compra": 330
@@ -1277,7 +1357,7 @@
       "nivelMin": 25,
       "bonus": {
         "ataque": 49,
-        "precisao": 12
+        "velAtaque": 0.053
       },
       "venda": 66,
       "compra": 330
@@ -1293,7 +1373,8 @@
       "nivelMin": 25,
       "bonus": {
         "ataque": 38,
-        "chanceCritico": 0.049
+        "chanceCritico": 0.049,
+        "velAtaque": 0.08
       },
       "venda": 66,
       "compra": 330
@@ -1352,8 +1433,7 @@
       "encaixe": "capa",
       "nivelMin": 25,
       "bonus": {
-        "defesa": 12,
-        "esquiva": 9
+        "defesa": 12
       },
       "venda": 66,
       "compra": 330
@@ -1369,8 +1449,23 @@
       "bonus": {
         "velMov": 0.185,
         "defesa": 12,
-        "esquiva": 7,
         "AGI": 3
+      },
+      "venda": 66,
+      "compra": 330
+    },
+    {
+      "id": "manoplas_de_mitrilo",
+      "nome": "Manoplas de Mitrilo",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 25,
+      "bonus": {
+        "velAtaque": 0.06,
+        "defesa": 7,
+        "DES": 3
       },
       "venda": 66,
       "compra": 330
@@ -1480,7 +1575,8 @@
       "arma": "espada1m",
       "nivelMin": 35,
       "bonus": {
-        "ataque": 51
+        "ataque": 51,
+        "velAtaque": 0.045
       },
       "venda": 91,
       "compra": 455
@@ -1497,7 +1593,7 @@
       "nivelMin": 35,
       "bonus": {
         "ataque": 64,
-        "precisao": 17
+        "velAtaque": 0.062
       },
       "venda": 91,
       "compra": 455
@@ -1513,7 +1609,8 @@
       "nivelMin": 35,
       "bonus": {
         "ataque": 51,
-        "chanceCritico": 0.059
+        "chanceCritico": 0.059,
+        "velAtaque": 0.092
       },
       "venda": 91,
       "compra": 455
@@ -1572,8 +1669,7 @@
       "encaixe": "capa",
       "nivelMin": 35,
       "bonus": {
-        "defesa": 17,
-        "esquiva": 12
+        "defesa": 17
       },
       "venda": 91,
       "compra": 455
@@ -1589,8 +1685,23 @@
       "bonus": {
         "velMov": 0.227,
         "defesa": 17,
-        "esquiva": 10,
         "AGI": 5
+      },
+      "venda": 91,
+      "compra": 455
+    },
+    {
+      "id": "luvas_runicas",
+      "nome": "Luvas Rúnicas",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 35,
+      "bonus": {
+        "velAtaque": 0.072,
+        "defesa": 10,
+        "DES": 5
       },
       "venda": 91,
       "compra": 455
@@ -1636,8 +1747,22 @@
       "bonus": {
         "velMov": 0.205,
         "defesa": 13,
-        "esquiva": 9,
         "AGI": 5
+      },
+      "venda": 198
+    },
+    {
+      "id": "luvas_de_ninfeia",
+      "nome": "Luvas de Ninfeia",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 25,
+      "bonus": {
+        "velAtaque": 0.066,
+        "defesa": 8,
+        "DES": 5
       },
       "venda": 198
     },
@@ -1686,7 +1811,8 @@
         "ataque": 58,
         "chanceCritico": 0.07,
         "AGI": 6,
-        "DES": 4
+        "DES": 4,
+        "velAtaque": 0.1
       },
       "venda": 660
     },
@@ -1702,9 +1828,9 @@
       "nivelMin": 25,
       "bonus": {
         "ataque": 78,
-        "precisao": 18,
         "DES": 10,
-        "chanceCritico": 0.05
+        "chanceCritico": 0.05,
+        "velAtaque": 0.076
       },
       "venda": 2640
     },
@@ -1734,7 +1860,6 @@
       "nivelMin": 35,
       "bonus": {
         "defesa": 19,
-        "esquiva": 18,
         "hp": 80
       },
       "venda": 273
@@ -1752,7 +1877,7 @@
         "ataque": 70,
         "DES": 6,
         "AGI": 6,
-        "precisao": 8
+        "velAtaque": 0.056
       },
       "venda": 910
     },
@@ -2667,8 +2792,25 @@
       "bonus": {
         "velMov": 0.442,
         "defesa": 30,
-        "esquiva": 16,
         "AGI": 9,
+        "VIT": 9
+      },
+      "venda": 1200,
+      "descricao": "Pesadas e brilhantes, com rachaduras de fogo. Só caem do Golem de Obsidiana.",
+      "exclusivo": true
+    },
+    {
+      "id": "garras_de_obsidiana",
+      "nome": "Garras de Obsidiana",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 65,
+      "bonus": {
+        "velAtaque": 0.135,
+        "defesa": 18,
+        "DES": 9,
         "VIT": 9
       },
       "venda": 1200,
@@ -3004,7 +3146,8 @@
       "arma": "espada1m",
       "nivelMin": 45,
       "bonus": {
-        "ataque": 61
+        "ataque": 61,
+        "velAtaque": 0.052
       },
       "venda": 130,
       "compra": 650
@@ -3021,7 +3164,7 @@
       "nivelMin": 45,
       "bonus": {
         "ataque": 82,
-        "precisao": 20
+        "velAtaque": 0.071
       },
       "venda": 130,
       "compra": 650
@@ -3037,7 +3180,8 @@
       "nivelMin": 45,
       "bonus": {
         "ataque": 61,
-        "chanceCritico": 0.069
+        "chanceCritico": 0.069,
+        "velAtaque": 0.104
       },
       "venda": 130,
       "compra": 650
@@ -3096,8 +3240,7 @@
       "encaixe": "capa",
       "nivelMin": 45,
       "bonus": {
-        "defesa": 20,
-        "esquiva": 15
+        "defesa": 20
       },
       "venda": 130,
       "compra": 650
@@ -3113,8 +3256,23 @@
       "bonus": {
         "velMov": 0.269,
         "defesa": 20,
-        "esquiva": 10,
         "AGI": 6
+      },
+      "venda": 130,
+      "compra": 650
+    },
+    {
+      "id": "luvas_de_neve",
+      "nome": "Luvas de Neve",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 45,
+      "bonus": {
+        "velAtaque": 0.084,
+        "defesa": 12,
+        "DES": 6
       },
       "venda": 130,
       "compra": 650
@@ -3224,7 +3382,8 @@
       "arma": "espada1m",
       "nivelMin": 55,
       "bonus": {
-        "ataque": 73
+        "ataque": 73,
+        "velAtaque": 0.059
       },
       "venda": 164,
       "compra": 820
@@ -3241,7 +3400,7 @@
       "nivelMin": 55,
       "bonus": {
         "ataque": 98,
-        "precisao": 24
+        "velAtaque": 0.079
       },
       "venda": 164,
       "compra": 820
@@ -3257,7 +3416,8 @@
       "nivelMin": 55,
       "bonus": {
         "ataque": 73,
-        "chanceCritico": 0.079
+        "chanceCritico": 0.079,
+        "velAtaque": 0.116
       },
       "venda": 164,
       "compra": 820
@@ -3316,8 +3476,7 @@
       "encaixe": "capa",
       "nivelMin": 55,
       "bonus": {
-        "defesa": 24,
-        "esquiva": 18
+        "defesa": 24
       },
       "venda": 164,
       "compra": 820
@@ -3333,8 +3492,23 @@
       "bonus": {
         "velMov": 0.311,
         "defesa": 24,
-        "esquiva": 12,
         "AGI": 7
+      },
+      "venda": 164,
+      "compra": 820
+    },
+    {
+      "id": "luvas_de_cristal",
+      "nome": "Luvas de Cristal",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 55,
+      "bonus": {
+        "velAtaque": 0.096,
+        "defesa": 14,
+        "DES": 7
       },
       "venda": 164,
       "compra": 820
@@ -3444,7 +3618,8 @@
       "arma": "espada1m",
       "nivelMin": 65,
       "bonus": {
-        "ataque": 85
+        "ataque": 85,
+        "velAtaque": 0.066
       },
       "venda": 199,
       "compra": 995
@@ -3461,7 +3636,7 @@
       "nivelMin": 65,
       "bonus": {
         "ataque": 114,
-        "precisao": 28
+        "velAtaque": 0.089
       },
       "venda": 199,
       "compra": 995
@@ -3477,7 +3652,8 @@
       "nivelMin": 65,
       "bonus": {
         "ataque": 85,
-        "chanceCritico": 0.089
+        "chanceCritico": 0.089,
+        "velAtaque": 0.128
       },
       "venda": 199,
       "compra": 995
@@ -3536,8 +3712,7 @@
       "encaixe": "capa",
       "nivelMin": 65,
       "bonus": {
-        "defesa": 28,
-        "esquiva": 21
+        "defesa": 28
       },
       "venda": 199,
       "compra": 995
@@ -3553,8 +3728,23 @@
       "bonus": {
         "velMov": 0.353,
         "defesa": 28,
-        "esquiva": 14,
         "AGI": 8
+      },
+      "venda": 199,
+      "compra": 995
+    },
+    {
+      "id": "manoplas_de_basalto",
+      "nome": "Manoplas de Basalto",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 65,
+      "bonus": {
+        "velAtaque": 0.108,
+        "defesa": 17,
+        "DES": 8
       },
       "venda": 199,
       "compra": 995
@@ -3664,7 +3854,8 @@
       "arma": "espada1m",
       "nivelMin": 75,
       "bonus": {
-        "ataque": 97
+        "ataque": 97,
+        "velAtaque": 0.073
       },
       "venda": 236,
       "compra": 1180
@@ -3681,7 +3872,7 @@
       "nivelMin": 75,
       "bonus": {
         "ataque": 131,
-        "precisao": 32
+        "velAtaque": 0.098
       },
       "venda": 236,
       "compra": 1180
@@ -3697,7 +3888,8 @@
       "nivelMin": 75,
       "bonus": {
         "ataque": 97,
-        "chanceCritico": 0.099
+        "chanceCritico": 0.099,
+        "velAtaque": 0.14
       },
       "venda": 236,
       "compra": 1180
@@ -3756,8 +3948,7 @@
       "encaixe": "capa",
       "nivelMin": 75,
       "bonus": {
-        "defesa": 32,
-        "esquiva": 24
+        "defesa": 32
       },
       "venda": 236,
       "compra": 1180
@@ -3773,8 +3964,23 @@
       "bonus": {
         "velMov": 0.395,
         "defesa": 32,
-        "esquiva": 16,
         "AGI": 9
+      },
+      "venda": 236,
+      "compra": 1180
+    },
+    {
+      "id": "manoplas_de_obsidiana",
+      "nome": "Manoplas de Obsidiana",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 75,
+      "bonus": {
+        "velAtaque": 0.12,
+        "defesa": 19,
+        "DES": 9
       },
       "venda": 236,
       "compra": 1180
@@ -3884,7 +4090,8 @@
       "arma": "espada1m",
       "nivelMin": 85,
       "bonus": {
-        "ataque": 109
+        "ataque": 109,
+        "velAtaque": 0.08
       },
       "venda": 273,
       "compra": 1365
@@ -3901,7 +4108,7 @@
       "nivelMin": 85,
       "bonus": {
         "ataque": 147,
-        "precisao": 36
+        "velAtaque": 0.107
       },
       "venda": 273,
       "compra": 1365
@@ -3917,7 +4124,8 @@
       "nivelMin": 85,
       "bonus": {
         "ataque": 109,
-        "chanceCritico": 0.109
+        "chanceCritico": 0.109,
+        "velAtaque": 0.152
       },
       "venda": 273,
       "compra": 1365
@@ -3976,8 +4184,7 @@
       "encaixe": "capa",
       "nivelMin": 85,
       "bonus": {
-        "defesa": 36,
-        "esquiva": 27
+        "defesa": 36
       },
       "venda": 273,
       "compra": 1365
@@ -3993,8 +4200,23 @@
       "bonus": {
         "velMov": 0.437,
         "defesa": 36,
-        "esquiva": 18,
         "AGI": 11
+      },
+      "venda": 273,
+      "compra": 1365
+    },
+    {
+      "id": "luvas_celestes",
+      "nome": "Luvas Celestes",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 85,
+      "bonus": {
+        "velAtaque": 0.132,
+        "defesa": 22,
+        "DES": 11
       },
       "venda": 273,
       "compra": 1365
@@ -4104,7 +4326,8 @@
       "arma": "espada1m",
       "nivelMin": 95,
       "bonus": {
-        "ataque": 121
+        "ataque": 121,
+        "velAtaque": 0.087
       },
       "venda": 312,
       "compra": 1560
@@ -4121,7 +4344,7 @@
       "nivelMin": 95,
       "bonus": {
         "ataque": 163,
-        "precisao": 40
+        "velAtaque": 0.115
       },
       "venda": 312,
       "compra": 1560
@@ -4137,7 +4360,8 @@
       "nivelMin": 95,
       "bonus": {
         "ataque": 121,
-        "chanceCritico": 0.119
+        "chanceCritico": 0.119,
+        "velAtaque": 0.164
       },
       "venda": 312,
       "compra": 1560
@@ -4196,8 +4420,7 @@
       "encaixe": "capa",
       "nivelMin": 95,
       "bonus": {
-        "defesa": 40,
-        "esquiva": 30
+        "defesa": 40
       },
       "venda": 312,
       "compra": 1560
@@ -4213,8 +4436,23 @@
       "bonus": {
         "velMov": 0.479,
         "defesa": 40,
-        "esquiva": 20,
         "AGI": 12
+      },
+      "venda": 312,
+      "compra": 1560
+    },
+    {
+      "id": "luvas_estelares",
+      "nome": "Luvas Estelares",
+      "tipo": "equip",
+      "raridade": "comum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 95,
+      "bonus": {
+        "velAtaque": 0.144,
+        "defesa": 24,
+        "DES": 12
       },
       "venda": 312,
       "compra": 1560
@@ -4260,7 +4498,8 @@
       "nivelMin": 25,
       "bonus": {
         "ataque": 46,
-        "AGI": 5
+        "AGI": 5,
+        "velAtaque": 0.041
       },
       "venda": 202
     },
@@ -4327,7 +4566,8 @@
       "bonus": {
         "ataque": 61,
         "chanceCritico": 0.069,
-        "SOR": 5
+        "SOR": 5,
+        "velAtaque": 0.101
       },
       "venda": 292
     },
@@ -4393,8 +4633,8 @@
       "nivelMin": 45,
       "bonus": {
         "ataque": 102,
-        "precisao": 25,
-        "DES": 6
+        "DES": 6,
+        "velAtaque": 0.078
       },
       "venda": 389
     },
@@ -4439,8 +4679,7 @@
       "encaixe": "capa",
       "nivelMin": 45,
       "bonus": {
-        "defesa": 25,
-        "esquiva": 28
+        "defesa": 25
       },
       "venda": 389
     },
@@ -4491,8 +4730,23 @@
       "bonus": {
         "velMov": 0.337,
         "defesa": 31,
-        "esquiva": 26,
         "AGI": 17
+      },
+      "venda": 1296,
+      "descricao": "Deslizam até em chão de pedra."
+    },
+    {
+      "id": "luvas_de_patinador",
+      "nome": "Luvas de Patinador",
+      "tipo": "equip",
+      "raridade": "raro",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 45,
+      "bonus": {
+        "velAtaque": 0.105,
+        "defesa": 19,
+        "DES": 17
       },
       "venda": 1296,
       "descricao": "Deslizam até em chão de pedra."
@@ -4510,7 +4764,8 @@
         "ataque": 125,
         "chanceCritico": 0.183,
         "AGI": 8,
-        "SOR": 8
+        "SOR": 8,
+        "velAtaque": 0.151
       },
       "venda": 5186,
       "descricao": "Fria a ponto de queimar."
@@ -4542,7 +4797,8 @@
       "nivelMin": 55,
       "bonus": {
         "ataque": 91,
-        "DES": 6
+        "DES": 6,
+        "velAtaque": 0.064
       },
       "venda": 491
     },
@@ -4587,8 +4843,22 @@
       "bonus": {
         "velMov": 0.341,
         "defesa": 30,
-        "esquiva": 15,
         "AGI": 15
+      },
+      "venda": 491
+    },
+    {
+      "id": "luvas_felpudas",
+      "nome": "Luvas Felpudas",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 55,
+      "bonus": {
+        "velAtaque": 0.105,
+        "defesa": 18,
+        "DES": 15
       },
       "venda": 491
     },
@@ -4604,9 +4874,9 @@
       "nivelMin": 55,
       "bonus": {
         "ataque": 156,
-        "precisao": 38,
         "DES": 9,
-        "chanceCritico": 0.03
+        "chanceCritico": 0.03,
+        "velAtaque": 0.099
       },
       "venda": 1635,
       "descricao": "As flechas deixam rastros verdes e rosa."
@@ -4640,8 +4910,7 @@
       "bonus": {
         "hp": 472,
         "SOR": 13,
-        "AGI": 8,
-        "esquiva": 10
+        "AGI": 8
       },
       "venda": 1635,
       "descricao": "Sopra um ventinho gelado o tempo todo."
@@ -4724,7 +4993,8 @@
       "bonus": {
         "ataque": 106,
         "chanceCritico": 0.106,
-        "AGI": 7
+        "AGI": 7,
+        "velAtaque": 0.141
       },
       "venda": 597
     },
@@ -4737,8 +5007,7 @@
       "encaixe": "capa",
       "nivelMin": 65,
       "bonus": {
-        "defesa": 35,
-        "esquiva": 38
+        "defesa": 35
       },
       "venda": 597
     },
@@ -4754,7 +5023,8 @@
       "bonus": {
         "ataque": 134,
         "FOR": 8,
-        "DES": 6
+        "DES": 6,
+        "velAtaque": 0.082
       },
       "venda": 1989,
       "descricao": "A lâmina escorre luz laranja."
@@ -4822,8 +5092,23 @@
       "bonus": {
         "velMov": 0.514,
         "defesa": 58,
-        "esquiva": 45,
         "AGI": 30
+      },
+      "venda": 7955,
+      "descricao": "Deixam pegadas de fagulhas."
+    },
+    {
+      "id": "luvas_de_brasa_viva",
+      "nome": "Luvas de Brasa Viva",
+      "tipo": "equip",
+      "raridade": "epico",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 65,
+      "bonus": {
+        "velAtaque": 0.157,
+        "defesa": 35,
+        "DES": 30
       },
       "venda": 7955,
       "descricao": "Deixam pegadas de fagulhas."
@@ -4856,8 +5141,8 @@
       "nivelMin": 75,
       "bonus": {
         "ataque": 163,
-        "precisao": 40,
-        "DES": 8
+        "DES": 8,
+        "velAtaque": 0.107
       },
       "venda": 707
     },
@@ -4955,9 +5240,9 @@
       "nivelMin": 75,
       "bonus": {
         "ataque": 271,
-        "precisao": 66,
         "DES": 14,
-        "chanceCritico": 0.06
+        "chanceCritico": 0.06,
+        "velAtaque": 0.141
       },
       "venda": 9421,
       "descricao": "Abre asas de fogo ao atirar."
@@ -4990,7 +5275,8 @@
       "nivelMin": 85,
       "bonus": {
         "ataque": 136,
-        "AGI": 9
+        "AGI": 9,
+        "velAtaque": 0.087
       },
       "venda": 820
     },
@@ -5021,8 +5307,22 @@
       "bonus": {
         "velMov": 0.48,
         "defesa": 45,
-        "esquiva": 22,
         "AGI": 22
+      },
+      "venda": 820
+    },
+    {
+      "id": "luvas_de_nuvem",
+      "nome": "Luvas de Nuvem",
+      "tipo": "equip",
+      "raridade": "incomum",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 85,
+      "bonus": {
+        "velAtaque": 0.145,
+        "defesa": 27,
+        "DES": 22
       },
       "venda": 820
     },
@@ -5071,7 +5371,8 @@
       "bonus": {
         "ataque": 173,
         "chanceCritico": 0.202,
-        "AGI": 10
+        "AGI": 10,
+        "velAtaque": 0.19
       },
       "venda": 2734,
       "descricao": "Mais leve que o ar."
@@ -5086,7 +5387,6 @@
       "nivelMin": 85,
       "bonus": {
         "defesa": 57,
-        "esquiva": 63,
         "AGI": 8
       },
       "venda": 2734,
@@ -5185,8 +5485,8 @@
       "nivelMin": 95,
       "bonus": {
         "ataque": 203,
-        "precisao": 50,
-        "DES": 10
+        "DES": 10,
+        "velAtaque": 0.127
       },
       "venda": 937
     },
@@ -5202,7 +5502,8 @@
       "bonus": {
         "ataque": 192,
         "FOR": 12,
-        "AGI": 8
+        "AGI": 8,
+        "velAtaque": 0.108
       },
       "venda": 3123,
       "descricao": "Brilha como a juba do Leãozinho Celeste."
@@ -5274,7 +5575,8 @@
         "ataque": 251,
         "chanceCritico": 0.308,
         "AGI": 14,
-        "SOR": 14
+        "SOR": 14,
+        "velAtaque": 0.238
       },
       "venda": 12491,
       "descricao": "Rápida como um cometa."
@@ -5328,9 +5630,9 @@
       "nivelMin": 40,
       "bonus": {
         "ataque": 202,
-        "precisao": 49,
         "DES": 14,
-        "AGI": 7
+        "AGI": 7,
+        "velAtaque": 0.112
       },
       "venda": 16998,
       "descricao": "As flechas viram flocos de neve no ar."
@@ -5404,9 +5706,9 @@
       "nivelMin": 70,
       "bonus": {
         "ataque": 338,
-        "precisao": 83,
         "DES": 18,
-        "AGI": 9
+        "AGI": 9,
+        "velAtaque": 0.158
       },
       "venda": 32556,
       "descricao": "Feito com uma asa que um dragão deu de presente."
@@ -5480,9 +5782,9 @@
       "nivelMin": 95,
       "bonus": {
         "ataque": 452,
-        "precisao": 111,
         "DES": 24,
-        "AGI": 12
+        "AGI": 12,
+        "velAtaque": 0.196
       },
       "venda": 46842,
       "descricao": "Uma flecha, um cometa."
@@ -5541,7 +5843,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "esquiva": 10
+        "defesa": 10
       },
       "venda": 80,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -5671,7 +5973,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "precisao": 28
+        "danoUnico": 0.12
       },
       "venda": 1500,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -5684,7 +5986,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "precisao": 10
+        "danoUnico": 0.05
       },
       "venda": 80,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -5697,7 +5999,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "esquiva": 10
+        "defesa": 10
       },
       "venda": 80,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -5790,7 +6092,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "esquiva": 14
+        "defesa": 14
       },
       "venda": 200,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -5868,9 +6170,9 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "esquiva": 45,
         "AGI": 12,
-        "chanceCritico": 0.03
+        "chanceCritico": 0.03,
+        "defesa": 45
       },
       "venda": 5000,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -5883,7 +6185,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "precisao": 6
+        "danoUnico": 0.03
       },
       "venda": 30,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -6054,9 +6356,9 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "precisao": 45,
         "DES": 12,
-        "danoCritico": 0.1
+        "danoCritico": 0.1,
+        "danoUnico": 0.15
       },
       "venda": 5000,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -6095,7 +6397,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "precisao": 14
+        "danoUnico": 0.07
       },
       "venda": 200,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -6439,7 +6741,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "esquiva": 6
+        "defesa": 6
       },
       "venda": 30,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -6452,7 +6754,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "precisao": 10
+        "danoUnico": 0.05
       },
       "venda": 80,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -6667,7 +6969,8 @@
       "bonus": {
         "ataque": 61,
         "FOR": 4,
-        "AGI": 4
+        "AGI": 4,
+        "velAtaque": 0.048
       },
       "venda": 2222,
       "descricao": "Sobe e desce como a maré, sem nunca errar o tempo."
@@ -6682,7 +6985,6 @@
       "nivelMin": 25,
       "bonus": {
         "defesa": 29,
-        "esquiva": 22,
         "AGI": 6,
         "SOR": 6
       },
@@ -6718,9 +7020,9 @@
       "nivelMin": 45,
       "bonus": {
         "ataque": 201,
-        "precisao": 49,
         "DES": 11,
-        "AGI": 11
+        "AGI": 11,
+        "velAtaque": 0.111
       },
       "venda": 7260,
       "descricao": "As flechas deixam um rastro de luz verde no céu."
@@ -6770,8 +7072,24 @@
       "bonus": {
         "velMov": 0.624,
         "defesa": 78,
-        "esquiva": 39,
         "AGI": 39,
+        "SOR": 17
+      },
+      "venda": 13189,
+      "descricao": "Cada passo deixa uma faísca que renasce."
+    },
+    {
+      "id": "garras_da_fenix",
+      "nome": "Garras da Fênix",
+      "tipo": "equip",
+      "raridade": "lendario",
+      "icone": "🧤",
+      "encaixe": "luvas",
+      "nivelMin": 75,
+      "bonus": {
+        "velAtaque": 0.19,
+        "defesa": 47,
+        "DES": 39,
         "SOR": 17
       },
       "venda": 13189,

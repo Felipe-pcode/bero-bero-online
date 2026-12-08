@@ -32,10 +32,7 @@ const NOME_BONUS: Record<keyof BonusTalento, [string, (v: number) => string]> = 
   chanceCritico: ['Chance de crítico', (v) => `+${(v * 100).toFixed(1)}%`],
   danoCritico: ['Dano crítico', (v) => `+${Math.round(v * 100)}%`],
   reducaoRecarga: ['Recarga das habilidades', (v) => `−${Math.round(v * 100)}%`],
-  rouboVida: ['Roubo de vida', (v) => `${(v * 100).toFixed(1)}%`],
   danoPorVida: ['Ataque extra pela vida máxima', (v) => `+${(v * 100).toFixed(1)}% da vida`],
-  precisao: ['Precisão', (v) => `+${v}`],
-  esquiva: ['Esquiva', (v) => `+${v}`],
   velMov: ['Velocidade de movimento', (v) => `+${Math.round(v * 100)}%`],
   penetracao: ['Penetração de defesa', (v) => `${Math.round(v * 100)}%`],
   danoArea: ['Dano em área', (v) => `+${Math.round(v * 100)}%`],
@@ -51,10 +48,10 @@ const NOME_BONUS: Record<keyof BonusTalento, [string, (v: number) => string]> = 
  */
 const ICONE_BONUS: [string, string][] = [
   ['FOR+hpPct', 'vida_for'], ['INT+defesaMagicaPct', 'defmag_int'], ['INT+hpPct', 'vida_int'], ['VIT+ataquePct', 'ataque_vit'],
-  ['DES+precisao', 'precisao_des'], ['AGI+esquiva', 'esquiva_agi'],
+  ['DES+danoUnico', 'precisao_des'], ['AGI+velAtaquePct', 'esquiva_agi'],
   ['FOR', 'for'], ['INT', 'int'], ['VIT', 'vit'], ['DES', 'des'], ['AGI', 'agi'],
   ['ataquePct', 'ataque'], ['magicoPct', 'ataque_magico'], ['danoCritico', 'dano_critico'], ['reducaoRecarga', 'recarga'],
-  ['rouboVida', 'roubo_vida'], ['hpPct', 'vida'], ['defesaPct', 'defesa'], ['chanceCritico', 'chance_critico'], ['velAtaquePct', 'vel_ataque'],
+  ['hpPct', 'vida'], ['defesaPct', 'defesa'], ['chanceCritico', 'chance_critico'], ['velAtaquePct', 'vel_ataque'],
 ];
 const semAcento = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 export function iconeDoNo(n: NoTalento): string | null {

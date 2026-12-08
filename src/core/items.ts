@@ -32,6 +32,7 @@ export const NOME_ENCAIXE: Record<Encaixe, string> = {
   corpo: 'Corpo',
   capa: 'Capa',
   botas: 'Botas',
+  luvas: 'Luvas',
   acessorio1: 'Acessório 1',
   acessorio2: 'Acessório 2',
 };
@@ -75,6 +76,23 @@ export function garantirCampos(p: Personagem): void {
   p.roupa ??= null;
   p.aventuras ??= { vencidas: {}, miticaMax: 0, torreMax: 0 };
   p.pontosTalento ??= 0;
+  // Precisão e esquiva saíram do jogo (2026-12-08): os sub-status viram Dano em alvo único e Defesa,
+  // com a mesma qualidade do sorteio
+  const S = B.subs.base as Record<string, number[]>;
+  const VELHO: Record<string, [string, number[]]> = { precisao: ['danoUnico', [2, 0.2]], esquiva: ['defesa', [2, 0.2]] };
+  for (const it of [...Object.values(p.equipado), ...p.mochila]) {
+    if (!it?.subs) continue;
+    for (const sb of it.subs as { k: string; v: number }[]) {
+      const troca = VELHO[sb.k];
+      if (!troca) continue;
+      const nv = ITENS[it.id]?.nivelMin ?? 1;
+      const [a0, b0] = troca[1];
+      const [a1, b1] = S[troca[0]];
+      const v = (sb.v * (a1 + b1 * nv)) / (a0 + b0 * nv);
+      sb.k = troca[0];
+      sb.v = a1 < 0.5 ? Math.round(v * 1000) / 1000 : Math.max(1, Math.round(v));
+    }
+  }
   // Barra de atalhos: começa com as poções e o Sentar, numa linha só
   p.linhasAtalho ??= 1;
   if (!p.atalhos) {

@@ -21,9 +21,9 @@
       "dano": "fisico",
       "cor": "#e0674f",
       "icone": "⚔️",
-      "multDano": 1.154,
+      "multDano": 1.092,
       "roupa": "Roupa de Guerreiro",
-      "ajusteInicio": -0.144
+      "ajusteInicio": -0.129
     },
     {
       "id": "mago",
@@ -35,9 +35,9 @@
       "dano": "magico",
       "cor": "#6f8cff",
       "icone": "🔮",
-      "multDano": 1.081,
+      "multDano": 1.021,
       "roupa": "Roupa de Mago",
-      "ajusteInicio": -0.174
+      "ajusteInicio": -0.152
     },
     {
       "id": "clerigo",
@@ -49,9 +49,9 @@
       "dano": "magico",
       "cor": "#f2d36b",
       "icone": "✨",
-      "multDano": 1.574,
+      "multDano": 1.461,
       "roupa": "Roupa de Clérigo",
-      "ajusteInicio": -0.254
+      "ajusteInicio": -0.234
     },
     {
       "id": "guardiao",
@@ -63,9 +63,9 @@
       "dano": "fisico",
       "cor": "#7fbf6a",
       "icone": "🛡️",
-      "multDano": 1.561,
+      "multDano": 1.334,
       "roupa": "Roupa de Guardião",
-      "ajusteInicio": 0.017
+      "ajusteInicio": 0.123
     },
     {
       "id": "cacador",
@@ -77,9 +77,9 @@
       "dano": "fisico",
       "cor": "#5fb8a0",
       "icone": "🏹",
-      "multDano": 0.938,
+      "multDano": 1.029,
       "roupa": "Roupa de Caçador",
-      "ajusteInicio": 0.256
+      "ajusteInicio": 0.272
     },
     {
       "id": "ladino",
@@ -91,9 +91,9 @@
       "dano": "fisico",
       "cor": "#b07ad6",
       "icone": "🗡️",
-      "multDano": 0.872,
+      "multDano": 0.897,
       "roupa": "Roupa de Ladino",
-      "ajusteInicio": 0.215
+      "ajusteInicio": 0.15
     }
   ],
   "duais": [
@@ -104,7 +104,7 @@
         "guerreiro",
         "mago"
       ],
-      "multDano": 1.061,
+      "multDano": 0.998,
       "icone": "⚡",
       "roupa": "Roupa de Cavaleiro Arcano",
       "ajusteInicio": 0
@@ -116,7 +116,7 @@
         "mago",
         "clerigo"
       ],
-      "multDano": 0.93,
+      "multDano": 0.853,
       "icone": "🌿",
       "roupa": "Roupa de Druida",
       "ajusteInicio": 0
@@ -128,7 +128,7 @@
         "clerigo",
         "guardiao"
       ],
-      "multDano": 1.671,
+      "multDano": 1.514,
       "icone": "🔆",
       "roupa": "Roupa de Paladino",
       "ajusteInicio": 0
@@ -140,7 +140,7 @@
         "guardiao",
         "cacador"
       ],
-      "multDano": 0.819,
+      "multDano": 0.918,
       "icone": "🐾",
       "roupa": "Roupa de Mestre das Feras",
       "ajusteInicio": 0
@@ -152,7 +152,7 @@
         "cacador",
         "ladino"
       ],
-      "multDano": 0.566,
+      "multDano": 0.7,
       "icone": "🍃",
       "roupa": "Roupa de Patrulheiro",
       "ajusteInicio": 0
@@ -164,7 +164,7 @@
         "ladino",
         "guerreiro"
       ],
-      "multDano": 0.618,
+      "multDano": 0.655,
       "icone": "🤺",
       "roupa": "Roupa de Duelista",
       "ajusteInicio": 0
@@ -901,7 +901,7 @@
       "nome": "Roubo de vida",
       "bonus": {
         "INT": 3,
-        "rouboVida": 0.02
+        "hpPct": 0.03
       }
     },
     {
@@ -964,7 +964,7 @@
       ],
       "nome": "Roubo de vida",
       "bonus": {
-        "rouboVida": 0.03
+        "hpPct": 0.045
       }
     },
     {
@@ -978,9 +978,8 @@
       ],
       "nome": "Graça Divina",
       "bonus": {
-        "rouboVida": 0.05,
         "magicoPct": 0.08,
-        "hpPct": 0.06
+        "hpPct": 0.135
       },
       "notavel": true
     },
@@ -1590,7 +1589,7 @@
       "nome": "Precisão e DES",
       "bonus": {
         "DES": 3,
-        "precisao": 6
+        "danoUnico": 0.06
       }
     },
     {
@@ -1910,7 +1909,7 @@
       "nome": "Esquiva e AGI",
       "bonus": {
         "AGI": 3,
-        "esquiva": 6
+        "velAtaquePct": 0.03
       }
     },
     {
@@ -2183,7 +2182,7 @@
       "nome": "Coração do Druida",
       "bonus": {
         "magicoPct": 0.04,
-        "rouboVida": 0.02
+        "hpPct": 0.03
       },
       "notavel": true
     },
@@ -2229,8 +2228,7 @@
       ],
       "nome": "Coração do Paladino",
       "bonus": {
-        "hpPct": 0.05,
-        "rouboVida": 0.02
+        "hpPct": 0.08
       },
       "notavel": true
     },
@@ -3015,7 +3013,7 @@
         "id": "asc_clerigo_2",
         "nome": "Luz Interior",
         "bonus": {
-          "rouboVida": 0.03
+          "hpPct": 0.045
         }
       },
       {
@@ -3031,7 +3029,7 @@
         "nome": "Santo",
         "bonus": {
           "magicoPct": 0.1,
-          "rouboVida": 0.03
+          "hpPct": 0.045
         }
       }
     ],
@@ -3071,7 +3069,7 @@
         "id": "asc_cacador_1",
         "nome": "Mira",
         "bonus": {
-          "precisao": 15
+          "danoUnico": 0.15
         }
       },
       {
@@ -3085,7 +3083,7 @@
         "id": "asc_cacador_3",
         "nome": "Pés Leves",
         "bonus": {
-          "esquiva": 12
+          "velAtaquePct": 0.06
         }
       },
       {
@@ -3102,7 +3100,7 @@
         "id": "asc_ladino_1",
         "nome": "Passo Sombrio",
         "bonus": {
-          "esquiva": 12
+          "velAtaquePct": 0.06
         }
       },
       {
@@ -3190,7 +3188,7 @@
         "nome": "Alma de Druida",
         "bonus": {
           "magicoPct": 0.032,
-          "rouboVida": 0.016
+          "hpPct": 0.024
         }
       }
     ],
@@ -3206,7 +3204,7 @@
         "id": "asc_paladino_2",
         "nome": "Luz Interior",
         "bonus": {
-          "rouboVida": 0.024
+          "hpPct": 0.036
         }
       },
       {
@@ -3220,8 +3218,7 @@
         "id": "asc_paladino_4",
         "nome": "Alma de Paladino",
         "bonus": {
-          "hpPct": 0.04,
-          "rouboVida": 0.016
+          "hpPct": 0.064
         }
       }
     ],
@@ -3231,7 +3228,7 @@
         "nome": "Muro Vivo e Mira",
         "bonus": {
           "hpPct": 0.064,
-          "precisao": 12
+          "danoUnico": 0.12
         }
       },
       {
@@ -3245,7 +3242,7 @@
         "id": "asc_mestre_das_feras_3",
         "nome": "Pés Leves",
         "bonus": {
-          "esquiva": 9.6
+          "velAtaquePct": 0.048
         }
       },
       {
@@ -3262,8 +3259,8 @@
         "id": "asc_patrulheiro_1",
         "nome": "Mira e Passo Sombrio",
         "bonus": {
-          "precisao": 12,
-          "esquiva": 9.6
+          "danoUnico": 0.12,
+          "velAtaquePct": 0.048
         }
       },
       {
@@ -3294,8 +3291,8 @@
         "id": "asc_duelista_1",
         "nome": "Passo Sombrio e Sede de Batalha",
         "bonus": {
-          "esquiva": 9.6,
-          "ataquePct": 0.048
+          "ataquePct": 0.048,
+          "velAtaquePct": 0.048
         }
       },
       {

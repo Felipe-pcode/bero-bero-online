@@ -8,9 +8,9 @@
   "atributoMaximo": 99,
   "_xp": "XP para passar do nível N para o N+1 = a × N^b × c^N. O Nível de Talento usa a mesma XP ganha, com outra curva.",
   "xp": {
-    "a": 10.7,
+    "a": 10.4,
     "b": 2.3,
-    "c": 1.0566
+    "c": 1.0598
   },
   "xpTalento": {
     "a": 30,
@@ -29,13 +29,10 @@
     "ataquePorNivel": 1.5,
     "defesaPorVit": 0.6,
     "defesaPorNivel": 0.4,
-    "precisaoPorDes": 1,
-    "precisaoPorNivel": 1,
-    "esquivaPorAgi": 1,
-    "esquivaPorNivel": 1,
     "velAtaqueBase": 0.9,
     "velAtaquePorAgi": 0.012,
     "velAtaquePorDes": 0.003,
+    "danoUnicoPorDes": 0.004,
     "chanceCriticoBase": 0.02,
     "chanceCriticoPorSor": 0.004,
     "danoCriticoBase": 1.5,
@@ -49,19 +46,11 @@
     "danoCritico": 3,
     "velAtaque": 3,
     "reducaoRecarga": 0.4,
-    "resistenciaElemental": 0.6,
-    "rouboVida": 0.15,
     "velMov": 2,
     "penetracao": 0.5,
     "danoArea": 1.5,
     "respingo": 0.6,
     "tamanhoArea": 1
-  },
-  "acerto": {
-    "base": 0.85,
-    "porPonto": 0.01,
-    "minimo": 0.55,
-    "maximo": 0.98
   },
   "defesaConstante": 100,
   "variacaoDano": 0.1,
@@ -79,16 +68,6 @@
     "defesa": [
       2,
       1.1,
-      1
-    ],
-    "precisao": [
-      5,
-      2,
-      1
-    ],
-    "esquiva": [
-      3,
-      1.6,
       1
     ],
     "xp": [
@@ -133,7 +112,7 @@
     "escalonar": 0.18,
     "_ataquePorRegiao": "Ajuste fino do ataque dos bandos em cada região (só bandos; chefes não). A Região 1 é para quem ainda não tem talentos.",
     "ataquePorRegiao": [
-      0.65,
+      0.6,
       1,
       0.99,
       1.1,
@@ -191,8 +170,6 @@
     "ataque": 2,
     "defesa": 1.5,
     "defesaMagica": 1,
-    "precisao": 0.5,
-    "esquiva": 0.5,
     "velAtaque": 60,
     "chanceCritico": 300,
     "danoCritico": 50,
@@ -352,14 +329,6 @@
         10,
         4
       ],
-      "precisao": [
-        2,
-        0.2
-      ],
-      "esquiva": [
-        2,
-        0.2
-      ],
       "chanceCritico": [
         0.01,
         0.0004
@@ -415,6 +384,10 @@
       "tamanhoArea": [
         0.03,
         0.0008
+      ],
+      "danoUnico": [
+        0.04,
+        0.0006
       ]
     },
     "porRaridade": {
@@ -446,7 +419,7 @@
       },
       {
         "hp": 1.2,
-        "ataque": 2.2,
+        "ataque": 2.35,
         "defesa": 1
       },
       {

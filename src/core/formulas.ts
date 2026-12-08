@@ -49,9 +49,9 @@ const DEFS: Record<string, ItemDef> = Object.fromEntries((itemsData.lista as Ite
  */
 export function bonusEquipado(p: Personagem): Required<Bonus> {
   const t: Required<Bonus> = {
-    ataque: 0, ataqueMagico: 0, defesa: 0, defesaMagica: 0, hp: 0, precisao: 0, esquiva: 0,
+    ataque: 0, ataqueMagico: 0, defesa: 0, defesaMagica: 0, hp: 0,
     chanceCritico: 0, danoCritico: 0, FOR: 0, VIT: 0, AGI: 0, DES: 0, INT: 0, SOR: 0,
-    velMov: 0, penetracao: 0, danoArea: 0, reducaoRecarga: 0, respingo: 0, tamanhoArea: 0,
+    velMov: 0, penetracao: 0, danoArea: 0, reducaoRecarga: 0, respingo: 0, tamanhoArea: 0, velAtaque: 0, danoUnico: 0,
   };
   for (const it of Object.values(p.equipado ?? {})) {
     if (!it || !it.identificado || it.quebrado) continue;
@@ -84,8 +84,8 @@ export function multItem(it: { refino?: number; despertar?: number }): number {
 /**
  * Status do personagem a partir do nível e dos atributos.
  * - FOR: ataque físico      - INT: ataque mágico
- * - VIT: vida e defesa      - AGI: velocidade de ataque e esquiva
- * - DES: precisão           - SOR: crítico (chance e dano)
+ * - VIT: vida e defesa      - AGI: velocidade de ataque
+ * - DES: dano em alvo único - SOR: crítico (chance e dano)
  * Tudo que tem teto é limitado pelos valores de "tetos" no balance.json.
  */
 export function statusDoJogador(p: Personagem): Status {
@@ -105,22 +105,18 @@ export function statusDoJogador(p: Personagem): Status {
     ataqueMagico: Math.round((j.ataqueBase + j.ataquePorInt * a.INT + j.ataquePorNivel * n + e.ataqueMagico) * (1 + t.magicoPct)),
     defesa: Math.round((j.defesaPorVit * a.VIT + j.defesaPorNivel * n + e.defesa) * (1 + t.defesaPct)),
     defesaMagica: Math.round((0.6 * a.INT + 0.4 * n + e.defesaMagica) * (1 + t.defesaMagicaPct)),
-    precisao: Math.round(j.precisaoPorDes * a.DES + j.precisaoPorNivel * n + e.precisao + t.precisao),
-    esquiva: Math.round(j.esquivaPorAgi * a.AGI + j.esquivaPorNivel * n + e.esquiva + t.esquiva),
-    velAtaque: Math.min(B.tetos.velAtaque, j.velAtaqueBase * (1 + j.velAtaquePorAgi * a.AGI + j.velAtaquePorDes * a.DES) * (1 + t.velAtaquePct)),
+    velAtaque: Math.min(B.tetos.velAtaque, j.velAtaqueBase * (1 + j.velAtaquePorAgi * a.AGI + j.velAtaquePorDes * a.DES) * (1 + t.velAtaquePct + e.velAtaque)),
     chanceCritico: Math.min(B.tetos.chanceCritico, j.chanceCriticoBase + j.chanceCriticoPorSor * a.SOR + e.chanceCritico + t.chanceCritico),
     danoCritico: Math.min(B.tetos.danoCritico, j.danoCriticoBase + j.danoCriticoPorSor * a.SOR + e.danoCritico + t.danoCritico),
     reducaoRecarga: Math.min(B.tetos.reducaoRecarga, t.reducaoRecarga + e.reducaoRecarga),
-    rouboVida: Math.min(B.tetos.rouboVida, t.rouboVida),
     multDano: multDanoClasse(p, arma),
-    resistencia: 0,
     tipoDano: tipoDeDano(p),
     velMov: Math.min(B.tetos.velMov, e.velMov + t.velMov),
     penetracao: Math.min(B.tetos.penetracao, e.penetracao + t.penetracao),
     danoArea: Math.min(B.tetos.danoArea, e.danoArea + t.danoArea),
     respingo: Math.min(B.tetos.respingo, e.respingo + t.respingo),
     tamanhoArea: Math.min(B.tetos.tamanhoArea, e.tamanhoArea + t.tamanhoArea),
-    danoUnico: t.danoUnico,
+    danoUnico: e.danoUnico + t.danoUnico + j.danoUnicoPorDes * a.DES,
   };
 }
 
@@ -138,8 +134,6 @@ export function pontosDePoder(p: Personagem): number {
       w.ataque * ataqueBasico(s) +
       w.defesa * s.defesa +
       w.defesaMagica * s.defesaMagica +
-      w.precisao * s.precisao +
-      w.esquiva * s.esquiva +
       w.velAtaque * s.velAtaque +
       w.chanceCritico * s.chanceCritico +
       w.danoCritico * (s.danoCritico - 1) +
@@ -174,8 +168,6 @@ export function statusDoMonstro(m: MonstroDef): MonstroStatus {
     hpMax: Math.round(porNivel(mb.hp, n) * m.mult.hp * (r?.hp ?? 1)),
     ataque: Math.round(porNivel(mb.ataque, n) * m.mult.ataque * (r?.ataque ?? 1)),
     defesa: Math.round(porNivel(mb.defesa, n) * m.mult.defesa * (r?.defesa ?? 1)),
-    precisao: Math.round(porNivel(mb.precisao, n)),
-    esquiva: Math.round(porNivel(mb.esquiva, n)),
     velAtaque: mb.velAtaque,
     xp: Math.round(porNivel(mb.xp, n) * m.mult.xp),
     zeny: Math.round(porNivel(mb.zeny, n) * m.mult.zeny),
@@ -183,15 +175,6 @@ export function statusDoMonstro(m: MonstroDef): MonstroStatus {
 }
 
 // ------------------------------------------------------------------ Golpes
-
-/**
- * Chance de acertar: começa em 85% e muda 1% para cada ponto de diferença
- * entre a precisão de quem ataca e a esquiva de quem defende (entre 55% e 98%).
- */
-export function chanceAcerto(precisao: number, esquiva: number): number {
-  const c = B.acerto;
-  return clamp(c.base + (precisao - esquiva) * c.porPonto, c.minimo, c.maximo);
-}
 
 /**
  * Redução por defesa: dano × 100 / (100 + defesa).
@@ -210,20 +193,9 @@ export interface ResultadoGolpe {
 
 /**
  * Um golpe completo: acerto → dano base com variação de ±10% → crítico → defesa.
- * O crítico sempre acerta (ignora a esquiva).
  */
-export function golpe(
-  rng: Rng,
-  ataque: number,
-  precisao: number,
-  chanceCritico: number,
-  danoCritico: number,
-  defesaAlvo: number,
-  esquivaAlvo: number,
-): ResultadoGolpe {
+export function golpe(rng: Rng, ataque: number, chanceCritico: number, danoCritico: number, defesaAlvo: number): ResultadoGolpe {
   const critico = rng.chance(chanceCritico);
-  const acertou = critico || rng.chance(chanceAcerto(precisao, esquivaAlvo));
-  if (!acertou) return { acertou: false, critico: false, dano: 0 };
   const v = B.variacaoDano;
   let dano = ataque * rng.range(1 - v, 1 + v);
   if (critico) dano *= danoCritico;

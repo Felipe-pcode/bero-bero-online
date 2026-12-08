@@ -555,8 +555,8 @@
       "tinta": "#6fb8a0",
       "faixa": 3,
       "mult": {
-        "hp": 29.6,
-        "ataque": 3.91,
+        "hp": 37.5,
+        "ataque": 3.8,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -1104,7 +1104,7 @@
       "variante": 0,
       "faixa": 4,
       "mult": {
-        "hp": 89,
+        "hp": 103,
         "ataque": 8.6,
         "defesa": 1.3,
         "xp": 15,
@@ -1141,7 +1141,7 @@
       "variante": 0,
       "faixa": 5,
       "mult": {
-        "hp": 175,
+        "hp": 227.5,
         "ataque": 7.8,
         "defesa": 1.5,
         "xp": 30,
@@ -1685,8 +1685,8 @@
       "variante": 0,
       "faixa": 6,
       "mult": {
-        "hp": 70,
-        "ataque": 10.5,
+        "hp": 80,
+        "ataque": 9.3,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -1723,8 +1723,8 @@
       "variante": 0,
       "faixa": 7,
       "mult": {
-        "hp": 120,
-        "ataque": 12.02,
+        "hp": 154,
+        "ataque": 11.5,
         "defesa": 1.5,
         "xp": 30,
         "zeny": 40
@@ -2279,7 +2279,7 @@
       "variante": 0,
       "faixa": 9,
       "mult": {
-        "hp": 62,
+        "hp": 80.6,
         "ataque": 17,
         "defesa": 1.3,
         "xp": 15,
@@ -2292,6 +2292,10 @@
         },
         {
           "item": "botas_de_obsidiana",
+          "chance": 0.06
+        },
+        {
+          "item": "garras_de_obsidiana",
           "chance": 0.06
         },
         {
@@ -2316,7 +2320,7 @@
       "variante": 0,
       "faixa": 9,
       "mult": {
-        "hp": 112,
+        "hp": 168,
         "ataque": 18.2,
         "defesa": 1.5,
         "xp": 30,
@@ -2889,8 +2893,8 @@
       "variante": 0,
       "faixa": 11,
       "mult": {
-        "hp": 101,
-        "ataque": 22.4,
+        "hp": 162,
+        "ataque": 22.8,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -2927,8 +2931,8 @@
       "variante": 0,
       "faixa": 11,
       "mult": {
-        "hp": 145,
-        "ataque": 20.6,
+        "hp": 211,
+        "ataque": 20.2,
         "defesa": 1.6,
         "xp": 40,
         "zeny": 60

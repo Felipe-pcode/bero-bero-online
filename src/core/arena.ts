@@ -54,8 +54,6 @@ export interface Lutador {
   ataqueFisico: number;
   ataqueMagico: number;
   multDano: number;
-  precisao: number;
-  esquiva: number;
   defesa: number;
   vel: number;
   critico: number;
@@ -154,8 +152,8 @@ function lutadorDe(p: Personagem, id: string, nome: string, extra: Partial<Lutad
   return {
     id, nome, lado: 'grupo', look: { ...p.look, roupa: p.roupa ?? p.look.roupa ?? null }, classe: classeDe(p).nome,
     hpMax: s.hpMax, hp: s.hpMax, ataque: ataqueBasico(s), ataqueFisico: s.ataqueFisico, ataqueMagico: s.ataqueMagico, multDano: s.multDano,
-    precisao: s.precisao, esquiva: s.esquiva, defesa: s.defesa, vel: s.velAtaque, critico: s.chanceCritico, danoCritico: s.danoCritico,
-    roubo: s.rouboVida, recarga: s.reducaoRecarga, fisico: arma ? FISICO_DA_ARMA[arma] : 'impacto',
+    defesa: s.defesa, vel: s.velAtaque, critico: s.chanceCritico, danoCritico: s.danoCritico,
+    roubo: 0, recarga: s.reducaoRecarga, fisico: arma ? FISICO_DA_ARMA[arma] : 'impacto',
     equip: { arma: p.equipado.arma?.id, secundaria: p.equipado.secundaria?.id, cabeca: p.equipado.cabeca?.id },
     habilidades: habilidadesDe(p).filter((h) => !h.mobilidade), recargas: {}, timer: 0.3 + Math.random() * 0.4, buffDef: 0, buffT: 0, atordoado: 0,
     ...extra,
@@ -210,7 +208,7 @@ export function criarBot(nivel: number, classeId: string, rng: Rng, base: Look, 
   };
   vestir(arma?.id, 'arma');
   if (!arma?.duasMaos) vestir(daFaixa.find((d) => d.encaixe === 'secundaria')?.id, 'secundaria');
-  for (const e of ['cabeca', 'corpo', 'capa', 'botas'] as const) vestir(daFaixa.find((d) => d.encaixe === e)?.id, e);
+  for (const e of ['cabeca', 'corpo', 'capa', 'botas', 'luvas'] as const) vestir(daFaixa.find((d) => d.encaixe === e)?.id, e);
   return p;
 }
 
@@ -225,7 +223,7 @@ function lutadorMonstro(def: MonstroDef, nivel: number, cfg: ConfigArena, k: num
   return {
     id: `m${k}`, nome: chefe && cfg.chefe ? cfg.chefe.nome : def.nome, lado: 'inimigo', monstroId: def.id, chefe,
     hpMax: hp, hp, ataque: st.ataque * atkM, ataqueFisico: st.ataque * atkM, ataqueMagico: 0, multDano: 1,
-    precisao: st.precisao, esquiva: st.esquiva, defesa: st.defesa, vel: st.velAtaque * (chefe ? 1.1 : 1), critico: 0, danoCritico: 1,
+    defesa: st.defesa, vel: st.velAtaque * (chefe ? 1.1 : 1), critico: 0, danoCritico: 1,
     roubo: 0, recarga: 0, fisico: null, habilidades: [], recargas: {}, timer: 0.6 + Math.random() * 0.8, buffDef: 0, buffT: 0, atordoado: 0,
   };
 }
@@ -364,7 +362,7 @@ function fim(a: EstadoArena, r: 'vitoria' | 'derrota' | 'tempo', out: EventoAren
 function bater(a: EstadoArena, de: Lutador, alvo: Lutador, atk: number, h: Habilidade | null, rng: Rng, out: EventoArena[], golpeN = 0): void {
   const q = alvo.chefe ? a.quebra : null;
   const insp = a.inspiracao > 0 ? 1 + C.inspiracao : 1;
-  const g = golpe(rng, atk * insp * (q && q.quebrado > 0 ? C.danoQuebrado : 1), de.precisao + (h?.id === 'tiro_certeiro' ? 999 : 0), h?.critico ? 1 : de.critico, de.danoCritico, alvo.defesa, alvo.esquiva);
+  const g = golpe(rng, atk * insp * (q && q.quebrado > 0 ? C.danoQuebrado : 1), h?.critico ? 1 : de.critico, de.danoCritico, alvo.defesa);
   let fraqueza = false;
   if (q && g.acertou && q.quebrado <= 0) {
     let tira = 0;
@@ -440,7 +438,7 @@ function acaoDoInimigo(a: EstadoArena, m: Lutador, rng: Rng, out: EventoArena[])
   const alvos = vivos(a.grupo);
   if (!alvos.length) return;
   const alvo = rng.pick(alvos);
-  const g = golpe(rng, m.ataque, m.precisao, 0, 1, alvo.defesa * (alvo.buffT > 0 ? 1 + alvo.buffDef : 1), alvo.esquiva);
+  const g = golpe(rng, m.ataque, 0, 1, alvo.defesa * (alvo.buffT > 0 ? 1 + alvo.buffDef : 1));
   alvo.hp -= g.dano;
   out.push({ tipo: 'golpe', de: m.id, alvo: alvo.id, ...g });
   if (alvo.hp <= 0) {

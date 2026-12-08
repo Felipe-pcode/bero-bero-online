@@ -291,3 +291,15 @@ Botão 🏰 do menu (ou o Guarda Tomé, do Quadro de Caça, na Vila). Enquanto a
     - O sim:xp agora mede com o perfil equipado da região.
     - Resultado: 20 em ~2 h, 40 em ~8 h, 60 em ~2 dias, 80 em ~8 dias e 99 em ~34 dias de farm sem parar (~2 meses jogando 14 h/dia).
   - **Rebalanceamento:** com os perfis usando os galhos, os monstros das regiões 3–5 batem mais (ataque 2,2 / 2,5 / 4,0) e a vida e o ataque dos chefes foram ajustados.
+
+- **Limpeza de status (2026-12-08):**
+  - **Saíram do jogo:** Resistência elemental, Precisão, Esquiva e Roubo de vida. Agora todo golpe acerta.
+  - **Conversão dos talentos:** roubo de vida → Vida, precisão → Dano em alvo único e esquiva → Velocidade de ataque.
+  - **Conversão das runas:** precisão → Dano em alvo único e esquiva → Defesa.
+  - **Saves antigos:** os sub-status de precisão e esquiva viram Dano em alvo único e Defesa.
+  - **Atributos:** DES agora dá Dano em alvo único (+0,4% por ponto) e um pouco de velocidade de ataque; AGI dá velocidade de ataque.
+  - **Dano em alvo único** virou sub-status.
+  - **Luvas (encaixe novo):** 20 luvas, uma para cada bota, com Velocidade de ataque no atributo principal, mais defesa e DES. O ícone é provisório (🧤).
+  - **Armas leves** com Velocidade de ataque: adaga, arco e espada de uma mão.
+  - **Rebalanceamento:** chefes com mais vida; região 3 com ataque 2,35; região 1 com bandos a 0,6.
+  - **Curva de XP:** a 10,4 · c 1,0598, dando 99 em ~33 dias de farm sem parar.

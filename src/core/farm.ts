@@ -286,10 +286,9 @@ function golpearCom(e: EstadoFarm, p: Personagem, s: Status, rng: Rng, out: Even
   let caiu = false;
   alvos.forEach((m, n) => {
     for (let k = 0; k < (h.golpes ?? 1); k++) {
-      const g = golpe(rng, atk, s.precisao + (h.id === 'tiro_certeiro' ? 999 : 0), h.critico ? 1 : s.chanceCritico, s.danoCritico, m.status.defesa * (1 - s.penetracao), m.status.esquiva);
+      const g = golpe(rng, atk, h.critico ? 1 : s.chanceCritico, s.danoCritico, m.status.defesa * (1 - s.penetracao));
       contar(e, m, g.dano);
       m.hp -= g.dano;
-      if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida * (n ? 0.3 : 1));
       out.push({ tipo: 'golpe', de: 'jogador', ...g, habilidade: h.nome, habId: h.id, golpeN: k, alvo: m, areaN: h.area ? n : undefined });
       if (m.hp <= 0) {
         derrotar(e, p, rng, out, m);
@@ -458,10 +457,9 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
   e.timerJogador -= TICK;
   if (e.timerJogador <= 0) {
     e.timerJogador += 1 / s.velAtaque;
-    const g = golpe(rng, ataqueBasico(s), s.precisao, s.chanceCritico, s.danoCritico, m.status.defesa * (1 - s.penetracao), m.status.esquiva);
+    const g = golpe(rng, ataqueBasico(s), s.chanceCritico, s.danoCritico, m.status.defesa * (1 - s.penetracao));
     contar(e, m, g.dano);
     m.hp -= g.dano;
-    if (s.rouboVida) e.hp = Math.min(s.hpMax, e.hp + g.dano * s.rouboVida);
     out.push({ tipo: 'golpe', de: 'jogador', ...g, alvo: m });
     const caiu = m.hp <= 0;
     if (caiu) derrotar(e, p, rng, out, m);
@@ -491,7 +489,7 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
     mm.timer = (mm.timer ?? B.combate.reacaoMonstro) - TICK;
     if (mm.timer > 0) continue;
     mm.timer += 1 / mm.status.velAtaque;
-    const g = golpe(rng, mm.status.ataque, mm.status.precisao, 0, 1, s.defesa * (1 + (e.buff?.defesaPct ?? 0)), s.esquiva);
+    const g = golpe(rng, mm.status.ataque, 0, 1, s.defesa * (1 + (e.buff?.defesaPct ?? 0)));
     e.hp -= g.dano;
     out.push({ tipo: 'golpe', de: 'monstro', ...g, alvo: mm });
     if (e.hp <= 0) {
@@ -569,7 +567,7 @@ function tickLuta(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): vo
   const sorteio = Math.floor(rng.next() * n);
   if (voce && sorteio === naLuta.length) {
     const s = statusDoJogador(p);
-    const g = golpe(rng, atk, ch.status.precisao, 0, 1, s.defesa * (1 + (e.buff?.defesaPct ?? 0)), s.esquiva);
+    const g = golpe(rng, atk, 0, 1, s.defesa * (1 + (e.buff?.defesaPct ?? 0)));
     e.hp -= g.dano;
     out.push({ tipo: 'golpe', de: 'monstro', ...g });
     if (e.hp <= 0) {
@@ -584,7 +582,7 @@ function tickLuta(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): vo
   }
   const { a, k } = naLuta[sorteio];
   const s = statusDoJogador(a.p);
-  const g = golpe(rng, atk, ch.status.precisao, 0, 1, s.defesa * (1 + (a.e.buff?.defesaPct ?? 0)), s.esquiva);
+  const g = golpe(rng, atk, 0, 1, s.defesa * (1 + (a.e.buff?.defesaPct ?? 0)));
   a.e.hp -= g.dano;
   out.push({ tipo: 'chefeBate', k, acertou: g.acertou, dano: g.dano });
   if (a.e.hp <= 0) {

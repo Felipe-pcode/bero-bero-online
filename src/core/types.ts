@@ -107,7 +107,7 @@ export const RARIDADES = ['comum', 'incomum', 'raro', 'epico', 'lendario', 'miti
 export type Raridade = (typeof RARIDADES)[number];
 
 /** Encaixes de equipamento. Acessório tem dois espaços. */
-export const ENCAIXES = ['arma', 'secundaria', 'cabeca', 'corpo', 'capa', 'botas', 'acessorio1', 'acessorio2'] as const;
+export const ENCAIXES = ['arma', 'secundaria', 'cabeca', 'corpo', 'capa', 'botas', 'luvas', 'acessorio1', 'acessorio2'] as const;
 export type Encaixe = (typeof ENCAIXES)[number];
 
 export type TipoArma = 'espada2m' | 'machado' | 'cajado' | 'maca' | 'espada1m' | 'arco' | 'adaga';
@@ -122,8 +122,6 @@ export interface Bonus {
   defesa?: number;
   defesaMagica?: number;
   hp?: number;
-  precisao?: number;
-  esquiva?: number;
   chanceCritico?: number;
   danoCritico?: number;
   FOR?: number;
@@ -144,6 +142,10 @@ export interface Bonus {
   respingo?: number;
   /** Tamanho da área das habilidades (0.5 = +50% no lado: uma área 2x2 vira 3x3). */
   tamanhoArea?: number;
+  /** Velocidade de ataque a mais (0.1 = +10%): luvas e armas leves. */
+  velAtaque?: number;
+  /** Dano a mais das habilidades de alvo único (0.1 = +10%). */
+  danoUnico?: number;
 }
 
 /** Modelo de item (vem de src/data/items.json). */
@@ -153,7 +155,7 @@ export interface ItemDef {
   tipo: 'equip' | 'consumivel' | 'material' | 'runa';
   raridade: Raridade;
   icone: string;
-  encaixe?: 'arma' | 'secundaria' | 'cabeca' | 'corpo' | 'capa' | 'botas' | 'acessorio';
+  encaixe?: 'arma' | 'secundaria' | 'cabeca' | 'corpo' | 'capa' | 'botas' | 'luvas' | 'acessorio';
   arma?: TipoArma;
   duasMaos?: boolean;
   nivelMin?: number;
@@ -206,18 +208,12 @@ export interface Status {
   ataqueMagico: number;
   defesa: number;
   defesaMagica: number;
-  precisao: number;
-  esquiva: number;
   velAtaque: number; // ataques por segundo
   chanceCritico: number; // 0..1
   danoCritico: number; // multiplicador (1.5 = +50%)
   reducaoRecarga: number; // 0..1
-  /** Parte do dano causado que volta como vida (0..1). */
-  rouboVida: number;
   /** Multiplicador de dano final (classe, arma da linha, talentos). */
   multDano: number;
-  /** Resistência a dano elemental (0..teto). */
-  resistencia: number;
   /** Que ataque a classe usa (sem classe: o maior). */
   tipoDano: 'fisico' | 'magico' | 'maior';
   /** Velocidade de movimento a mais (0..teto). */
@@ -275,8 +271,6 @@ export interface MonstroStatus {
   hpMax: number;
   ataque: number;
   defesa: number;
-  precisao: number;
-  esquiva: number;
   velAtaque: number;
   xp: number;
   zeny: number;

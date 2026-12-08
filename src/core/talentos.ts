@@ -35,10 +35,7 @@ export interface BonusTalento {
   chanceCritico?: number;
   danoCritico?: number;
   reducaoRecarga?: number;
-  rouboVida?: number;
   danoPorVida?: number;
-  precisao?: number;
-  esquiva?: number;
   velMov?: number;
   penetracao?: number;
   danoArea?: number;
@@ -306,7 +303,7 @@ function limparAscensao(p: Personagem): void {
 export function bonusTalentos(p: Personagem): Required<BonusTalento> {
   const t: Required<BonusTalento> = {
     FOR: 0, VIT: 0, AGI: 0, DES: 0, INT: 0, SOR: 0, ataquePct: 0, magicoPct: 0, hpPct: 0, defesaPct: 0, defesaMagicaPct: 0,
-    velAtaquePct: 0, chanceCritico: 0, danoCritico: 0, reducaoRecarga: 0, rouboVida: 0, danoPorVida: 0, precisao: 0, esquiva: 0,
+    velAtaquePct: 0, chanceCritico: 0, danoCritico: 0, reducaoRecarga: 0, danoPorVida: 0,
     velMov: 0, penetracao: 0, danoArea: 0, respingo: 0, tamanhoArea: 0, danoUnico: 0,
   };
   const somar = (b: BonusTalento) => {

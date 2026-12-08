@@ -142,6 +142,7 @@ export const ICONES_UI: Record<string, string> = {
   silh_corpo: 'espaço vazio: armadura',
   silh_capa: 'espaço vazio: capa',
   silh_botas: 'espaço vazio: botas',
+  silh_luvas: 'espaço vazio: luvas',
   silh_acessorio: 'espaço vazio: acessório (anel)',
   // Etapas 3 a 7 (arte no BRIEFING-PARTE-10)
   classe_aprendiz: 'sem classe (Aprendiz)',
