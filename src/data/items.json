@@ -183,7 +183,7 @@
       "encaixe": "botas",
       "nivelMin": 1,
       "bonus": {
-        "velMov": 0.102,
+        "velMov": 0.085,
         "defesa": 2,
         "esquiva": 1,
         "AGI": 1
@@ -403,7 +403,7 @@
       "encaixe": "botas",
       "nivelMin": 8,
       "bonus": {
-        "velMov": 0.11,
+        "velMov": 0.114,
         "defesa": 5,
         "esquiva": 2,
         "AGI": 1
@@ -623,7 +623,7 @@
       "encaixe": "botas",
       "nivelMin": 15,
       "bonus": {
-        "velMov": 0.118,
+        "velMov": 0.143,
         "defesa": 8,
         "esquiva": 4,
         "AGI": 2
@@ -701,7 +701,7 @@
       "encaixe": "botas",
       "nivelMin": 1,
       "bonus": {
-        "velMov": 0.112,
+        "velMov": 0.093,
         "defesa": 3,
         "esquiva": 1,
         "AGI": 3
@@ -1066,7 +1066,7 @@
       "encaixe": "botas",
       "nivelMin": 8,
       "bonus": {
-        "velMov": 0.159,
+        "velMov": 0.165,
         "defesa": 10,
         "esquiva": 15,
         "AGI": 11
@@ -1367,7 +1367,7 @@
       "encaixe": "botas",
       "nivelMin": 25,
       "bonus": {
-        "velMov": 0.13,
+        "velMov": 0.185,
         "defesa": 12,
         "esquiva": 7,
         "AGI": 3
@@ -1587,7 +1587,7 @@
       "encaixe": "botas",
       "nivelMin": 35,
       "bonus": {
-        "velMov": 0.142,
+        "velMov": 0.227,
         "defesa": 17,
         "esquiva": 10,
         "AGI": 5
@@ -1634,7 +1634,7 @@
       "encaixe": "botas",
       "nivelMin": 25,
       "bonus": {
-        "velMov": 0.144,
+        "velMov": 0.205,
         "defesa": 13,
         "esquiva": 9,
         "AGI": 5
@@ -2665,7 +2665,7 @@
       "encaixe": "botas",
       "nivelMin": 65,
       "bonus": {
-        "velMov": 0.223,
+        "velMov": 0.442,
         "defesa": 30,
         "esquiva": 16,
         "AGI": 9,
@@ -3111,7 +3111,7 @@
       "encaixe": "botas",
       "nivelMin": 45,
       "bonus": {
-        "velMov": 0.154,
+        "velMov": 0.269,
         "defesa": 20,
         "esquiva": 10,
         "AGI": 6
@@ -3331,7 +3331,7 @@
       "encaixe": "botas",
       "nivelMin": 55,
       "bonus": {
-        "velMov": 0.166,
+        "velMov": 0.311,
         "defesa": 24,
         "esquiva": 12,
         "AGI": 7
@@ -3551,7 +3551,7 @@
       "encaixe": "botas",
       "nivelMin": 65,
       "bonus": {
-        "velMov": 0.178,
+        "velMov": 0.353,
         "defesa": 28,
         "esquiva": 14,
         "AGI": 8
@@ -3771,7 +3771,7 @@
       "encaixe": "botas",
       "nivelMin": 75,
       "bonus": {
-        "velMov": 0.19,
+        "velMov": 0.395,
         "defesa": 32,
         "esquiva": 16,
         "AGI": 9
@@ -3991,7 +3991,7 @@
       "encaixe": "botas",
       "nivelMin": 85,
       "bonus": {
-        "velMov": 0.202,
+        "velMov": 0.437,
         "defesa": 36,
         "esquiva": 18,
         "AGI": 11
@@ -4211,7 +4211,7 @@
       "encaixe": "botas",
       "nivelMin": 95,
       "bonus": {
-        "velMov": 0.214,
+        "velMov": 0.479,
         "defesa": 40,
         "esquiva": 20,
         "AGI": 12
@@ -4489,7 +4489,7 @@
       "encaixe": "botas",
       "nivelMin": 45,
       "bonus": {
-        "velMov": 0.193,
+        "velMov": 0.337,
         "defesa": 31,
         "esquiva": 26,
         "AGI": 17
@@ -4585,7 +4585,7 @@
       "encaixe": "botas",
       "nivelMin": 55,
       "bonus": {
-        "velMov": 0.182,
+        "velMov": 0.341,
         "defesa": 30,
         "esquiva": 15,
         "AGI": 15
@@ -4820,7 +4820,7 @@
       "encaixe": "botas",
       "nivelMin": 65,
       "bonus": {
-        "velMov": 0.259,
+        "velMov": 0.514,
         "defesa": 58,
         "esquiva": 45,
         "AGI": 30
@@ -5019,7 +5019,7 @@
       "encaixe": "botas",
       "nivelMin": 85,
       "bonus": {
-        "velMov": 0.222,
+        "velMov": 0.48,
         "defesa": 45,
         "esquiva": 22,
         "AGI": 22
@@ -6768,7 +6768,7 @@
       "encaixe": "botas",
       "nivelMin": 75,
       "bonus": {
-        "velMov": 0.3,
+        "velMov": 0.624,
         "defesa": 78,
         "esquiva": 39,
         "AGI": 39,

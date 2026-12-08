@@ -1141,7 +1141,7 @@
       "variante": 0,
       "faixa": 5,
       "mult": {
-        "hp": 138.2,
+        "hp": 141,
         "ataque": 7.1,
         "defesa": 1.5,
         "xp": 30,
@@ -2928,7 +2928,7 @@
       "faixa": 11,
       "mult": {
         "hp": 126.3,
-        "ataque": 21.2,
+        "ataque": 20.6,
         "defesa": 1.6,
         "xp": 40,
         "zeny": 60

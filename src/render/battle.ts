@@ -73,7 +73,7 @@ export class BattleView {
   private morreu(s: Slime, t: number): void {
     const b = s.grupo >= 0 ? this.bandos[s.grupo] : null;
     if (!b) return void this.respawns.push({ slime: s, t });
-    if (b.every((x) => !x.alive) && !this.respawns.some((r) => r.slime.grupo === s.grupo)) this.respawns.push({ slime: s, t: t + 3 });
+    if (b.every((x) => !x.alive) && !this.respawns.some((r) => r.slime.grupo === s.grupo)) this.respawns.push({ slime: s, t: (t + 3) / this.ritmo() });
   }
 
   constructor(
@@ -257,6 +257,8 @@ export class BattleView {
   vidaChefe: () => number | null = () => null;
   /** Velocidade de andar do personagem (quadros/s), com a velocidade de movimento dos itens. */
   velAndar: () => number = () => B.jogador.velocidadeAndar;
+  /** Ritmo do jogo para este personagem (1 = sem velocidade de movimento; 2 = no teto): os bandos renascem mais rápido. */
+  ritmo = (): number => Math.max(1, this.velAndar() / B.jogador.velocidadeAndar);
   /** Abates seguidos (para o "x5 abates!"). */
   private combo = { n: 0, t: 0 };
   /** Rastro da habilidade de movimento (faíscas atrás do personagem). */

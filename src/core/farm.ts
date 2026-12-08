@@ -365,8 +365,10 @@ function tick(e: EstadoFarm, p: Personagem, rng: Rng, out: EventoFarm[]): void {
 
   // 2. Sem monstro: recupera vida e chama o próximo
   if (!e.monstro) {
-    e.hp = Math.min(s.hpMax, e.hp + s.hpMax * j.regenForaDeCombate * TICK);
-    e.proximo -= TICK;
+    // Ritmo: quem é mais rápido chama o próximo bando antes (e recupera a vida no mesmo ritmo)
+    const ritmo = 1 + s.velMov + (e.velBuff?.pct ?? 0);
+    e.hp = Math.min(s.hpMax, e.hp + s.hpMax * j.regenForaDeCombate * TICK * ritmo);
+    e.proximo -= TICK * ritmo;
     if (e.proximo <= 0) {
       const ids = e.escolher ? e.escolher() : undefined;
       if (ids === null || ids?.length === 0) {

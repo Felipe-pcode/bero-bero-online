@@ -361,6 +361,7 @@ async function start() {
   const emotes = new Emotes(numbers);
   const battle = new BattleView(hero, slimes, fx, emotes, map, air, numbers, world, p.nome);
   battle.bandos = bandos;
+  Hero.passoBase = B.jogador.velocidadeAndar;
   battle.velAndar = () => B.jogador.velocidadeAndar * (1 + statusDoJogador(p).velMov + (farm.velBuff?.pct ?? 0));
   const h = hero;
   if (map.area && !map.cidade) farm.escolher = battle.escolher; // caça o monstro mais perto de verdade

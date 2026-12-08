@@ -130,6 +130,8 @@ export class Hero extends Walker {
   private animTime = 0;
   private idleTime = 0;
   private speed = 2.4;
+  /** Velocidade (quadros/s) em que a caminhada roda no ritmo normal da arte. */
+  static passoBase = 6.2;
   /** Habilidade de movimento em curso: anda várias vezes mais rápido (salto: pulando; blink: some e aparece). */
   impulso: { tipo: 'dash' | 'salto' | 'blink'; mult: number; d0: number } | null = null;
 
@@ -459,7 +461,8 @@ export class Hero extends Walker {
     this.cabAtual = this.q.cabeca;
     this.maosQuadro = this.q.maosParado;
     if (walking) {
-      this.animTime += dt;
+      // Passos mais rápidos quando corre mais (a caminhada acompanha a velocidade)
+      this.animTime += dt * Math.min(2.5, Math.max(1, this.speed / Hero.passoBase));
       this.deCostas = subindo && this.q.costas.length > 0;
       if (subindo && this.q.costas.length) {
         const f = Math.floor(this.animTime * 8) % this.q.costas.length;
