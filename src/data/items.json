@@ -5738,7 +5738,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "ataque": 8
+        "velMov": 0.04
       },
       "venda": 30,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -5963,7 +5963,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "AGI": 2
+        "velMov": 0.04
       },
       "venda": 30,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -6028,7 +6028,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "AGI": 7
+        "velMov": 0.1
       },
       "venda": 500,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -6413,7 +6413,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "DES": 7
+        "velMov": 0.1
       },
       "venda": 500,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -6426,7 +6426,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "VIT": 3
+        "velMov": 0.06
       },
       "venda": 80,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -6491,7 +6491,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "esquiva": 28
+        "velMov": 0.14
       },
       "venda": 1500,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
@@ -6584,7 +6584,7 @@
       "icone": "🔮",
       "nivelMin": 1,
       "bonus": {
-        "DES": 3
+        "velMov": 0.06
       },
       "venda": 80,
       "descricao": "Engate num equipamento com a Encantadora Runa, na Capital (Cidade Aurora). Serve em qualquer nível."
