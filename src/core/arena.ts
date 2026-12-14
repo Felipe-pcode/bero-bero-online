@@ -22,6 +22,7 @@ import { ITENS, criarItem, receberEquipamento, adicionarEstoque, melhorPocao, ti
 import { ganharXp, novoPersonagem, type EventoNivel } from './character.ts';
 import { caminhoDaClasse, classeDe, habilidadesDe, LINHA, TALENTOS, type Habilidade } from './talentos.ts';
 import { materiaisValidos } from './refino.ts';
+import { SETS } from './sets.ts';
 import { ATRIBUTOS, type Atributo, type DanoFisico, type ItemInst, type Look, type MonstroDef, type Personagem, type TipoArma } from './types.ts';
 import type { Rng } from './rng.ts';
 
@@ -30,8 +31,8 @@ const G = dados.grupo;
 const C = dados.chefe;
 export const TICK_ARENA = 0.1;
 
-export type Dificuldade = 'facil' | 'normal' | 'dificil';
-export const DIFICULDADES: Dificuldade[] = ['facil', 'normal', 'dificil'];
+export type Dificuldade = 'facil' | 'normal' | 'dificil' | 'insana' | 'abissal';
+export const DIFICULDADES: Dificuldade[] = ['facil', 'normal', 'dificil', 'insana', 'abissal'];
 
 export const FISICO_DA_ARMA: Record<TipoArma, DanoFisico> = {
   espada2m: 'corte', machado: 'corte', espada1m: 'corte', adaga: 'perfuracao', arco: 'perfuracao', maca: 'impacto', cajado: 'impacto',
@@ -583,6 +584,30 @@ function sortearEquipDoBau(p: Personagem, nivel: number, rng: Rng, melhor: boole
   return (daClasse.length && rng.chance(R.chanceDaClasse) ? rng.pick(daClasse) : rng.pick(pool)).id;
 }
 
+/** Uma peça de set da raridade (o lendário puxa para a classe do jogador). */
+function sortearPecaDeSet(p: Personagem, raridade: string, rng: Rng): string | null {
+  const sets = Object.values(SETS).filter((s) => s.raridade === raridade);
+  if (!sets.length) return null;
+  const linhas = classeDe(p).linhas;
+  const meus = sets.filter((s) => s.classe && linhas.includes(s.classe));
+  const s = meus.length && rng.chance(dados.recompensa.setDaClasse) ? rng.pick(meus) : rng.pick(sets);
+  return rng.pick(s.pecas);
+}
+
+/** Chance de a arma divina cair numa vitória da Mítica+ nesta chave. */
+export function chanceDivina(chave: number): number {
+  const D = dados.divina;
+  if (chave <= D.chaveMin) return 0;
+  return Math.min(D.chanceMax, D.chancePorNivel2 * (chave - D.chaveMin) ** 2);
+}
+
+function sortearDivina(p: Personagem, rng: Rng): string {
+  const todas = Object.values(ITENS).filter((d) => d.raridade === 'divino');
+  const armas = classeDe(p).linhas.flatMap((l) => LINHA[l].armas);
+  const minhas = todas.filter((d) => d.arma && armas.includes(d.arma));
+  return (minhas.length && rng.chance(dados.divina.armaDaClasse) ? rng.pick(minhas) : rng.pick(todas)).id;
+}
+
 /** Aplica a vitória: XP, zeny, materiais, baú e progresso. Só chame uma vez. */
 export function receberRecompensa(p: Personagem, a: EstadoArena, rng: Rng): Recompensa {
   const cfg = a.cfg;
@@ -636,6 +661,19 @@ export function receberRecompensa(p: Personagem, a: EstadoArena, rng: Rng): Reco
   };
   if (cfg.tipo !== 'torre' || cfg.chefe) rolar(false);
   if (a.morreuQuebrado && rng.chance(Math.min(1, R.bonusQuebrado * cfg.bonusQuebra))) rolar(true);
+  // Peça de set (Difícil: raro, Insana: épico, Abissal: lendário)
+  const ganhar = (id: string | null) => {
+    if (!id) return;
+    const it = criarItem(p, id, undefined, () => rng.next());
+    p.mochila.push(it);
+    itens.push(it);
+  };
+  if (cfg.chave.masmorra && cfg.chave.dificuldade) {
+    const D = dados.masmorras.find((x) => x.id === cfg.chave.masmorra)!.dificuldades[cfg.chave.dificuldade] as { set?: string; chanceSet?: number };
+    if (D.set && rng.chance(D.chanceSet ?? 0)) ganhar(sortearPecaDeSet(p, D.set, rng));
+  }
+  // Arma divina: só na Mítica+ alta, chance baixíssima
+  if (cfg.chave.mitica !== undefined && a.fim === 'vitoria' && rng.chance(chanceDivina(cfg.chave.mitica))) ganhar(sortearDivina(p, rng));
   // Torre: a cada 10 andares novos, um presente da loja
   if (cfg.tipo === 'torre' && primeiraVez && cfg.chave.andar! % 10 === 0) adicionarEstoque(p, rng.pick(['trevo_da_sorte', 'selo_de_protecao', 'kit_de_reparo', 'pena_do_recomeco']));
   return { xp, zeny, itens, vendidos, materiais, primeiraVez, eventos };

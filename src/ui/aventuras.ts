@@ -1,14 +1,15 @@
 /**
- * PAINEL DE AVENTURAS: Masmorra (3 dificuldades), Torre sem Fim e Mítica+.
+ * PAINEL DE AVENTURAS: Masmorra (5 dificuldades; Difícil, Insana e Abissal dão sets), Torre sem Fim e Mítica+.
  * Mostra os pré-requisitos e as fraquezas do chefe antes de entrar.
  */
 import {
-  AVENTURAS, DIFICULDADES, NOME_ELEMENTO, NOME_FISICO, configMasmorra, configMitica, configTorre, motivoNaoEntra, poderMinMitica,
+  AVENTURAS, DIFICULDADES, NOME_ELEMENTO, NOME_FISICO, configMasmorra, configMitica, configTorre, motivoNaoEntra, poderMinMitica, chanceDivina,
   type ConfigArena, type Dificuldade,
 } from '../core/arena';
 import { pontosDePoder } from '../core/formulas';
 import { Rng } from '../core/rng';
-import type { Personagem } from '../core/types';
+import type { Personagem, Raridade } from '../core/types';
+import { NOME_RARIDADE } from '../core/items';
 import type { DanoFisico } from '../core/types';
 import { abrirArena } from './arena';
 import { uic } from './skin';
@@ -57,11 +58,11 @@ export function renderAventuras(c: PainelCtx & { fechar: () => void; aventuras?:
         <div class="av-banner"><img src="assets/ui/cenas/banner_toca.png" alt="${m.nome}: fraquezas ${NOME_FISICO[fq.fisico as DanoFisico]} e ${NOME_ELEMENTO[fq.elemento]}"></div>
         <p class="help">Você + 2 aventureiros, ${m.ondas.length} ondas e o chefe <b>${m.chefe.nome}</b>. Acerte as fraquezas para quebrar o chefe: quebrado ele não ataca, leva mais dano e, se morrer assim, dá um item a mais.</p>
         ${DIFICULDADES.map((d) => {
-          const D = (m.dificuldades as Record<Dificuldade, { nome: string; nivel: number; nivelMin: number; poderMin: number }>)[d];
+          const D = (m.dificuldades as Record<Dificuldade, { nome: string; nivel: number; nivelMin: number; poderMin: number; set?: string; chanceSet?: number }>)[d];
           const venceu = (av.vencidas[m.id] ?? []).includes(d);
           const err = motivoNaoEntra(p, poder, configMasmorra(m.id, d));
           const estado = venceu ? '<small class="ok">✔ Concluída</small>' : err ? `<small class="trava">Bloqueado · ${err}</small>` : '<small class="ok">Disponível</small>';
-          return `<div class="av-dif ${err ? 'travada' : ''}"><div><h3>${D.nome}</h3><span>Monstros Nv. ${D.nivel} · pede Nv. ${D.nivelMin} e ${D.poderMin.toLocaleString('pt-BR')} de Poder</span>${estado}</div>${err ? '<i class="cadeado">🔒</i>' : ''}${botao(configMasmorra(m.id, d), 'Entrar')}</div>`;
+          return `<div class="av-dif ${err ? 'travada' : ''}"><div><h3>${D.nome}</h3><span>Monstros Nv. ${D.nivel} · pede Nv. ${D.nivelMin} e ${D.poderMin.toLocaleString('pt-BR')} de Poder</span>${D.set ? `<span>🎁 Peça de set <b class="r-${D.set}">${NOME_RARIDADE[D.set as Raridade]}</b>: ${Math.round((D.chanceSet ?? 0) * 100)}% por vitória</span>` : ''}${estado}</div>${err ? '<i class="cadeado">🔒</i>' : ''}${botao(configMasmorra(m.id, d), 'Entrar')}</div>`;
         }).join('')}
       </div>
       <div class="av-col">
@@ -74,7 +75,7 @@ export function renderAventuras(c: PainelCtx & { fechar: () => void; aventuras?:
           <img src="assets/ui/cenas/mitica.png" alt="">
           <div><h3>Mítica+</h3>
             <div class="mit-sel"><button class="mit-menos" ${miticaEscolhida <= 1 ? 'disabled' : ''}>‹</button><b class="av-grande">+${miticaEscolhida}</b><button class="mit-mais" ${miticaEscolhida >= mitMax ? 'disabled' : ''}>›</button></div>
-            <small>Tempo · ${AVENTURAS.mitica.tempo / 60} min · +${Math.round((AVENTURAS.mitica.mult - 1) * 100)}% de força por nível. Melhor: ${av.miticaMax ? `+${av.miticaMax}` : 'nenhum'}.</small>
+            <small>${chanceDivina(miticaEscolhida) > 0 ? `⚜️ Arma <b class="r-divino">Divina</b>: ${(chanceDivina(miticaEscolhida) * 100).toFixed(2)}% por vitória.` : `⚜️ Arma <b class="r-divino">Divina</b>: só acima da +${AVENTURAS.divina.chaveMin}.`}</small><small>Tempo · ${AVENTURAS.mitica.tempo / 60} min · +${Math.round((AVENTURAS.mitica.mult - 1) * 100)}% de força por nível. Melhor: ${av.miticaMax ? `+${av.miticaMax}` : 'nenhum'}.</small>
             ${errMit ? `<small class="trava">${errMit}</small>` : `<small>Pede ${poderMinMitica(miticaEscolhida).toLocaleString('pt-BR')} de Poder</small>`}
           </div>
           ${botao(cfgMit, 'Entrar', true)}

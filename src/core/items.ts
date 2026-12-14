@@ -11,7 +11,7 @@
 import itemsData from '../data/items.json' with { type: 'json' };
 import { B, pontosDePoder } from './formulas.ts';
 import type { Rng } from './rng.ts';
-import { sincronizarAtalhos } from './talentos.ts';
+import { classeDe, LINHA, sincronizarAtalhos } from './talentos.ts';
 import { ENCAIXES, RARIDADES, type Bonus, type Encaixe, type ItemDef, type ItemInst, type Personagem, type Raridade, type SubStatus } from './types.ts';
 
 export const ITENS: Record<string, ItemDef> = Object.fromEntries((itemsData.lista as ItemDef[]).map((i) => [i.id, i]));
@@ -23,6 +23,7 @@ export const NOME_RARIDADE: Record<Raridade, string> = {
   epico: 'Épico',
   lendario: 'Lendário',
   mitico: 'Mítico',
+  divino: 'Divino',
 };
 
 export const NOME_ENCAIXE: Record<Encaixe, string> = {
@@ -231,6 +232,7 @@ export function motivoNaoEquipa(p: Personagem, it: ItemInst): string | null {
   if (!it.identificado) return 'Identifique com uma Vela da Verdade antes.';
   if (it.quebrado) return 'Item quebrado: precisa de reparo.';
   if ((def.nivelMin ?? 1) > p.nivel) return `Precisa do nível ${def.nivelMin}.`;
+  if (def.classe && !classeDe(p).linhas.includes(def.classe)) return `Só para ${LINHA[def.classe]?.nome ?? def.classe}.`;
   return null;
 }
 

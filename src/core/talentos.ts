@@ -17,6 +17,7 @@
  * quem chama passa o tipo de arma quando precisa.
  */
 import dados from '../data/talentos.json' with { type: 'json' };
+import { ajusteDaHabilidade, armaDivina, bonusDeSets, DIVINO } from './sets.ts';
 import type { Personagem, TipoArma } from './types.ts';
 
 export interface BonusTalento {
@@ -311,6 +312,7 @@ export function bonusTalentos(p: Personagem): Required<BonusTalento> {
   };
   for (const id of p.talentos ?? []) if (NO[id]) somar(NO[id].bonus);
   for (const n of ascensaoAtiva(p)) somar(n.bonus);
+  somar(bonusDeSets(p));
   return t;
 }
 
@@ -337,7 +339,19 @@ export function tipoDeDano(p: Personagem): 'fisico' | 'magico' | 'maior' {
  */
 export function habilidadesDe(p: Personagem): Habilidade[] {
   const mob = mobilidadeDe(p);
-  return [...ativasEscolhidas(p).map((id) => HABILIDADE[id]), ...(mob ? [mob] : [])];
+  return [...ativasEscolhidas(p).map((id) => comAjuste(p, HABILIDADE[id])), ...(mob ? [mob] : [])];
+}
+
+/** A habilidade com o que os sets lendários e a arma divina mudam nela. */
+export function comAjuste(p: Personagem, h: Habilidade): Habilidade {
+  const a = ajusteDaHabilidade(p, h.id);
+  if (!a.dano && !a.recarga && !a.lado) return h;
+  return { ...h, mult: h.mult * (1 + (a.dano ?? 0)), recarga: Math.round(h.recarga * (1 - (a.recarga ?? 0)) * 10) / 10, lado: h.area ? (h.lado ?? 2) + (a.lado ?? 0) : h.lado };
+}
+
+/** Quantas habilidades podem ficar ativas (a arma divina libera uma a mais). */
+export function maxAtivas(p: Personagem): number {
+  return RG.maxHabilidadesAtivas + (armaDivina(p) ? DIVINO.ativasExtra : 0);
 }
 
 /** Todas as habilidades de combate aprendidas (sem as de movimento), na ordem em que foram aprendidas. */
@@ -356,7 +370,7 @@ export function habilidadesAprendidas(p: Personagem): Habilidade[] {
  */
 export function ativasEscolhidas(p: Personagem): string[] {
   const todas = habilidadesAprendidas(p).map((h) => h.id);
-  const max = RG.maxHabilidadesAtivas;
+  const max = maxAtivas(p);
   const escolhidas = (p.habAtivas ?? []).filter((id) => todas.includes(id)).slice(0, max);
   if (p.habAtivas && escolhidas.length) return escolhidas;
   return todas.slice(0, max);
@@ -371,7 +385,7 @@ export function trocarAtiva(p: Personagem, id: string): string | null {
     return null;
   }
   if (!habilidadesAprendidas(p).some((h) => h.id === id)) return 'Aprenda esta habilidade primeiro.';
-  if (atuais.length >= RG.maxHabilidadesAtivas) return `Já tem ${RG.maxHabilidadesAtivas} ativas. Desligue uma antes.`;
+  if (atuais.length >= maxAtivas(p)) return `Já tem ${maxAtivas(p)} ativas. Desligue uma antes.`;
   p.habAtivas = [...atuais, id];
   return null;
 }

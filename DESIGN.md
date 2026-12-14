@@ -200,6 +200,14 @@ Botão 🏰 do menu (ou o Guarda Tomé, do Quadro de Caça, na Vila). Enquanto a
 - **Mítica+:** a mesma masmorra em níveis +1, +2, … (monstros Nv. 40; cada nível ×1,09 de vida e ataque), com **5 minutos**. Vencer no tempo libera o próximo nível. O bônus do chefe quebrado diminui a cada nível. Pede Poder (2.600 + 250 por nível) e a Difícil vencida. Simulação: +1 ~83%, +5 ~54%, +10 ~13%.
 - Loot geral: farm comum aleatório; masmorras puxam para a classe; pity + fragmentos míticos. Moeda provisória: **zeny**.
 
+### Sets e arma divina
+- **Sets** (src/data/sets.json, src/core/sets.ts): 6 peças (cabeça, corpo, capa, botas, luvas, acessório). 2, 4 e 6 peças diferentes vestidas ligam bônus que somam.
+- **Raro** (Nv 40, masmorra Difícil, 15% por vitória): Sentinela (vida/defesa), Caçador de Bandos (área), Duelista (crítico/alvo único), Andarilho (velocidade). Bônus leves.
+- **Épico** (Nv 70, masmorra Insana, 8%): Colosso, Tempestade, Carrasco, Vento Eterno. Fortes (+~45% de Poder).
+- **Lendário** (Nv 90, masmorra Abissal, 4%; 70% de cair o da sua classe): um por classe, só ela veste. Com 4 e 6 peças muda as habilidades da classe (dano, recarga, área +1 quadro).
+- **Masmorras**: Difícil agora é Nv 45 (pede 40); Insana Nv 80 (pede 70); Abissal Nv 98 (pede 90). Todas dão itens da faixa no baú, como antes.
+- **Arma divina** (raridade acima do mítico, uma por tipo de arma): só cai da Mítica+ acima da +8, chance 0,002% × (chave − 8)², até 3%. Status enormes, +1 habilidade ativa (5) e +25% de dano em todas as habilidades. Simulação (npm run sim:sets): Poder 7.6k → 12.5k, Mítica+15 em 48 s em vez de 112 s.
+
 ## 9. Direção de arte
 
 - Pixel art "HD" isométrica (2,5D), chibi, monstros fofos e arredondados, paleta quente e pastel.

@@ -7,7 +7,7 @@ import type { Personagem } from '../core/types';
 import { uic } from './skin';
 import { carregarRoupa, corpoDoHeroi, roupaCarregada } from '../render/heroPack';
 import {
-  HABILIDADE, LINHA, NO, TALENTOS, aprender, aprenderAscensao, aprendidos, ascensaoAtiva, ativasEscolhidas, classeDe, custoReset, habilidadesAprendidas, habilidadesDe, sincronizarAtalhos, trocarAtiva,
+  HABILIDADE, LINHA, NO, TALENTOS, aprender, aprenderAscensao, aprendidos, ascensaoAtiva, ativasEscolhidas, classeDe, custoReset, comAjuste, habilidadesAprendidas, habilidadesDe, maxAtivas, sincronizarAtalhos, trocarAtiva,
   nomeRoupa, podeAprender, podeRemover, pontosAscensaoTotal, pontosPorLinha, removerComPena, resetarTalentos, type BonusTalento, type NoTalento,
 } from '../core/talentos';
 
@@ -208,7 +208,7 @@ export function renderTalentos(c: PainelCtx): void {
   const asc = TALENTOS.ascensao[classe.id] ?? [];
   const ascTem = ascensaoAtiva(p);
   const ascTotal = pontosAscensaoTotal(p);
-  const todasHabs = habilidadesAprendidas(p);
+  const todasHabs = habilidadesAprendidas(p).map((h) => comAjuste(p, h));
   const ativas = ativasEscolhidas(p);
   const mob = habilidadesDe(p).find((h) => h.mobilidade);
   const nomeTipo = classe.tipo === 'principal' ? 'Classe principal' : classe.tipo === 'dual' ? 'Classe dual' : null;
@@ -247,7 +247,7 @@ export function renderTalentos(c: PainelCtx): void {
         <div class="tal-barras">${TALENTOS.linhas.map((l) => `<div><span>${l.nome}</span><i><b style="width:${Math.min(100, (pts[l.id] / 10) * 100)}%;background:${l.cor}"></b></i></div>`).join('')}</div>
         ${detalhe}
         <h3 class="tal-sec">Habilidades ativas</h3>
-        <div class="tal-habs">${todasHabs.length ? `<p class="help">Ativas ${ativas.length}/${TALENTOS.regras.maxHabilidadesAtivas}: toque para ligar ou desligar.</p>` : ''}${todasHabs.map((h) => `<button class="hab ${ativas.includes(h.id) ? 'on' : ''}" data-ativa="${h.id}">${uic(`hab_${h.id}`, '◆')}<span>${h.nome}<small>${h.area ? `área ${h.lado ?? 2}x${h.lado ?? 2}` : h.mult > 0 ? 'alvo único' : 'apoio'}</small></span><b>${ativas.includes(h.id) ? 'ativa' : 'desligada'} · ${h.recarga} s</b></button>`).join('')}${mob ? `<div class="hab on">${uic(`hab_${mob.id}`, '◆')}<span>${mob.nome}<small>movimento (sempre ligada)</small></span><b>${mob.recarga} s</b></div>` : ''}${!todasHabs.length && !mob ? '<p class="help">Nenhuma ainda. Os losangos da roda dão habilidades.</p>' : ''}</div>
+        <div class="tal-habs">${todasHabs.length ? `<p class="help">Ativas ${ativas.length}/${maxAtivas(p)}: toque para ligar ou desligar.</p>` : ''}${todasHabs.map((h) => `<button class="hab ${ativas.includes(h.id) ? 'on' : ''}" data-ativa="${h.id}">${uic(`hab_${h.id}`, '◆')}<span>${h.nome}<small>${h.area ? `área ${h.lado ?? 2}x${h.lado ?? 2}` : h.mult > 0 ? 'alvo único' : 'apoio'}</small></span><b>${ativas.includes(h.id) ? 'ativa' : 'desligada'} · ${h.recarga} s</b></button>`).join('')}${mob ? `<div class="hab on">${uic(`hab_${mob.id}`, '◆')}<span>${mob.nome}<small>movimento (sempre ligada)</small></span><b>${mob.recarga} s</b></div>` : ''}${!todasHabs.length && !mob ? '<p class="help">Nenhuma ainda. Os losangos da roda dão habilidades.</p>' : ''}</div>
         <div class="tal-botoes">
           <button class="btn-claro aba ${aba === 'asc' ? 'on' : ''}" data-aba="asc">Ascensão ${ascTem.length}/${ascTotal}</button>
           <button class="btn-claro aba ${aba === 'roupas' ? 'on' : ''}" data-aba="roupas">Roupas</button>

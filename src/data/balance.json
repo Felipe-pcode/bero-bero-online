@@ -298,6 +298,10 @@
       "mitico": [
         3,
         4
+      ],
+      "divino": [
+        4,
+        4
       ]
     },
     "qualidade": [
@@ -396,7 +400,8 @@
       "raro": 1.25,
       "epico": 1.45,
       "lendario": 1.58,
-      "mitico": 1.7
+      "mitico": 1.7,
+      "divino": 2
     }
   },
   "_resetAtributos": "Preço para devolver todos os pontos de atributo: base × (pontos gastos)^expoente. Ex.: 135 pontos ≈ 17.600 zeny.",

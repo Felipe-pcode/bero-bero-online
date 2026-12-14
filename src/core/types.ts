@@ -103,7 +103,7 @@ export interface Personagem {
 
 // ------------------------------------------------------------------ Itens
 
-export const RARIDADES = ['comum', 'incomum', 'raro', 'epico', 'lendario', 'mitico'] as const;
+export const RARIDADES = ['comum', 'incomum', 'raro', 'epico', 'lendario', 'mitico', 'divino'] as const;
 export type Raridade = (typeof RARIDADES)[number];
 
 /** Encaixes de equipamento. Acessório tem dois espaços. */
@@ -166,6 +166,10 @@ export interface ItemDef {
   descricao?: string;
   /** Só cai do monstro que o lista (fica fora do sorteio da faixa). */
   exclusivo?: boolean;
+  /** Peça de set (id do set em src/data/sets.json). */
+  set?: string;
+  /** Só esta classe veste (sets lendários). */
+  classe?: string;
   /** Como aparece na cabeça: chapéu (em cima, padrão) ou capuz (por trás da cabeça, o rosto aparece na abertura). */
   visual?: 'chapeu' | 'capuz';
 }

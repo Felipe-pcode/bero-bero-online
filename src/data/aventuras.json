@@ -1,5 +1,5 @@
 {
-  "_leia": "AVENTURAS (Etapas 6 e 7). Masmorra: você + 2 bots, ondas de monstros e um chefe no fim. nivel = nível dos monstros; nivelMin/poderMin/requer = pré-requisitos. Chefe: barra de quebra (acertar as 2 fraquezas esvazia), golpe forte (toque em Defender a tempo) e orbe de inspiração. grupo: multiplicadores dos inimigos por serem 3 heróis. Torre: andares solo, cada um mais forte; a cada 'chefeACada' andares, um chefe. Mítica+: a masmorra no nível da chave; cada nível × 'mult' na vida e no ataque, com tempo limite; o bônus de drop do chefe quebrado diminui a cada nível.",
+  "_leia": "AVENTURAS (Etapas 6 e 7). Masmorra: você + 2 bots, ondas de monstros e um chefe no fim. nivel = nível dos monstros; nivelMin/poderMin/requer = pré-requisitos. Chefe: barra de quebra (acertar as 2 fraquezas esvazia), golpe forte (toque em Defender a tempo) e orbe de inspiração. grupo: multiplicadores dos inimigos por serem 3 heróis. Torre: andares solo, cada um mais forte; a cada 'chefeACada' andares, um chefe. Mítica+: a masmorra no nível da chave; cada nível × 'mult' na vida e no ataque, com tempo limite; o bônus de drop do chefe quebrado diminui a cada nível. Sets: cada dificuldade com \"set\" tem chanceSet de dar 1 peça de set daquela raridade por vitória (o lendário puxa para a sua classe, setDaClasse). Arma divina: só na Mítica+ acima da chave \"chaveMin\"; chance por vitória = chancePorNivel2 × (chave − chaveMin)², até chanceMax.",
   "grupo": {
     "hpInimigo": 2.4,
     "ataqueInimigo": 2.3,
@@ -73,11 +73,33 @@
         },
         "dificil": {
           "nome": "Difícil",
-          "nivel": 38,
-          "nivelMin": 32,
+          "nivel": 45,
+          "nivelMin": 40,
           "poderMin": 2200,
           "requer": "normal",
-          "recompensa": 3
+          "recompensa": 3,
+          "set": "raro",
+          "chanceSet": 0.15
+        },
+        "insana": {
+          "nome": "Insana",
+          "nivel": 80,
+          "nivelMin": 70,
+          "poderMin": 2900,
+          "requer": "dificil",
+          "recompensa": 5,
+          "set": "epico",
+          "chanceSet": 0.08
+        },
+        "abissal": {
+          "nome": "Abissal",
+          "nivel": 98,
+          "nivelMin": 90,
+          "poderMin": 3800,
+          "requer": "insana",
+          "recompensa": 8,
+          "set": "lendario",
+          "chanceSet": 0.04
         }
       }
     }
@@ -115,6 +137,13 @@
       "epico": 0.04
     },
     "chanceDaClasse": 0.6,
-    "bonusQuebrado": 1
+    "bonusQuebrado": 1,
+    "setDaClasse": 0.7
+  },
+  "divina": {
+    "chaveMin": 8,
+    "chancePorNivel2": 0.00002,
+    "chanceMax": 0.03,
+    "armaDaClasse": 0.8
   }
 }

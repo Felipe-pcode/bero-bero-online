@@ -1,0 +1,529 @@
+{
+  "_leia": "SETS. Cada set tem 6 peças (cabeça, corpo, capa, botas, luvas e acessório). Vestir 2, 4 ou 6 peças diferentes do mesmo set liga o bônus daquela faixa (as faixas somam). \"bonus\" usa as chaves dos talentos (ataquePct 0.1 = +10%). \"habilidades\" (só lendários): dano = +dano da habilidade, recarga = recarga menor (0.4 = −40%), lado = área maior em quadros. Os sets caem das masmorras: raro na Difícil, épico na Insana e lendário na Abissal.",
+  "lista": [
+    {
+      "id": "sentinela",
+      "nome": "Set do Sentinela",
+      "raridade": "raro",
+      "nivel": 40,
+      "descricao": "Feito para quem segura a linha de frente.",
+      "pecas": [
+        "set_sentinela_cabeca",
+        "set_sentinela_corpo",
+        "set_sentinela_capa",
+        "set_sentinela_botas",
+        "set_sentinela_luvas",
+        "set_sentinela_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "hpPct": 0.06
+        },
+        "4": {
+          "defesaPct": 0.1,
+          "defesaMagicaPct": 0.1
+        },
+        "6": {
+          "hpPct": 0.1,
+          "danoPorVida": 0.01
+        }
+      }
+    },
+    {
+      "id": "cacador_de_bandos",
+      "nome": "Set do Caçador de Bandos",
+      "raridade": "raro",
+      "nivel": 40,
+      "descricao": "Para quem limpa bandos inteiros de uma vez.",
+      "pecas": [
+        "set_cacador_de_bandos_cabeca",
+        "set_cacador_de_bandos_corpo",
+        "set_cacador_de_bandos_capa",
+        "set_cacador_de_bandos_botas",
+        "set_cacador_de_bandos_luvas",
+        "set_cacador_de_bandos_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "danoArea": 0.08
+        },
+        "4": {
+          "tamanhoArea": 0.12
+        },
+        "6": {
+          "danoArea": 0.15,
+          "respingo": 0.1
+        }
+      }
+    },
+    {
+      "id": "duelista_raro",
+      "nome": "Set do Duelista",
+      "raridade": "raro",
+      "nivel": 40,
+      "descricao": "Um golpe certeiro vale mais que dez.",
+      "pecas": [
+        "set_duelista_raro_cabeca",
+        "set_duelista_raro_corpo",
+        "set_duelista_raro_capa",
+        "set_duelista_raro_botas",
+        "set_duelista_raro_luvas",
+        "set_duelista_raro_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "chanceCritico": 0.03
+        },
+        "4": {
+          "danoCritico": 0.15
+        },
+        "6": {
+          "danoUnico": 0.15,
+          "penetracao": 0.06
+        }
+      }
+    },
+    {
+      "id": "andarilho",
+      "nome": "Set do Andarilho",
+      "raridade": "raro",
+      "nivel": 40,
+      "descricao": "Leve, rápido e sempre a caminho do próximo bando.",
+      "pecas": [
+        "set_andarilho_cabeca",
+        "set_andarilho_corpo",
+        "set_andarilho_capa",
+        "set_andarilho_botas",
+        "set_andarilho_luvas",
+        "set_andarilho_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "velMov": 0.08
+        },
+        "4": {
+          "reducaoRecarga": 0.06
+        },
+        "6": {
+          "velAtaquePct": 0.1,
+          "velMov": 0.08
+        }
+      }
+    },
+    {
+      "id": "colosso",
+      "nome": "Set do Colosso",
+      "raridade": "epico",
+      "nivel": 70,
+      "descricao": "Forjado para aguentar o peso do mundo.",
+      "pecas": [
+        "set_colosso_cabeca",
+        "set_colosso_corpo",
+        "set_colosso_capa",
+        "set_colosso_botas",
+        "set_colosso_luvas",
+        "set_colosso_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "hpPct": 0.1
+        },
+        "4": {
+          "defesaPct": 0.18,
+          "defesaMagicaPct": 0.18
+        },
+        "6": {
+          "hpPct": 0.15,
+          "danoPorVida": 0.025,
+          "ataquePct": 0.1,
+          "magicoPct": 0.1
+        }
+      }
+    },
+    {
+      "id": "tempestade",
+      "nome": "Set da Tempestade",
+      "raridade": "epico",
+      "nivel": 70,
+      "descricao": "Cada golpe vira um temporal sobre o bando.",
+      "pecas": [
+        "set_tempestade_cabeca",
+        "set_tempestade_corpo",
+        "set_tempestade_capa",
+        "set_tempestade_botas",
+        "set_tempestade_luvas",
+        "set_tempestade_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "danoArea": 0.15
+        },
+        "4": {
+          "tamanhoArea": 0.25
+        },
+        "6": {
+          "danoArea": 0.3,
+          "respingo": 0.2,
+          "reducaoRecarga": 0.08
+        }
+      }
+    },
+    {
+      "id": "carrasco",
+      "nome": "Set do Carrasco",
+      "raridade": "epico",
+      "nivel": 70,
+      "descricao": "Para derrubar chefes, um de cada vez.",
+      "pecas": [
+        "set_carrasco_cabeca",
+        "set_carrasco_corpo",
+        "set_carrasco_capa",
+        "set_carrasco_botas",
+        "set_carrasco_luvas",
+        "set_carrasco_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "danoUnico": 0.15
+        },
+        "4": {
+          "danoCritico": 0.3,
+          "chanceCritico": 0.05
+        },
+        "6": {
+          "danoUnico": 0.3,
+          "penetracao": 0.12
+        }
+      }
+    },
+    {
+      "id": "vento_eterno",
+      "nome": "Set do Vento Eterno",
+      "raridade": "epico",
+      "nivel": 70,
+      "descricao": "Quem veste nunca para de correr.",
+      "pecas": [
+        "set_vento_eterno_cabeca",
+        "set_vento_eterno_corpo",
+        "set_vento_eterno_capa",
+        "set_vento_eterno_botas",
+        "set_vento_eterno_luvas",
+        "set_vento_eterno_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "velMov": 0.15
+        },
+        "4": {
+          "velAtaquePct": 0.15,
+          "reducaoRecarga": 0.08
+        },
+        "6": {
+          "velMov": 0.15,
+          "velAtaquePct": 0.15,
+          "ataquePct": 0.1,
+          "magicoPct": 0.1
+        }
+      }
+    },
+    {
+      "id": "rei_da_guerra",
+      "nome": "Set do Rei da Guerra",
+      "raridade": "lendario",
+      "nivel": 90,
+      "classe": "guerreiro",
+      "descricao": "O set lendário do Guerreiro.",
+      "pecas": [
+        "set_rei_da_guerra_cabeca",
+        "set_rei_da_guerra_corpo",
+        "set_rei_da_guerra_capa",
+        "set_rei_da_guerra_botas",
+        "set_rei_da_guerra_luvas",
+        "set_rei_da_guerra_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "ataquePct": 0.15,
+          "hpPct": 0.1
+        },
+        "4": {
+          "danoArea": 0.2
+        },
+        "6": {
+          "danoCritico": 0.4,
+          "danoUnico": 0.3
+        }
+      },
+      "habilidades": {
+        "4": {
+          "corte_giratorio": {
+            "dano": 0.6,
+            "lado": 1
+          },
+          "redemoinho_de_aco": {
+            "dano": 0.6
+          }
+        },
+        "6": {
+          "terremoto": {
+            "dano": 0.8,
+            "lado": 1
+          },
+          "lamina_do_rei": {
+            "dano": 0.8,
+            "recarga": 0.4
+          }
+        }
+      }
+    },
+    {
+      "id": "arquimago",
+      "nome": "Set do Arquimago",
+      "raridade": "lendario",
+      "nivel": 90,
+      "classe": "mago",
+      "descricao": "O set lendário do Mago.",
+      "pecas": [
+        "set_arquimago_cabeca",
+        "set_arquimago_corpo",
+        "set_arquimago_capa",
+        "set_arquimago_botas",
+        "set_arquimago_luvas",
+        "set_arquimago_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "magicoPct": 0.2
+        },
+        "4": {
+          "danoArea": 0.2
+        },
+        "6": {
+          "reducaoRecarga": 0.1,
+          "danoUnico": 0.3
+        }
+      },
+      "habilidades": {
+        "4": {
+          "bola_de_fogo": {
+            "dano": 0.6,
+            "lado": 1
+          },
+          "nevasca": {
+            "dano": 0.6
+          }
+        },
+        "6": {
+          "meteoro": {
+            "dano": 0.8,
+            "recarga": 0.4
+          },
+          "lanca_do_cometa": {
+            "dano": 0.8,
+            "recarga": 0.3
+          }
+        }
+      }
+    },
+    {
+      "id": "aurora_sagrada",
+      "nome": "Set da Aurora Sagrada",
+      "raridade": "lendario",
+      "nivel": 90,
+      "classe": "clerigo",
+      "descricao": "O set lendário do Clérigo.",
+      "pecas": [
+        "set_aurora_sagrada_cabeca",
+        "set_aurora_sagrada_corpo",
+        "set_aurora_sagrada_capa",
+        "set_aurora_sagrada_botas",
+        "set_aurora_sagrada_luvas",
+        "set_aurora_sagrada_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "magicoPct": 0.15,
+          "hpPct": 0.1
+        },
+        "4": {
+          "danoArea": 0.2
+        },
+        "6": {
+          "hpPct": 0.15,
+          "danoUnico": 0.3
+        }
+      },
+      "habilidades": {
+        "4": {
+          "circulo_sagrado": {
+            "dano": 0.6,
+            "lado": 1
+          },
+          "coro_celestial": {
+            "dano": 0.6
+          }
+        },
+        "6": {
+          "juizo_final": {
+            "dano": 0.8,
+            "recarga": 0.4
+          },
+          "lanca_da_aurora": {
+            "dano": 0.8,
+            "recarga": 0.3
+          }
+        }
+      }
+    },
+    {
+      "id": "bastiao",
+      "nome": "Set do Bastião",
+      "raridade": "lendario",
+      "nivel": 90,
+      "classe": "guardiao",
+      "descricao": "O set lendário do Guardião.",
+      "pecas": [
+        "set_bastiao_cabeca",
+        "set_bastiao_corpo",
+        "set_bastiao_capa",
+        "set_bastiao_botas",
+        "set_bastiao_luvas",
+        "set_bastiao_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "defesaPct": 0.2,
+          "hpPct": 0.1
+        },
+        "4": {
+          "danoArea": 0.2
+        },
+        "6": {
+          "danoPorVida": 0.03,
+          "danoUnico": 0.3
+        }
+      },
+      "habilidades": {
+        "4": {
+          "pisao_sismico": {
+            "dano": 0.6,
+            "lado": 1
+          },
+          "onda_de_choque": {
+            "dano": 0.6
+          }
+        },
+        "6": {
+          "fenda_sismica": {
+            "dano": 0.8,
+            "lado": 1
+          },
+          "martelo_do_bastiao": {
+            "dano": 0.8,
+            "recarga": 0.4
+          }
+        }
+      }
+    },
+    {
+      "id": "falcoeiro",
+      "nome": "Set do Falcoeiro",
+      "raridade": "lendario",
+      "nivel": 90,
+      "classe": "cacador",
+      "descricao": "O set lendário do Caçador.",
+      "pecas": [
+        "set_falcoeiro_cabeca",
+        "set_falcoeiro_corpo",
+        "set_falcoeiro_capa",
+        "set_falcoeiro_botas",
+        "set_falcoeiro_luvas",
+        "set_falcoeiro_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "ataquePct": 0.15,
+          "velAtaquePct": 0.1
+        },
+        "4": {
+          "danoArea": 0.2
+        },
+        "6": {
+          "danoCritico": 0.4,
+          "danoUnico": 0.3
+        }
+      },
+      "habilidades": {
+        "4": {
+          "chuva_de_flechas": {
+            "dano": 0.6,
+            "lado": 1
+          },
+          "saraivada": {
+            "dano": 0.6
+          }
+        },
+        "6": {
+          "tempestade_de_flechas": {
+            "dano": 0.8,
+            "lado": 1
+          },
+          "tiro_do_falcao": {
+            "dano": 0.8,
+            "recarga": 0.4
+          }
+        }
+      }
+    },
+    {
+      "id": "sombra_mortal",
+      "nome": "Set da Sombra Mortal",
+      "raridade": "lendario",
+      "nivel": 90,
+      "classe": "ladino",
+      "descricao": "O set lendário do Ladino.",
+      "pecas": [
+        "set_sombra_mortal_cabeca",
+        "set_sombra_mortal_corpo",
+        "set_sombra_mortal_capa",
+        "set_sombra_mortal_botas",
+        "set_sombra_mortal_luvas",
+        "set_sombra_mortal_acessorio"
+      ],
+      "bonus": {
+        "2": {
+          "ataquePct": 0.15,
+          "chanceCritico": 0.05
+        },
+        "4": {
+          "danoArea": 0.2
+        },
+        "6": {
+          "danoCritico": 0.5,
+          "danoUnico": 0.3
+        }
+      },
+      "habilidades": {
+        "4": {
+          "leque_de_adagas": {
+            "dano": 0.6,
+            "lado": 1
+          },
+          "danca_das_laminas": {
+            "dano": 0.6
+          }
+        },
+        "6": {
+          "tempestade_de_adagas": {
+            "dano": 0.8,
+            "lado": 1
+          },
+          "assassinar": {
+            "dano": 0.8,
+            "recarga": 0.4
+          }
+        }
+      }
+    }
+  ]
+}

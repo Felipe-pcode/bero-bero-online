@@ -7,6 +7,7 @@
  */
 import { criarBot, novaArena, avancarArena, defender, pegarOrbe, configMasmorra, configMitica, configTorre, receberRecompensa, type ConfigArena } from '../src/core/arena.ts';
 import { Rng } from '../src/core/rng.ts';
+import { pontosDePoder } from '../src/core/formulas.ts';
 
 const look = { sex: 'F', hairStyle: 0, hairColor: '#f29bb6', eyeColor: '#7a5ad0', skin: '#ffd9bf', outfit: '#7fa8dc' } as const;
 const classes = ['guerreiro', 'mago', 'clerigo', 'guardiao', 'cacador', 'ladino'];
@@ -34,10 +35,11 @@ function testa(nome: string, nivel: number, mk: (rng: Rng) => ConfigArena, n = 2
       xp += rec.xp; itens += rec.itens.length;
     }
   }
-  console.log(`${nome.padEnd(30)} Nv.${String(nivel).padStart(3)}  vitórias ${String(Math.round((100 * v) / n)).padStart(3)}%  tempo ${(v ? t / v : 0).toFixed(0).padStart(4)} s  chefe quebrado ${v ? Math.round((100 * quebrado) / v) : 0}%  itens/vitória ${(v ? itens / v : 0).toFixed(1)}`);
+  const pd = pontosDePoder(criarBot(nivel, 'guerreiro', new Rng(1), { ...look }, 99));
+  console.log(`poder~${String(pd).padStart(6)} ${nome.padEnd(30)} Nv.${String(nivel).padStart(3)}  vitórias ${String(Math.round((100 * v) / n)).padStart(3)}%  tempo ${(v ? t / v : 0).toFixed(0).padStart(4)} s  chefe quebrado ${v ? Math.round((100 * quebrado) / v) : 0}%  itens/vitória ${(v ? itens / v : 0).toFixed(1)}`);
 }
 
-for (const [d, nv] of [['facil', 10], ['facil', 14], ['normal', 22], ['normal', 28], ['dificil', 32], ['dificil', 40]] as const)
+for (const [d, nv] of [['facil', 10], ['facil', 14], ['normal', 22], ['normal', 28], ['dificil', 40], ['dificil', 48], ['insana', 70], ['insana', 80], ['abissal', 90], ['abissal', 99]] as const)
   testa(`Masmorra ${d}`, nv, () => configMasmorra('toca_do_berossauro', d));
 for (const [andar, nv] of [[1, 5], [10, 16], [25, 33], [50, 65]]) testa(`Torre andar ${andar}`, nv, (rng) => configTorre(andar, rng));
-for (const [m, nv] of [[1, 42], [3, 48], [5, 55], [10, 70]]) testa(`Mítica +${m}`, nv, () => configMitica(m));
+for (const [m, nv] of [[1, 42], [3, 48], [5, 55], [10, 70], [20, 90], [30, 99]]) testa(`Mítica +${m}`, nv, () => configMitica(m));

@@ -11,7 +11,9 @@ import {
   custoRefino, despertar, materiaisDisponiveis, motivoNaoDesperta, motivoNaoRefina, refinar, reparar,
 } from '../core/refino';
 import { renderTalentos, zoomInicialDaRoda } from './talentos';
-import { HABILIDADE, bonusTalentos } from '../core/talentos';
+import { HABILIDADE, bonusTalentos, LINHA } from '../core/talentos';
+import { SETS, FAIXAS_SET, pecasVestidas, armaDivina, DIVINO } from '../core/sets';
+import { textoBonus as textoBonusTalento } from './talentos';
 import { renderAventuras, type AventurasCtx } from './aventuras';
 import {
   ID_FRAGMENTO,
@@ -1568,6 +1570,31 @@ export class Hud {
     });
   }
 
+  /** Peças e bônus do set do item (e o poder da arma divina). */
+  private blocoSet(id: string): string {
+    const d = ITENS[id];
+    if (d.raridade === 'divino')
+      return `<h4 class="serifa det-sec r-divino">⚜️ Poder divino</h4><p class="help">Libera <b>+${DIVINO.ativasExtra} habilidade ativa</b> (5 no total) e todas as suas habilidades dão <b>+${Math.round(DIVINO.danoHabilidades * 100)}% de dano</b>.${armaDivina(this.ctx.personagem) ? ' <b class="ok">Ligado.</b>' : ''}</p>`;
+    const s = d.set ? SETS[d.set] : undefined;
+    if (!s) return '';
+    const p = this.ctx.personagem;
+    const n = pecasVestidas(p)[s.id] ?? 0;
+    const vestidos = new Set(Object.values(p.equipado ?? {}).filter((x) => x && x.identificado && !x.quebrado).map((x) => x!.id));
+    const pecas = s.pecas.map((pid) => `<span class="set-peca ${vestidos.has(pid) ? 'on' : ''}">${ITENS[pid].icone} ${ITENS[pid].nome}</span>`).join('');
+    const faixas = FAIXAS_SET.map((f) => {
+      const partes: string[] = [];
+      const b = s.bonus[f];
+      if (b && Object.keys(b).length) partes.push(textoBonusTalento(b));
+      for (const [h, a] of Object.entries(s.habilidades?.[f] ?? {})) {
+        const nome = HABILIDADE[h]?.nome ?? h;
+        const efeitos = [a.dano ? `+${Math.round(a.dano * 100)}% de dano` : '', a.recarga ? `−${Math.round(a.recarga * 100)}% de recarga` : '', a.lado ? `área +${a.lado} quadro` : ''].filter(Boolean).join(', ');
+        partes.push(`<b>${nome}</b>: ${efeitos}`);
+      }
+      return `<p class="set-faixa ${n >= f ? 'on' : ''}"><b>(${f})</b> ${partes.join(' · ')}</p>`;
+    }).join('');
+    return `<h4 class="serifa det-sec">🎽 <span class="r-${s.raridade}">${s.nome}</span> <small>(${n}/6 vestidas${s.classe ? `, só ${LINHA[s.classe]?.nome ?? s.classe}` : ''})</small></h4><div class="set-pecas">${pecas}</div>${faixas}`;
+  }
+
   private linhasBonus(b: Bonus | undefined, comparar?: Bonus): string {
     if (!b) return '';
     const chaves = new Set([...Object.keys(b), ...Object.keys(comparar ?? {})]) as Set<keyof Bonus>;
@@ -1624,6 +1651,7 @@ export class Hud {
       ${d.descricao ? `<p class="help">${d.descricao}</p>` : ''}
       <div class="derived">${this.linhasBonus(bonusDoItem(it), atual ? bonusDoItem(atual) : vestido ? undefined : {})}</div>
       ${subs ? `<h4 class="serifa det-sec">Sub-status <small>(já somados acima)</small></h4>${subs}` : ''}
+      ${this.blocoSet(d.id)}
       <h4 class="serifa det-sec">🔮 Runas <small>(${it.runas?.length ?? 0}/${encaixesRuna(it)}, já somadas acima)</small></h4>${(it.runas ?? []).map((r) => `<p class="help"><span class="r-${ITENS[r].raridade}">${ITENS[r].nome}</span>: ${this.textoBonus(ITENS[r].bonus)}</p>`).join('') || '<p class="help">Encaixes vazios. A Encantadora Runa, na Capital, engata as runas que caem dos monstros.</p>'}
       ${it.refino || it.despertar ? `<p class="help">Refino +${it.refino} e despertar ✦${it.despertar}: status do item ×${multItem(it).toFixed(2)}.</p>` : ''}
       ${it.quebrado ? `<p class="aviso">Quebrado no refino: não conta até ser consertado na Forja (Kit de Reparo).</p>` : ''}
