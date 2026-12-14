@@ -1,9 +1,10 @@
 /**
  * SETS E ARMAS DIVINAS. Só regras (os dados estão em src/data/sets.json).
  *
- *  - Cada set tem 6 peças. Vestir 2, 4 ou 6 peças diferentes do mesmo set liga
- *    o bônus daquela faixa (as faixas somam: com 6 você tem o de 2, 4 e 6).
- *  - Sets lendários (um por classe) também mexem nas habilidades da classe:
+ *  - Cada set tem 4 peças: corpo, capa, botas e luvas (arma, mão secundária,
+ *    cabeça e acessórios ficam de fora). Vestir 2 ou 4 peças diferentes do
+ *    mesmo set liga o bônus daquela faixa (as faixas somam).
+ *  - Sets lendários (um por classe) também mexem nas habilidades da classe (com 2 e 4 peças):
  *    mais dano, recarga menor e área maior.
  *  - Arma divina (só cai da Mítica+): libera uma habilidade ativa a mais e
  *    deixa todas as habilidades mais fortes.
@@ -37,7 +38,7 @@ export interface SetDef {
 }
 
 export const SETS: Record<string, SetDef> = Object.fromEntries((setsData.lista as SetDef[]).map((s) => [s.id, s]));
-export const FAIXAS_SET = [2, 4, 6];
+export const FAIXAS_SET = [2, 4];
 const DEFS: Record<string, ItemDef & { set?: string }> = Object.fromEntries((itemsData.lista as ItemDef[]).map((i) => [i.id, i]));
 
 /** Arma divina: dano a mais em todas as habilidades e uma ativa a mais. */

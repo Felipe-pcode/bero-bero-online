@@ -1598,7 +1598,7 @@ export class Hud {
       }
       return `<p class="set-faixa ${n >= f ? 'on' : ''}"><b>(${f})</b> ${partes.join(' · ')}</p>`;
     }).join('');
-    return `<h4 class="serifa det-sec">🎽 <span class="r-${s.raridade}">${s.nome}</span> <small>(${n}/6 vestidas${s.classe ? `, só ${LINHA[s.classe]?.nome ?? s.classe}` : ''})</small></h4><div class="set-pecas">${pecas}</div>${faixas}`;
+    return `<h4 class="serifa det-sec">🎽 <span class="r-${s.raridade}">${s.nome}</span> <small>(${n}/${s.pecas.length} vestidas${s.classe ? `, só ${LINHA[s.classe]?.nome ?? s.classe}` : ''})</small></h4><div class="set-pecas">${pecas}</div>${faixas}`;
   }
 
   private linhasBonus(b: Bonus | undefined, comparar?: Bonus): string {

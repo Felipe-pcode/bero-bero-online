@@ -62,6 +62,9 @@ export const POR_LINHA = 6;
 export function garantirCampos(p: Personagem): void {
   p.mochila ??= [];
   p.equipado ??= {};
+  // Itens que saíram do jogo (ex.: peças de cabeça e acessório dos sets) somem do save
+  p.mochila = p.mochila.filter((it) => ITENS[it.id]);
+  for (const k of Object.keys(p.equipado) as Encaixe[]) if (p.equipado[k] && !ITENS[p.equipado[k]!.id]) delete p.equipado[k];
   p.estoque ??= { pocao_pequena: 10, vela_da_verdade: 1 }; // kit inicial para saves antigos
   p.pity ??= 0;
   p.proximoUid ??= 1;

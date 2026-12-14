@@ -201,10 +201,10 @@ Botão 🏰 do menu (ou o Guarda Tomé, do Quadro de Caça, na Vila). Enquanto a
 - Loot geral: farm comum aleatório; masmorras puxam para a classe; pity + fragmentos míticos. Moeda provisória: **zeny**.
 
 ### Sets e arma divina
-- **Sets** (src/data/sets.json, src/core/sets.ts): 6 peças (cabeça, corpo, capa, botas, luvas, acessório). 2, 4 e 6 peças diferentes vestidas ligam bônus que somam.
+- **Sets** (src/data/sets.json, src/core/sets.ts): 4 peças (corpo, capa, botas e luvas; arma, mão secundária, cabeça e acessórios ficam de fora, pedido do criador em 2026-12-14). 2 e 4 peças diferentes vestidas ligam bônus que somam (o de 4 juntou o antigo de 4 com 80% do antigo de 6).
 - **Raro** (Nv 40, masmorra Difícil, 15% por vitória): Sentinela (vida/defesa), Caçador de Bandos (área), Duelista (crítico/alvo único), Andarilho (velocidade). Bônus leves.
 - **Épico** (Nv 70, masmorra Insana, 8%): Colosso, Tempestade, Carrasco, Vento Eterno. Fortes (+~45% de Poder).
-- **Lendário** (Nv 90, masmorra Abissal, 4%; 70% de cair o da sua classe): um por classe, só ela veste. Com 4 e 6 peças muda as habilidades da classe (dano, recarga, área +1 quadro).
+- **Lendário** (Nv 90, masmorra Abissal, 4%; 70% de cair o da sua classe): um por classe, só ela veste. Com 2 e 4 peças muda as habilidades da classe (dano, recarga, área +1 quadro).
 - **Masmorras**: Difícil agora é Nv 45 (pede 40); Insana Nv 80 (pede 70); Abissal Nv 98 (pede 90). Todas dão itens da faixa no baú, como antes.
 - **Arma divina** (raridade acima do mítico, uma por tipo de arma): só cai da Mítica+ acima da +8, chance 0,002% × (chave − 8)², até 3%. Status enormes, +1 habilidade ativa (5) e +25% de dano em todas as habilidades. Simulação (npm run sim:sets): Poder 7.6k → 12.5k, Mítica+15 em 48 s em vez de 112 s.
 

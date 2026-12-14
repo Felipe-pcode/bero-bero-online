@@ -7131,24 +7131,6 @@
       "descricao": "Forjada com a última luz do Trono da Aurora."
     },
     {
-      "id": "set_sentinela_cabeca",
-      "nome": "Elmo do Sentinela",
-      "tipo": "equip",
-      "raridade": "raro",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 40,
-      "bonus": {
-        "defesa": 38,
-        "defesaMagica": 30,
-        "VIT": 4
-      },
-      "venda": 400,
-      "exclusivo": true,
-      "set": "sentinela",
-      "descricao": "Peça de set. Feito para quem segura a linha de frente."
-    },
-    {
       "id": "set_sentinela_corpo",
       "nome": "Armadura do Sentinela",
       "tipo": "equip",
@@ -7220,43 +7202,6 @@
       "exclusivo": true,
       "set": "sentinela",
       "descricao": "Peça de set. Feito para quem segura a linha de frente."
-    },
-    {
-      "id": "set_sentinela_acessorio",
-      "nome": "Amuleto do Sentinela",
-      "tipo": "equip",
-      "raridade": "raro",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 40,
-      "bonus": {
-        "FOR": 12,
-        "INT": 12,
-        "VIT": 4
-      },
-      "venda": 400,
-      "exclusivo": true,
-      "set": "sentinela",
-      "descricao": "Peça de set. Feito para quem segura a linha de frente."
-    },
-    {
-      "id": "set_cacador_de_bandos_cabeca",
-      "nome": "Capuz do Caçador de Bandos",
-      "tipo": "equip",
-      "raridade": "raro",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 40,
-      "bonus": {
-        "defesa": 38,
-        "defesaMagica": 30,
-        "FOR": 2,
-        "INT": 2
-      },
-      "venda": 400,
-      "exclusivo": true,
-      "set": "cacador_de_bandos",
-      "descricao": "Peça de set. Para quem limpa bandos inteiros de uma vez."
     },
     {
       "id": "set_cacador_de_bandos_corpo",
@@ -7336,41 +7281,6 @@
       "descricao": "Peça de set. Para quem limpa bandos inteiros de uma vez."
     },
     {
-      "id": "set_cacador_de_bandos_acessorio",
-      "nome": "Anel do Caçador de Bandos",
-      "tipo": "equip",
-      "raridade": "raro",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 40,
-      "bonus": {
-        "FOR": 14,
-        "INT": 14
-      },
-      "venda": 400,
-      "exclusivo": true,
-      "set": "cacador_de_bandos",
-      "descricao": "Peça de set. Para quem limpa bandos inteiros de uma vez."
-    },
-    {
-      "id": "set_duelista_raro_cabeca",
-      "nome": "Coroa do Duelista",
-      "tipo": "equip",
-      "raridade": "raro",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 40,
-      "bonus": {
-        "defesa": 38,
-        "defesaMagica": 30,
-        "SOR": 4
-      },
-      "venda": 400,
-      "exclusivo": true,
-      "set": "duelista_raro",
-      "descricao": "Peça de set. Um golpe certeiro vale mais que dez."
-    },
-    {
       "id": "set_duelista_raro_corpo",
       "nome": "Couraça do Duelista",
       "tipo": "equip",
@@ -7442,42 +7352,6 @@
       "exclusivo": true,
       "set": "duelista_raro",
       "descricao": "Peça de set. Um golpe certeiro vale mais que dez."
-    },
-    {
-      "id": "set_duelista_raro_acessorio",
-      "nome": "Insígnia do Duelista",
-      "tipo": "equip",
-      "raridade": "raro",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 40,
-      "bonus": {
-        "FOR": 12,
-        "INT": 12,
-        "SOR": 4
-      },
-      "venda": 400,
-      "exclusivo": true,
-      "set": "duelista_raro",
-      "descricao": "Peça de set. Um golpe certeiro vale mais que dez."
-    },
-    {
-      "id": "set_andarilho_cabeca",
-      "nome": "Tiara do Andarilho",
-      "tipo": "equip",
-      "raridade": "raro",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 40,
-      "bonus": {
-        "defesa": 38,
-        "defesaMagica": 30,
-        "AGI": 4
-      },
-      "venda": 400,
-      "exclusivo": true,
-      "set": "andarilho",
-      "descricao": "Peça de set. Leve, rápido e sempre a caminho do próximo bando."
     },
     {
       "id": "set_andarilho_corpo",
@@ -7552,42 +7426,6 @@
       "descricao": "Peça de set. Leve, rápido e sempre a caminho do próximo bando."
     },
     {
-      "id": "set_andarilho_acessorio",
-      "nome": "Amuleto do Andarilho",
-      "tipo": "equip",
-      "raridade": "raro",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 40,
-      "bonus": {
-        "FOR": 12,
-        "INT": 12,
-        "AGI": 4
-      },
-      "venda": 400,
-      "exclusivo": true,
-      "set": "andarilho",
-      "descricao": "Peça de set. Leve, rápido e sempre a caminho do próximo bando."
-    },
-    {
-      "id": "set_colosso_cabeca",
-      "nome": "Elmo do Colosso",
-      "tipo": "equip",
-      "raridade": "epico",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 70,
-      "bonus": {
-        "defesa": 76,
-        "defesaMagica": 61,
-        "VIT": 8
-      },
-      "venda": 1500,
-      "exclusivo": true,
-      "set": "colosso",
-      "descricao": "Peça de set. Forjado para aguentar o peso do mundo."
-    },
-    {
       "id": "set_colosso_corpo",
       "nome": "Armadura do Colosso",
       "tipo": "equip",
@@ -7659,43 +7497,6 @@
       "exclusivo": true,
       "set": "colosso",
       "descricao": "Peça de set. Forjado para aguentar o peso do mundo."
-    },
-    {
-      "id": "set_colosso_acessorio",
-      "nome": "Anel do Colosso",
-      "tipo": "equip",
-      "raridade": "epico",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 70,
-      "bonus": {
-        "FOR": 25,
-        "INT": 25,
-        "VIT": 8
-      },
-      "venda": 1500,
-      "exclusivo": true,
-      "set": "colosso",
-      "descricao": "Peça de set. Forjado para aguentar o peso do mundo."
-    },
-    {
-      "id": "set_tempestade_cabeca",
-      "nome": "Capuz da Tempestade",
-      "tipo": "equip",
-      "raridade": "epico",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 70,
-      "bonus": {
-        "defesa": 76,
-        "defesaMagica": 61,
-        "FOR": 4,
-        "INT": 4
-      },
-      "venda": 1500,
-      "exclusivo": true,
-      "set": "tempestade",
-      "descricao": "Peça de set. Cada golpe vira um temporal sobre o bando."
     },
     {
       "id": "set_tempestade_corpo",
@@ -7775,41 +7576,6 @@
       "descricao": "Peça de set. Cada golpe vira um temporal sobre o bando."
     },
     {
-      "id": "set_tempestade_acessorio",
-      "nome": "Insígnia da Tempestade",
-      "tipo": "equip",
-      "raridade": "epico",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 70,
-      "bonus": {
-        "FOR": 29,
-        "INT": 29
-      },
-      "venda": 1500,
-      "exclusivo": true,
-      "set": "tempestade",
-      "descricao": "Peça de set. Cada golpe vira um temporal sobre o bando."
-    },
-    {
-      "id": "set_carrasco_cabeca",
-      "nome": "Coroa do Carrasco",
-      "tipo": "equip",
-      "raridade": "epico",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 70,
-      "bonus": {
-        "defesa": 76,
-        "defesaMagica": 61,
-        "SOR": 8
-      },
-      "venda": 1500,
-      "exclusivo": true,
-      "set": "carrasco",
-      "descricao": "Peça de set. Para derrubar chefes, um de cada vez."
-    },
-    {
       "id": "set_carrasco_corpo",
       "nome": "Couraça do Carrasco",
       "tipo": "equip",
@@ -7883,42 +7649,6 @@
       "descricao": "Peça de set. Para derrubar chefes, um de cada vez."
     },
     {
-      "id": "set_carrasco_acessorio",
-      "nome": "Amuleto do Carrasco",
-      "tipo": "equip",
-      "raridade": "epico",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 70,
-      "bonus": {
-        "FOR": 25,
-        "INT": 25,
-        "SOR": 8
-      },
-      "venda": 1500,
-      "exclusivo": true,
-      "set": "carrasco",
-      "descricao": "Peça de set. Para derrubar chefes, um de cada vez."
-    },
-    {
-      "id": "set_vento_eterno_cabeca",
-      "nome": "Tiara do Vento Eterno",
-      "tipo": "equip",
-      "raridade": "epico",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 70,
-      "bonus": {
-        "defesa": 76,
-        "defesaMagica": 61,
-        "AGI": 8
-      },
-      "venda": 1500,
-      "exclusivo": true,
-      "set": "vento_eterno",
-      "descricao": "Peça de set. Quem veste nunca para de correr."
-    },
-    {
       "id": "set_vento_eterno_corpo",
       "nome": "Vestes do Vento Eterno",
       "tipo": "equip",
@@ -7989,43 +7719,6 @@
       "exclusivo": true,
       "set": "vento_eterno",
       "descricao": "Peça de set. Quem veste nunca para de correr."
-    },
-    {
-      "id": "set_vento_eterno_acessorio",
-      "nome": "Anel do Vento Eterno",
-      "tipo": "equip",
-      "raridade": "epico",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 70,
-      "bonus": {
-        "FOR": 25,
-        "INT": 25,
-        "AGI": 8
-      },
-      "venda": 1500,
-      "exclusivo": true,
-      "set": "vento_eterno",
-      "descricao": "Peça de set. Quem veste nunca para de correr."
-    },
-    {
-      "id": "set_rei_da_guerra_cabeca",
-      "nome": "Elmo do Rei da Guerra",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 90,
-      "bonus": {
-        "defesa": 120,
-        "defesaMagica": 96,
-        "FOR": 14
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "rei_da_guerra",
-      "descricao": "Peça de set. O set lendário do Guerreiro.",
-      "classe": "guerreiro"
     },
     {
       "id": "set_rei_da_guerra_corpo",
@@ -8105,43 +7798,6 @@
       "classe": "guerreiro"
     },
     {
-      "id": "set_rei_da_guerra_acessorio",
-      "nome": "Insígnia do Rei da Guerra",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 90,
-      "bonus": {
-        "FOR": 52,
-        "INT": 38
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "rei_da_guerra",
-      "descricao": "Peça de set. O set lendário do Guerreiro.",
-      "classe": "guerreiro"
-    },
-    {
-      "id": "set_arquimago_cabeca",
-      "nome": "Capuz do Arquimago",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 90,
-      "bonus": {
-        "defesa": 120,
-        "defesaMagica": 96,
-        "INT": 14
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "arquimago",
-      "descricao": "Peça de set. O set lendário do Mago.",
-      "classe": "mago"
-    },
-    {
       "id": "set_arquimago_corpo",
       "nome": "Manto do Arquimago",
       "tipo": "equip",
@@ -8217,44 +7873,6 @@
       "set": "arquimago",
       "descricao": "Peça de set. O set lendário do Mago.",
       "classe": "mago"
-    },
-    {
-      "id": "set_arquimago_acessorio",
-      "nome": "Amuleto do Arquimago",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 90,
-      "bonus": {
-        "FOR": 38,
-        "INT": 52
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "arquimago",
-      "descricao": "Peça de set. O set lendário do Mago.",
-      "classe": "mago"
-    },
-    {
-      "id": "set_aurora_sagrada_cabeca",
-      "nome": "Coroa da Aurora Sagrada",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 90,
-      "bonus": {
-        "defesa": 120,
-        "defesaMagica": 96,
-        "INT": 10,
-        "VIT": 6
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "aurora_sagrada",
-      "descricao": "Peça de set. O set lendário do Clérigo.",
-      "classe": "clerigo"
     },
     {
       "id": "set_aurora_sagrada_corpo",
@@ -8338,44 +7956,6 @@
       "classe": "clerigo"
     },
     {
-      "id": "set_aurora_sagrada_acessorio",
-      "nome": "Anel da Aurora Sagrada",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 90,
-      "bonus": {
-        "FOR": 38,
-        "INT": 48,
-        "VIT": 6
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "aurora_sagrada",
-      "descricao": "Peça de set. O set lendário do Clérigo.",
-      "classe": "clerigo"
-    },
-    {
-      "id": "set_bastiao_cabeca",
-      "nome": "Tiara do Bastião",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 90,
-      "bonus": {
-        "defesa": 120,
-        "defesaMagica": 96,
-        "VIT": 14
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "bastiao",
-      "descricao": "Peça de set. O set lendário do Guardião.",
-      "classe": "guardiao"
-    },
-    {
       "id": "set_bastiao_corpo",
       "nome": "Vestes do Bastião",
       "tipo": "equip",
@@ -8451,44 +8031,6 @@
       "set": "bastiao",
       "descricao": "Peça de set. O set lendário do Guardião.",
       "classe": "guardiao"
-    },
-    {
-      "id": "set_bastiao_acessorio",
-      "nome": "Insígnia do Bastião",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 90,
-      "bonus": {
-        "FOR": 38,
-        "INT": 38,
-        "VIT": 14
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "bastiao",
-      "descricao": "Peça de set. O set lendário do Guardião.",
-      "classe": "guardiao"
-    },
-    {
-      "id": "set_falcoeiro_cabeca",
-      "nome": "Elmo do Falcoeiro",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 90,
-      "bonus": {
-        "defesa": 120,
-        "defesaMagica": 96,
-        "DES": 14
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "falcoeiro",
-      "descricao": "Peça de set. O set lendário do Caçador.",
-      "classe": "cacador"
     },
     {
       "id": "set_falcoeiro_corpo",
@@ -8567,45 +8109,6 @@
       "classe": "cacador"
     },
     {
-      "id": "set_falcoeiro_acessorio",
-      "nome": "Amuleto do Falcoeiro",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 90,
-      "bonus": {
-        "FOR": 38,
-        "INT": 38,
-        "DES": 14
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "falcoeiro",
-      "descricao": "Peça de set. O set lendário do Caçador.",
-      "classe": "cacador"
-    },
-    {
-      "id": "set_sombra_mortal_cabeca",
-      "nome": "Capuz da Sombra Mortal",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "🪖",
-      "encaixe": "cabeca",
-      "nivelMin": 90,
-      "bonus": {
-        "defesa": 120,
-        "defesaMagica": 96,
-        "AGI": 8,
-        "SOR": 6
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "sombra_mortal",
-      "descricao": "Peça de set. O set lendário do Ladino.",
-      "classe": "ladino"
-    },
-    {
       "id": "set_sombra_mortal_corpo",
       "nome": "Manto da Sombra Mortal",
       "tipo": "equip",
@@ -8676,26 +8179,6 @@
         "velAtaque": 0.228,
         "defesa": 58,
         "DES": 29,
-        "AGI": 8,
-        "SOR": 6
-      },
-      "venda": 6000,
-      "exclusivo": true,
-      "set": "sombra_mortal",
-      "descricao": "Peça de set. O set lendário do Ladino.",
-      "classe": "ladino"
-    },
-    {
-      "id": "set_sombra_mortal_acessorio",
-      "nome": "Anel da Sombra Mortal",
-      "tipo": "equip",
-      "raridade": "lendario",
-      "icone": "💍",
-      "encaixe": "acessorio",
-      "nivelMin": 90,
-      "bonus": {
-        "FOR": 38,
-        "INT": 38,
         "AGI": 8,
         "SOR": 6
       },
