@@ -26,7 +26,7 @@ import { Effects } from './render/fx';
 import { Emotes, carregarEmotes } from './render/emotes';
 import { BattleView } from './render/battle';
 import { Rng } from './core/rng';
-import { novoPersonagem } from './core/character';
+import { migrarPontosRO, novoPersonagem, pontosDoNivel } from './core/character';
 import { avancarFarm, largarLuta, MONSTROS, novoFarm } from './core/farm';
 import { jogadoresDoChefe, novaLutaChefe } from './core/perfil';
 import type { LinhaPlacar } from './core/types';
@@ -327,6 +327,7 @@ async function start() {
   const S = save;
   const p = S.personagem;
   garantirCampos(p); // saves antigos ganham mochila, estoque etc.
+  const migrouPontos = migrarPontosRO(p); // pontos de atributo agora custam mais a cada 10
   S.mapa = map.id;
   Object.assign(atmo.toggles, S.opcoes.efeitos);
   atmo.applyFilters();
@@ -500,6 +501,7 @@ async function start() {
     rng: farmRng,
   });
   hud.log(map.cidade ? `Você está na ${map.nome}. Clique no chão ou use WASD para andar; clique num morador para conversar.` : `Bem-vindo(a), ${p.nome}! O farm é automático.`, 'info');
+  if (migrouPontos) hud.log(`📜 Os pontos de atributo mudaram: agora cada ponto fica mais caro quanto mais alto o atributo. Seus ${p.pontosLivres} pontos foram devolvidos: abra Atributos e monte sua build!`, 'up');
   battle.aoSurgirChefe = (nome) => {
     // Todos que estão no mapa podem lutar: os aventureiros daqui e outros que chegam
     const def = MONSTROS[map.miniBoss!.id];
@@ -775,7 +777,7 @@ async function start() {
       }
       if (ev.tipo === 'derrotou') hud.registrarXp(ev.xp);
       if (ev.tipo === 'derrotou') hud.log(`${ev.monstro.def.nome} derrotado: +${ev.xp} XP, +${ev.zeny} zeny`);
-      if (ev.tipo === 'nivel') hud.log(`Subiu para o nível ${ev.nivel}! +${B.pontosAtributoPorNivel} pontos de atributo`, 'up');
+      if (ev.tipo === 'nivel') hud.log(`Subiu para o nível ${ev.nivel}! +${pontosDoNivel(ev.nivel)} pontos de atributo`, 'up');
       if (ev.tipo === 'nivelTalento') hud.log(`Nível de Talento ${ev.nivel}! +${B.pontosTalentoPorNivel} ponto de talento`, 'tal');
       if (ev.tipo === 'surgiu' && ev.monstro.def.chefe) {
         hud.log(map.area ? `⚔️ Indo enfrentar o ${ev.monstro.def.chefe === 'boss' ? 'Boss' : 'Mini Boss'} ${ev.monstro.def.nome} (Nv. ${ev.monstro.def.nivel})!` : `⚠️ ${ev.monstro.def.chefe === 'boss' ? 'Boss' : 'Mini Boss'} apareceu: ${ev.monstro.def.nome} (Nv. ${ev.monstro.def.nivel})!`, 'tal');

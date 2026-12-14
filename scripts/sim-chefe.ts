@@ -6,7 +6,7 @@
  * estoque de poções, para lutar 200 vezes contra o Mini Boss. Mostra quantas
  * vezes venceram e quanto tempo cada luta levou.
  */
-import { novoPersonagem, alocarAutomatico } from '../src/core/character.ts';
+import { novoPersonagem, alocarAutomatico, pontosAteNivel } from '../src/core/character.ts';
 import { novoFarm, avancarFarm, MONSTROS } from '../src/core/farm.ts';
 import { B } from '../src/core/formulas.ts';
 import { ITENS, criarItem, equipar } from '../src/core/items.ts';
@@ -25,7 +25,7 @@ console.log(`Mini Boss: ${MONSTROS[CHEFE].nome} (nível ${MONSTROS[CHEFE].nivel}
 for (const nivel of [36, 40, 43, 45, 48]) {
   const p = novoPersonagem('Sim', { ...look });
   p.nivel = nivel;
-  p.pontosLivres = B.pontosAtributoPorNivel * nivel;
+  p.pontosLivres = pontosAteNivel(nivel);
   alocarAutomatico(p);
   // Equipamento comum da faixa: montante, elmo, armadura, capa, botas, 2 acessórios
   const f = faixaDoNivel(nivel);

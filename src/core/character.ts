@@ -18,7 +18,8 @@ export function novoPersonagem(nome: string, look: Look): Personagem {
     nivelTalento: 1,
     xpTalento: 0,
     atributos: atributosIguais(B.atributoInicial),
-    pontosLivres: B.pontosAtributoPorNivel, // começa com um punhado para testar
+    pontosLivres: B.pontosAtributo.inicial,
+    pontosRO: true,
     pontosTalento: 0,
     autoAtributos: false,
     zeny: 0,
@@ -47,7 +48,7 @@ export function ganharXp(p: Personagem, quantidade: number): EventoNivel[] {
     while (p.nivel < B.nivelMaximo && p.xp >= xpParaProximo(p.nivel)) {
       p.xp -= xpParaProximo(p.nivel);
       p.nivel++;
-      p.pontosLivres += B.pontosAtributoPorNivel;
+      p.pontosLivres += pontosDoNivel(p.nivel);
       eventos.push({ tipo: 'nivel', nivel: p.nivel });
     }
     if (p.nivel >= B.nivelMaximo) p.xp = 0;
@@ -70,9 +71,79 @@ export function ganharXp(p: Personagem, quantidade: number): EventoNivel[] {
 
 /** Coloca 1 ponto livre num atributo. Devolve false se não puder. */
 export function colocarPonto(p: Personagem, attr: Atributo): boolean {
-  if (p.pontosLivres <= 0 || p.atributos[attr] >= B.atributoMaximo) return false;
+  const c = custoPonto(p.atributos[attr]);
+  if (p.pontosLivres < c || p.atributos[attr] >= B.atributoMaximo) return false;
   p.atributos[attr]++;
-  p.pontosLivres--;
+  p.pontosLivres -= c;
+  return true;
+}
+
+/** Quanto custa subir um atributo que está em x para x + 1 (estilo Ragnarok: fica mais caro a cada 10). */
+export function custoPonto(x: number): number {
+  const c = B.custoAtributo;
+  return Math.floor((Math.max(1, x) - 1) / c.aCada) + c.base;
+}
+
+/** Pontos para levar um atributo do inicial até x. */
+export function custoAte(x: number): number {
+  let s = 0;
+  for (let v = B.atributoInicial; v < x; v++) s += custoPonto(v);
+  return s;
+}
+
+/** Pontos que se ganha ao chegar no nível n. */
+export function pontosDoNivel(n: number): number {
+  const P = B.pontosAtributo;
+  return Math.floor(n / P.aCada) + P.base;
+}
+
+/** Todos os pontos de atributo que um personagem do nível n já ganhou. */
+export function pontosAteNivel(n: number): number {
+  let s = B.pontosAtributo.inicial;
+  for (let l = 2; l <= n; l++) s += pontosDoNivel(l);
+  return s;
+}
+
+/**
+ * Distribui os pontos livres na proporção dos pesos (em valor do atributo):
+ * a cada passo sobe o atributo mais atrasado. Para quando o mais atrasado
+ * fica caro demais para os pontos que sobraram.
+ */
+export function alocarPorPesos(p: Personagem, pesos: Partial<Atributos>): number {
+  const totalPeso = ATRIBUTOS.reduce((s, a) => s + Math.max(0, pesos[a] ?? 0), 0);
+  if (totalPeso <= 0) return 0;
+  let gastos = 0;
+  for (;;) {
+    const investido = (a: Atributo) => p.atributos[a] - B.atributoInicial;
+    const totalInvestido = ATRIBUTOS.reduce((s, a) => s + ((pesos[a] ?? 0) > 0 ? investido(a) : 0), 0) + 1;
+    let melhor: Atributo | null = null;
+    let maiorAtraso = -Infinity;
+    for (const a of ATRIBUTOS) {
+      const w = pesos[a] ?? 0;
+      if (w <= 0 || p.atributos[a] >= B.atributoMaximo) continue;
+      const atraso = (w / totalPeso) * totalInvestido - investido(a);
+      if (atraso > maiorAtraso) {
+        maiorAtraso = atraso;
+        melhor = a;
+      }
+    }
+    if (!melhor) break;
+    const c = custoPonto(p.atributos[melhor]);
+    if (p.pontosLivres < c) break;
+    p.atributos[melhor]++;
+    p.pontosLivres -= c;
+    gastos += c;
+  }
+  return gastos;
+}
+
+/** Saves de antes do sistema novo: devolve tudo e recalcula os pontos pelo nível (uma vez só). */
+export function migrarPontosRO(p: Personagem): boolean {
+  if (p.pontosRO) return false;
+  p.pontosRO = true;
+  for (const a of ATRIBUTOS) p.atributos[a] = B.atributoInicial;
+  p.pontosLivres = pontosAteNivel(p.nivel);
+  if (p.autoAtributos) alocarAutomatico(p);
   return true;
 }
 
@@ -95,34 +166,12 @@ function pesosAutomaticos(p: Personagem): Atributos {
  * Atributos no máximo são pulados. Devolve quantos pontos foram gastos.
  */
 export function alocarAutomatico(p: Personagem): number {
-  const pesos = pesosAutomaticos(p);
-  const totalPeso = ATRIBUTOS.reduce((s, a) => s + Math.max(0, pesos[a]), 0);
-  if (totalPeso <= 0) return 0;
-  let gastos = 0;
-  while (p.pontosLivres > 0) {
-    const investido = (a: Atributo) => p.atributos[a] - B.atributoInicial;
-    const totalInvestido = ATRIBUTOS.reduce((s, a) => s + investido(a), 0) + 1;
-    let melhor: Atributo | null = null;
-    let maiorAtraso = -Infinity;
-    for (const a of ATRIBUTOS) {
-      if (pesos[a] <= 0 || p.atributos[a] >= B.atributoMaximo) continue;
-      const atraso = (pesos[a] / totalPeso) * totalInvestido - investido(a);
-      if (atraso > maiorAtraso) {
-        maiorAtraso = atraso;
-        melhor = a;
-      }
-    }
-    if (!melhor) break;
-    p.atributos[melhor]++;
-    p.pontosLivres--;
-    gastos++;
-  }
-  return gastos;
+  return alocarPorPesos(p, pesosAutomaticos(p));
 }
 
 /** Pontos de atributo já gastos (o que o reset devolveria). */
 export function pontosGastos(p: Personagem): number {
-  return ATRIBUTOS.reduce((s, a) => s + Math.max(0, p.atributos[a] - B.atributoInicial), 0);
+  return ATRIBUTOS.reduce((s, a) => s + custoAte(p.atributos[a]), 0);
 }
 
 /**

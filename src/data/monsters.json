@@ -555,8 +555,8 @@
       "tinta": "#6fb8a0",
       "faixa": 3,
       "mult": {
-        "hp": 37.5,
-        "ataque": 3.8,
+        "hp": 44.2,
+        "ataque": 4.5,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -1104,8 +1104,8 @@
       "variante": 0,
       "faixa": 4,
       "mult": {
-        "hp": 103,
-        "ataque": 8.6,
+        "hp": 96.6,
+        "ataque": 8.1,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -1141,8 +1141,8 @@
       "variante": 0,
       "faixa": 5,
       "mult": {
-        "hp": 227.5,
-        "ataque": 7.8,
+        "hp": 200,
+        "ataque": 6.9,
         "defesa": 1.5,
         "xp": 30,
         "zeny": 40
@@ -1685,8 +1685,8 @@
       "variante": 0,
       "faixa": 6,
       "mult": {
-        "hp": 80,
-        "ataque": 9.3,
+        "hp": 80.7,
+        "ataque": 9.4,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -1723,8 +1723,8 @@
       "variante": 0,
       "faixa": 7,
       "mult": {
-        "hp": 154,
-        "ataque": 11.5,
+        "hp": 150.9,
+        "ataque": 11.3,
         "defesa": 1.5,
         "xp": 30,
         "zeny": 40
@@ -2279,8 +2279,8 @@
       "variante": 0,
       "faixa": 9,
       "mult": {
-        "hp": 80.6,
-        "ataque": 17,
+        "hp": 86.6,
+        "ataque": 18.3,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -2320,7 +2320,7 @@
       "variante": 0,
       "faixa": 9,
       "mult": {
-        "hp": 168,
+        "hp": 188.3,
         "ataque": 18.2,
         "defesa": 1.5,
         "xp": 30,
@@ -2893,8 +2893,8 @@
       "variante": 0,
       "faixa": 11,
       "mult": {
-        "hp": 162,
-        "ataque": 22.8,
+        "hp": 174,
+        "ataque": 24.5,
         "defesa": 1.3,
         "xp": 15,
         "zeny": 20
@@ -2931,8 +2931,8 @@
       "variante": 0,
       "faixa": 11,
       "mult": {
-        "hp": 211,
-        "ataque": 20.2,
+        "hp": 248,
+        "ataque": 18.3,
         "defesa": 1.6,
         "xp": 40,
         "zeny": 60

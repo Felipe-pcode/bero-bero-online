@@ -19,7 +19,7 @@ import dados from '../data/aventuras.json' with { type: 'json' };
 import { B, ataqueBasico, golpe, statusDoJogador, statusDoMonstro } from './formulas.ts';
 import { MONSTROS } from './farm.ts';
 import { ITENS, criarItem, receberEquipamento, adicionarEstoque, melhorPocao, tirarEstoque } from './items.ts';
-import { ganharXp, novoPersonagem, type EventoNivel } from './character.ts';
+import { alocarPorPesos, ganharXp, novoPersonagem, pontosAteNivel, type EventoNivel } from './character.ts';
 import { caminhoDaClasse, classeDe, habilidadesDe, LINHA, TALENTOS, type Habilidade } from './talentos.ts';
 import { materiaisValidos } from './refino.ts';
 import { SETS } from './sets.ts';
@@ -178,21 +178,17 @@ export function criarBot(nivel: number, classeId: string, rng: Rng, base: Look, 
   // Bots sempre têm pontos para a classe (principal: 8 pontos; dual: as duas linhas + a ponte)
   const ehDual = TALENTOS.duais.some((d) => d.id === classeId);
   p.nivelTalento = Math.min(B.nivelTalentoMaximo, Math.max(ehDual ? 16 : 9, Math.round(n * 0.55)));
-  // Atributos: o do dano (FOR ou INT) 35%, o da classe 25%, VIT 20%, DES e AGI 10% cada
+  // Atributos (em valor): o do dano (FOR ou INT) 40%, o da classe 20%, VIT 25%, AGI 10%, DES 5%
   const linhas = TALENTOS.duais.find((d) => d.id === classeId)?.de ?? [classeId];
-  let pontos = B.pontosAtributoPorNivel * n;
-  const pesos: Partial<Record<Atributo, number>> = { VIT: 0.2, DES: 0.1, AGI: 0.1 };
+  const pesos: Partial<Record<Atributo, number>> = { VIT: 0.25, DES: 0.05, AGI: 0.1 };
   for (const l of linhas) {
     const dano: Atributo = LINHA[l].dano === 'magico' ? 'INT' : 'FOR';
-    pesos[dano] = (pesos[dano] ?? 0) + 0.35 / linhas.length;
+    pesos[dano] = (pesos[dano] ?? 0) + 0.4 / linhas.length;
     const attr = LINHA[l].atributo as Atributo;
-    pesos[attr] = (pesos[attr] ?? 0) + 0.25 / linhas.length;
+    pesos[attr] = (pesos[attr] ?? 0) + 0.2 / linhas.length;
   }
-  for (const a of ATRIBUTOS) {
-    const q = Math.floor(pontos * (pesos[a] ?? 0));
-    p.atributos[a] = Math.min(B.atributoMaximo, B.atributoInicial + q);
-  }
-  pontos = 0;
+  p.pontosLivres = pontosAteNivel(n);
+  alocarPorPesos(p, pesos);
   p.pontosLivres = 0;
   p.talentos = caminhoDaClasse(classeId, p.nivelTalento - 1);
   p.pontosTalento = 0;

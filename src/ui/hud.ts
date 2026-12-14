@@ -4,7 +4,7 @@
  * Só lê o estado e chama funções do core; não tem regra de jogo aqui.
  */
 import { ATRIBUTOS, ENCAIXES, RARIDADES, type Atributo, type Bonus, type Encaixe, type ItemInst, type LinhaPlacar, type Personagem, type Raridade } from '../core/types';
-import { alocarAutomatico, colocarPonto, custoResetAtributos, pontosGastos, resetarAtributos } from '../core/character';
+import { alocarAutomatico, colocarPonto, custoResetAtributos, pontosGastos, resetarAtributos, custoPonto } from '../core/character';
 import { B, bonusDoItem, bonusEquipado, multItem, pontosDePoder, statusDoJogador, xpParaProximo, xpTalentoParaProximo } from '../core/formulas';
 import {
   ID_REPARO, ID_SELO, ID_TREVO, acharItem, chanceDescer, chanceDespertar, chanceQuebra, chanceRefino, copiasDisponiveis, custoDespertar,
@@ -971,6 +971,7 @@ export class Hud {
     this.el.sheet.innerHTML = `
       ${this.sheetHeader('Atributos')}
       <div class="free">Pontos livres: <b class="free-n"></b><span class="attr-legenda" data-dica="Número grande: seus pontos. Verde: o que vem dos equipamentos e dos talentos (já conta no status).">Verde = bônus de itens e talentos</span></div>
+      <p class="help attr-regra">Cada ponto custa mais quanto mais alto o atributo: até 10 custa 1, de 11 a 20 custa 2... perto do 99 custa 10. Não dá para ter tudo no máximo: escolha onde focar.</p>
       <div class="attrs">
         ${ATRIBUTOS.map(
           (a) => `
@@ -1029,7 +1030,12 @@ export class Hud {
       const a = row.dataset.a as Atributo;
       const bonus = eq[a] + tal[a];
       row.querySelector('.attr-val')!.innerHTML = `${p.atributos[a]}<small class="attr-bonus${bonus ? '' : ' zero'}">${bonus < 0 ? '' : '+'}${bonus}</small>`;
-      (row.querySelector('.plus') as HTMLButtonElement).disabled = p.pontosLivres <= 0 || p.atributos[a] >= B.atributoMaximo;
+      const custo = custoPonto(p.atributos[a]);
+      const plus = row.querySelector('.plus') as HTMLButtonElement;
+      const noMax = p.atributos[a] >= B.atributoMaximo;
+      plus.innerHTML = noMax ? 'máx' : `+<small>${custo} pt${custo > 1 ? 's' : ''}</small>`;
+      plus.title = noMax ? 'No máximo' : `Custa ${custo} ponto(s) para subir ${a} de ${p.atributos[a]} para ${p.atributos[a] + 1}`;
+      plus.disabled = noMax || p.pontosLivres < custo;
     });
     const s = statusDoJogador(p);
     const t = B.tetos;

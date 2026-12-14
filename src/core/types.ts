@@ -34,6 +34,8 @@ export interface Personagem {
   xpTalento: number;
   atributos: Atributos;
   pontosLivres: number;
+  /** Já usa os pontos de atributo com custo crescente (saves antigos são convertidos uma vez). */
+  pontosRO?: boolean;
   pontosTalento: number;
   /** Liga: os pontos de atributo são colocados sozinhos ao subir de nível. Começa desligado. */
   autoAtributos: boolean;

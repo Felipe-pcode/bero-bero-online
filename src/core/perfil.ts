@@ -18,7 +18,8 @@ import { ITENS } from './items.ts';
 import { B, statusDoMonstro } from './formulas.ts';
 import { Rng } from './rng.ts';
 import { pocaoDoNivel } from './loot.ts';
-import type { MonstroDef, Personagem } from './types.ts';
+import { ATRIBUTOS, type MonstroDef, type Personagem } from './types.ts';
+import { alocarPorPesos, pontosAteNivel } from './character.ts';
 
 export const PERFIL = [
   null,
@@ -45,9 +46,10 @@ export function jogadorDoPerfil(perfil: number, nivel: number, classe: string, s
   const p = criarBot(nivel, classe, new Rng(nivel + classe.length + seed), { ...LOOK }, 99);
   if (!f.build) {
     // Sem pensar na build: os pontos espalhados igual nos 6 atributos e nenhum talento
-    const ks = Object.keys(p.atributos) as (keyof typeof p.atributos)[];
-    const cada = Math.floor((B.pontosAtributoPorNivel * nivel) / ks.length);
-    for (const k of ks) p.atributos[k] = Math.min(B.atributoMaximo, B.atributoInicial + cada);
+    for (const k of ATRIBUTOS) p.atributos[k] = B.atributoInicial;
+    p.pontosLivres = pontosAteNivel(nivel);
+    alocarPorPesos(p, { FOR: 1, VIT: 1, AGI: 1, DES: 1, INT: 1, SOR: 1 });
+    p.pontosLivres = 0;
     p.talentos = [];
   }
   const magico = classe === 'mago' || classe === 'clerigo';

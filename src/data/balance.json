@@ -2,7 +2,16 @@
   "_leia": "Números de balanceamento. As fórmulas que usam estes números estão em src/core/formulas.ts (com explicação). Listas de 3 números [a, b, c] significam: a + b × nível^c.",
   "nivelMaximo": 99,
   "nivelTalentoMaximo": 50,
-  "pontosAtributoPorNivel": 5,
+  "_pontosAtributo": "PONTOS DE ATRIBUTO (estilo Ragnarok). Ao subir para o nível N você ganha floor(N / aCada) + base pontos (começa com \"inicial\"). Colocar 1 ponto num atributo que está em X custa floor((X − 1) / custo.aCada) + custo.base: do 1 ao 10 custa 1, do 11 ao 20 custa 2... do 91 ao 98 custa 10. Levar um atributo do 1 ao 99 custa 530 pontos; no Nv 99 você tem ~1290 no total: dá para ter 2 no máximo e um terceiro perto de 60, ou espalhar. Nunca tudo.",
+  "pontosAtributo": {
+    "inicial": 48,
+    "base": 3,
+    "aCada": 5
+  },
+  "custoAtributo": {
+    "base": 1,
+    "aCada": 10
+  },
   "pontosTalentoPorNivel": 1,
   "atributoInicial": 1,
   "atributoMaximo": 99,
@@ -22,15 +31,15 @@
     "velocidadeAndar": 6.2,
     "hpBase": 120,
     "hpPorNivel": 18,
-    "hpPorVit": 14,
+    "hpPorVit": 20,
     "ataqueBase": 8,
-    "ataquePorFor": 2,
-    "ataquePorInt": 2,
+    "ataquePorFor": 2.3,
+    "ataquePorInt": 2.3,
     "ataquePorNivel": 1.5,
-    "defesaPorVit": 0.6,
+    "defesaPorVit": 0.75,
     "defesaPorNivel": 0.4,
     "velAtaqueBase": 0.9,
-    "velAtaquePorAgi": 0.012,
+    "velAtaquePorAgi": 0.018,
     "velAtaquePorDes": 0.003,
     "danoUnicoPorDes": 0.004,
     "chanceCriticoBase": 0.02,
@@ -407,7 +416,7 @@
   "_resetAtributos": "Preço para devolver todos os pontos de atributo: base × (pontos gastos)^expoente. Ex.: 135 pontos ≈ 17.600 zeny.",
   "resetAtributos": {
     "base": 30,
-    "expoente": 1.3
+    "expoente": 1.15
   },
   "_regioes": "FORÇA DOS MONSTROS POR REGIÃO. Cada região pede um sistema a mais do jogador: R1 só os drops; R2 + atributos certos e talentos; R3 + refino (~+5); R4 + despertar (~+7 ✦2); R5 + runas (~+9 ✦4). Confira com npm run sim:regioes. mult[n] = multiplicadores (vida, ataque, defesa) dos monstros da região n+1.",
   "regioes": {
@@ -424,12 +433,12 @@
       },
       {
         "hp": 1.2,
-        "ataque": 2.35,
+        "ataque": 2.25,
         "defesa": 1
       },
       {
         "hp": 1.15,
-        "ataque": 2.5,
+        "ataque": 2.35,
         "defesa": 1
       },
       {

@@ -16,7 +16,7 @@ Nomes como *zeny*, *runa* e *Vela da Verdade* são **provisórios** e ficam nos 
 ## 2. Personagem
 
 - Criação: sexo, cabelo (curto, longo, espetado), cor do cabelo (8 opções), nome (3 a 16 letras). Não escolhe classe nem atributos.
-- **Nível de Base: 1 a 99.** Cada nível dá **5 pontos de atributo** [PROPOSTA].
+- **Nível de Base: 1 a 99.** **Pontos de atributo estilo Ragnarok (2026-12-14):** começa com 48; ao chegar no nível N ganha floor(N/5) + 3. Subir um atributo que está em X custa floor((X − 1)/10) + 1 (até 10 custa 1, do 91 ao 98 custa 10). Do 1 ao 99 custa 530; no Nv 99 há ~1290 pontos: 2 atributos no máximo e um terceiro perto de 64, ou espalhar. Nunca tudo. Saves antigos têm os pontos devolvidos uma vez (aviso no chat). O reset custa 30 × pontos^1,15.
 - **Nível de Talento: 1 a 50** [PROPOSTA] (parecido com o "nível de classe" do Ragnarok). Ganha a **mesma XP** do nível de base, com uma curva própria. Cada nível dá **1 ponto de talento**. Assim os pontos de talento acabam e o jogador não consegue pegar várias ascensões.
 - Atributos: FOR, VIT, AGI, DES, INT, SOR. Começam em **1**, máximo **99** [PROPOSTA].
   | Atributo | Efeito |
@@ -241,6 +241,8 @@ Botão 🏰 do menu (ou o Guarda Tomé, do Quadro de Caça, na Vila). Enquanto a
 ---
 
 ## Histórico de decisões
+
+- **2026-12-14 (pontos de atributo e sets):** pedido do criador: distribuição de pontos como no Ragnarok, para que a build seja uma escolha e não dê para ter tudo no máximo. Para manter o ritmo: FOR/INT dão 2,3 de ataque por ponto (era 2), VIT dá 20 de vida e 0,75 de defesa, AGI dá 1,8% de velocidade de ataque; os bots e perfis agora põem (em valor) 40% no atributo de dano, 20% no da classe, 25% em VIT, 10% em AGI e 5% em DES. Ataque dos bandos R3 ×2,25 e R4 ×2,35; chefes reajustados com scripts/ajustar-chefes.ts. sim:regioes tudo na meta; 99 em ~32 dias sem parar (antes 33). No mesmo dia entraram os sets, as masmorras Insana e Abissal e as armas divinas (seção 8).
 
 - **2026-12-06 (Fases 2 a 4 do modo ARPG, aprovadas pelo criador de uma vez):** correria e spam, sub-atributos de ARPG e mapas maiores (seção 2.2). Rebalanceado de novo: ajustar:classes; ataque dos bandos R3 ×0,95 e R4 ×1,1; Lobo da Geada vida ×70; Guardião da Aurora ataque ×21,2. Tudo na meta em sim:regioes; 99 em ~19 dias de farm sem parar (antes 18) no sim:xp; drop por hora igual; aventuras um pouco mais fáceis (masmorra fácil no nível mínimo 63%). Ficou para depois: resistências que precisam ser "capadas" para passar de região (como no PoE) e mapas com pintura nova.
 - **2026-12-06 (Fase 1 do modo ARPG):** pedido do criador: muitos monstros juntos, ataques em área que façam sentido e sensação de ARPG, sem deixar de ser idle. Entraram os **bandos** (seção 2.2), o **1º ponto de cada linha da roda virou habilidade de área** (seção 3) e a **câmera de longe**. Rebalanceado por simulação: `ajustar:classes` refez o dano das classes; Escorpião de Âmbar (vida ×75) e Golem de Obsidiana (×51,5) ficaram um pouco mais fortes; sim:regioes, sim:xp, sim:loot e sim:aventuras dentro da meta. Próximas fases: mais correria e spam (recargas curtas, personagem mais rápido), sub-atributos de ARPG (área, alvos, velocidade de movimento, penetração) e mapas maiores.

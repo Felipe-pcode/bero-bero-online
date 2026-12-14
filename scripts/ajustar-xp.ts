@@ -6,7 +6,7 @@
  * números a, b, c da curva de XP que deixam o tempo total mais perto das METAS
  * abaixo. Depois é só copiar o resultado para "xp" no balance.json.
  */
-import { novoPersonagem, alocarAutomatico } from '../src/core/character.ts';
+import { novoPersonagem, alocarAutomatico, pontosAteNivel } from '../src/core/character.ts';
 import { novoFarm, avancarFarm, MONSTROS } from '../src/core/farm.ts';
 import { B } from '../src/core/formulas.ts';
 import { Rng } from '../src/core/rng.ts';
@@ -26,7 +26,7 @@ const METAS: [number, number][] = [
 function xpPorHora(nivel: number): number {
   const p = novoPersonagem('Sim', { sex: 'F', hairStyle: 1, hairColor: '#f29bb6', eyeColor: '#7a5ad0', skin: '#ffd9bf', outfit: '#7fa8dc' });
   p.nivel = nivel;
-  p.pontosLivres = B.pontosAtributoPorNivel * nivel;
+  p.pontosLivres = pontosAteNivel(nivel);
   alocarAutomatico(p);
   MONSTROS.sim = { ...MONSTROS.slime_agua, id: 'sim', nivel, mult: { hp: 1, ataque: 1, defesa: 1, xp: 1, zeny: 1 } } as MonstroDef;
   const farm = novoFarm({ id: 'sim', monstros: [{ id: 'sim', peso: 1 }] }, p);
