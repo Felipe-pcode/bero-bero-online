@@ -622,8 +622,10 @@ button:disabled {
   --r-raro: #3d8fe0;
   --r-epico: #a35be0;
   --r-lendario: #e0b20a;
-  --r-mitico: #f08a1c;
-  --r-divino: #2ad4f0;
+  --r-mitico: #e0302a;
+  /* Divino: furta-cor de céu (azul claro, branco perolado e lilás), sempre mexendo: não confunde com o azul do raro */
+  --r-divino: #7cc8ff;
+  --ceu: linear-gradient(110deg, #2f9cf0, #63c6ff 25%, #9b86ff 45%, #3fd0e8 65%, #7fb8ff 85%, #2f9cf0);
 }
 .attr .plus { width: 44px; height: 34px; padding: 0; line-height: 1; font-size: 14px; }
 .attr .plus small { display: block; font-size: 10px; line-height: 1; font-weight: 800; opacity: 0.85; }
@@ -634,9 +636,17 @@ button:disabled {
 .set-faixa { margin: 2px 0; font-size: 13px; color: #9a8a7a; }
 .set-faixa.on { color: #2f6a3a; font-weight: 700; }
 .r-divino { --r: var(--r-divino); }
-.chat .msgs .r-divino { color: #aaf6ff; }
-span.r-divino { color: var(--r); font-weight: 900; text-shadow: 0 0 6px #9ff6ff; }
-.slot.r-divino { animation: brilho 1s infinite; box-shadow: 0 0 14px #5ee8ff; }
+span.r-divino, b.r-divino, small.r-divino, .chat .msgs .r-divino, .det-sec.r-divino, .rar.r-divino {
+  background: var(--ceu); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text;
+  color: transparent; font-weight: 900; animation: ceu-texto 3s linear infinite; filter: drop-shadow(0 0 1px rgba(20, 50, 120, 0.7)) drop-shadow(0 0 4px rgba(150, 210, 255, 0.8));
+}
+@keyframes ceu-texto { to { background-position: 250% 0; } }
+.slot.r-divino, .detalhe.r-divino { animation: ceu-borda 2.4s linear infinite; }
+@keyframes ceu-borda {
+  0%, 100% { border-color: #5fb8ff; box-shadow: 0 0 12px #8fd6ff; }
+  33% { border-color: #e8f6ff; box-shadow: 0 0 16px #ffffff; }
+  66% { border-color: #b9a8ff; box-shadow: 0 0 14px #c9bcff; }
+}
 .r-comum { --r: var(--r-comum); }
 .r-incomum { --r: var(--r-incomum); }
 .r-raro { --r: var(--r-raro); }
@@ -649,7 +659,7 @@ span.r-comum, span.r-incomum, span.r-raro, span.r-epico, span.r-lendario, span.r
 .chat .msgs .r-raro { color: #9fd2ff; }
 .chat .msgs .r-epico { color: #e2b8ff; }
 .chat .msgs .r-lendario { color: #ffe47a; }
-.chat .msgs .r-mitico { color: #ffc86a; }
+.chat .msgs .r-mitico { color: #ff8a7a; }
 .status .poder { font-weight: 900; color: #7a4fc0; }
 .banner.loot {
   top: 24%;

@@ -21,8 +21,8 @@ export const DAMAGE_STYLES = {
   item_raro: { fill: '#7cc4ff', size: 20, stroke: '#1d3560' },
   item_epico: { fill: '#d39bff', size: 24, stroke: '#3e1f60' },
   item_lendario: { fill: '#ffe066', size: 27, stroke: '#5a4410' },
-  item_mitico: { fill: '#ffb84a', size: 28, stroke: '#5a2a10' },
-  item_divino: { fill: '#ffffff', size: 32, stroke: '#0a6a8a' },
+  item_mitico: { fill: '#ff5a48', size: 28, stroke: '#5a1010' },
+  item_divino: { fill: '#dff4ff', size: 32, stroke: '#3a5ab0' },
 } as const;
 export type DamageKind = keyof typeof DAMAGE_STYLES;
 

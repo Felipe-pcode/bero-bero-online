@@ -604,7 +604,7 @@ export class BattleView {
         const y = u.y - 26 - this.pilhaItens++ * 9;
         this.fx.damage(u.x, y, `${ITENS[ev.item.id].icone} ${nomeItem(ev.item)}${ev.guardado ? '' : ' (vendido)'}`, `item_${r}`);
         if (r === 'raro' || r === 'epico' || r === 'lendario' || r === 'mitico' || r === 'divino') {
-          this.fx.burst(u.x, u.y - 10, r === 'raro' ? 0x7cc4ff : r === 'epico' ? 0xd39bff : r === 'lendario' ? 0xffe066 : r === 'divino' ? 0x9ff6ff : 0xffb84a, r === 'divino' ? 60 : 26, 1.6);
+          this.fx.burst(u.x, u.y - 10, r === 'raro' ? 0x7cc4ff : r === 'epico' ? 0xd39bff : r === 'lendario' ? 0xffe066 : r === 'divino' ? 0xbfe6ff : 0xff4a3a, r === 'divino' ? 60 : 26, 1.6);
           this.fx.ring(u.x, u.y);
           this.emotes.show('jogador', 'surpresa', this.heroHead);
         }
